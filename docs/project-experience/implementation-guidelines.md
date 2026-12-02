@@ -8,8 +8,8 @@ Tài liệu này quy định các nguyên tắc bắt buộc khi AI Agent hoặc
 
 1. **Đọc tài liệu nền tảng theo thứ tự:**
    - [`PROJECT_PROGRESS.md`](../../PROJECT_PROGRESS.md) để nắm trạng thái hiện tại và việc đang mở.
-   - [`docs/technical-knowledge/business-rules.md`](../technical-knowledge/business-rules.md) để không vi phạm quy tắc nghiệp vụ.
-   - [`docs/technical-knowledge/architecture.md`](../technical-knowledge/architecture.md) và [`docs/technical-knowledge/data-model.md`](../technical-knowledge/data-model.md) để hiểu cấu trúc thực tế.
+   - [`docs/requirements/business-requirements.md`](../requirements/business-requirements.md) để không vi phạm quy tắc nghiệp vụ.
+   - [`docs/technical-knowledge/architecture.md`](../technical-knowledge/architecture.md), [`docs/technical-knowledge/data-model.md`](../technical-knowledge/data-model.md) và [`docs/technical-knowledge/mock-api.md`](../technical-knowledge/mock-api.md) để hiểu cấu trúc thực tế.
    - [`docs/project-experience/bug-and-fix-log.md`](./bug-and-fix-log.md) và [`docs/project-experience/lessons-learned.md`](./lessons-learned.md) để tránh lặp lại lỗi cũ.
 2. **Đọc trực tiếp các file liên quan:** Không đoán tên hàm, props, CSS token hoặc state chỉ dựa vào tên file.
 3. **Tìm component và logic đã tồn tại:** Kiểm tra `src/components/ui/`, `src/store/AppContext.tsx` và `src/types/index.ts` trong đúng phiên bản demo (hoặc codebase chính thức) đang thao tác.

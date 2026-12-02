@@ -81,6 +81,19 @@ Tài liệu này chỉ ghi nhận các bài học có cơ sở thực tế từ 
 
 ---
 
+## LL-007: Chuẩn hóa một Application Root tại gốc và tách Mock API tập trung với fallback `localStorage`
+
+- **ID:** `LL-007`
+- **Ngày ghi nhận:** `2026-12-02`
+- **Ngữ cảnh:** Tái cấu trúc mã nguồn từ `Design/UI-final/` về `PROJECT_ROOT` và tích hợp `db.json` + JSON Server.
+- **Vấn đề gặp phải:** Để mã nguồn chính trong `Design/UI-final/` khiến thư mục gốc chỉ toàn file 0-byte, đồng thời thiếu tầng `services/api/` tập trung khiến dữ liệu chỉ nằm trong `mockData.ts` + `localStorage`.
+- **Nguyên nhân:** Giai đoạn đầu tập trung dựng nhanh UI demo trước khi thiết lập cấu trúc ứng dụng chuẩn.
+- **Giải pháp:** Đưa `package.json`, `src/`, `public/`, `vite.config.ts`, `tsconfig.json` về gốc; lưu trữ placeholder cũ vào `legacy/`; tách `db.json` + `src/services/api/` và giữ `localStorage` làm fallback khi JSON Server không chạy.
+- **Bài học rút ra:** Tách rõ `services/api/` + `db.json` và giữ fallback offline giúp ứng dụng vừa đáp ứng kiến trúc Mock API chuẩn, vừa không bị crash nếu người dùng chỉ bật Vite.
+- **Phạm vi áp dụng:** Toàn bộ `src/services/api/`, `src/store/AppContext.tsx` và `db.json`.
+
+---
+
 ## Tổng hợp: Nên tiếp tục vs Cần tránh
 
 | Nên tiếp tục sử dụng | Cần tránh |

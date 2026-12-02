@@ -9,7 +9,7 @@ Mọi AI Agent và kỹ sư phải rà soát checklist này **trước và sau m
 ## A. Trước khi sửa mã nguồn (Pre-Change)
 
 - [ ] Đã đọc [`PROJECT_PROGRESS.md`](../../PROJECT_PROGRESS.md) để nắm trạng thái hiện tại và các đầu việc đang mở.
-- [ ] Đã đọc [`docs/technical-knowledge/business-rules.md`](../technical-knowledge/business-rules.md) liên quan đến tính năng sắp sửa.
+- [ ] Đã đọc [`docs/requirements/business-requirements.md`](../requirements/business-requirements.md) liên quan đến tính năng sắp sửa.
 - [ ] Đã đọc [`docs/project-experience/bug-and-fix-log.md`](./bug-and-fix-log.md) và [`lessons-learned.md`](./lessons-learned.md) để kiểm tra lỗi cũ liên quan.
 - [ ] Đã đọc trực tiếp các file sẽ sửa và các caller/module phụ thuộc liên quan.
 - [ ] Đã kiểm tra component, helper hoặc type hiện có để tái sử dụng, không tạo bản trùng lặp.
@@ -33,7 +33,7 @@ Mọi AI Agent và kỹ sư phải rà soát checklist này **trước và sau m
 
 ## C. Kiểm tra Giao diện & Trải nghiệm (UI/UX — nếu có thay đổi giao diện)
 
-- [ ] Đã tuân thủ đúng hệ màu, typography và component của bản Design System đang sửa (xem [`ui-ux-design-system.md`](../technical-knowledge/ui-ux-design-system.md)).
+- [ ] Đã tuân thủ đúng hệ màu, typography và component của Design System (xem [`design-system.md`](../design/design-system.md)).
 - [ ] Đã kiểm tra bố cục responsive trên Desktop, Tablet và Mobile.
 - [ ] Nếu sửa `demo-v2`: đã kiểm tra cả 2 chế độ **Sáng (Warm Paper)** và **Tối (Warm Charcoal)**.
 - [ ] Nếu sửa `demo-v3`: đã kiểm tra chế độ **Dịu mắt (`data-calm="true"`)** và `@media (prefers-reduced-motion: reduce)` để đảm bảo không còn nhiễu/animation ngoài ý muốn.

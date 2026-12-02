@@ -1,12 +1,10 @@
 # Công nghệ Sử dụng (Tech Stack)
 
-Thông tin dưới đây được xác minh trực tiếp từ `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts` và môi trường chạy thực tế của repository **NetWiz**.
+Thông tin dưới đây được xác minh trực tiếp từ [`package.json`](../../package.json), [`package-lock.json`](../../package-lock.json), [`tsconfig.json`](../../tsconfig.json), [`vite.config.ts`](../../vite.config.ts) và môi trường chạy thực tế của repository **NetWiz**.
 
 ---
 
-## 1. Tech Stack Hiện tại của `Design/UI-final` (`CONFIRMED`)
-
-Ứng dụng giao diện chính thức (`Design/UI-final/`) sử dụng nền tảng công nghệ sau:
+## 1. Tech Stack Hiện tại (`CONFIRMED`)
 
 | Nhóm | Công nghệ | Khai báo (`package.json`) | Phiên bản cài thực tế (`package-lock.json`) |
 |---|---|---|---|
@@ -15,38 +13,38 @@ Thông tin dưới đây được xác minh trực tiếp từ `package.json`, `
 | **Icon Library** | Lucide React | `lucide-react: ^0.468.0` | `0.468.0` |
 | **Styling** | Tailwind CSS v4 + `@tailwindcss/vite` | `tailwindcss: ^4.0.0`, `@tailwindcss/vite: ^4.0.0` | `4.3.5` |
 | **Build Tool / Dev Server** | Vite + `@vitejs/plugin-react` | `vite: ^6.0.3`, `@vitejs/plugin-react: ^4.3.4` | `vite 6.4.6`, plugin `4.7.0` |
-| **Type Definitions** | `@types/react`, `@types/react-dom` | `^18.3.11`, `^18.3.1` | — |
+| **Mock API Server** | JSON Server | `json-server: ^1.0.0-beta.15` (devDependencies) | `1.0.0-beta.15` |
 | **Package Manager** | npm (`package-lock.json`) | `"type": "module"` | `npm 11.20.0` |
 
 ---
 
-## 2. Cấu hình Trình biên dịch & Build (`CONFIRMED`)
+## 2. Cấu hình Trình biên dịch & Scripts (`CONFIRMED`)
 
-- **TypeScript (`Design/UI-final/tsconfig.json`):**
+- **TypeScript ([`tsconfig.json`](../../tsconfig.json)):**
   - `target: "ES2020"`, `module: "ESNext"`, `moduleResolution: "bundler"`, `jsx: "react-jsx"`
   - Bật kiểm tra nghiêm ngặt: `strict: true`, `noUnusedLocals: true`, `noUnusedParameters: true`, `noFallthroughCasesInSwitch: true`, `noEmit: true`.
-- **Vite (`Design/UI-final/vite.config.ts`):**
-  - Sử dụng hai plugin: `react()` và `tailwindcss()`.
-- **Scripts trong `package.json`:**
-  - `dev`: `vite` (chạy trên cổng `5175` với `-- --port 5175`)
+- **Vite ([`vite.config.ts`](../../vite.config.ts)):** Sử dụng `react()` và `tailwindcss()`.
+- **Scripts trong [`package.json`](../../package.json):**
+  - `dev`: `vite` (cổng mặc định `5173`)
+  - `mock-api`: `json-server db.json --port 3000`
   - `build`: `tsc && vite build`
   - `preview`: `vite preview`
+  - `typecheck`: `tsc --noEmit`
 
 ---
 
 ## 3. Môi trường Phát triển & Quy ước CLI (`CONFIRMED`)
 
-- **Runtime đã quan sát:** Node.js `v26.13.1`, npm `11.20.0`, hệ điều hành Windows (PowerShell).
-- **Ràng buộc Windows PowerShell:** Chính sách thực thi script chặn `npm.ps1` và `npx.ps1`. Luôn chạy bằng `npm.cmd` và `npx.cmd` (ví dụ: `npx.cmd tsc --noEmit; npm.cmd run build`).
+- **Runtime đã quan sát:** Node.js `v26.13.1`, npm `11.20.0`, Windows PowerShell.
+- **Ràng buộc Windows PowerShell:** Chính sách thực thi script chặn `.ps1` (`npm.ps1`, `npx.ps1`). Luôn chạy bằng `npm.cmd` và `npx.cmd`, và nối lệnh bằng `;` thay cho `&&`.
 
 ---
 
-## 4. Các thành phần Chưa có / Chưa quyết định (`NOT IMPLEMENTED` / `UNKNOWN`)
+## 4. Các thành phần Chưa có / Ngoài phạm vi Hiện tại (`NOT IMPLEMENTED`)
 
 | Hạng mục | Trạng thái | Ghi chú |
 |---|---|---|
-| **Linter / Formatter (ESLint, Prettier)** | `NOT IMPLEMENTED` | Chưa có cấu hình hoặc script lint/format trong `package.json`. |
-| **Testing Framework (Vitest, Jest, Playwright)** | `NOT IMPLEMENTED` | Chưa có bộ test tự động nào trong repository. |
-| **Backend Framework & Runtime** | `UNKNOWN` / `PLANNED` | Chưa lựa chọn (Node/NestJS/FastAPI/Go... chưa quyết định). |
-| **Database & ORM** | `UNKNOWN` / `PLANNED` | Chưa lựa chọn (PostgreSQL/MySQL/MongoDB... chưa quyết định). |
-| **CI/CD Pipeline** | `NOT IMPLEMENTED` | Không có `.github/workflows/` hay cấu hình CI nào. |
+| **Linter / Formatter (ESLint, Prettier)** | `NOT IMPLEMENTED` | Chưa cấu hình script lint/format. |
+| **Testing Framework (Vitest, Jest, Playwright)** | `NOT IMPLEMENTED` | Chưa cài đặt bộ test tự động. |
+| **Production Backend, PostgreSQL & Real Auth** | `NOT IMPLEMENTED` | Ngoài phạm vi CSE122 Frontend Prototype hiện tại. |
+| **CI/CD Pipeline** | `NOT IMPLEMENTED` | Chưa có `.github/workflows/`. |

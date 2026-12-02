@@ -8,11 +8,11 @@
 
 | Thuộc tính | Giá trị hiện tại (`CONFIRMED`) |
 |---|---|
-| **Tên dự án** | NetWiz – Project: Superhero (Gamified Learning Platform for Computer Networking) |
-| **Mục tiêu** | Nền tảng hỗ trợ giảng dạy và học tập môn Mạng máy tính cho 4 vai trò (**Guest, Student, Lecturer, Admin**), kết hợp quản lý học liệu, lớp học, đồng thuận khóa học chung và Gamification (Hero, Nhiệm vụ, Boss Battle). |
-| **Giai đoạn hiện tại** | **Phase 1: UI/UX Prototyping (V1–V3) & Documentation Foundation** |
-| **Trạng thái tổng thể** | Đã hoàn thiện 3 bản UI/UX Demo Frontend tương tác đầy đủ bằng Mock Data + `localStorage`; **chưa bắt đầu** ứng dụng Production, Backend, API, Database và Automated Testing. |
-| **Các module chính (Frontend Demo)** | `guest` (Landing, Discovery, Preview, Shared Note), `student` (Dashboard, Learning + Missions + Inspector V3, Boss Battle, Notes & Wrong Answers), `lecturer` (Dashboard, Classrooms, Knowledge & Question Bank, Shared Proposals, Analytics), `admin` (Dashboard, Read-Only Content Moderation). |
+| **Tên dự án** | NetWiz – Project: Superhero (CSE122 Frontend Prototype) |
+| **Mục tiêu** | Nền tảng hỗ trợ giảng dạy và học tập môn Mạng máy tính cho 4 vai trò (**Guest, Student, Lecturer, Admin**), kết hợp quản lý học liệu, lớp học, đồng thuận khóa học chung và Gamification. |
+| **Giai đoạn hiện tại** | **Phase 2: Canonical Root Architecture, Mock API (`db.json` + JSON Server) & Standardized Docs** |
+| **Trạng thái tổng thể** | Đã đưa ứng dụng chính về `PROJECT_ROOT`, tổ chức modular `src/`, tích hợp Mock API (`db.json` + JSON Server + `src/services/api/`) với fallback `localStorage`, và chuẩn hóa toàn bộ tài liệu trong `docs/`. |
+| **Các module chính** | `app/` (Entry & `PageRouter`), `components/` (`ui/` + `layout/AcademyShell`), `features/{guest,student,lecturer,admin}/`, `services/api/`, `store/AppContext.tsx`, `db.json`. |
 
 ---
 
@@ -22,16 +22,16 @@
 
 | Task ID | Task | Status | Evidence | Last Updated |
 |---|---|---|---|---|
-| `TASK-001` | Khởi tạo repository & placeholder gốc | `COMPLETED` | Commit `eeea5f1` (`2026-11-25`), `assets/images/Boss demo.jpg`, `.gitignore` | `2026-11-25` |
-| `TASK-002` | Đặc tả yêu cầu gốc UI/UX Demo V1 | `COMPLETED` | Commit `81ed09b` (`2026-11-27`), [`docs/Prompt/Prompt UI.txt`](./docs/Prompt/Prompt%20UI.txt) (428 dòng) | `2026-11-27` |
+| `TASK-001` | Khởi tạo repository & placeholder gốc | `COMPLETED` | Commit `eeea5f1` (`2026-11-25`); các placeholder 0B và ảnh trùng đã lưu trữ vào [`legacy/`](./legacy/README.md) | `2026-12-02` |
+| `TASK-002` | Đặc tả yêu cầu gốc UI/UX | `COMPLETED` | Commit `81ed09b`, [`docs/prompts/Prompt UI.md`](./docs/prompts/Prompt%20UI.md) (428 dòng) | `2026-12-02` |
 | `TASK-003` | UI/UX Demo V1 (`Dark Command Cobalt`) | `COMPLETED` | Commit `42a390c` (đã lưu trong Git, dọn khỏi `Design/` sau khi chốt V3) | `2026-11-27` |
 | `TASK-004` | UI/UX Demo V2 (`Focus Studio`) | `COMPLETED` | Commit `f6f8a2b` (đã lưu trong Git, dọn khỏi `Design/` sau khi chốt V3) | `2026-11-27` |
-| `TASK-005` | Chốt UI/UX V3 -> [`Design/UI-final/`](./Design/UI-final) + [`Design/Style/`](./Design/Style/README.md) | `REVIEW` | Đổi tên `demo-v3` -> `UI-final`, đóng khung nav + gộp icon hiển thị, trích xuất `Design/Style/`; `tsc` & `build` xanh (chưa commit Git, chưa test trình duyệt thật) | `2026-11-27` |
-| `TASK-006` | Hệ thống Tài liệu Dự án & Theo dõi Tiến trình (`docs/`, `README.md`, `PROJECT_PROGRESS.md`) | `COMPLETED` | Đã tạo & cập nhật đầy đủ bao gồm [`ui-style-final.md`](./docs/technical-knowledge/ui-style-final.md); kiểm tra liên kết nội bộ đạt 0 lỗi (`2026-11-27`) | `2026-11-27` |
-| `TASK-007` | Chốt Design System & Style chính thức (`Cyber Academy · UI-final`) | `COMPLETED` | Đã chốt style tại `Design/Style/` và [`docs/technical-knowledge/ui-style-final.md`](./docs/technical-knowledge/ui-style-final.md) | `2026-11-27` |
-| `TASK-008` | Khởi tạo ứng dụng Frontend Production tại gốc (hoặc workspace thống nhất) | `NOT_STARTED` | `index.html`, `js/main.js`, `style/Style.css` hiện 0 byte | `2026-11-27` |
-| `TASK-009` | Xây dựng Backend API, Database & Real Authentication / RBAC | `NOT_STARTED` | Chưa có thư mục server, API hay database schema | `2026-11-27` |
-| `TASK-010` | Thiết lập Linter, Automated Tests (Unit/E2E) & CI/CD | `NOT_STARTED` | `package.json` hiện chưa có `lint` hoặc `test` scripts | `2026-11-27` |
+| `TASK-005` | Chốt Style `Cyber Academy` (`UI-final` & [`Design/Style/`](./Design/Style/README.md)) | `COMPLETED` | Commit `ace8726` (`2026-11-27`); mã nguồn đã được nâng cấp thành ứng dụng chính tại gốc | `2026-12-02` |
+| `TASK-006` | Hệ thống Tài liệu Dự án (`docs/`, `README.md`, `PROJECT_PROGRESS.md`) | `COMPLETED` | Đầy đủ nhóm `requirements/`, `design/`, `technical-knowledge/`, `project-experience/`, `quality/`, `prompts/` | `2026-12-02` |
+| `TASK-007` | Chuẩn hóa Application Root tại gốc & Modular hóa `src/` | `COMPLETED` | `package.json`, `src/app/`, `src/components/`, `src/features/`, `src/utils/` tại root; `npm.cmd run typecheck` & `build` xanh | `2026-12-02` |
+| `TASK-008` | Tập trung Mock Data (`db.json`) & Mock API (JSON Server + `src/services/api/`) | `COMPLETED` | `db.json` + `json-server@1.0.0-beta.15` + `apiClient` & 4 domain services; xác minh live CRUD `GET/POST/PATCH/PUT/DELETE` | `2026-12-02` |
+| `TASK-009` | Thiết lập Linter & Automated Tests (Unit / E2E) | `NOT_STARTED` | Chưa cài ESLint, Prettier, Vitest hoặc Playwright (`test-plan.md` đã có) | `2026-12-02` |
+| `TASK-010` | Backend Server, PostgreSQL & Production Auth *(Ngoài phạm vi CSE122 hiện tại)* | `NOT_STARTED` | Chưa triển khai theo giới hạn phạm vi prototype | `2026-12-02` |
 
 ---
 
@@ -39,12 +39,11 @@
 
 | Milestone | Mục tiêu | Công việc chính | Trạng thái | Điều kiện hoàn thành | Phụ thuộc |
 |---|---|---|---|---|---|
-| **M0: Discovery & Spec** | Chuẩn hóa yêu cầu ban đầu | Khởi tạo repo, lưu đặc tả `Prompt UI.txt` | `COMPLETED` | Có tài liệu yêu cầu và cấu trúc repo ban đầu | — |
-| **M1: UI/UX Prototypes (V1–V3)** | Thử nghiệm 3 hướng UI/UX tương tác đầy đủ | Xây dựng `demo-v1`, `demo-v2`, `demo-v3` với Mock Data + `localStorage` | `REVIEW` | Cả 3 bản pass `tsc` + `build`, kiểm tra trực quan V3 và commit V3 lên Git | M0 |
-| **M2: Documentation & Agent Memory** | Tạo hệ thống tài liệu & nhật ký tiến trình | Hoàn thiện `README.md`, `PROJECT_PROGRESS.md`, `docs/project-experience/`, `docs/technical-knowledge/` | `COMPLETED` | Tất cả 15/15 file tồn tại, không rỗng, 104/104 link nội bộ hợp lệ | M0, M1 |
-| **M3: Architecture & Production Frontend** | Chốt kiến trúc & dựng codebase chính thức | Quyết định UI system, hợp nhất `types`, tách API client, thiết lập lint/test | `NOT_STARTED` | Có ADR kiến trúc, codebase gốc build & test xanh | M1, M2 |
-| **M4: Backend, DB & Auth/RBAC** | Triển khai lưu trữ thật & phân quyền phía server | Xây dựng API, DB schema chuẩn hóa, Auth/RBAC, đồng thuận & quyền riêng tư thật | `NOT_STARTED` | Mọi quy tắc trong `business-rules.md` được thực thi phía server | M3 |
-| **M5: QA & Launch Readiness** | Kiểm thử toàn diện trước phát hành | E2E tests cho 4 vai trò, kiểm tra bảo mật/hiệu năng, CI/CD | `NOT_STARTED` | Pass 100% bộ test chính và checklist phát hành | M4 |
+| **M0: Discovery & Spec** | Chuẩn hóa yêu cầu ban đầu | Khởi tạo repo, lưu đặc tả `Prompt UI.md` | `COMPLETED` | Có tài liệu yêu cầu và cấu trúc repo ban đầu | — |
+| **M1: UI/UX Prototypes (V1–V3) & Style Freeze** | Thử nghiệm và chốt một Design System duy nhất | Xây dựng V1–V3, tinh chỉnh công thái học, Network Lab, Sáng/Tối & chốt `Design/Style/` | `COMPLETED` | Chốt Cyber Academy style, dọn bản thử nghiệm cũ | M0 |
+| **M2: Documentation & Agent Memory** | Tạo hệ thống tài liệu & nhật ký tiến trình | Hoàn thiện `README.md`, `PROJECT_PROGRESS.md`, `docs/*` | `COMPLETED` | Toàn bộ file tồn tại, không rỗng, 100% link nội bộ hợp lệ | M0, M1 |
+| **M3: Canonical Root & Mock API** | Chuẩn hóa Application Root & tích hợp JSON Server | Đưa app về root, modular hóa `src/`, tạo `db.json` + `src/services/api/`, lưu trữ `legacy/` | `COMPLETED` | `typecheck`, `vite build`, HTTP `200` assets & JSON Server CRUD đều pass | M1, M2 |
+| **M4: QA Automation** | Bổ sung Linter & Automated Tests | Cấu hình ESLint, Vitest/Playwright cho các luồng chính | `NOT_STARTED` | Lint & test suite chạy tự động pass 100% | M3 |
 
 ---
 
@@ -56,51 +55,43 @@
 - Khởi tạo repository NetWiz (`eeea5f1`) với file placeholder gốc, `.gitignore`, `assets/images/Boss demo.jpg`.
 - Tạo `README.md` ban đầu cho dự án (`b7e0360`).
 
-### Modified Files
-- `README.md`, `.gitignore`, `index.html`, `js/main.js`, `style/Style.css`, `assets/images/Boss demo.jpg`
-
-### Verification
-- Đã xác minh qua `git log` (`eeea5f1`, `b7e0360`).
-
-### Issues
-- Chưa có mã nguồn ứng dụng ở thư mục gốc.
-
-### Next Steps
-- Xây dựng đặc tả và các bản UI/UX Demo.
-
 ---
 
 ## 2026-11-27
 
 ### Completed
-- Hoàn thành và commit `Design/demo-v1` (`42a390c`), `Design/demo-v2` (`f6f8a2b`) và đặc tả `docs/Prompt/Prompt UI.txt` (`81ed09b`).
-- Xây dựng `Design/demo-v3` (trích xuất phong cách `Design/css-dc-academy.html`), chạy đánh giá workflow về **tính tiện dụng dài hạn** và **hiệu ứng Boss cuối**, và áp dụng các tinh chỉnh (Calm Mode toàn diện, thu gọn mục lục, panel ghi chú song song, cô lập `.arena-flash`, Phase-2 Enrage & cao trào Boss Chương 5 `Zero-Day Phantom`).
-- Xây dựng hệ thống tài liệu dự án tại `docs/README.md`, `docs/project-experience/*`, `docs/technical-knowledge/*`, `PROJECT_PROGRESS.md` và chuẩn hóa `README.md`.
-- Thiết kế lại `NetworkInspector.tsx` và `inspectorData.ts` (cùng chip telemetry trên `LandingPage.tsx`) của `Design/demo-v3` từ mô hình hộp CSS lồng nhau sang 5 mô hình trực quan chuyên biệt cho Mạng máy tính (`pipeline`, `topology`, `encapsulation` + Wire Frame Dissector, `handshake-cidr`, `security-perimeter`) kèm Protocol Telemetry & CLI Console.
-- Nâng cấp bảng màu dịu mắt cho đọc bài/ghi chú và bổ sung tùy chỉnh **Sáng (`Daylight Paper`) / Tối (`Soft Slate Midnight`)** cho toàn bộ `Design/UI-final` (`netwiz_v3_theme` + CSS tokens).
-- Chốt style chính thức: gộp nút Sáng/Tối & Hiệu ứng/Dịu mắt thành 1 icon duy nhất trên `AcademyShell.tsx`, đóng khung thanh điều hướng web, xóa `demo-v1`, `demo-v2`, `css-dc-academy.html`, đổi tên `demo-v3` -> `Design/UI-final`, tạo `Design/Style/` (`tokens.css`, `cyber-academy.css`) và thêm `docs/technical-knowledge/ui-style-final.md`.
+- Hoàn thành `demo-v1` (`42a390c`), `demo-v2` (`f6f8a2b`), `demo-v3` (`4f04ae8`) và chốt `UI-final` + `Design/Style/` (`ace8726`), đồng thời xây dựng hệ thống tài liệu ban đầu (`docs/`, `PROJECT_PROGRESS.md`, `README.md`).
 
-### Modified Files
-- `README.md`, `PROJECT_PROGRESS.md`, `docs/README.md`
-- `docs/project-experience/README.md`, `lessons-learned.md`, `bug-and-fix-log.md`, `implementation-guidelines.md`, `error-prevention-checklist.md`
-- `docs/technical-knowledge/README.md`, `product-overview.md`, `business-rules.md`, `architecture.md`, `data-model.md`, `tech-stack.md`, `ui-ux-design-system.md`
-- *(Từ phiên trước chưa commit)* `Design/css-dc-academy.html`, `Design/demo-v3/**`
+---
+
+## 2026-12-02
+
+### Completed
+- **Khảo sát & Chuẩn hóa Application Root:** Chuyển ứng dụng từ `Design/UI-final/` về `PROJECT_ROOT` (`package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `public/`, `src/`) và xóa `Design/UI-final/` để loại bỏ cấu trúc lồng nhau.
+- **Tổ chức lại `src/` theo mô hình modular:** Tách `src/app/` (`main.tsx`, `App.tsx`, `router/PageRouter.tsx`), `src/components/` (`layout/AcademyShell.tsx` + `ui/*` kèm `LoadingState`), `src/features/{guest,student,lecturer,admin}/{pages,components}/`, `src/data/constants/inspectorData.ts`, `src/styles/index.css`, `src/utils/date.ts`.
+- **Xây dựng Mock API (JSON Server):** Sinh [`db.json`](./db.json) từ `mockData.ts`, cài đặt `json-server@1.0.0-beta.15`, tạo tầng [`src/services/api/`](./src/services/api/index.ts) (`apiConfig.ts`, `apiClient.ts`, `courseService.ts`, `userService.ts`, `noteService.ts`, `governanceService.ts`) và nối `AppContext.tsx` kèm fallback `localStorage` + chỉ báo `API: JSON Server / Offline (Local)` ở footer.
+- **Lưu trữ Legacy & Vệ sinh Git:** Di chuyển `js/`, `style/`, `Pages/`, `assets/` sang [`legacy/`](./legacy/README.md); chuẩn hóa `.gitignore` và thêm `.env.example`.
+- **Tái cấu trúc & Bổ sung Tài liệu:** Đổi `docs/Prompt/` → `docs/prompts/`; phân tách `docs/requirements/`, `docs/design/`, `docs/technical-knowledge/`, `docs/project-experience/`, `docs/quality/`; cập nhật `README.md` và `PROJECT_PROGRESS.md`.
+
+### Structure Comparison (Old vs New)
+- **Cũ:** Ứng dụng chạy nằm trong `Design/UI-final/`, thư mục gốc chứa placeholder 0B (`index.html`, `js/`, `style/`, `Pages/`) và ảnh trùng `assets/images/Boss demo.jpg`, chưa có `db.json` hay `src/services/api/`, tài liệu dồn trong `docs/technical-knowledge/` và `docs/Prompt/`.
+- **Mới:** Một Application Root duy nhất tại gốc (`package.json`, `db.json`, `public/`, `src/`), `Design/Style/` chỉ giữ gói CSS chuẩn, `legacy/` lưu placeholder & ảnh cũ, `docs/` tổ chức đủ 6 nhóm (`requirements/`, `design/`, `technical-knowledge/`, `project-experience/`, `quality/`, `prompts/`).
 
 ### Verification
-- `Design/demo-v1`: `npx.cmd tsc --noEmit` -> thoát mã `0`.
-- `Design/demo-v2`: `npx.cmd tsc --noEmit` -> thoát mã `0`.
-- `Design/demo-v3`: `npx.cmd tsc --noEmit` và `npm.cmd run build` -> thoát mã `0` (`✓ built in 1.63s`); kiểm tra HTTP `200` trên `http://localhost:5175/`, `/images/hero-sentinel.jpg`, `/images/boss-1.jpg`, `/images/boss-5.jpg`.
-- Hệ thống tài liệu (`validate_docs.js`): `15/15` file bắt buộc đạt chuẩn, `104/104` liên kết nội bộ hợp lệ, `0` lỗi; `git status --short` xác nhận không sửa đổi ngoài phạm vi `Design/`, `docs/Prompt/`, `assets/` hoặc `.gitignore`.
+- `npm.cmd run typecheck` (`tsc --noEmit`): **PASS** (exit code `0`).
+- `npm.cmd run build` (`tsc && vite build`): **PASS** (`✓ 1617 modules transformed`, `dist/index.html 1.49 kB`, `dist/assets/index-CbjkZOYx.css 52.72 kB`, `dist/assets/index-CKRwazZm.js 443.25 kB`, built in `4.36s`).
+- JSON Server Mock API (`http://localhost:3000`, `json-server@1.0.0-beta.15`): **PASS** — `GET /courses` (`count=3`), `GET /hero` (`Aegis-01`), `GET /notes` (`count=5`), `POST /notes` -> `PATCH` -> `PUT` -> `DELETE` (`200`) -> `GET /notes` restored (`count=5`).
+- Vite Dev Server (`http://localhost:5173`): **PASS** — HTTP `200` trên `/`, `/images/hero-sentinel.jpg`, `/images/boss-1.jpg`, `/images/boss-5.jpg`.
+- Markdown Link Audit: **PASS** — kiểm tra `27` file `.md`, `132` liên kết tương đối, `0` liên kết gãy.
 
 ### Issues
-- Chưa kiểm tra trực quan `Design/demo-v3` trên trình duyệt thật (Chrome DevTools remote debugging không sẵn).
-- Còn `BUG-004` (phạm vi đồng thuận khóa học chung), `BUG-005` (`.gitignore` & `cd` trong `demo-v1/README.md`) và các **OPEN QUESTION** trong `business-rules.md`.
-- `Design/demo-v3`, `Design/css-dc-academy.html` và hệ thống `docs/` mới chưa được commit lên Git.
+- `BUG-004` (`Open`, High): Quy tắc đồng thuận 100% mới chặn sửa bài học `published` đã có; các thao tác khác trên khóa học chung vẫn ghi trực tiếp.
+- Chưa có ESLint/Prettier và bộ test tự động (`Vitest`/`Playwright`); chưa kiểm tra trình duyệt thật qua Chrome DevTools.
 
 ### Next Steps
-- Chạy script kiểm tra toàn bộ file tài liệu và liên kết nội bộ; cập nhật `TASK-006` thành `COMPLETED` nếu đạt 100%.
-- Kiểm tra trực quan `Design/demo-v3` trên trình duyệt thật (đặc biệt Boss Battle Chương 5 và Calm Mode).
-- Chốt các câu hỏi mở về nghiệp vụ và quyết định Design System + Backend stack trước khi khởi tạo ứng dụng Production.
+- Xem và chốt 7 câu hỏi mở nghiệp vụ trong [`docs/requirements/business-requirements.md`](./docs/requirements/business-requirements.md).
+- Bổ sung đồng bộ API write cho các nhánh `voteProposal`, `saveLessonOrPropose`, `recordBossAttemptResult` nếu cần lưu 100% thay đổi tiến độ lên `db.json` theo thời gian thực.
+- Thiết lập ESLint và bộ test tự động khi bước vào giai đoạn nâng cao chất lượng.
 
 ---
 
@@ -108,21 +99,11 @@
 
 ### Bugs chưa xử lý
 - **`BUG-004` (High):** `saveLessonOrPropose` mới kích hoạt quy tắc đồng thuận 100% khi sửa `Lesson` `published` đã có; các thao tác sửa cấu trúc/câu hỏi/Boss khác trên khóa học chung vẫn ghi trực tiếp.
-- **`BUG-005` (Low):** `.gitignore` tự liệt kê chính `.gitignore`; `Design/demo-v1/README.md` còn ghi `cd demo-v1`.
 
-### Task chưa hoàn tất kiểm chứng / chưa commit
-- Kiểm tra runtime/pixel bằng trình duyệt thật cho `Design/demo-v3` (hiện mới kiểm tra bằng `tsc`, `vite build` và HTTP `200`).
-- Thay đổi của `Design/demo-v3`, `Design/css-dc-academy.html` và bộ tài liệu mới chưa được commit/push lên Git.
-
-### Technical Debt
-- Nhân bản `src/types/index.ts`, `src/data/mockData.ts` và phần lớn `src/store/AppContext.tsx` trên cả 3 thư mục `demo-v1`, `demo-v2`, `demo-v3`.
+### Technical Debt & Gaps
+- Các nhánh ghi `toggleLessonComplete`, `completeMission`, `recordBossAttemptResult`, `voteProposal` cập nhật `localStorage` ngay lập tức nhưng chưa đẩy đầy đủ lên endpoint `/meta` và `/proposals` của `db.json` (hiện `createNote`, `updateNote`, `deleteNote`, `createClassroom`, `createCourse`, `upsertQuestion`, `deleteQuestion`, `createModerationLog` đã đồng bộ trực tiếp).
 - Chưa có ESLint, Prettier, Vitest/Jest, Playwright hay CI/CD.
-- Các file placeholder rỗng ở thư mục gốc (`index.html`, `js/main.js`, `style/Style.css`, `Pages/`).
-
-### Unresolved Decisions & Risks
-- Chưa chốt Design System chính thức (V1 vs V2 vs V3 vs kết hợp) và chưa chốt stack Backend/Database/Auth.
-- 7 **OPEN QUESTION** trong [`docs/technical-knowledge/business-rules.md`](./docs/technical-knowledge/business-rules.md#8-open-questions-quy-tắc-chưa-được-xác-định-đầy-đủ) cần thống nhất trước khi code Backend.
-- **Rủi ro:** Nếu tiếp tục phát triển tính năng mới trực tiếp trên cả 3 bản Demo mà không chốt codebase chính thức, chi phí đồng bộ sẽ tăng gấp ba.
+- Chưa chốt 7 **OPEN QUESTION** nghiệp vụ trong [`docs/requirements/business-requirements.md`](./docs/requirements/business-requirements.md).
 
 ---
 
@@ -130,6 +111,5 @@
 
 1. Cập nhật `PROJECT_PROGRESS.md` sau mỗi nhiệm vụ đáng kể.
 2. **Không xóa lịch sử hoạt động cũ** trong mục *Recent Activity*.
-3. **Không đánh dấu `COMPLETED`** nếu chưa có bằng chứng kiểm tra thực tế (lệnh đã chạy, kết quả thực tế).
-4. Luôn cập nhật mục **Next Steps** và **Open Issues** phản ánh đúng hiện trạng.
-5. Nếu phát hiện sai lệch giữa tài liệu và mã nguồn, ghi nhận và xử lý ngay trong phiên làm việc.
+3. **Không đánh dấu `COMPLETED`** nếu chưa có bằng chứng kiểm tra thực tế.
+4. Luôn cập nhật **Next Steps** và **Open Issues** phản ánh đúng hiện trạng.

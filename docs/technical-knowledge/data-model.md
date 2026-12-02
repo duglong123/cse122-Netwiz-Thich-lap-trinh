@@ -1,12 +1,12 @@
 # Mô hình Dữ liệu (Data Model)
 
-Tài liệu này phân tách rõ **Existing Data Model** (đã xác minh trực tiếp từ `Design/UI-final/src/types/index.ts` và `src/data/mockData.ts`) và **Proposed Data Model** (định hướng cho Backend/Database tương lai, `PLANNED / NOT IMPLEMENTED`).
+Tài liệu này phân tách rõ **Existing Data Model** (đã xác minh trực tiếp từ [`src/types/index.ts`](../../src/types/index.ts), [`src/data/mockData.ts`](../../src/data/mockData.ts) và [`db.json`](../../db.json)) và **Proposed Data Model** (định hướng cho Backend/Database tương lai, `PLANNED / NOT IMPLEMENTED`).
 
 ---
 
-## Phần A: Existing Data Model (`CONFIRMED` / `IMPLEMENTED` Frontend)
+## Phần A: Existing Data Model (`CONFIRMED` / `IMPLEMENTED` Frontend + `db.json`)
 
-> Nguồn xác minh chính: `Design/UI-final/src/types/index.ts`.
+> Nguồn xác minh chính: `src/types/index.ts` và `db.json`.
 
 ### 1. Sơ đồ quan hệ thực thể hiện có (Frontend State)
 
@@ -54,7 +54,7 @@ erDiagram
 | **`PersistedDemoState`** | Gốc state lưu vào `localStorage` | Tổng hợp toàn bộ các mảng/bản đồ dữ liệu trên cùng `role`, `currentUserId`, `activeCourseId`, `activeChapterId`, `activeLessonId`. | Được tuần tự hóa JSON vào `localStorage`. | `AppContext.tsx` |
 
 #### Entity bổ sung cho Network Lab (`CONFIRMED`)
-- Trong [`Design/UI-final/src/data/inspectorData.ts`](../../Design/UI-final/src/data/inspectorData.ts), có thêm `TelemetryField` (`key`, `value`), `VisualizerMode` (`'pipeline' | 'topology' | 'encapsulation' | 'handshake-cidr' | 'security-perimeter'`), `InspectorLayer` (`id`, `shortTag`, `label`, `name`, `value`, `protocolPrompt`, `telemetry`, `code`, `note`) và `ChapterVisualTheme` (`mode`, `stageBadge`, `CHAPTER_THEMES` cho `ch-1`..`ch-5`) để phục vụ 5 mô hình trực quan của `NetworkInspector`.
+- Trong [`src/data/constants/inspectorData.ts`](../../src/data/constants/inspectorData.ts), có thêm `TelemetryField` (`key`, `value`), `VisualizerMode` (`'pipeline' | 'topology' | 'encapsulation' | 'handshake-cidr' | 'security-perimeter'`), `InspectorLayer` (`id`, `shortTag`, `label`, `name`, `value`, `protocolPrompt`, `telemetry`, `code`, `note`) và `ChapterVisualTheme` (`mode`, `stageBadge`, `CHAPTER_THEMES` cho `ch-1`..`ch-5`) để phục vụ 5 mô hình trực quan của `NetworkInspector`.
 
 ### 3. Quy mô dữ liệu mẫu khởi tạo (`src/data/mockData.ts`) (`CONFIRMED`)
 - **Khóa học:** 3 khóa công khai (`CN-101` Computer Networking [5 chương], `NS-204` Network Security Operations [1 chương], `RS-202` Enterprise Routing & Switching [1 chương]).
