@@ -8,6 +8,9 @@ Hệ thống tài liệu này là **bộ nhớ dài hạn** của dự án **Net
 
 | Thư mục / File | Vai trò chính |
 |---|---|
+| [`docs/project-proposal.md`](./project-proposal.md) | Đề xuất dự án BTL-23 (mục tiêu, vấn đề, điểm nhấn trực quan, MVP, thang điểm). |
+| [`docs/screen-list.md`](./screen-list.md) | Bảng kiểm kê màn hình BTL-23, đối chiếu 15 RoutePage SPA & Definition of Done. |
+| [`docs/team-assignment.md`](./team-assignment.md) | Phân công nhóm 3 sinh viên (SV1–SV3), quy trình Git, Trello & chuẩn video OBS. |
 | [`docs/requirements/`](./requirements/project-overview.md) | Tổng quan sản phẩm, quy tắc nghiệp vụ, luồng người dùng, danh mục 15 màn hình và tiêu chí nghiệm thu. |
 | [`docs/design/`](./design/design-system.md) | Hệ thống thiết kế Cyber Academy, hướng dẫn công thái học UI/UX và quy tắc responsive. |
 | [`docs/technical-knowledge/`](./technical-knowledge/README.md) | Kiến trúc thực tế tại root, phân lớp component, mô hình dữ liệu (`db.json` & `src/types/`), Mock API và tech stack. |

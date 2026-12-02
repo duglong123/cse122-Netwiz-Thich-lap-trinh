@@ -92,6 +92,9 @@ NetWiz/
 ├── legacy/                                # Lưu trữ placeholder 0B & ảnh trùng lặp ban đầu
 └── docs/
     ├── README.md                          # Chỉ mục hệ thống tài liệu
+    ├── project-proposal.md                # Đề xuất dự án BTL-23 (CSE122)
+    ├── screen-list.md                     # Bảng kiểm kê màn hình & đối chiếu SPA
+    ├── team-assignment.md                 # Phân công nhóm 3 thành viên (SV1–SV3)
     ├── requirements/                      # Tổng quan, nghiệp vụ, user flows, screens, nghiệm thu
     ├── design/                            # Design System, UI guidelines, responsive guidelines
     ├── technical-knowledge/               # Kiến trúc, component, data model, mock API, tech stack

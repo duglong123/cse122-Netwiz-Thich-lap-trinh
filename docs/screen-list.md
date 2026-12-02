@@ -1,129 +1,99 @@
-# BẢNG PHÂN CÔNG CÔNG VIỆC
-## Dự án NetWiz – Hệ thống hỗ trợ giảng dạy và học tập môn Mạng máy tính
+# BẢNG KIỂM KÊ MÀN HÌNH (SCREEN LIST)
+## Dự án BTL-23 – NetWiz – Hệ thống hỗ trợ giảng dạy và học tập môn Mạng máy tính
 
-### 1. Thành viên nhóm
-
-| STT | Họ và tên | Mã SV | Vai trò |
-|---|---|---|---|
-| 1 | Nông Tiến Dũng | SV1 | Guest & Student |
-| 2 | Nguyễn Phương Đông | SV2 | Lecturer |
-| 3 | Khuất Quang Huy | SV3 | Admin & Integration |
+> **Nguyên tắc phạm vi bắt buộc:** *"3 giao diện/vai trò" là ngưỡng tối thiểu chống làm ít, KHÔNG phải mục tiêu.* Nhóm phải xây dựng **toàn bộ màn hình cần thiết** để nghiệp vụ chạy trọn vẹn từ đầu đến cuối (**ĐỘ ĐẦY ĐỦ CỦA NGHIỆP VỤ > SỐ LƯỢNG GIAO DIỆN**).
 
 ---
 
-### 2. Phân công công việc chính
+## 1. Quy tắc CRUD & Trạng thái UI bắt buộc
 
-#### SV1 – Nông Tiến Dũng
-
-**Phụ trách: Guest và Student**
-
-| STT | Công việc | Nội dung |
-|---|---|---|
-| 1 | Guest – Trang chủ | Giới thiệu NetWiz và khóa học |
-| 2 | Guest – Packet Preview | Xem mô phỏng luồng gói tin mẫu |
-| 3 | Guest – Topic Feedback | Gửi góp ý chủ đề |
-| 4 | Student Dashboard | Hiển thị thông tin và tiến độ học tập |
-| 5 | Topology Editor | Kéo thả thiết bị, nối dây và tạo sơ đồ mạng |
-| 6 | Packet Flow Simulation | Mô phỏng quá trình truyền gói tin qua các lớp |
-| 7 | Network Calculation | Giao diện luyện tính subnet, IP và cổng |
-| 8 | Protocol Flashcards | Flashcard và trắc nghiệm giao thức |
-
-**Trách nhiệm phối hợp:**
-- Phát triển Topology Editor và Packet Flow Simulation.
-- Hỗ trợ xây dựng giao diện dùng chung.
-- Phối hợp kiểm tra Responsive.
-- Phối hợp tích hợp dữ liệu và JavaScript.
-
-#### SV2 – Nguyễn Phương Đông
-
-**Phụ trách: Lecturer**
-
-| STT | Công việc | Nội dung |
-|---|---|---|
-| 1 | Lecturer Dashboard | Tổng quan lớp học và hoạt động |
-| 2 | Topology Builder | Xây dựng sơ đồ tô pô mẫu |
-| 3 | Exercise Builder | Tạo và quản lý bài tập |
-| 4 | Grading | Chấm bài, cập nhật điểm và phản hồi |
-| 5 | Class Analysis | Phân tích năng lực và kết quả sinh viên |
-
-**Trách nhiệm phối hợp:**
-- Xây dựng tô pô mẫu.
-- Phát triển chức năng tạo bài tập và chấm điểm.
-- Phối hợp xử lý JavaScript và dữ liệu Mock API.
-- Review Pull Request của các thành viên.
-- Đảm bảo dữ liệu bài tập và bài nộp thống nhất.
-
-#### SV3 – Khuất Quang Huy
-
-**Phụ trách: Admin và tích hợp hệ thống**
-
-| STT | Công việc | Nội dung |
-|---|---|---|
-| 1 | Admin Dashboard | Quản trị tổng quan hệ thống |
-| 2 | User Management | Quản lý tài khoản và phân quyền |
-| 3 | Device Configuration | Quản lý thiết bị mạng mẫu và cấu hình |
-| 4 | System Integration | Tích hợp các module của toàn dự án |
-| 5 | Navigation | Điều hướng giữa các vai trò và màn hình |
-| 6 | Dashboard Integration | Đảm bảo Dashboard hoạt động thống nhất |
-| 7 | Quality Assurance | Kiểm tra tính nhất quán và chất lượng |
-| 8 | Release Management | Chuẩn bị và kiểm tra bản phát hành |
-
-**Trách nhiệm phối hợp:**
-- Hỗ trợ SVG/Canvas cho Topology Editor.
-- Đảm bảo các trạng thái giao diện được bao phủ.
-- Kiểm tra tính nhất quán giữa các module.
-- Phối hợp Responsive, tích hợp và phát hành.
+- **Quy tắc CRUD:** `C` = Tạo, `R` = Đọc, `U` = Sửa, `D` = Xóa (với dữ liệu nghiệp vụ thay Xóa cứng bằng **Hủy / Lưu trữ / Vô hiệu hóa / Đóng** khi phù hợp).
+- **Bao phủ trạng thái bắt buộc trên mỗi màn hình:** `Đang tải` (Loading), `Rỗng` (Empty), `Thành công` (Success), `Lỗi` (Error), `Vô hiệu hóa` (Disabled), `Đang chờ` (Pending), `Bị từ chối` (Rejected), `Hoàn thành` (Completed), `Đã hủy / Lưu trữ` (Cancelled / Archived) khi phù hợp nghiệp vụ.
 
 ---
 
-### 3. Trách nhiệm chung của cả nhóm
+## 2. Bảng kiểm kê 16 màn hình nền tảng theo đề bài `BTL-23`
 
-| STT | Công việc | Yêu cầu |
+Bảng dưới đây đối chiếu chuẩn màn hình theo [`NetWiz.md`](../NetWiz.md) với phân công thành viên ([`docs/team-assignment.md`](./team-assignment.md)) và mức độ triển khai thực tế trong nguyên mẫu React SPA (`src/features/`).
+
+### 2.1. Vai trò Khách (Guest) — 3 màn hình cơ bản
+
+| # | Tệp đề xuất (`BTL-23`) | Tên màn hình | CRUD / Trạng thái | Chức năng chính | Phụ trách | Video OBS | Ánh xạ SPA hiện tại & Trạng thái |
+|---|---|---|---|---|---|---|---|
+| 1 | `index.html` | Trang chủ | `R` | Giới thiệu NetWiz, khóa Mạng máy tính, các module tô pô/gói tin/giao thức | SV1 – Nông Tiến Dũng | `SV1-01-index.mp4` | `LandingPage.tsx` (`IMPLEMENTED`) |
+| 2 | `visitor-packet-preview.html` | Xem mô phỏng mẫu | `R` | Xem minh họa gói tin qua các lớp TCP/IP & khóa học công khai | SV1 – Nông Tiến Dũng | `SV1-02-visitor-packet-preview.mp4` | `CourseDiscovery.tsx`, `CoursePreview.tsx` (`PARTIAL` — chưa có widget packet preview riêng cho Guest) |
+| 3 | `visitor-topic-feedback.html` | Góp ý chủ đề | `C/R` | Đề xuất chủ đề giao thức/tô pô cần bổ sung, xem ghi chú chia sẻ | SV1 – Nông Tiến Dũng | `SV1-03-visitor-topic-feedback.mp4` | `SharedNoteView.tsx` (`PARTIAL` — form góp ý chủ đề `PLANNED`) |
+
+### 2.2. Vai trò Sinh viên (Student) — 5 màn hình sát môn Mạng máy tính
+
+| # | Tệp đề xuất (`BTL-23`) | Tên màn hình | CRUD / Trạng thái | Chức năng chính | Phụ trách | Video OBS | Ánh xạ SPA hiện tại & Trạng thái |
+|---|---|---|---|---|---|---|---|
+| 4 | `student-dashboard.html` | Bảng điều khiển SV | `R` | Tiến độ học tập, điểm các module tô pô / gói tin / tính toán, nhiệm vụ | SV1 – Nông Tiến Dũng | `SV1-04-student-dashboard.mp4` | `StudentDashboard.tsx` (`IMPLEMENTED`) |
+| 5 | `student-topology-editor.html` | Topology Editor | `C/R/U` — Lưu / Lưu nháp | Vẽ sơ đồ tô pô SVG/Canvas, kéo–thả thiết bị, nối dây, kiểm tra kết nối | SV1 – Nông Tiến Dũng | `SV1-05-student-topology-editor.mp4` | `PLANNED` (chưa có canvas kéo–thả tô pô trong `src/`) |
+| 6 | `student-packet-sim.html` | Packet Flow Simulation | `C/R` | Mô phỏng gói tin di chuyển qua các lớp OSI/TCP/IP, điều khiển tiến/lùi | SV1 – Nông Tiến Dũng | `SV1-06-student-packet-sim.mp4` | `LearningInterface.tsx` + `NetworkInspector.tsx` (`IMPLEMENTED` 4 lớp đóng gói & handshake/CIDR) |
+| 7 | `student-network-calculation.html` | Bài tập tính toán | `C/R/U` — Nộp | Giải bài subnet, IP, cổng có bảng tính & đáp án giải thích từng bước | SV1 – Nông Tiến Dũng *(SV2 hỗ trợ dữ liệu/đáp án)* | `SV1-07-student-network-calculation.mp4` | `BossBattle.tsx` + `NotesHub.tsx` (`PARTIAL` — có trắc nghiệm & giải thích, chưa có máy tính subnet tương tác riêng) |
+| 8 | `student-protocol-flashcards.html` | Thẻ giao thức | `R` | Flashcard số cổng/giao thức (HTTP 80, HTTPS 443, FTP 21, DNS 53...), đố nhanh | SV1 – Nông Tiến Dũng | `SV1-08-student-protocol-flashcards.mp4` | `PARTIAL` (kiến thức cổng/giao thức tích hợp trong `LearningInterface`, chưa tách màn hình Flashcard riêng) |
+
+### 2.3. Vai trò Giảng viên (Lecturer) — 5 màn hình sát môn Mạng máy tính
+
+| # | Tệp đề xuất (`BTL-23`) | Tên màn hình | CRUD / Trạng thái | Chức năng chính | Phụ trách | Video OBS | Ánh xạ SPA hiện tại & Trạng thái |
+|---|---|---|---|---|---|---|---|
+| 9 | `teacher-dashboard.html` | Bảng điều khiển GV | `R` | Tổng quan lớp học, chương, cảnh báo, đề xuất chờ duyệt | SV2 – Nguyễn Phương Đông | `SV2-01-teacher-dashboard.mp4` | `LecturerDashboard.tsx` (`IMPLEMENTED`) |
+| 10 | `teacher-topology-builder.html` | Xây tô pô mẫu | `C/R/U` | Dựng sơ đồ tô pô với thiết bị chuẩn cho học liệu mẫu | SV2 – Nguyễn Phương Đông | `SV2-02-teacher-topology-builder.mp4` | `PLANNED` (hiện quản lý chương/bài học tại `KnowledgeManagement.tsx`) |
+| 11 | `teacher-exercise-build.html` | Xây bài tập | `C/R/U/D` — Vô hiệu hóa | Tạo bài giảng, bài tập chia IP/cổng, ngân hàng đề & cấu hình Boss | SV2 – Nguyễn Phương Đông | `SV2-03-teacher-exercise-build.mp4` | `KnowledgeManagement.tsx` + `SharedProposals.tsx` (`IMPLEMENTED`) |
+| 12 | `teacher-grading.html` | Chấm bài | `R/U` — Đang chờ / Đạt / Chưa đạt | Xem bài nộp sinh viên, chấm điểm, nhận xét luồng gói tin/tô pô | SV2 – Nguyễn Phương Đông | `SV2-04-teacher-grading.mp4` | `ClassroomManagement.tsx` (`PARTIAL` — xem tiến độ SV, chưa có hàng đợi chấm bài tự luận/tô pô) |
+| 13 | `teacher-class-analysis.html` | Phân tích lớp | `R` | Báo cáo năng lực theo chương/tô pô/giao thức, tỷ lệ đúng & câu sai | SV2 – Nguyễn Phương Đông | `SV2-05-teacher-class-analysis.mp4` | `LearningAnalytics.tsx` (`IMPLEMENTED`) |
+
+### 2.4. Vai trò Quản trị viên (Admin) — 3 màn hình
+
+| # | Tệp đề xuất (`BTL-23`) | Tên màn hình | CRUD / Trạng thái | Chức năng chính | Phụ trách | Video OBS | Ánh xạ SPA hiện tại & Trạng thái |
+|---|---|---|---|---|---|---|---|
+| 14 | `admin-dashboard.html` | Bảng điều khiển Admin | `R` | Tổng quan hệ thống NetWiz, người dùng, khóa học, cảnh báo | SV3 – Khuất Quang Huy | `SV3-01-admin-dashboard.mp4` | `AdminDashboard.tsx` (`IMPLEMENTED`) |
+| 15 | `admin-user-management.html` | Quản lý người dùng | `C/R/U/D` — Vô hiệu hóa | Quản lý tài khoản SV/GV, phân quyền & kiểm duyệt nội dung | SV3 – Khuất Quang Huy | `SV3-02-admin-user-management.mp4` | `ContentModeration.tsx` (`PARTIAL` — hiện kiểm duyệt học liệu chỉ đọc, chưa có CRUD user riêng) |
+| 16 | `admin-device-config.html` | Cấu hình thiết bị mẫu | `C/R/U` | Cấu hình bộ thiết bị chuẩn (PC, Switch, Router, Hub) & chương trình học | SV3 – Khuất Quang Huy | `SV3-03-admin-device-config.mp4` | `PLANNED` (chưa có màn hình cấu hình thiết bị mạng mẫu) |
+
+---
+
+## 3. Đối chiếu 15 màn hình `RoutePage` đã triển khai trong SPA (`src/`)
+
+Ngoài danh sách 16 màn hình theo mẫu HTML của đề tài `BTL-23`, ứng dụng React SPA tại [`src/app/router/PageRouter.tsx`](../src/app/router/PageRouter.tsx) hiện đang vận hành **15 màn hình** (chi tiết đường dẫn file xem tại [`docs/requirements/screen-inventory.md`](./requirements/screen-inventory.md)):
+
+- **Guest (4):** `landing`, `discovery`, `course-preview`, `shared-note`
+- **Student (4):** `student-dashboard`, `learning`, `boss-battle`, `notes`
+- **Lecturer (5):** `lecturer-dashboard`, `classrooms`, `knowledge`, `proposals`, `analytics`
+- **Admin (2):** `admin-dashboard`, `moderation`
+
+---
+
+## 4. Màn hình dùng chung (Shared Screens)
+
+Theo mục 7 của `NetWiz.md`, các màn hình dùng chung cần xem xét bao gồm:
+
+| Tệp | Mục đích | Trạng thái hiện tại |
 |---|---|---|
-| 1 | UI/UX | Tuân thủ Design System và thiết kế đã thống nhất |
-| 2 | HTML | Sử dụng HTML ngữ nghĩa |
-| 3 | CSS | Xây dựng giao diện và Responsive |
-| 4 | JavaScript | Xử lý sự kiện, DOM, Validation và CRUD |
-| 5 | Mock API | Phối hợp sử dụng dữ liệu và API thống nhất |
-| 6 | Git/GitHub | Tạo branch, commit, push và Pull Request |
-| 7 | Testing | Kiểm tra chức năng và sửa lỗi |
-| 8 | Documentation | Cập nhật README và tài liệu liên quan |
-| 9 | OBS | Quay video giải thích từng giao diện phụ trách |
-| 10 | Presentation | Hiểu và có khả năng làm lại phần việc của mình |
+| `index.html` | Trang vào ứng dụng & landing | `IMPLEMENTED` ([`index.html`](../index.html) + `LandingPage.tsx`) |
+| `login.html` | Đăng nhập đa vai trò | `IMPLEMENTED` dạng Modal ([`LoginModal.tsx`](../src/features/guest/components/LoginModal.tsx)) |
+| `register.html` | Đăng ký tài khoản sinh viên | `IMPLEMENTED` dạng tab trong `LoginModal.tsx` |
+| `forgot-password.html` | Khôi phục mật khẩu | `PLANNED` |
+| `profile.html` | Hồ sơ người dùng & Hero | `PARTIAL` (hiển thị thông tin trong Dashboard / Header) |
+| `settings.html` | Cài đặt giao diện & hệ thống | `PARTIAL` (đã có chuyển Light/Dark + Calm Mode trên Header) |
+| `notifications.html` | Thông báo / Cảnh báo | `PARTIAL` (hiển thị cảnh báo Admin ở `LecturerDashboard`) |
+| `403.html` / `404.html` | Trang không đủ quyền / không tìm thấy | `PARTIAL` (`SharedNoteView` xử lý từ chối truy cập ghi chú `private`) |
 
-### 4. Quy trình làm việc
+---
 
-1. Nhận nhiệm vụ và xác định phạm vi.
-2. Thiết kế Mockup trên Figma/Canva.
-3. Tạo branch riêng.
-4. Triển khai HTML/JSX, CSS và JavaScript/TypeScript.
-5. Kết nối Mock API và dữ liệu.
-6. Kiểm tra Responsive và chức năng.
-7. Commit và Push lên GitHub.
-8. Tạo Pull Request.
-9. Review và chỉnh sửa.
-10. Merge vào nhánh `dev`.
-11. Kiểm thử tích hợp.
-12. Hoàn thiện video OBS và tài liệu.
+## 5. Định nghĩa hoàn thành mỗi màn hình (Definition of Done)
 
-### 5. Yêu cầu nghiệm thu cá nhân
+Mỗi màn hình được duyệt khi đáp ứng đầy đủ 11 tiêu chí:
 
-Mỗi thành viên phải:
-- Hoàn thành các màn hình được giao.
-- Đảm bảo giao diện có thể tương tác.
-- Giải thích được HTML, CSS và JavaScript/TypeScript của phần mình.
-- Hiểu cách dữ liệu hoạt động.
-- Thực hiện được một thay đổi nhỏ trực tiếp khi được yêu cầu.
-- Có video OBS minh chứng.
-- Có lịch sử commit và Pull Request tương ứng.
-
-### 6. Nguyên tắc phối hợp
-
-- Mỗi công việc có một người chịu trách nhiệm chính.
-- Không tự ý chỉnh sửa module của thành viên khác khi chưa trao đổi.
-- Những component và dữ liệu dùng chung phải được thống nhất trước.
-- Thay đổi ảnh hưởng đến nhiều module cần được thông báo.
-- Các Pull Request cần được review trước khi merge.
-- Ưu tiên xử lý lỗi tích hợp trước khi phát triển thêm tính năng mới.
-
-**Mục tiêu:** Cả ba thành viên đều phải hiểu sản phẩm ở mức tổng thể, đồng thời chịu trách nhiệm và giải thích được phần việc cá nhân.
+- [ ] Bản mô phỏng Figma/Canva (bao gồm desktop, responsive và luồng Topology/Packet Sim)
+- [ ] HTML / JSX ngữ nghĩa
+- [ ] CSS hoàn chỉnh + Responsive
+- [ ] Tương tác JavaScript / TypeScript có ý nghĩa (không dùng nút giả)
+- [ ] Kiểm tra hợp lệ biểu mẫu (Form Validation)
+- [ ] Dữ liệu Mock API (`db.json` / JSON Server) + fallback an toàn
+- [ ] Bao phủ trạng thái rỗng, đang tải, lỗi khi hợp lý
+- [ ] Khả năng tiếp cận cơ bản (keyboard navigation, contrast, nhãn rõ ràng)
+- [ ] Pull Request đã review và merge vào nhánh `dev`
+- [ ] Video OBS giảng giải + chứng minh khả năng "làm lại được" (kèm sửa nhanh 5–10 phút nếu giảng viên yêu cầu khi bảo vệ)
+- [ ] Cập nhật `README.md` và bảng kiểm kê màn hình này
