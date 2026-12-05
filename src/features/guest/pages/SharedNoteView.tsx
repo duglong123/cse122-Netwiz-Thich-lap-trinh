@@ -10,7 +10,7 @@ export const SharedNoteView: React.FC = () => {
   const { state, sharedNoteId, navigate, addToast } = useApp();
   const publicNotes = state.notes.filter((n) => n.visibility === 'public');
   const note = state.notes.find((n) => n.id === sharedNoteId) ?? publicNotes[0];
-  const shareUrl = note ? `${window.location.origin}/#/shared-note/${note.id}` : '';
+  const shareUrl = note ? `${window.location.origin}${window.location.pathname}#/shared-note/${note.id}` : '';
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">

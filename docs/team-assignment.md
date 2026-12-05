@@ -5,19 +5,19 @@
 
 ## 1. Thành viên nhóm (3 sinh viên)
 
-| STT | Mã SV | Họ và tên | Vai trò chính | Trách nhiệm chéo bắt buộc |
-|---|---|---|---|---|
-| 1 | **SV1** | **Nông Tiến Dũng** | **Khách (Guest) & Sinh viên (Student)** | Topology Editor & Packet Flow Simulation (JS/DOM), một phần giao diện dùng chung, Responsive. |
-| 2 | **SV2** | **Nguyễn Phương Đông** | **Giảng viên (Lecturer)** | Xây tô pô mẫu, tạo bài tập, chấm điểm, JavaScript / dữ liệu / Mock API (`db.json`, `src/services/api/`), Review Pull Request. |
-| 3 | **SV3** | **Khuất Quang Huy** | **Quản trị viên (Admin) & Tích hợp hệ thống** | Hỗ trợ vẽ tô pô SVG/Canvas, Design System / điều hướng / bố cục dùng chung, bao phủ trạng thái UI, nhất quán toàn dự án, QA & phát hành. |
+| STT | Họ và tên | Vai trò chính | Trách nhiệm chéo bắt buộc |
+|---|---|---|---|
+| 1 | **Nông Tiến Dũng** | **Khách (Guest) & Sinh viên (Student)** | Topology Editor & Packet Flow Simulation (JS/DOM), một phần giao diện dùng chung, Responsive. |
+| 2 | **Nguyễn Phương Đông** | **Giảng viên (Lecturer)** | Xây tô pô mẫu, tạo bài tập, chấm điểm, JavaScript / dữ liệu / Mock API (`db.json`, `src/services/api/`), Review Pull Request. |
+| 3 | **Khuất Quang Huy** | **Quản trị viên (Admin) & Tích hợp hệ thống** | Hỗ trợ vẽ tô pô SVG/Canvas, Design System / điều hướng / bố cục dùng chung, bao phủ trạng thái UI, nhất quán toàn dự án, QA & phát hành. |
 
-> **Ghi chú đối chiếu với `NetWiz.md`:** Trong [`NetWiz.md`](../NetWiz.md), bảng mẫu mục 7 phân tạm `student-network-calculation` và `student-dashboard` cho SV2 và `teacher-dashboard` cho SV3, trong khi **Mục 15** phân rõ theo vai trò (`SV1 = Khách + Sinh viên`, `SV2 = Giảng viên`, `SV3 = Quản trị viên + Tích hợp`). Nhóm thống nhất áp dụng phân vai trọn vẹn theo **Mục 15** để mỗi thành viên làm chủ xuyên suốt hành trình vai trò của mình, đồng thời giữ phối hợp chéo ở phần dữ liệu bài tập (SV2 hỗ trợ SV1) và tích hợp dashboard/SVG (SV3 hỗ trợ toàn nhóm).
+> **Ghi chú đối chiếu với `NetWiz.md`:** Trong [`NetWiz.md`](../NetWiz.md), bảng mẫu mục 7 phân tạm `student-network-calculation` và `student-dashboard` cho Nguyễn Phương Đông và `teacher-dashboard` cho Khuất Quang Huy, trong khi **Mục 15** phân rõ theo vai trò (**Nông Tiến Dũng** = Khách + Sinh viên, **Nguyễn Phương Đông** = Giảng viên, **Khuất Quang Huy** = Quản trị viên + Tích hợp). Nhóm thống nhất áp dụng phân vai trọn vẹn theo **Mục 15** để mỗi thành viên làm chủ xuyên suốt hành trình vai trò của mình, đồng thời giữ phối hợp chéo ở phần dữ liệu bài tập (Nguyễn Phương Đông hỗ trợ Nông Tiến Dũng) và tích hợp dashboard/SVG (Khuất Quang Huy hỗ trợ toàn nhóm).
 
 ---
 
 ## 2. Phân công màn hình & công việc chi tiết
 
-### 2.1. SV1 – Nông Tiến Dũng (Guest & Student)
+### 2.1. Nông Tiến Dũng (Guest & Student)
 
 | # | Màn hình (`BTL-23`) | Module SPA tương ứng (`src/`) | CRUD | Nội dung & Trách nhiệm chính | Nhánh Git gợi ý | Video OBS |
 |---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@
 | 7 | `student-network-calculation.html` | `BossBattle.tsx`, `NotesHub.tsx` (+ Subnet Calc) | `C/R/U` | Luyện tính subnet, IP, cổng, đối chiếu đáp án giải thích từng bước | `feature/sv1-network-calc` | `SV1-07-student-network-calculation.mp4` |
 | 8 | `student-protocol-flashcards.html` | *(Planned / tích hợp Learning)* | `R` | Flashcard số cổng/giao thức và trắc nghiệm nhanh | `feature/sv1-flashcards` | `SV1-08-student-protocol-flashcards.mp4` |
 
-### 2.2. SV2 – Nguyễn Phương Đông (Lecturer & Mock API)
+### 2.2. Nguyễn Phương Đông (Lecturer & Mock API)
 
 | # | Màn hình (`BTL-23`) | Module SPA tương ứng (`src/`) | CRUD | Nội dung & Trách nhiệm chính | Nhánh Git gợi ý | Video OBS |
 |---|---|---|---|---|---|---|
@@ -40,9 +40,9 @@
 | 4 | `teacher-grading.html` | `ClassroomManagement.tsx` (+ hàng đợi chấm) | `R/U` | Xem bài nộp sinh viên, chấm điểm, cập nhật trạng thái Đạt/Chưa đạt & phản hồi | `feature/sv2-teacher-grading` | `SV2-04-teacher-grading.mp4` |
 | 5 | `teacher-class-analysis.html` | `LearningAnalytics.tsx` | `R` | Thống kê tỷ lệ đúng, hoàn thành chương, chủ đề sinh viên hay sai | `feature/sv2-class-analysis` | `SV2-05-teacher-class-analysis.mp4` |
 
-**Trách nhiệm kỹ thuật chéo của SV2:** Chuẩn hóa cấu trúc [`db.json`](../db.json), tầng [`src/services/api/`](../src/services/api/index.ts), dữ liệu bài tập/câu hỏi và Review Pull Request cho các thành viên.
+**Trách nhiệm kỹ thuật chéo của Nguyễn Phương Đông:** Chuẩn hóa cấu trúc [`db.json`](../db.json), tầng [`src/services/api/`](../src/services/api/index.ts), dữ liệu bài tập/câu hỏi và Review Pull Request cho các thành viên.
 
-### 2.3. SV3 – Khuất Quang Huy (Admin & System Integration)
+### 2.3. Khuất Quang Huy (Admin & System Integration)
 
 | # | Màn hình (`BTL-23`) | Module SPA tương ứng (`src/`) | CRUD | Nội dung & Trách nhiệm chính | Nhánh Git gợi ý | Video OBS |
 |---|---|---|---|---|---|---|
