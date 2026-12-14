@@ -10,7 +10,7 @@
 | **Mã đề tài** | `BTL-23` |
 | **Tên sản phẩm** | **NetWiz** – Hệ thống hỗ trợ giảng dạy và học tập môn Mạng máy tính |
 | **Học phần** | Phát triển Ứng dụng Web cơ bản – **CSE122** |
-| **Nhóm thực hiện** | 3 sinh viên: **SV1 – Nông Tiến Dũng**, **SV2 – Nguyễn Phương Đông**, **SV3 – Khuất Quang Huy** |
+| **Nhóm thực hiện** | 3 sinh viên: **Nông Tiến Dũng**, **Nguyễn Phương Đông**, **Khuất Quang Huy** |
 | **Loại sản phẩm** | Sản phẩm Web Frontend (nguyên mẫu) nhiều trang, nhiều vai trò, CRUD, responsive, tương tác JavaScript; AI là tùy chọn nâng cao |
 | **CSDL / Mock API** | `JSON Server` (`db.json`) kết hợp `localStorage` fallback (không dùng backend production ở giai đoạn CSE122) |
 | **Nguyên tắc minh chứng** | Mỗi giao diện thực tế đã duyệt trong bảng kiểm kê màn hình = 1 video OBS giảng giải, chứng minh sinh viên hiểu và **làm lại được** |
