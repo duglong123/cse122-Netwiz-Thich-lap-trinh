@@ -1,0 +1,189 @@
+/* ==========================================================================
+   NetWiz — Design Tokens
+   --------------------------------------------------------------------------
+   NGUYÊN TẮC: web chỉ hiển thị 12 màu. Không trộn màu, không pha tint/shade.
+
+   Mỗi theme có đúng 11 màu + đen cho bóng đổ. Mọi tên biến mà CSS/TSX đang
+   dùng đều TRỎ THẲNG vào một trong 11 màu đó — không giá trị nào được sinh ra
+   thêm. Muốn đổi nhận diện, sửa đúng khối 2 và 3 bên dưới.
+
+   Alpha (rgb(0 0 0 / .7)) chỉ dùng cho lớp phủ thoáng qua — backdrop modal và
+   tia flash trong boss arena. Đó là đen trong bảng, chỉ khác độ trong.
+
+   Cách dùng (CSS / TSX):
+     color: var(--text-body);
+     <span className="text-[var(--muted)]">
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DÙNG CHUNG CẢ 2 THEME
+      Poster và boss arena giờ theo theme thay vì luôn tối. Nhờ vậy light mode
+      không cần bộ accent thứ hai, và số màu hiển thị giảm gần một nửa.
+   -------------------------------------------------------------------------- */
+:root {
+  --font-body: "Be Vietnam Pro", "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", Impact, "Arial Black", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   2. DARK — 11 màu + đen.
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 5 trung tính */
+  --bg: #111824;
+  --surface: #172030;
+  --line: #2a374d;
+  --text: #e4eaf4;
+  --muted: #94a4ba;
+
+  /* 6 accent */
+  --yellow: #e8c65a;
+  --blue: #58a6ff;
+  --teal: #3fd0b8;
+  --red: #ef6262;
+  --green: #45d483;
+  --purple: #c084fc;
+
+  --shadow: #000;
+  --on-accent: var(--bg); /* chữ đặt TRÊN nền accent */
+}
+
+/* --------------------------------------------------------------------------
+   3. LIGHT — 11 màu + đen.
+      Accent phải đậm hơn Dark vì cùng một màu vừa làm chữ trên giấy, vừa làm
+      nền cho chữ sáng đặt lên. Cả 6 màu dưới đây đều đạt >= 4.5:1 cho cả hai
+      vai, đã đo.
+   -------------------------------------------------------------------------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 5 trung tính */
+  --bg: #f2efe9;
+  --surface: #faf8f4;
+  --line: #d6cfc2;
+  --text: #1a2232;
+  --muted: #596579;
+
+  /* 6 accent */
+  --yellow: #876810;
+  --blue: #2563eb;
+  --teal: #0d7666;
+  --red: #b91c1c;
+  --green: #0f6b3c;
+  --purple: #7e22ce;
+
+  --shadow: #000;
+  --on-accent: var(--surface);
+}
+
+/* --------------------------------------------------------------------------
+   4. ÁNH XẠ — mọi tên biến cũ trỏ vào 11 màu ở trên. Không có giá trị mới.
+   -------------------------------------------------------------------------- */
+:root {
+  /* --- Surface & đường viền --- */
+  --panel: var(--surface);
+  --panel-2: var(--line);
+  --panel-deep: var(--bg);
+  --reading-bg: var(--surface);
+  --stage-bg: var(--bg);
+  --stage-node: var(--surface);
+  --footer-bg: var(--line);
+  --header-bg: var(--bg);
+  --line-strong: var(--muted);
+  --track: var(--bg);
+
+  /* --- Chữ --- */
+  --text-body: var(--muted);
+  --placeholder: var(--muted);
+  --code-bg: var(--bg);
+  --code-text: var(--text);
+
+  /* --- Sân khấu (giờ theo theme) --- */
+  --stage-brand: var(--yellow);
+  --stage-blue: var(--blue);
+  --stage-teal: var(--teal);
+  --stage-red: var(--red);
+  --stage-green: var(--green);
+  --stage-ink: var(--text);
+  --stage-ink-faint: var(--muted);
+  --stage-red-fg: var(--red);
+
+  --poster-bg-from: var(--bg);
+  --poster-bg-to: var(--bg);
+  --poster-chip-bg: var(--surface);
+  --poster-border: var(--line);
+  --poster-text: var(--text);
+
+  --arena-bg-from: var(--bg);
+  --arena-bg-to: var(--bg);
+  --arena-bg-enraged-from: var(--line);
+
+  --health-frame: var(--muted);
+  --health-bg: var(--line);
+  --health-tick: var(--bg);
+  --health-from: var(--red);
+  --health-to: var(--red);
+  --health-glow: transparent;
+
+  /* --- Accent phái sinh: trỏ thẳng, không trộn --- */
+  --yellow-fg: var(--yellow);
+  --yellow-on: var(--on-accent);
+  --yellow-soft: var(--line);
+  --yellow-border: var(--yellow);
+  --yellow-shadow: var(--shadow);
+
+  --blue-fg: var(--blue);
+  --blue-soft: var(--line);
+  --blue-border: var(--blue);
+
+  --green-fg: var(--green);
+  --green-on: var(--on-accent);
+  --green-soft: var(--line);
+  --green-border: var(--green);
+  --green-shadow: var(--shadow);
+
+  --red-fg: var(--red);
+  --red-on: var(--on-accent);
+  --red-soft: var(--line);
+  --red-border: var(--red);
+  --red-shadow: var(--shadow);
+
+  /* --- Bảng màu 5 chương --- */
+  --ch-1: var(--yellow);
+  --ch-2: var(--blue);
+  --ch-3: var(--teal);
+  --ch-4: var(--red);
+  --ch-5: var(--green);
+
+  /* --- Lớp phủ thoáng qua: đen, chỉ khác độ trong --- */
+  --backdrop: rgb(0 0 0 / 0.7);
+  --shadow-panel: 0 18px 42px rgb(0 0 0 / 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   5. TRIPLET RGB — dữ liệu chương (src/data/constants/inspectorData.ts) và
+      BossBattle nạp chúng vào rgba(). Đây là 6 accent viết lại dạng số,
+      không phải màu mới.
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  --ch-1-rgb: 232, 198, 90;
+  --ch-2-rgb: 88, 166, 255;
+  --ch-3-rgb: 63, 208, 184;
+  --ch-4-rgb: 239, 98, 98;
+  --ch-5-rgb: 69, 212, 131;
+  --stage-purple-rgb: 192, 132, 252;
+}
+
+[data-theme="light"] {
+  --ch-1-rgb: 135, 104, 16;
+  --ch-2-rgb: 37, 99, 235;
+  --ch-3-rgb: 13, 118, 102;
+  --ch-4-rgb: 185, 28, 28;
+  --ch-5-rgb: 15, 107, 60;
+  --stage-purple-rgb: 126, 34, 206;
+}

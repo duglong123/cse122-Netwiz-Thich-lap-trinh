@@ -85,7 +85,7 @@ NetWiz/
 │   ├── services/api/                      # `apiClient.ts`, `apiConfig.ts` & domain services
 │   ├── data/                              # `mockData.ts` (seed/fallback) & `constants/inspectorData.ts`
 │   ├── store/                             # `AppContext.tsx` (State + API sync + LocalStorage fallback)
-│   ├── styles/                            # `index.css` (Cyber Academy Light/Dark + Calm Mode)
+│   ├── styles/                            # `tokens.css` (biến CSS duy nhất) + `index.css` (Cyber Academy Light/Dark + Calm Mode)
 │   ├── types/                             # `index.ts` (TypeScript contracts)
 │   └── utils/                             # `date.ts`
 ├── Design/Style/                          # Bộ CSS tokens & cyber-academy tách riêng để tham chiếu
