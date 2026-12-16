@@ -1,0 +1,23 @@
+.panel {
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-panel);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.panelHeader {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.panelContent {
+  padding: 24px;
+}

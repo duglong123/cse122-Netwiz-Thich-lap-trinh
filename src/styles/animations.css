@@ -1,0 +1,131 @@
+/* ==========================================================================
+   NetWiz — Keyframes, Motion Utilities & Calm / Reduced-Motion Overrides
+   ========================================================================== */
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes posterFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes netFlowDash {
+  to { stroke-dashoffset: -22; }
+}
+
+@keyframes bossHit {
+  0%, 100% { transform: translateX(0); filter: brightness(1); }
+  25% { transform: translateX(14px) rotate(3deg); filter: brightness(1.85); }
+  55% { transform: translateX(-9px) rotate(-2deg); }
+}
+
+@keyframes bossAttack {
+  0%, 100% { transform: translateX(0) scale(1); }
+  40% { transform: translateX(24px) scale(1.06); }
+}
+
+@keyframes arenaShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes damageFloat {
+  0% { opacity: 0; transform: translate(-50%, 18px) scale(0.75); }
+  25% { opacity: 1; transform: translate(-50%, 0) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -64px) scale(1); }
+}
+
+@keyframes flash {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes enragePulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--red); border-color: var(--red); }
+  50% { box-shadow: 0 0 28px 4px var(--red); border-color: var(--red); }
+}
+
+@keyframes comboPop {
+  0% { transform: scale(0.75); }
+  60% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(680deg); opacity: 0; }
+}
+
+/* Long-session Calm Mode overrides (both Dark and Light) */
+[data-calm="true"] {
+  scroll-behavior: auto;
+}
+
+[data-calm="true"] .ticker-track,
+[data-calm="true"] .poster-float,
+[data-calm="true"] .live-dot,
+[data-calm="true"] .net-flow-dash,
+[data-calm="true"] .boss-arena.shake,
+[data-calm="true"] .boss-portrait-hit,
+[data-calm="true"] .boss-portrait-attack,
+[data-calm="true"] .damage-float,
+[data-calm="true"] .confetti-piece,
+[data-calm="true"] .enrage-ring,
+[data-calm="true"] .combo-pop,
+[data-calm="true"] .animate-spin {
+  animation: none !important;
+}
+
+[data-calm="true"] .arena-flash,
+[data-calm="true"] .confetti-piece {
+  display: none !important;
+}
+
+[data-calm="true"] .mission-card:hover,
+[data-calm="true"] .btn-comic-primary:hover:not(:disabled) {
+  transform: none;
+}
+
+[data-calm="true"] .hero-poster {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .confetti-piece,
+  .arena-flash {
+    display: none !important;
+  }
+}

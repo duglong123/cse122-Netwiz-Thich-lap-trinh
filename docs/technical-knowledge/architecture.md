@@ -6,10 +6,10 @@ Tài liệu này mô tả **kiến trúc thực tế** của dự án **NetWiz**
 
 ## 1. Tổng quan thực tế (`CONFIRMED`)
 
-- **Application Root duy nhất tại gốc:** `package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `db.json`, `public/`, `src/`.
+- **Application Root duy nhất tại gốc:** `package.json`, `vite.config.js`, `index.html`, `db.json`, `public/`, `src/`.
 - **Bộ CSS tham chiếu độc lập:** [`Design/Style/`](../../Design/Style/README.md) (`tokens.css`, `cyber-academy.css`).
 - **Tài nguyên khởi tạo cũ:** Đã lưu trữ an toàn vào [`legacy/`](../../legacy/README.md).
-- **Phạm vi hiện tại (CSE122 Frontend Prototype):** Frontend React + TypeScript + Vite giao tiếp với **Mock API (JSON Server + `db.json`)** qua tầng `src/services/api/`, có cơ chế fallback `localStorage` khi chạy offline. Backend Node.js thật, PostgreSQL, Production Auth và AI API thật **chưa triển khai (`NOT IMPLEMENTED / PLANNED`)**.
+- **Phạm vi hiện tại (CSE122 Frontend Prototype):** Frontend React + Pure JavaScript (`.js`/`.jsx` + JSDoc `@typedef`) + Pure CSS / CSS Modules + Vite giao tiếp với **Mock API (JSON Server + `db.json`)** qua tầng `src/services/api/`, có cơ chế fallback `localStorage` khi chạy offline. Backend Node.js thật, PostgreSQL, Production Auth và AI API thật **chưa triển khai (`NOT IMPLEMENTED / PLANNED`)**.
 
 ---
 
@@ -17,12 +17,13 @@ Tài liệu này mô tả **kiến trúc thực tế** của dự án **NetWiz**
 
 | Thành phần | Trạng thái | Mô tả thực tế đã xác minh |
 |---|---|---|
-| **App Entry & Router** | `IMPLEMENTED` | `index.html` → `src/app/main.tsx` → `src/app/App.tsx` (`AppProvider` → `AcademyShell` → `PageRouter` 15 `RoutePage` + `LoginModal` + `ToastContainer`). |
-| **UI & Layout** | `IMPLEMENTED` | `src/components/layout/AcademyShell.tsx` + 9 primitive dùng chung trong `src/components/ui/`. |
-| **Features (4 vai trò)** | `IMPLEMENTED` | `src/features/{guest,student,lecturer,admin}/{pages,components}/`. |
-| **Services / Mock API Client** | `IMPLEMENTED` | `src/services/api/` (`apiConfig.ts`, `apiClient.ts`, `courseService.ts`, `userService.ts`, `noteService.ts`, `governanceService.ts`). |
+| **App Entry & Router** | `IMPLEMENTED` | `index.html` → `src/app/main.jsx` → `src/app/App.jsx` (`AppProvider` → `AcademyShell` → `PageRouter` 15 `RoutePage` + `LoginModal` + `ToastContainer`). |
+| **UI & Layout** | `IMPLEMENTED` | `src/components/layout/AcademyShell/` (`AcademyShell.jsx` + `.module.css`) & 9 thư mục primitive trong `src/components/ui/<Name>/` (`<Name>.jsx` + `.module.css`). |
+| **Styling System** | `IMPLEMENTED` | 100% Pure CSS + CSS Modules: `src/styles/{tokens,base,typography,animations,layout,index}.css` (12-color palette, zero Tailwind) + `<PageName>.layout.css`. |
+| **Features (4 vai trò)** | `IMPLEMENTED` | `src/features/{guest,student,lecturer,admin}/{pages,components}/` (`.jsx` + `*.layout.css` / `*.module.css`). |
+| **Services / Mock API Client** | `IMPLEMENTED` | `src/services/api/` (`apiConfig.js`, `apiClient.js`, `courseService.js`, `userService.js`, `noteService.js`, `governanceService.js`, `index.js`). |
 | **Mock Database** | `IMPLEMENTED` | `db.json` ở thư mục gốc, chạy bởi `json-server` (`npm.cmd run mock-api`, cổng `3000`). |
-| **State Management** | `IMPLEMENTED` | `src/store/AppContext.tsx` (`useApp()`) nạp dữ liệu từ JSON Server khi online (`apiStatus = 'connected'`), đồng bộ thao tác CRUD và fallback `localStorage` khi offline. |
+| **State Management** | `IMPLEMENTED` | `src/store/AppContext.jsx` (`useApp()`) nạp dữ liệu từ JSON Server khi online (`apiStatus = 'connected'`), đồng bộ thao tác CRUD và fallback `localStorage` khi offline. |
 | **Routing** | `IMPLEMENTED` | React state `page: RoutePage` + lắng nghe `window.location.hash` riêng cho `#/shared-note/:noteId`. |
 | **Backend / Database / Real Auth** | `NOT IMPLEMENTED` / `PLANNED` | Chưa có Node.js server, PostgreSQL, JWT/OAuth hay RBAC phía server. |
 
@@ -32,18 +33,18 @@ Tài liệu này mô tả **kiến trúc thực tế** của dự án **NetWiz**
 
 ```mermaid
 flowchart TD
-    Browser["Người dùng (Trình duyệt)"] --> Entry["index.html → src/app/main.tsx"]
-    Entry --> App["src/app/App.tsx (AppProvider)"]
+    Browser["Người dùng (Trình duyệt)"] --> Entry["index.html → src/app/main.jsx"]
+    Entry --> App["src/app/App.jsx (AppProvider)"]
 
     subgraph FRONTEND["IMPLEMENTED: Frontend SPA (src/)"]
-        App --> Shell["components/layout/AcademyShell.tsx"]
-        Shell --> Router["app/router/PageRouter.tsx (15 Views)"]
+        App --> Shell["components/layout/AcademyShell/AcademyShell.jsx"]
+        Shell --> Router["app/router/PageRouter.jsx (15 Views)"]
         Router --> Features["features/{guest,student,lecturer,admin}/"]
-        UI["components/ui/"] -.-> Shell
+        UI["components/ui/ (*.jsx + *.module.css)"] -.-> Shell
         UI -.-> Features
-        App --> Store["store/AppContext.tsx"]
+        App --> Store["store/AppContext.jsx"]
         Store --> LocalStorage[("Browser localStorage (Fallback)")]
-        Seed["data/mockData.ts + data/constants/inspectorData.ts"] --> Store
+        Seed["data/mockData.js + constants/inspectorData.js"] --> Store
         Store --> ApiLayer["services/api/ (apiClient + Domain Services)"]
     end
 

@@ -6,14 +6,14 @@ Dự án **NetWiz** sử dụng **JSON Server** (`1.0.0-beta.15`) chạy từ fi
 
 ## 1. Kiến trúc Giao tiếp (`src/services/api/`)
 
-- [`apiConfig.ts`](../../src/services/api/apiConfig.ts): Đọc `VITE_API_BASE_URL` (mặc định `http://localhost:3000`), cấu hình timeout `5000ms` và bảng hằng số `API_ENDPOINTS`.
-- [`apiClient.ts`](../../src/services/api/apiClient.ts): Bọc `fetch` với `AbortController`, kiểm tra `response.ok`, parse JSON an toàn (ném `ApiError` khi invalid JSON, HTTP error hoặc timeout).
+- [`apiConfig.js`](../../src/services/api/apiConfig.js): Đọc `VITE_API_BASE_URL` (mặc định `http://localhost:3000`), cấu hình timeout `5000ms` và bảng hằng số `API_ENDPOINTS`.
+- [`apiClient.js`](../../src/services/api/apiClient.js): Bọc `fetch` với `AbortController`, kiểm tra `response.ok`, parse JSON an toàn (ném `ApiError` khi invalid JSON, HTTP error hoặc timeout).
 - **Domain Services:**
-  - [`courseService.ts`](../../src/services/api/courseService.ts): `courses`, `questions`
-  - [`userService.ts`](../../src/services/api/userService.ts): `users`, `hero`, `inventoryCatalog`, `classrooms`, `wrongAnswers`, `studentHistory`, `meta`
-  - [`noteService.ts`](../../src/services/api/noteService.ts): `notes`
-  - [`governanceService.ts`](../../src/services/api/governanceService.ts): `proposals`, `moderationLogs`
-- [`index.ts`](../../src/services/api/index.ts): Export tập trung và cung cấp `fetchBootstrapData()` tải đồng bộ toàn bộ state qua `Promise.all`.
+  - [`courseService.js`](../../src/services/api/courseService.js): `courses`, `questions`
+  - [`userService.js`](../../src/services/api/userService.js): `users`, `hero`, `inventoryCatalog`, `classrooms`, `wrongAnswers`, `studentHistory`, `meta`
+  - [`noteService.js`](../../src/services/api/noteService.js): `notes`
+  - [`governanceService.js`](../../src/services/api/governanceService.js): `proposals`, `moderationLogs`
+- [`index.js`](../../src/services/api/index.js): Export tập trung và cung cấp `fetchBootstrapData()` tải đồng bộ toàn bộ state qua `Promise.all`.
 
 ---
 
@@ -40,7 +40,7 @@ Dự án **NetWiz** sử dụng **JSON Server** (`1.0.0-beta.15`) chạy từ fi
 
 - Khi `AppProvider` mount, gọi `fetchBootstrapData()`:
   - **Nếu JSON Server đang chạy:** State nạp từ `db.json` và `apiStatus` chuyển sang `'connected'` (hiển thị `API: JSON Server` ở footer). Các thao tác ghi (`createNote`, `updateNote`, `deleteNote`, `createClassroom`, `createCourse`, `upsertQuestion`, `deleteQuestion`, log kiểm duyệt) được đồng bộ xuống `db.json`.
-  - **Nếu JSON Server chưa bật:** State giữ nguyên dữ liệu từ `localStorage` / `src/data/mockData.ts` và `apiStatus` là `'offline'` (`API: Offline (Local)`), đảm bảo ứng dụng không bị crash. Nhấp vào pill ở footer để thử đồng bộ lại (`syncFromApi()`).
+  - **Nếu JSON Server chưa bật:** State giữ nguyên dữ liệu từ `localStorage` / `src/data/mockData.js` và `apiStatus` là `'offline'` (`API: Offline (Local)`), đảm bảo ứng dụng không bị crash. Nhấp vào pill ở footer để thử đồng bộ lại (`syncFromApi()`).
 
 ---
 

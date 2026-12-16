@@ -57,12 +57,12 @@ npm.cmd run mock-api
 npm.cmd run dev
 ```
 
-*(Nếu chỉ chạy `npm.cmd run dev`, ứng dụng vẫn hoạt động ở chế độ `API: Offline (Local)` sử dụng `localStorage` + `src/data/mockData.ts`.)*
+*(Nếu chỉ chạy `npm.cmd run dev`, ứng dụng vẫn hoạt động ở chế độ `API: Offline (Local)` sử dụng `localStorage` + `src/data/mockData.js`.)*
 
-Kiểm tra TypeScript và build production:
+Build production (`vite build`):
 
 ```powershell
-npm.cmd run typecheck; if ($LASTEXITCODE -eq 0) { npm.cmd run build }
+npm.cmd run build
 ```
 
 ---
@@ -74,20 +74,21 @@ NetWiz/
 ├── README.md                              # Giới thiệu & hướng dẫn chạy nhanh
 ├── PROJECT_PROGRESS.md                    # Theo dõi tiến trình, milestone & open issues
 ├── package.json, package-lock.json        # Cấu hình & dependencies tại Application Root
-├── index.html, vite.config.ts, tsconfig.json
+├── index.html, vite.config.js
 ├── db.json                                # Cơ sở dữ liệu Mock API tập trung (JSON Server)
 ├── .env.example, .gitignore
 ├── public/images/                         # Ảnh Hero & 5 Boss phục vụ tĩnh
 ├── src/
-│   ├── app/                               # Entry (`main.tsx`, `App.tsx`, `router/PageRouter.tsx`)
-│   ├── components/                        # `ui/` (Shared primitives) & `layout/` (`AcademyShell.tsx`)
-│   ├── features/                          # `guest/`, `student/`, `lecturer/`, `admin/` (`pages/` & `components/`)
-│   ├── services/api/                      # `apiClient.ts`, `apiConfig.ts` & domain services
-│   ├── data/                              # `mockData.ts` (seed/fallback) & `constants/inspectorData.ts`
-│   ├── store/                             # `AppContext.tsx` (State + API sync + LocalStorage fallback)
-│   ├── styles/                            # `tokens.css` (biến CSS duy nhất) + `index.css` (Cyber Academy Light/Dark + Calm Mode)
-│   ├── types/                             # `index.ts` (TypeScript contracts)
-│   └── utils/                             # `date.ts`
+│   ├── app/                               # Entry (`main.jsx`, `App.jsx`, `router/PageRouter.jsx`)
+│   ├── components/                        # `ui/` (Shared primitives `*.jsx` + `*.module.css`) & `layout/` (`AcademyShell.jsx`)
+│   ├── constants/                         # `inspectorData.js` (cấu hình trực quan hóa Network Lab)
+│   ├── features/                          # `guest/`, `student/`, `lecturer/`, `admin/` (`pages/` + `*.layout.css` & `components/`)
+│   ├── services/api/                      # `apiClient.js`, `apiConfig.js`, `index.js` & domain services
+│   ├── data/                              # `mockData.js` (seed/fallback)
+│   ├── store/                             # `AppContext.jsx` (State + API sync + LocalStorage fallback)
+│   ├── styles/                            # `tokens.css`, `base.css`, `typography.css`, `animations.css`, `layout.css`, `index.css` (100% Pure CSS)
+│   ├── types/                             # JSDoc `@typedef` domain contracts (`user.js`, `course.js`, `game.js`, `note.js`, `governance.js`, `index.js`)
+│   └── utils/                             # `date.js`
 ├── Design/Style/                          # Bộ CSS tokens & cyber-academy tách riêng để tham chiếu
 ├── legacy/                                # Lưu trữ placeholder 0B & ảnh trùng lặp ban đầu
 └── docs/

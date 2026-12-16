@@ -1,0 +1,166 @@
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.admin-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .admin-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.admin-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: var(--space-2);
+}
+
+.admin-policy-banner {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  font-size: 0.75rem;
+  color: var(--blue-fg);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.admin-policy-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.admin-stat-content {
+  padding: var(--space-5);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.admin-stat-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.admin-stat-value {
+  font-size: 1.875rem;
+  color: var(--text);
+}
+
+.admin-stat-value--danger {
+  color: var(--red-fg);
+}
+
+.admin-stat-value--accent {
+  color: var(--yellow-fg);
+}
+
+.admin-stat-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.admin-stat-icon--blue {
+  color: var(--blue-fg);
+}
+
+.admin-stat-icon--green {
+  color: var(--green-fg);
+}
+
+.admin-stat-icon--yellow {
+  color: var(--yellow-fg);
+}
+
+.admin-stat-icon--muted {
+  color: var(--muted);
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.admin-list--compact {
+  gap: 0.625rem;
+}
+
+.admin-item-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.admin-item-card--compact {
+  padding: 0.875rem;
+  gap: var(--space-1);
+}
+
+.admin-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.admin-item-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.admin-item-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.admin-item-body {
+  font-size: 0.75rem;
+  color: var(--text-body);
+}
+
+.admin-log-time {
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.admin-log-target {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.admin-log-reason {
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.admin-icon-sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+.admin-icon-xs {
+  width: 0.75rem;
+  height: 0.75rem;
+}

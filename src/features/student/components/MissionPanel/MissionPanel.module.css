@@ -1,0 +1,315 @@
+.content {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.headerMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.badgeIcon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.title {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.description {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.rewardPill {
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-lg);
+  background: var(--yellow-soft);
+  border: 1px solid var(--yellow-border);
+  font-size: 0.75rem;
+  color: var(--yellow-fg);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.rewardIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.matchGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.stackSm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.stackMd {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.matchLeftBtn {
+  width: 100%;
+  padding: 0.875rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.matchLeftBtnSelected {
+  border-color: var(--yellow);
+  background: var(--yellow-soft);
+}
+
+.matchLeftBtnMatched {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.matchLeftTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.matchLeftSub {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: var(--space-1);
+}
+
+.matchRightBtn {
+  width: 100%;
+  padding: 0.875rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+  color: var(--muted);
+  text-align: left;
+  font-size: 0.875rem;
+  cursor: not-allowed;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.matchRightBtnActive {
+  border-color: var(--yellow-border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.matchRightBtnActive:hover {
+  background: var(--panel-2);
+}
+
+.orderRow {
+  padding: 0.875rem;
+  border-radius: var(--radius-lg);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.orderInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.orderIndex {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--yellow-soft);
+  border: 1px solid var(--yellow-border);
+  color: var(--yellow-fg);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.orderTextWrap {
+  min-width: 0;
+}
+
+.orderLabel {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.orderDetail {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.orderActions {
+  display: flex;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.scenarioCard {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.scenarioPrompt {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.scenarioOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.scenarioOption {
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+.scenarioOptionSelected {
+  background: var(--yellow);
+  color: var(--yellow-on);
+  border-color: var(--yellow);
+}
+
+.feedback {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+}
+
+.feedbackOk {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green-fg);
+}
+
+.feedbackErr {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+  color: var(--red-fg);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.footerActions {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.iconSm {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.modalBody {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.modalIconWrap {
+  width: 3rem;
+  height: 3rem;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  background: var(--yellow-soft);
+  color: var(--yellow-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.modalTitle {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.modalDesc {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .content {
+    padding: var(--space-8);
+  }
+}
+
+@media (min-width: 768px) {
+  .matchGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
