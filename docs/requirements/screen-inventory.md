@@ -1,23 +1,23 @@
 # Danh mục Màn hình (Screen Inventory)
 
-Toàn bộ 15 màn hình (`RoutePage`) đã triển khai trong [`src/app/router/PageRouter.tsx`](../../src/app/router/PageRouter.tsx):
+Toàn bộ 15 màn hình (`RoutePage`) đã triển khai trong [`src/app/router/PageRouter.jsx`](../../src/app/router/PageRouter.jsx):
 
 | Nhóm vai trò | Route ID | Tên màn hình | File triển khai |
 |---|---|---|---|
-| **Guest** | `landing` | Trang chủ giới thiệu & Bản đồ 5 chương | [`src/features/guest/pages/LandingPage.tsx`](../../src/features/guest/pages/LandingPage.tsx) |
-| **Guest** | `discovery` | Khám phá, tìm kiếm & lọc khóa học | [`src/features/guest/pages/CourseDiscovery.tsx`](../../src/features/guest/pages/CourseDiscovery.tsx) |
-| **Guest** | `course-preview` | Xem trước khóa học & Giảng viên | [`src/features/guest/pages/CoursePreview.tsx`](../../src/features/guest/pages/CoursePreview.tsx) |
-| **Guest / Shared** | `shared-note` | Xem ghi chú công khai (`#/shared-note/:noteId`) | [`src/features/guest/pages/SharedNoteView.tsx`](../../src/features/guest/pages/SharedNoteView.tsx) |
-| **Student** | `student-dashboard` | Bảng điều khiển học tập & Hero `Aegis-01` | [`src/features/student/pages/StudentDashboard.tsx`](../../src/features/student/pages/StudentDashboard.tsx) |
-| **Student** | `learning` | Học bài, Network Lab, Nhiệm vụ & Ghi chú song song | [`src/features/student/pages/LearningInterface.tsx`](../../src/features/student/pages/LearningInterface.tsx) |
-| **Student** | `boss-battle` | Đấu trường Boss cuối chương | [`src/features/student/pages/BossBattle.tsx`](../../src/features/student/pages/BossBattle.tsx) |
-| **Student** | `notes` | Sổ tay 3 khu vực (`Chapter`, `Global`, `Wrong Answers`) | [`src/features/student/pages/NotesHub.tsx`](../../src/features/student/pages/NotesHub.tsx) |
-| **Lecturer** | `lecturer-dashboard` | Tổng quan giảng dạy & Cảnh báo | [`src/features/lecturer/pages/LecturerDashboard.tsx`](../../src/features/lecturer/pages/LecturerDashboard.tsx) |
-| **Lecturer** | `classrooms` | Quản lý lớp học & Mã tham gia | [`src/features/lecturer/pages/ClassroomManagement.tsx`](../../src/features/lecturer/pages/ClassroomManagement.tsx) |
-| **Lecturer** | `knowledge` | Quản lý kiến thức, Ngân hàng đề & Boss | [`src/features/lecturer/pages/KnowledgeManagement.tsx`](../../src/features/lecturer/pages/KnowledgeManagement.tsx) |
-| **Lecturer** | `proposals` | Biểu quyết đồng thuận khóa học chung (100%) | [`src/features/lecturer/pages/SharedProposals.tsx`](../../src/features/lecturer/pages/SharedProposals.tsx) |
-| **Lecturer** | `analytics` | Thống kê học tập (ẩn ghi chú riêng tư SV) | [`src/features/lecturer/pages/LearningAnalytics.tsx`](../../src/features/lecturer/pages/LearningAnalytics.tsx) |
-| **Admin** | `admin-dashboard` | Tổng quan giám sát hệ thống | [`src/features/admin/pages/AdminDashboard.tsx`](../../src/features/admin/pages/AdminDashboard.tsx) |
-| **Admin** | `moderation` | Kiểm duyệt nội dung chỉ đọc & Nhật ký xử lý | [`src/features/admin/pages/ContentModeration.tsx`](../../src/features/admin/pages/ContentModeration.tsx) |
+| **Guest** | `landing` | Trang chủ giới thiệu & Bản đồ 5 chương | [`src/features/guest/pages/LandingPage.jsx`](../../src/features/guest/pages/LandingPage.jsx) |
+| **Guest** | `discovery` | Khám phá, tìm kiếm & lọc khóa học | [`src/features/guest/pages/CourseDiscovery.jsx`](../../src/features/guest/pages/CourseDiscovery.jsx) |
+| **Guest** | `course-preview` | Xem trước khóa học & Giảng viên | [`src/features/guest/pages/CoursePreview.jsx`](../../src/features/guest/pages/CoursePreview.jsx) |
+| **Guest / Shared** | `shared-note` | Xem ghi chú công khai (`#/shared-note/:noteId`) | [`src/features/guest/pages/SharedNoteView.jsx`](../../src/features/guest/pages/SharedNoteView.jsx) |
+| **Student** | `student-dashboard` | Bảng điều khiển học tập & Hero `Aegis-01` | [`src/features/student/pages/StudentDashboard.jsx`](../../src/features/student/pages/StudentDashboard.jsx) |
+| **Student** | `learning` | Học bài, Network Lab, Nhiệm vụ & Ghi chú song song | [`src/features/student/pages/LearningInterface.jsx`](../../src/features/student/pages/LearningInterface.jsx) |
+| **Student** | `boss-battle` | Đấu trường Boss cuối chương | [`src/features/student/pages/BossBattle.jsx`](../../src/features/student/pages/BossBattle.jsx) |
+| **Student** | `notes` | Sổ tay 3 khu vực (`Chapter`, `Global`, `Wrong Answers`) | [`src/features/student/pages/NotesHub.jsx`](../../src/features/student/pages/NotesHub.jsx) |
+| **Lecturer** | `lecturer-dashboard` | Tổng quan giảng dạy & Cảnh báo | [`src/features/lecturer/pages/LecturerDashboard.jsx`](../../src/features/lecturer/pages/LecturerDashboard.jsx) |
+| **Lecturer** | `classrooms` | Quản lý lớp học & Mã tham gia | [`src/features/lecturer/pages/ClassroomManagement.jsx`](../../src/features/lecturer/pages/ClassroomManagement.jsx) |
+| **Lecturer** | `knowledge` | Quản lý kiến thức, Ngân hàng đề & Boss | [`src/features/lecturer/pages/KnowledgeManagement.jsx`](../../src/features/lecturer/pages/KnowledgeManagement.jsx) |
+| **Lecturer** | `proposals` | Biểu quyết đồng thuận khóa học chung (100%) | [`src/features/lecturer/pages/SharedProposals.jsx`](../../src/features/lecturer/pages/SharedProposals.jsx) |
+| **Lecturer** | `analytics` | Thống kê học tập (ẩn ghi chú riêng tư SV) | [`src/features/lecturer/pages/LearningAnalytics.jsx`](../../src/features/lecturer/pages/LearningAnalytics.jsx) |
+| **Admin** | `admin-dashboard` | Tổng quan giám sát hệ thống | [`src/features/admin/pages/AdminDashboard.jsx`](../../src/features/admin/pages/AdminDashboard.jsx) |
+| **Admin** | `moderation` | Kiểm duyệt nội dung chỉ đọc & Nhật ký xử lý | [`src/features/admin/pages/ContentModeration.jsx`](../../src/features/admin/pages/ContentModeration.jsx) |
 
-**Modal toàn cục:** [`src/features/guest/components/LoginModal.tsx`](../../src/features/guest/components/LoginModal.tsx) (đăng nhập nhanh 4 vai trò hoặc đăng ký tài khoản sinh viên demo).
+**Modal toàn cục:** [`src/features/guest/components/LoginModal/LoginModal.jsx`](../../src/features/guest/components/LoginModal/LoginModal.jsx) (đăng nhập nhanh 4 vai trò hoặc đăng ký tài khoản sinh viên demo).

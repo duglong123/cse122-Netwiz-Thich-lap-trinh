@@ -22,7 +22,7 @@
 
 ## 3. Các module & Luồng hoạt động chính (`IMPLEMENTED` dưới dạng Frontend Demo)
 
-Dựa trên đặc tả [`docs/prompts/Prompt UI.md`](../prompts/Prompt%20UI.md) và mã nguồn tại [`src/`](../../src/app/App.tsx), nền tảng gồm 4 khu vực tương ứng 15 màn hình (`RoutePage`):
+Dựa trên đặc tả [`docs/prompts/Prompt UI.md`](../prompts/Prompt%20UI.md) và mã nguồn tại [`src/`](../../src/app/App.jsx), nền tảng gồm 4 khu vực tương ứng 15 màn hình (`RoutePage`):
 
 1. **Khu vực Guest:**
    - `landing` (Landing Page giới thiệu nền tảng & 4 vai trò)

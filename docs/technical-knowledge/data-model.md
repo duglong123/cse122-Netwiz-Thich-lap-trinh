@@ -1,12 +1,12 @@
 # Mô hình Dữ liệu (Data Model)
 
-Tài liệu này phân tách rõ **Existing Data Model** (đã xác minh trực tiếp từ [`src/types/index.ts`](../../src/types/index.ts), [`src/data/mockData.ts`](../../src/data/mockData.ts) và [`db.json`](../../db.json)) và **Proposed Data Model** (định hướng cho Backend/Database tương lai, `PLANNED / NOT IMPLEMENTED`).
+Tài liệu này phân tách rõ **Existing Data Model** (đã xác minh trực tiếp từ [`src/types/index.js`](../../src/types/index.js), [`src/data/mockData.js`](../../src/data/mockData.js) và [`db.json`](../../db.json)) và **Proposed Data Model** (định hướng cho Backend/Database tương lai, `PLANNED / NOT IMPLEMENTED`).
 
 ---
 
 ## Phần A: Existing Data Model (`CONFIRMED` / `IMPLEMENTED` Frontend + `db.json`)
 
-> Nguồn xác minh chính: `src/types/index.ts` và `db.json`.
+> Nguồn xác minh chính: `src/types/` (JSDoc `@typedef`) và `db.json`.
 
 ### 1. Sơ đồ quan hệ thực thể hiện có (Frontend State)
 
@@ -51,12 +51,12 @@ erDiagram
 | **`Classroom` & `StudentMetric`** | Lớp học và số liệu sinh viên trong lớp | `Classroom`: `id`, `name`, `code`, `courseId`, `lecturerId`, `joinCode`, `semester`, `students: StudentMetric[]` | Trong bản Demo, `StudentMetric` phục vụ thống kê lớp và tách rời khỏi `demoStudent` đang học trực tiếp. | `ClassroomManagement`, `LearningAnalytics` |
 | **`ChangeProposal` & `ProposalVote`** | Đề xuất chỉnh sửa khóa học dùng chung | `id`, `courseId`, `chapterId`, `lessonId`, `lessonTitle`, `proposerId`, `summary`, `beforeContent`, `afterContent`, `createdAt`, `status: 'pending'\|'approved'\|'rejected'`, `votes: Record<string, ProposalVote>` | Chỉ `approved` khi tất cả `collaboratorIds` bỏ phiếu `approved`. | `SharedProposals`, `AppContext` |
 | **`ModerationLogEntry`** | Nhật ký hành động quản trị của Admin | `id`, `action: 'warning'\|'reminder'\|'lock'\|'unlock'`, `targetLabel`, `courseId`, `chapterId`, `lessonId`, `reason`, `actorName`, `timestamp` | Lưu vết toàn bộ cảnh báo, nhắc nhở, khóa và mở khóa. | `ContentModeration`, `AdminDashboard` |
-| **`PersistedDemoState`** | Gốc state lưu vào `localStorage` | Tổng hợp toàn bộ các mảng/bản đồ dữ liệu trên cùng `role`, `currentUserId`, `activeCourseId`, `activeChapterId`, `activeLessonId`. | Được tuần tự hóa JSON vào `localStorage`. | `AppContext.tsx` |
+| **`PersistedDemoState`** | Gốc state lưu vào `localStorage` | Tổng hợp toàn bộ các mảng/bản đồ dữ liệu trên cùng `role`, `currentUserId`, `activeCourseId`, `activeChapterId`, `activeLessonId`. | Được tuần tự hóa JSON vào `localStorage`. | `AppContext.jsx` |
 
 #### Entity bổ sung cho Network Lab (`CONFIRMED`)
-- Trong [`src/data/constants/inspectorData.ts`](../../src/data/constants/inspectorData.ts), có thêm `TelemetryField` (`key`, `value`), `VisualizerMode` (`'pipeline' | 'topology' | 'encapsulation' | 'handshake-cidr' | 'security-perimeter'`), `InspectorLayer` (`id`, `shortTag`, `label`, `name`, `value`, `protocolPrompt`, `telemetry`, `code`, `note`) và `ChapterVisualTheme` (`mode`, `stageBadge`, `CHAPTER_THEMES` cho `ch-1`..`ch-5`) để phục vụ 5 mô hình trực quan của `NetworkInspector`.
+- Trong [`src/constants/inspectorData.js`](../../src/constants/inspectorData.js), có thêm `TelemetryField` (`key`, `value`), `VisualizerMode` (`'pipeline' | 'topology' | 'encapsulation' | 'handshake-cidr' | 'security-perimeter'`), `InspectorLayer` (`id`, `shortTag`, `label`, `name`, `value`, `protocolPrompt`, `telemetry`, `code`, `note`) và `ChapterVisualTheme` (`mode`, `stageBadge`, `CHAPTER_THEMES` cho `ch-1`..`ch-5`) để phục vụ 5 mô hình trực quan của `NetworkInspector`.
 
-### 3. Quy mô dữ liệu mẫu khởi tạo (`src/data/mockData.ts`) (`CONFIRMED`)
+### 3. Quy mô dữ liệu mẫu khởi tạo (`src/data/mockData.js`) (`CONFIRMED`)
 - **Khóa học:** 3 khóa công khai (`CN-101` Computer Networking [5 chương], `NS-204` Network Security Operations [1 chương], `RS-202` Enterprise Routing & Switching [1 chương]).
 - **Bài học & Câu hỏi:** 13 `Lesson` (có 1 bài đang bị `warned`), 32 `Question`.
 - **Game:** 1 Hero (`Aegis-01`, Level 4, HP 100/100, ATK 34, DEF 12), 7 `Boss`, 7 `InventoryItem`.

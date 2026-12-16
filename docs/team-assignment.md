@@ -40,7 +40,7 @@
 | 4 | `teacher-grading.html` | `ClassroomManagement.tsx` (+ hàng đợi chấm) | `R/U` | Xem bài nộp sinh viên, chấm điểm, cập nhật trạng thái Đạt/Chưa đạt & phản hồi | `feature/sv2-teacher-grading` | `SV2-04-teacher-grading.mp4` |
 | 5 | `teacher-class-analysis.html` | `LearningAnalytics.tsx` | `R` | Thống kê tỷ lệ đúng, hoàn thành chương, chủ đề sinh viên hay sai | `feature/sv2-class-analysis` | `SV2-05-teacher-class-analysis.mp4` |
 
-**Trách nhiệm kỹ thuật chéo của Nguyễn Phương Đông:** Chuẩn hóa cấu trúc [`db.json`](../db.json), tầng [`src/services/api/`](../src/services/api/index.ts), dữ liệu bài tập/câu hỏi và Review Pull Request cho các thành viên.
+**Trách nhiệm kỹ thuật chéo của Nguyễn Phương Đông:** Chuẩn hóa cấu trúc [`db.json`](../db.json), tầng [`src/services/api/`](../src/services/api/index.js), dữ liệu bài tập/câu hỏi và Review Pull Request cho các thành viên.
 
 ### 2.3. Khuất Quang Huy (Admin & System Integration)
 

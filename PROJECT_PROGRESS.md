@@ -10,9 +10,9 @@
 |---|---|
 | **Tên dự án** | NetWiz – Project: Superhero (CSE122 Frontend Prototype) |
 | **Mục tiêu** | Nền tảng hỗ trợ giảng dạy và học tập môn Mạng máy tính cho 4 vai trò (**Guest, Student, Lecturer, Admin**), kết hợp quản lý học liệu, lớp học, đồng thuận khóa học chung và Gamification. |
-| **Giai đoạn hiện tại** | **Phase 2: Canonical Root Architecture, Mock API (`db.json` + JSON Server) & Standardized Docs** |
-| **Trạng thái tổng thể** | Đã đưa ứng dụng chính về `PROJECT_ROOT`, tổ chức modular `src/`, tích hợp Mock API (`db.json` + JSON Server + `src/services/api/`) với fallback `localStorage`, và chuẩn hóa toàn bộ tài liệu trong `docs/`. |
-| **Các module chính** | `app/` (Entry & `PageRouter`), `components/` (`ui/` + `layout/AcademyShell`), `features/{guest,student,lecturer,admin}/`, `services/api/`, `store/AppContext.tsx`, `db.json`. |
+| **Giai đoạn hiện tại** | **Phase 3: Pure JavaScript (`.js`/`.jsx` + JSDoc) & Pure CSS / CSS Modules** |
+| **Trạng thái tổng thể** | Đã hoàn tất chuyển đổi toàn bộ mã nguồn sang Pure JavaScript (zero TypeScript) và 100% Pure CSS + CSS Modules (zero Tailwind CSS), tích hợp Mock API (`db.json` + JSON Server + `src/services/api/`) với fallback `localStorage`, và chuẩn hóa tài liệu trong `docs/`. |
+| **Các module chính** | `app/` (`main.jsx`, `App.jsx`, `PageRouter.jsx`), `components/` (`ui/` + `layout/AcademyShell.jsx`), `features/{guest,student,lecturer,admin}/`, `services/api/`, `store/AppContext.jsx`, `styles/`, `types/` (JSDoc), `constants/inspectorData.js`, `db.json`. |
 
 ---
 
@@ -30,8 +30,9 @@
 | `TASK-006` | Hệ thống Tài liệu Dự án (`docs/`, `README.md`, `PROJECT_PROGRESS.md`) | `COMPLETED` | Đầy đủ nhóm `requirements/`, `design/`, `technical-knowledge/`, `project-experience/`, `quality/`, `prompts/` | `2026-12-02` |
 | `TASK-007` | Chuẩn hóa Application Root tại gốc & Modular hóa `src/` | `COMPLETED` | `package.json`, `src/app/`, `src/components/`, `src/features/`, `src/utils/` tại root; `npm.cmd run typecheck` & `build` xanh | `2026-12-02` |
 | `TASK-008` | Tập trung Mock Data (`db.json`) & Mock API (JSON Server + `src/services/api/`) | `COMPLETED` | `db.json` + `json-server@1.0.0-beta.15` + `apiClient` & 4 domain services; xác minh live CRUD `GET/POST/PATCH/PUT/DELETE` | `2026-12-02` |
-| `TASK-009` | Thiết lập Linter & Automated Tests (Unit / E2E) | `NOT_STARTED` | Chưa cài ESLint, Prettier, Vitest hoặc Playwright (`test-plan.md` đã có) | `2026-12-02` |
-| `TASK-010` | Backend Server, PostgreSQL & Production Auth *(Ngoài phạm vi CSE122 hiện tại)* | `NOT_STARTED` | Chưa triển khai theo giới hạn phạm vi prototype | `2026-12-02` |
+| `TASK-009` | Chuyển đổi toàn bộ dự án sang Pure JS (`.js`/`.jsx` + JSDoc) & Pure CSS + CSS Modules | `COMPLETED` | Gỡ bỏ `typescript`/`tailwindcss`, `vite.config.js` build sạch (`1645 modules`), browser check pass 4 vai trò & 3 viewport | `2026-12-16` |
+| `TASK-010` | Thiết lập Linter & Automated Tests (Unit / E2E) | `NOT_STARTED` | Chưa cài ESLint, Prettier, Vitest hoặc Playwright (`test-plan.md` đã có) | `2026-12-02` |
+| `TASK-011` | Backend Server, PostgreSQL & Production Auth *(Ngoài phạm vi CSE122 hiện tại)* | `NOT_STARTED` | Chưa triển khai theo giới hạn phạm vi prototype | `2026-12-02` |
 
 ---
 
@@ -69,7 +70,7 @@
 ### Completed
 - **Khảo sát & Chuẩn hóa Application Root:** Chuyển ứng dụng từ `Design/UI-final/` về `PROJECT_ROOT` (`package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `public/`, `src/`) và xóa `Design/UI-final/` để loại bỏ cấu trúc lồng nhau.
 - **Tổ chức lại `src/` theo mô hình modular:** Tách `src/app/` (`main.tsx`, `App.tsx`, `router/PageRouter.tsx`), `src/components/` (`layout/AcademyShell.tsx` + `ui/*` kèm `LoadingState`), `src/features/{guest,student,lecturer,admin}/{pages,components}/`, `src/data/constants/inspectorData.ts`, `src/styles/index.css`, `src/utils/date.ts`.
-- **Xây dựng Mock API (JSON Server):** Sinh [`db.json`](./db.json) từ `mockData.ts`, cài đặt `json-server@1.0.0-beta.15`, tạo tầng [`src/services/api/`](./src/services/api/index.ts) (`apiConfig.ts`, `apiClient.ts`, `courseService.ts`, `userService.ts`, `noteService.ts`, `governanceService.ts`) và nối `AppContext.tsx` kèm fallback `localStorage` + chỉ báo `API: JSON Server / Offline (Local)` ở footer.
+- **Xây dựng Mock API (JSON Server):** Sinh [`db.json`](./db.json) từ `mockData.ts`, cài đặt `json-server@1.0.0-beta.15`, tạo tầng [`src/services/api/`](./src/services/api/index.js) (`apiConfig.ts`, `apiClient.ts`, `courseService.ts`, `userService.ts`, `noteService.ts`, `governanceService.ts`) và nối `AppContext.tsx` kèm fallback `localStorage` + chỉ báo `API: JSON Server / Offline (Local)` ở footer.
 - **Lưu trữ Legacy & Vệ sinh Git:** Di chuyển `js/`, `style/`, `Pages/`, `assets/` sang [`legacy/`](./legacy/README.md); chuẩn hóa `.gitignore` và thêm `.env.example`.
 - **Tái cấu trúc & Bổ sung Tài liệu:** Đổi `docs/Prompt/` → `docs/prompts/`; phân tách `docs/requirements/`, `docs/design/`, `docs/technical-knowledge/`, `docs/project-experience/`, `docs/quality/`; cập nhật `README.md` và `PROJECT_PROGRESS.md`.
 
@@ -87,6 +88,19 @@
 ### Issues
 - `BUG-004` (`Open`, High): Quy tắc đồng thuận 100% mới chặn sửa bài học `published` đã có; các thao tác khác trên khóa học chung vẫn ghi trực tiếp.
 - Chưa có ESLint/Prettier và bộ test tự động (`Vitest`/`Playwright`); chưa kiểm tra trình duyệt thật qua Chrome DevTools.
+
+---
+
+## 2026-12-16
+
+### Completed
+- **Chuyển đổi Pure JavaScript (`.js`/`.jsx` + JSDoc):** Gỡ bỏ `typescript`, `@types/react`, `@types/react-dom`, xóa `tsconfig.json` và `src/vite-env.d.ts`, thay `vite.config.ts` bằng `vite.config.js`, tách `src/types/` thành các file JSDoc `@typedef` (`user.js`, `course.js`, `game.js`, `note.js`, `governance.js`, `index.js`), di chuyển `inspectorData` sang `src/constants/inspectorData.js`, và chuyển toàn bộ `src/` (`app/`, `components/`, `features/`, `services/api/`, `store/AppContext.jsx`, `data/mockData.js`, `utils/date.js`) sang `.js`/`.jsx`.
+- **Chuyển đổi 100% Pure CSS + CSS Modules:** Gỡ bỏ `tailwindcss` và `@tailwindcss/vite`; tổ chức `src/styles/{tokens,base,typography,animations,layout,index}.css` giữ nguyên bảng 12 màu; tạo `*.module.css` cho `src/components/ui/`, `AcademyShell`, `LoginModal`, `MissionPanel`, `NetworkInspector` và `<PageName>.layout.css` cho toàn bộ 15 trang.
+
+### Verification
+- **Zero TypeScript & Zero Tailwind:** 0 file `.ts`/`.tsx` còn lại, 0 cú pháp TS trên 48 file JS/JSX, 0 Tailwind utility classes trên 32 file `.jsx`, 0 `#hex` ngoài `src/styles/tokens.css`, 0 `color-mix(`, 0 cross-feature imports.
+- **Production Build (`npm.cmd run build`):** **PASS** (exit code `0` trong `4.70s`, `1645 modules transformed`, `dist/index.html 1.50 kB`, `dist/assets/index-BUV8htkb.css 111.30 kB`, `dist/assets/index-BH9rQec0.js 424.23 kB`, 0 warnings).
+- **Live Runtime & Browser Visual Check:** **PASS** — Đã kiểm tra trên Desktop (`1440px`), Tablet (`768px`), Mobile (`390x844`, `scrollWidth: 390` không tràn ngang), Dark / Light / Calm Mode (`data-theme` + `data-calm="true"`), `User/style-showcase/index.html`, và cả 4 vai trò (Guest, Student `LearningInterface`/`BossBattle`/`NotesHub`, Lecturer `LecturerDashboard`/`SharedProposals`, Admin `AdminDashboard`/`ContentModeration`) với 0 lỗi JS/runtime.
 
 ### Next Steps
 - Xem và chốt 7 câu hỏi mở nghiệp vụ trong [`docs/requirements/business-requirements.md`](./docs/requirements/business-requirements.md).

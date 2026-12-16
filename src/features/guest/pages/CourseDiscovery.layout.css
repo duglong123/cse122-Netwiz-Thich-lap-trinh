@@ -1,0 +1,128 @@
+.discovery-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.discovery-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: var(--space-2);
+}
+
+.discovery-filters {
+  padding: var(--space-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .discovery-filters {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.discovery-search-wrap {
+  position: relative;
+}
+
+.discovery-search-input {
+  padding-left: 2.5rem;
+}
+
+.discovery-search-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted);
+  position: absolute;
+  left: 0.875rem;
+  top: 0.75rem;
+  pointer-events: none;
+}
+
+.discovery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .discovery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.discovery-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.discovery-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.discovery-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.discovery-card-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.discovery-card-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.625;
+}
+
+.discovery-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-body);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.discovery-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.discovery-icon-chapters {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--yellow-fg);
+}
+
+.discovery-icon-users {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--green-fg);
+}
+
+.discovery-lecturers {
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.discovery-card-btn {
+  width: 100%;
+}
+
+.discovery-empty-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}

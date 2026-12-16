@@ -2,7 +2,7 @@
 
 Dự án **NetWiz** đã chốt một Design System duy nhất: **Cyber Academy** (chuyển đổi Sáng / Tối dịu mắt và chế độ Dịu mắt cho học tập dài hạn).
 
-- **Ứng dụng chuẩn:** [`src/styles/index.css`](../../src/styles/index.css) & [`src/components/`](../../src/components/layout/AcademyShell.tsx)
+- **Ứng dụng chuẩn:** [`src/styles/index.css`](../../src/styles/index.css) & [`src/components/`](../../src/components/layout/AcademyShell/AcademyShell.jsx)
 - **Gói CSS độc lập để tái sử dụng:** [`Design/Style/`](../../Design/Style/README.md) ([`tokens.css`](../../Design/Style/tokens.css), [`cyber-academy.css`](../../Design/Style/cyber-academy.css))
 
 ---
