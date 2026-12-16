@@ -1,0 +1,262 @@
+.cm-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.cm-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .cm-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.cm-title {
+  margin-top: var(--space-2);
+  font-size: 2.25rem;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.cm-icon-sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+.cm-icon-xs {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.cm-icon-btn {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.cm-icon-lg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.cm-classes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .cm-classes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cm-class-card {
+  cursor: pointer;
+}
+
+.cm-class-card-body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.cm-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cm-join-code {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--green-fg);
+}
+
+.cm-class-name {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cm-class-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.cm-inline-action {
+  color: var(--yellow-fg);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cm-panel-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .cm-panel-header {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.cm-join-row {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted);
+  margin-top: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cm-join-code-strong {
+  color: var(--green-fg);
+}
+
+.cm-table-content {
+  padding: 0;
+}
+
+.cm-empty-wrap {
+  padding: var(--space-6);
+}
+
+.cm-student-name {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cm-student-meta {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted);
+}
+
+.cm-progress-wrap {
+  width: 9rem;
+}
+
+.cm-text-right {
+  text-align: right;
+}
+
+.cm-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.cm-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.cm-detail-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.cm-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.cm-detail-stat-box {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+}
+
+.cm-detail-stat-label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted);
+}
+
+.cm-detail-stat-value {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.cm-detail-stat-value--yellow {
+  color: var(--yellow-fg);
+}
+
+.cm-detail-stat-value--green {
+  color: var(--green-fg);
+}
+
+.cm-detail-stat-value--blue {
+  color: var(--blue-fg);
+}
+
+.cm-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cm-history-item {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.cm-history-action {
+  color: var(--text);
+}
+
+.cm-history-detail {
+  color: var(--muted);
+}
+
+.cm-history-time {
+  color: var(--muted);
+}
+
+.cm-privacy-notice {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--green-fg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}

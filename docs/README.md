@@ -9,6 +9,8 @@ Hệ thống tài liệu này là **bộ nhớ dài hạn** của dự án **Net
 | Thư mục / File | Vai trò chính |
 |---|---|
 | [`docs/project-proposal.md`](./project-proposal.md) | Đề xuất dự án BTL-23 (mục tiêu, vấn đề, điểm nhấn trực quan, MVP, thang điểm). |
+| [`docs/architecture.md`](./architecture.md) | Kiến trúc mục tiêu (Target Architecture) tổng hợp từ `User/architecture.md`. |
+| [`docs/project-structure.md`](./project-structure.md) | Tổ chức thư mục & mã nguồn mục tiêu theo kiến trúc mới. |
 | [`docs/screen-list.md`](./screen-list.md) | Bảng kiểm kê màn hình BTL-23, đối chiếu 15 RoutePage SPA & Definition of Done. |
 | [`docs/team-assignment.md`](./team-assignment.md) | Phân công nhóm 3 sinh viên (SV1–SV3), quy trình Git, Trello & chuẩn video OBS. |
 | [`docs/requirements/`](./requirements/project-overview.md) | Tổng quan sản phẩm, quy tắc nghiệp vụ, luồng người dùng, danh mục 15 màn hình và tiêu chí nghiệm thu. |

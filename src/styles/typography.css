@@ -1,0 +1,55 @@
+/* ==========================================================================
+   NetWiz — Typography & Text Utilities
+   ========================================================================== */
+
+.display-font {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Slanted DC Academy brand mark */
+.brand-mark-slanted {
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+}
+
+/* Eyebrow kicker with horizontal accent bar */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--yellow);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+
+.outline-headline {
+  color: transparent;
+  -webkit-text-stroke: 1.75px var(--text);
+}
+
+/* Reusable text color utilities */
+.text-muted {
+  color: var(--muted);
+}
+
+.text-body {
+  color: var(--text-body);
+}
+
+.text-accent {
+  color: var(--hero, var(--yellow));
+}

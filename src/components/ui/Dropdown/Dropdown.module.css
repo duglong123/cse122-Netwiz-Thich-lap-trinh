@@ -1,0 +1,100 @@
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  transition: transform 150ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  z-index: 40;
+  width: 288px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-panel);
+  padding: 6px 0;
+}
+
+.alignRight {
+  right: 0;
+}
+
+.alignLeft {
+  left: 0;
+}
+
+.item {
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  transition: background-color 150ms ease, color 150ms ease;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.item:hover {
+  background: var(--panel-2);
+}
+
+.itemDanger {
+  color: var(--red-fg);
+}
+
+.itemDanger:hover {
+  background: var(--red-soft);
+}
+
+.itemIcon {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.itemBody {
+  min-width: 0;
+}
+
+.itemLabel {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemDesc {
+  font-size: 11px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
+}

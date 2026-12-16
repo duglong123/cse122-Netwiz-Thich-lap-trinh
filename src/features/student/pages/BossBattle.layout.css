@@ -1,0 +1,741 @@
+/* ==========================================================================
+   BossBattle — Layout & Component Styles
+   ========================================================================== */
+
+.boss-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.boss-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .boss-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.boss-title {
+  margin-top: var(--space-2);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.06;
+  color: var(--text);
+}
+
+@media (min-width: 640px) {
+  .boss-title {
+    font-size: 3.75rem;
+  }
+}
+
+.boss-subtitle {
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--text-body);
+}
+
+.boss-chapter-select-wrap {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .boss-chapter-select-wrap {
+    width: 18rem;
+  }
+}
+
+/* Arena Layout */
+.boss-arena-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 560px;
+}
+
+@media (min-width: 1024px) {
+  .boss-arena-grid {
+    grid-template-columns: 330px minmax(0, 1fr);
+  }
+}
+
+.boss-arena-final {
+  border-color: rgba(var(--stage-purple-rgb), 0.45);
+}
+
+.boss-confetti-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Left Boss Side */
+.boss-side-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem;
+  border-bottom: 1px solid var(--red-border);
+}
+
+@media (min-width: 1024px) {
+  .boss-side-panel {
+    border-bottom: 0;
+    border-right: 1px solid var(--red-border);
+  }
+}
+
+.boss-flash-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.boss-phase-tag-wrap {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+}
+
+.boss-phase-tag {
+  display: block;
+  font-size: 0.625rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red-fg);
+}
+
+.boss-portrait-stage {
+  position: relative;
+  margin-block: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boss-ring-outer {
+  width: 16rem;
+  height: 16rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(var(--ch-4-rgb), 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boss-ring-outer.enrage-ring {
+  border-color: var(--red);
+}
+
+.boss-ring-inner {
+  width: 13rem;
+  height: 13rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(var(--ch-4-rgb), 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boss-portrait-img {
+  width: 11rem;
+  height: 11rem;
+  border-radius: var(--radius-xl);
+  object-fit: cover;
+  border: 2px solid rgba(var(--ch-4-rgb), 0.6);
+  box-shadow: var(--shadow-panel);
+}
+
+.boss-portrait-img-final {
+  border-color: rgba(var(--stage-purple-rgb), 0.7);
+}
+
+.boss-damage-popup {
+  position: absolute;
+  left: 50%;
+  top: 33.3333%;
+  z-index: 30;
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--text);
+  text-shadow: 0 4px 0 var(--red);
+  pointer-events: none;
+}
+
+.boss-identity {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.boss-name {
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text);
+}
+
+.boss-trait {
+  margin-top: var(--space-1);
+  font-size: 0.625rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Right Battle Panel */
+.boss-battle-panel {
+  position: relative;
+  z-index: 20;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .boss-battle-panel {
+    padding: var(--space-8);
+  }
+}
+
+.boss-player-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 640px) {
+  .boss-player-bar {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.boss-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.boss-hero-avatar {
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.boss-hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.boss-hero-name {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+.boss-combo-wrap {
+  display: inline-block;
+}
+
+.boss-hero-stats {
+  display: block;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.boss-hero-hp-wrap {
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .boss-hero-hp-wrap {
+    width: 14rem;
+  }
+}
+
+.boss-hero-popup {
+  position: absolute;
+  right: var(--space-2);
+  top: -1rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.boss-hero-popup-heal {
+  color: var(--green-fg);
+}
+
+.boss-hero-popup-hurt {
+  color: var(--red-fg);
+}
+
+.boss-center-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Intro Phase */
+.boss-intro {
+  max-width: 36rem;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  padding-block: var(--space-4);
+}
+
+.boss-intro-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--red-fg);
+}
+
+.boss-intro-heading {
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+@media (min-width: 640px) {
+  .boss-intro-heading {
+    font-size: 2.25rem;
+  }
+}
+
+.boss-intro-desc {
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--text-body);
+}
+
+.boss-rematch-banner {
+  width: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  font-size: 0.75rem;
+  color: var(--blue-fg);
+}
+
+.boss-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.boss-stat-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+}
+
+.boss-stat-value {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.boss-stat-value-yellow {
+  color: var(--yellow-fg);
+}
+
+.boss-stat-value-green {
+  color: var(--green-fg);
+}
+
+.boss-stat-value-red {
+  color: var(--red-fg);
+}
+
+.boss-stat-label {
+  display: block;
+  font-size: 0.5625rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.boss-empty-state {
+  text-align: center;
+  padding-block: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.boss-empty-text {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Fighting Phase */
+.boss-fight-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.boss-question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.625rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.boss-objective-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.boss-objective-label {
+  color: var(--red-fg);
+}
+
+.boss-round-counter {
+  color: var(--muted);
+}
+
+.boss-question-prompt {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.375;
+  color: var(--text);
+}
+
+@media (min-width: 640px) {
+  .boss-question-prompt {
+    font-size: 1.25rem;
+  }
+}
+
+.boss-items-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.boss-items-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.625rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.boss-items-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--yellow-fg);
+}
+
+.boss-item-btn {
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  border: 1px solid var(--yellow-border);
+  background: var(--yellow-soft);
+  color: var(--yellow-fg);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.boss-item-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.boss-item-btn-used {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+  text-decoration: line-through;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.boss-options-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .boss-options-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.boss-option-btn {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.875rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-strong);
+  background: var(--reading-bg);
+  color: var(--text);
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.boss-option-interactive {
+  cursor: pointer;
+}
+
+.boss-option-interactive:hover {
+  border-color: var(--yellow-fg);
+  background: var(--panel-2);
+  transform: translateY(-2px);
+}
+
+.boss-option-eliminated {
+  border-color: var(--line);
+  background: var(--panel-deep);
+  color: var(--muted);
+  text-decoration: line-through;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.boss-option-correct {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--text);
+}
+
+.boss-option-wrong {
+  border-color: var(--red);
+  background: var(--red-soft);
+  color: var(--text);
+}
+
+.boss-option-dimmed {
+  border-color: var(--line);
+  background: var(--panel-deep);
+  opacity: 0.55;
+}
+
+.boss-option-badge {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.boss-option-badge-correct {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--green-on);
+}
+
+.boss-option-badge-wrong {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--red-on);
+}
+
+.boss-option-text {
+  font-size: 0.75rem;
+  line-height: 1.375;
+}
+
+@media (min-width: 640px) {
+  .boss-option-text {
+    font-size: 0.875rem;
+  }
+}
+
+.boss-feedback-box {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .boss-feedback-box {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.boss-feedback-correct {
+  border-color: var(--green-border);
+  background: var(--green-soft);
+}
+
+.boss-feedback-wrong {
+  border-color: var(--red-border);
+  background: var(--red-soft);
+}
+
+.boss-feedback-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.boss-feedback-title {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.boss-feedback-title-correct {
+  color: var(--green-fg);
+}
+
+.boss-feedback-title-wrong {
+  color: var(--red-fg);
+}
+
+.boss-feedback-explain {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--text-body);
+}
+
+.boss-next-btn {
+  flex-shrink: 0;
+}
+
+/* Victory / Defeat Phase */
+.boss-result {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  padding-block: var(--space-4);
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+.boss-result-emblem {
+  width: 6rem;
+  height: 6rem;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+}
+
+.boss-result-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.boss-rank-pill {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid currentColor;
+  font-size: 0.625rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.boss-result-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+@media (min-width: 640px) {
+  .boss-result-title {
+    font-size: 3rem;
+  }
+}
+
+.boss-result-desc {
+  font-size: 0.875rem;
+  color: var(--text-body);
+}
+
+.boss-result-stat-value {
+  display: block;
+  font-size: 1.5rem;
+}
+
+.boss-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.boss-icon-xs {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.boss-icon-sm {
+  width: 1rem;
+  height: 1rem;
+}

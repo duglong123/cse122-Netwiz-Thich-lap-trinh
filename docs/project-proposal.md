@@ -10,7 +10,7 @@
 | **Mã đề tài** | `BTL-23` |
 | **Tên sản phẩm** | **NetWiz** – Hệ thống hỗ trợ giảng dạy và học tập môn Mạng máy tính |
 | **Học phần** | Phát triển Ứng dụng Web cơ bản – **CSE122** |
-| **Nhóm thực hiện** | 3 sinh viên: **SV1 – Nông Tiến Dũng**, **SV2 – Nguyễn Phương Đông**, **SV3 – Khuất Quang Huy** |
+| **Nhóm thực hiện** | 3 sinh viên: **Nông Tiến Dũng**, **Nguyễn Phương Đông**, **Khuất Quang Huy** |
 | **Loại sản phẩm** | Sản phẩm Web Frontend (nguyên mẫu) nhiều trang, nhiều vai trò, CRUD, responsive, tương tác JavaScript; AI là tùy chọn nâng cao |
 | **CSDL / Mock API** | `JSON Server` (`db.json`) kết hợp `localStorage` fallback (không dùng backend production ở giai đoạn CSE122) |
 | **Nguyên tắc minh chứng** | Mỗi giao diện thực tế đã duyệt trong bảng kiểm kê màn hình = 1 video OBS giảng giải, chứng minh sinh viên hiểu và **làm lại được** |
@@ -21,7 +21,7 @@
 
 - **Lĩnh vực:** Giáo dục đại học / Khoa học Máy tính – Giảng dạy và học tập môn **Mạng máy tính** (kiến trúc phân tầng OSI/TCP/IP, giao thức, địa chỉ IP/subnet, sơ đồ tô pô, định tuyến, luồng gói tin).
 - **Tóm tắt sản phẩm (`BTL-23`):** NetWiz giúp **giảng viên** dựng học liệu trực quan (bài giảng phân tầng, bộ bài tập cổng/giao thức, sơ đồ tô pô mẫu) và giúp **sinh viên** hiểu sâu qua vẽ sơ đồ tô pô mạng, mô phỏng luồng gói tin khi truyền dữ liệu qua các lớp, và bài tập tính toán (subnet, cổng, địa chỉ IP).
-- **Mở rộng thực tế trong mã nguồn hiện tại (`src/`):** Nguyên mẫu Frontend hiện có ([`src/`](../src/app/App.tsx)) tích hợp thêm hướng **Gamification (Project: Superhero)** với nhân vật `Aegis-01`, `NetworkInspector` (mô phỏng đóng gói 4 tầng và bắt tay 3 bước TCP / CIDR) và `BossBattle` kèm lời giải thích đáp án.
+- **Mở rộng thực tế trong mã nguồn hiện tại (`src/`):** Nguyên mẫu Frontend hiện có ([`src/`](../src/app/App.jsx)) tích hợp thêm hướng **Gamification (Project: Superhero)** với nhân vật `Aegis-01`, `NetworkInspector` (mô phỏng đóng gói 4 tầng và bắt tay 3 bước TCP / CIDR) và `BossBattle` kèm lời giải thích đáp án.
 
 ---
 
@@ -83,7 +83,7 @@ Theo mục 11 của [`NetWiz.md`](../NetWiz.md), sản phẩm tập trung vào t
 
 | Phương pháp trực quan | Mô tả theo `BTL-23` | Trạng thái hiện tại trong `src/` |
 |---|---|---|
-| **1. Mô phỏng luồng gói tin từng bước** | Diễn hoạt gói dữ liệu qua Application → Transport → Network → Data Link trên máy gửi, qua router và mở gói ở máy nhận, có điều khiển tiến/lùi. | `PARTIAL / IMPLEMENTED` qua [`NetworkInspector.tsx`](../src/features/student/components/NetworkInspector.tsx) (4 tầng đóng gói & TCP handshake/CIDR); bản màn hình độc lập `student-packet-sim` đang ở mức quy hoạch. |
+| **1. Mô phỏng luồng gói tin từng bước** | Diễn hoạt gói dữ liệu qua Application → Transport → Network → Data Link trên máy gửi, qua router và mở gói ở máy nhận, có điều khiển tiến/lùi. | `PARTIAL / IMPLEMENTED` qua [`NetworkInspector.jsx`](../src/features/student/components/NetworkInspector/NetworkInspector.jsx) (4 tầng đóng gói & TCP handshake/CIDR); bản màn hình độc lập `student-packet-sim` đang ở mức quy hoạch. |
 | **2. Sơ đồ tô pô kéo–thả tương tác (SVG/Canvas)** | Kéo PC, switch, router lên canvas, nối dây, chọn giao thức và gợi ý lỗi (chưa cấu hình IP, mất liên kết). | `PLANNED` (chưa triển khai canvas kéo–thả tô pô trong SPA hiện tại). |
 | **3. Bảng tính subnet tương tác + giải thích bit** | Nhập IP/subnet mask để tính network, broadcast, số host hợp lệ và minh họa nhị phân. | `PLANNED` (hiện mới có câu hỏi trắc nghiệm subnet/IP trong ngân hàng đề và `BossBattle`). |
 | **4. Thẻ flashcard & trắc nghiệm nhanh cổng/giao thức** | Flashcard số cổng (HTTP 80, HTTPS 443, FTP 21, DNS 53...) kèm đố nhanh. | `PARTIAL` (đã có nhiệm vụ tương tác & câu hỏi cổng/giao thức trong `LearningInterface` / `BossBattle`, chưa có màn hình Flashcard riêng). |
@@ -109,7 +109,7 @@ Theo mục 11 của [`NetWiz.md`](../NetWiz.md), sản phẩm tập trung vào t
 
 ### 7.2. Đối chiếu với `db.json` hiện đang chạy
 
-Mock API tại [`db.json`](../db.json) và [`src/services/api/`](../src/services/api/index.ts) hiện đang phục vụ 12 tài nguyên REST: `users`, `hero`, `courses` (lồng `chapters` và `lessons`), `questions`, `inventoryCatalog`, `notes`, `classrooms`, `proposals`, `moderationLogs`, `wrongAnswers`, `studentHistory`, `meta`. Khi nhóm bổ sung các màn hình Tô pô, Subnet và Chấm bài theo `BTL-23`, sẽ mở rộng thêm `devices`, `protocols`, `topologies`, `exercises`, `submissions` vào `db.json`.
+Mock API tại [`db.json`](../db.json) và [`src/services/api/`](../src/services/api/index.js) hiện đang phục vụ 12 tài nguyên REST: `users`, `hero`, `courses` (lồng `chapters` và `lessons`), `questions`, `inventoryCatalog`, `notes`, `classrooms`, `proposals`, `moderationLogs`, `wrongAnswers`, `studentHistory`, `meta`. Khi nhóm bổ sung các màn hình Tô pô, Subnet và Chấm bài theo `BTL-23`, sẽ mở rộng thêm `devices`, `protocols`, `topologies`, `exercises`, `submissions` vào `db.json`.
 
 ---
 

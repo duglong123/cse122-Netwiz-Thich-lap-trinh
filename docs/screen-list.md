@@ -56,7 +56,7 @@ Bảng dưới đây đối chiếu chuẩn màn hình theo [`NetWiz.md`](../Net
 
 ## 3. Đối chiếu 15 màn hình `RoutePage` đã triển khai trong SPA (`src/`)
 
-Ngoài danh sách 16 màn hình theo mẫu HTML của đề tài `BTL-23`, ứng dụng React SPA tại [`src/app/router/PageRouter.tsx`](../src/app/router/PageRouter.tsx) hiện đang vận hành **15 màn hình** (chi tiết đường dẫn file xem tại [`docs/requirements/screen-inventory.md`](./requirements/screen-inventory.md)):
+Ngoài danh sách 16 màn hình theo mẫu HTML của đề tài `BTL-23`, ứng dụng React SPA tại [`src/app/router/PageRouter.jsx`](../src/app/router/PageRouter.jsx) hiện đang vận hành **15 màn hình** (chi tiết đường dẫn file xem tại [`docs/requirements/screen-inventory.md`](./requirements/screen-inventory.md)):
 
 - **Guest (4):** `landing`, `discovery`, `course-preview`, `shared-note`
 - **Student (4):** `student-dashboard`, `learning`, `boss-battle`, `notes`
@@ -71,9 +71,9 @@ Theo mục 7 của `NetWiz.md`, các màn hình dùng chung cần xem xét bao g
 
 | Tệp | Mục đích | Trạng thái hiện tại |
 |---|---|---|
-| `index.html` | Trang vào ứng dụng & landing | `IMPLEMENTED` ([`index.html`](../index.html) + `LandingPage.tsx`) |
-| `login.html` | Đăng nhập đa vai trò | `IMPLEMENTED` dạng Modal ([`LoginModal.tsx`](../src/features/guest/components/LoginModal.tsx)) |
-| `register.html` | Đăng ký tài khoản sinh viên | `IMPLEMENTED` dạng tab trong `LoginModal.tsx` |
+| `index.html` | Trang vào ứng dụng & landing | `IMPLEMENTED` ([`index.html`](../index.html) + `LandingPage.jsx`) |
+| `login.html` | Đăng nhập đa vai trò | `IMPLEMENTED` dạng Modal ([`LoginModal.jsx`](../src/features/guest/components/LoginModal/LoginModal.jsx)) |
+| `register.html` | Đăng ký tài khoản sinh viên | `IMPLEMENTED` dạng tab trong `LoginModal.jsx` |
 | `forgot-password.html` | Khôi phục mật khẩu | `PLANNED` |
 | `profile.html` | Hồ sơ người dùng & Hero | `PARTIAL` (hiển thị thông tin trong Dashboard / Header) |
 | `settings.html` | Cài đặt giao diện & hệ thống | `PARTIAL` (đã có chuyển Light/Dark + Calm Mode trên Header) |
