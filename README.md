@@ -99,7 +99,10 @@ NetWiz/
 │   ├── component-lab/                     # Workbench React + Vite HMR (`ComponentLab/`, `sandbox/SandboxComponent/`, `index.html`, `main.jsx`)
 │   ├── page-preview/                      # Workbench React + Vite HMR xem trước & phát triển page cô lập (`PagePreview/`, `draft/DraftPage/`)
 │   └── Style/                             # Bộ CSS tokens & cyber-academy tách riêng để tham chiếu
+<<<<<<< HEAD
 ├── User/                                  # `style-showcase/` & tài liệu tham chiếu kiến trúc/stack
+=======
+>>>>>>> dev
 └── docs/
     ├── README.md                          # Chỉ mục hệ thống tài liệu
     ├── project-proposal.md                # Đề xuất dự án BTL-23 (CSE122)

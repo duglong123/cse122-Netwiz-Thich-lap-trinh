@@ -36,7 +36,11 @@ export const SandboxComponent = ({
 
       <p className={styles.desc}>
         Đây là vùng phát triển component mới tách biệt hoàn toàn khỏi luồng ứng dụng chính.
+<<<<<<< HEAD:Design/component-lab/sandbox/SandboxComponent/SandboxComponent.jsx
         Mọi chỉnh sửa tại <code className="mono">Design/component-lab/sandbox/SandboxComponent/</code> sẽ tự cập nhật qua Vite HMR.
+=======
+        Mọi chỉnh sửa tại <code className="mono">Design/component-lab/sandbox/</code> sẽ tự cập nhật qua Vite HMR.
+>>>>>>> dev:Design/component-lab/sandbox/SandboxComponent.jsx
       </p>
 
       <div className={styles.footer}>
