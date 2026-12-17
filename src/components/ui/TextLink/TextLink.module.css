@@ -1,0 +1,103 @@
+.link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 150ms ease, text-decoration-color 150ms ease, opacity 150ms ease;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Tones */
+.toneBlue {
+  color: var(--blue);
+}
+
+.toneYellow {
+  color: var(--yellow);
+}
+
+.toneTeal {
+  color: var(--teal);
+}
+
+.toneMuted {
+  color: var(--muted);
+}
+
+.toneMuted:hover:not(.disabled):not(:disabled) {
+  color: var(--text);
+}
+
+.toneDanger {
+  color: var(--red);
+}
+
+.toneInherit {
+  color: inherit;
+}
+
+/* Underline */
+.underlineHover {
+  text-decoration: none;
+}
+
+.underlineHover:hover:not(.disabled):not(:disabled) {
+  text-decoration: underline;
+}
+
+.underlineAlways {
+  text-decoration: underline;
+}
+
+.underlineNone {
+  text-decoration: none;
+}
+
+/* Sizes */
+.sizeInherit {
+  font-size: inherit;
+}
+
+.sizeSm {
+  font-size: 12px;
+}
+
+.sizeMd {
+  font-size: 14px;
+}
+
+.sizeLg {
+  font-size: 16px;
+}
+
+/* Disabled */
+.disabled,
+.link:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.extIcon {
+  align-self: center;
+  flex-shrink: 0;
+}
+
+:global([data-calm="true"]) .link {
+  transition: none;
+}

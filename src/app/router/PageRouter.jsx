@@ -1,20 +1,20 @@
 import React from 'react';
 import { useApp } from '../../store/AppContext';
-import { LandingPage } from '../../features/guest/pages/LandingPage';
-import { CourseDiscovery } from '../../features/guest/pages/CourseDiscovery';
-import { CoursePreview } from '../../features/guest/pages/CoursePreview';
-import { SharedNoteView } from '../../features/guest/pages/SharedNoteView';
-import { StudentDashboard } from '../../features/student/pages/StudentDashboard';
-import { LearningInterface } from '../../features/student/pages/LearningInterface';
-import { BossBattle } from '../../features/student/pages/BossBattle';
-import { NotesHub } from '../../features/student/pages/NotesHub';
-import { LecturerDashboard } from '../../features/lecturer/pages/LecturerDashboard';
-import { ClassroomManagement } from '../../features/lecturer/pages/ClassroomManagement';
-import { KnowledgeManagement } from '../../features/lecturer/pages/KnowledgeManagement';
-import { SharedProposals } from '../../features/lecturer/pages/SharedProposals';
-import { LearningAnalytics } from '../../features/lecturer/pages/LearningAnalytics';
-import { AdminDashboard } from '../../features/admin/pages/AdminDashboard';
-import { ContentModeration } from '../../features/admin/pages/ContentModeration';
+import { LandingPage } from '../../features/guest/pages/LandingPage/LandingPage';
+import { CourseDiscovery } from '../../features/guest/pages/CourseDiscovery/CourseDiscovery';
+import { CoursePreview } from '../../features/guest/pages/CoursePreview/CoursePreview';
+import { SharedNoteView } from '../../features/guest/pages/SharedNoteView/SharedNoteView';
+import { StudentDashboard } from '../../features/student/pages/StudentDashboard/StudentDashboard';
+import { LearningInterface } from '../../features/student/pages/LearningInterface/LearningInterface';
+import { BossBattle } from '../../features/student/pages/BossBattle/BossBattle';
+import { NotesHub } from '../../features/student/pages/NotesHub/NotesHub';
+import { LecturerDashboard } from '../../features/lecturer/pages/LecturerDashboard/LecturerDashboard';
+import { ClassroomManagement } from '../../features/lecturer/pages/ClassroomManagement/ClassroomManagement';
+import { KnowledgeManagement } from '../../features/lecturer/pages/KnowledgeManagement/KnowledgeManagement';
+import { SharedProposals } from '../../features/lecturer/pages/SharedProposals/SharedProposals';
+import { LearningAnalytics } from '../../features/lecturer/pages/LearningAnalytics/LearningAnalytics';
+import { AdminDashboard } from '../../features/admin/pages/AdminDashboard/AdminDashboard';
+import { ContentModeration } from '../../features/admin/pages/ContentModeration/ContentModeration';
 
 export const PageRouter = () => {
   const { page } = useApp();
