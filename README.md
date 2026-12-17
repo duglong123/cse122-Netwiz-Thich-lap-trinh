@@ -59,6 +59,8 @@ npm.cmd run dev
 
 *(Nếu chỉ chạy `npm.cmd run dev`, ứng dụng vẫn hoạt động ở chế độ `API: Offline (Local)` sử dụng `localStorage` + `src/data/mockData.js`.)*
 
+- **Mở Component Lab (test & phát triển UI component với Vite HMR):** `http://localhost:5173/Design/component-lab/index.html`
+
 Build production (`vite build`):
 
 ```powershell
@@ -89,7 +91,9 @@ NetWiz/
 │   ├── styles/                            # `tokens.css`, `base.css`, `typography.css`, `animations.css`, `layout.css`, `index.css` (100% Pure CSS)
 │   ├── types/                             # JSDoc `@typedef` domain contracts (`user.js`, `course.js`, `game.js`, `note.js`, `governance.js`, `index.js`)
 │   └── utils/                             # `date.js`
-├── Design/Style/                          # Bộ CSS tokens & cyber-academy tách riêng để tham chiếu
+├── Design/
+│   ├── component-lab/                     # Workbench React + Vite HMR để test & phát triển UI components (`sandbox/`)
+│   └── Style/                             # Bộ CSS tokens & cyber-academy tách riêng để tham chiếu
 ├── legacy/                                # Lưu trữ placeholder 0B & ảnh trùng lặp ban đầu
 └── docs/
     ├── README.md                          # Chỉ mục hệ thống tài liệu
@@ -110,3 +114,4 @@ NetWiz/
 
 - [`docs/README.md`](./docs/README.md) — Chỉ mục và thứ tự đọc tài liệu bắt buộc cho AI Agent / thành viên mới.
 - [`PROJECT_PROGRESS.md`](./PROJECT_PROGRESS.md) — Tiến trình hiện tại, lịch sử thay đổi và các vấn đề đang mở.
+- [`Design/component-lab/README.md`](./Design/component-lab/README.md) — Hướng dẫn sử dụng Component Lab (`Design/component-lab/`) để test và phát triển component mới.
