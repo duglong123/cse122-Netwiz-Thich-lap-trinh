@@ -36,12 +36,14 @@ import {
   ProgressBar,
 } from '../../src/components/ui/ProgressBar/ProgressBar';
 import { Tabs } from '../../src/components/ui/Tabs/Tabs';
-import { SandboxComponent } from './sandbox/SandboxComponent';
+import { SortableList } from '../../src/components/ui/SortableList/SortableList';
+import { TopologyBoard } from '../../src/components/ui/TopologyBoard/TopologyBoard';
 import styles from './ComponentLab.module.css';
 
 const SECTIONS = [
-  { id: 'sandbox', label: 'Sandbox (Dev mới)', tag: 'NEW' },
-  { id: 'all', label: 'Tất cả UI', tag: '9' },
+  { id: 'topology', label: 'TopologyBoard', tag: 'NEW' },
+  { id: 'sortable', label: 'SortableList', tag: 'NEW' },
+  { id: 'all', label: 'Tất cả UI', tag: '11' },
   { id: 'button', label: 'Button' },
   { id: 'badge', label: 'Badge' },
   { id: 'panel', label: 'Panel & Eyebrow' },
@@ -51,6 +53,28 @@ const SECTIONS = [
   { id: 'dropdown', label: 'Dropdown' },
   { id: 'modal', label: 'Modal & Confirm' },
   { id: 'feedback', label: 'Table & Feedback' },
+];
+
+const INITIAL_TOPOLOGY = {
+  nodes: [
+    { id: 'n1', type: 'PC', label: 'PC-01', x: 48, y: 48, ip: '192.168.1.10' },
+    { id: 'n2', type: 'PC', label: 'PC-02', x: 48, y: 216, ip: '192.168.1.11' },
+    { id: 'n3', type: 'Switch', label: 'SW-1', x: 264, y: 132, ip: '' },
+    { id: 'n4', type: 'Router', label: 'R1', x: 480, y: 132, ip: '192.168.1.1' },
+  ],
+  links: [
+    { id: 'l1', from: 'n1', to: 'n3', cableType: 'straight' },
+    { id: 'l2', from: 'n2', to: 'n3', cableType: 'straight' },
+    { id: 'l3', from: 'n3', to: 'n4', cableType: 'straight' },
+  ],
+};
+
+const INITIAL_SORTABLE_ITEMS = [
+  { id: 'step-l7', label: 'L7 · Application', detail: 'Tạo dữ liệu HTTP/DNS từ ứng dụng' },
+  { id: 'step-l4', label: 'L4 · Transport', detail: 'Đóng gói TCP Segment + số cổng' },
+  { id: 'step-l3', label: 'L3 · Network', detail: 'Gắn địa chỉ IP Packet & định tuyến' },
+  { id: 'step-l2', label: 'L2 · Data Link', detail: 'Đóng khung Ethernet Frame + địa chỉ MAC' },
+  { id: 'step-l1', label: 'L1 · Physical', detail: 'Truyền chuỗi bit qua cáp/sóng' },
 ];
 
 const TABLE_ROWS = [
@@ -63,7 +87,17 @@ export const ComponentLab = () => {
   const [theme, setTheme] = useState('dark');
   const [calmMode, setCalmMode] = useState(false);
   const [viewport, setViewport] = useState('desktop');
-  const [activeSection, setActiveSection] = useState('sandbox');
+  const [activeSection, setActiveSection] = useState('topology');
+  const [topology, setTopology] = useState(INITIAL_TOPOLOGY);
+  const [topoReadOnly, setTopoReadOnly] = useState(false);
+
+  const [sortableItems, setSortableItems] = useState(INITIAL_SORTABLE_ITEMS);
+  const [sortLayout, setSortLayout] = useState('vertical');
+  const [sortCols, setSortCols] = useState(2);
+  const [sortStrategy, setSortStrategy] = useState('insert');
+  const [sortShowIndex, setSortShowIndex] = useState(true);
+  const [sortShowFallback, setSortShowFallback] = useState(true);
+  const [sortDisabled, setSortDisabled] = useState(false);
   const [events, setEvents] = useState([]);
   const [toasts, setToasts] = useState([]);
 
@@ -219,14 +253,146 @@ export const ComponentLab = () => {
               </Badge>
             </div>
 
-            {show('sandbox') && (
-              <div className={styles.demoStack}>
-                <SandboxComponent
-                  title="New Component Sandbox"
-                  status="ready"
-                  onAction={(msg) => pushToast('info', 'Sandbox Event', msg)}
-                />
-              </div>
+            {show('topology') && (
+              <Panel>
+                <PanelHeader>
+                  <PanelTitle>TopologyBoard (Bản cơ bản)</PanelTitle>
+                </PanelHeader>
+                <PanelContent className={styles.demoStack}>
+                  <div className={styles.demoRow}>
+                    <label className={styles.checkLabel}>
+                      <input
+                        type="checkbox"
+                        checked={topoReadOnly}
+                        onChange={(e) => setTopoReadOnly(e.target.checked)}
+                      />
+                      readOnly (Khách / Xem bài)
+                    </label>
+                    <Badge tone="muted">
+                      {topology.nodes.length} thiết bị · {topology.links.length} dây nối
+                    </Badge>
+                  </div>
+                  <TopologyBoard
+                    value={topology}
+                    readOnly={topoReadOnly}
+                    onChange={(next) => {
+                      setTopology(next);
+                      logEvent(`Topology updated (${next.nodes.length} nodes, ${next.links.length} links)`);
+                    }}
+                    onValidate={(res) => {
+                      if (res.valid) {
+                        pushToast('success', 'Topology hợp lệ', `${topology.nodes.length} thiết bị kết nối chuẩn.`);
+                      } else {
+                        pushToast('warning', 'Cần kiểm tra lại', `Phát hiện ${res.issues.length} vấn đề trên sơ đồ.`);
+                      }
+                      logEvent(`Topology validate -> valid=${res.valid} (${res.issues.length} issues)`);
+                    }}
+                    onReset={() => {
+                      setTopology(INITIAL_TOPOLOGY);
+                      logEvent('Topology reset to initial sample');
+                    }}
+                  />
+                </PanelContent>
+              </Panel>
+            )}
+
+            {show('sortable') && (
+              <Panel>
+                <PanelHeader>
+                  <PanelTitle>SortableList (Kéo thả sắp xếp @dnd-kit/react)</PanelTitle>
+                </PanelHeader>
+                <PanelContent className={styles.demoStack}>
+                  <div className={styles.controlsGrid}>
+                    <Select label="Layout" value={sortLayout} onChange={(e) => setSortLayout(e.target.value)}>
+                      <option value="vertical">vertical (1 cột)</option>
+                      <option value="horizontal">horizontal (1 hàng)</option>
+                      <option value="grid">grid (nhiều cột)</option>
+                    </Select>
+                    <Select label="Thuật toán (Strategy)" value={sortStrategy} onChange={(e) => setSortStrategy(e.target.value)}>
+                      <option value="insert">insert (Giành chỗ / Chèn)</option>
+                      <option value="swap">swap (Đổi chỗ trực tiếp)</option>
+                    </Select>
+                    <Select
+                      label="Grid Columns"
+                      value={String(sortCols)}
+                      disabled={sortLayout !== 'grid'}
+                      onChange={(e) => setSortCols(Number(e.target.value))}
+                    >
+                      <option value="2">2 cột</option>
+                      <option value="3">3 cột</option>
+                    </Select>
+                    <div className={styles.demoRow}>
+                      <label className={styles.checkLabel}>
+                        <input
+                          type="checkbox"
+                          checked={sortShowIndex}
+                          onChange={(e) => setSortShowIndex(e.target.checked)}
+                        />
+                        showIndex
+                      </label>
+                      <label className={styles.checkLabel}>
+                        <input
+                          type="checkbox"
+                          checked={sortShowFallback}
+                          onChange={(e) => setSortShowFallback(e.target.checked)}
+                        />
+                        nút ↑/↓
+                      </label>
+                      <label className={styles.checkLabel}>
+                        <input
+                          type="checkbox"
+                          checked={sortDisabled}
+                          onChange={(e) => setSortDisabled(e.target.checked)}
+                        />
+                        disabled
+                      </label>
+                    </div>
+                  </div>
+
+                  <p className="text-muted" style={{ margin: 0, fontSize: 12 }}>
+                    Mẹo: ở chế độ <code className="mono">insert</code>, giữ phím <kbd className="mono">Shift</kbd> + kéo chuột
+                    để chuyển tạm sang đổi chỗ trực tiếp 2 phần tử.
+                  </p>
+
+                  <div className={styles.demoRow}>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => {
+                        setSortableItems((prev) => [...prev].reverse());
+                        logEvent('SortableList reversed');
+                      }}
+                    >
+                      Đảo thứ tự thử
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setSortableItems(INITIAL_SORTABLE_ITEMS);
+                        logEvent('SortableList reset');
+                      }}
+                    >
+                      Khôi phục chuẩn (L7 → L1)
+                    </Button>
+                  </div>
+
+                  <SortableList
+                    items={sortableItems}
+                    layout={sortLayout}
+                    columns={sortCols}
+                    strategy={sortStrategy}
+                    showIndex={sortShowIndex}
+                    showFallbackControls={sortShowFallback}
+                    disabled={sortDisabled}
+                    onReorder={(next, meta) => {
+                      setSortableItems(next);
+                      const arrow = meta.strategy === 'swap' ? '↔' : '→';
+                      logEvent(`[${meta.strategy}] "${meta.item.label}": #${meta.fromIndex + 1} ${arrow} #${meta.toIndex + 1}`);
+                    }}
+                  />
+                </PanelContent>
+              </Panel>
             )}
 
             {show('button') && (
