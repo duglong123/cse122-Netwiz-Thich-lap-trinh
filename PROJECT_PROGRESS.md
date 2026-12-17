@@ -22,7 +22,7 @@
 
 | Task ID | Task | Status | Evidence | Last Updated |
 |---|---|---|---|---|
-| `TASK-001` | Khởi tạo repository & placeholder gốc | `COMPLETED` | Commit `eeea5f1` (`2026-11-25`); các placeholder 0B và ảnh trùng đã lưu trữ vào [`legacy/`](./legacy/README.md) | `2026-12-02` |
+| `TASK-001` | Khởi tạo repository & placeholder gốc | `COMPLETED` | Commit `eeea5f1` (`2026-11-25`); các placeholder 0B và ảnh trùng từng lưu trữ ở `legacy/` và đã xóa sau khi xác minh không còn phụ thuộc (`2026-12-17`) | `2026-12-17` |
 | `TASK-002` | Đặc tả yêu cầu gốc UI/UX | `COMPLETED` | Commit `81ed09b`, [`docs/prompts/Prompt UI.md`](./docs/prompts/Prompt%20UI.md) (428 dòng) | `2026-12-02` |
 | `TASK-003` | UI/UX Demo V1 (`Dark Command Cobalt`) | `COMPLETED` | Commit `42a390c` (đã lưu trong Git, dọn khỏi `Design/` sau khi chốt V3) | `2026-11-27` |
 | `TASK-004` | UI/UX Demo V2 (`Focus Studio`) | `COMPLETED` | Commit `f6f8a2b` (đã lưu trong Git, dọn khỏi `Design/` sau khi chốt V3) | `2026-11-27` |
@@ -71,7 +71,7 @@
 - **Khảo sát & Chuẩn hóa Application Root:** Chuyển ứng dụng từ `Design/UI-final/` về `PROJECT_ROOT` (`package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `public/`, `src/`) và xóa `Design/UI-final/` để loại bỏ cấu trúc lồng nhau.
 - **Tổ chức lại `src/` theo mô hình modular:** Tách `src/app/` (`main.tsx`, `App.tsx`, `router/PageRouter.tsx`), `src/components/` (`layout/AcademyShell.tsx` + `ui/*` kèm `LoadingState`), `src/features/{guest,student,lecturer,admin}/{pages,components}/`, `src/data/constants/inspectorData.ts`, `src/styles/index.css`, `src/utils/date.ts`.
 - **Xây dựng Mock API (JSON Server):** Sinh [`db.json`](./db.json) từ `mockData.ts`, cài đặt `json-server@1.0.0-beta.15`, tạo tầng [`src/services/api/`](./src/services/api/index.js) (`apiConfig.ts`, `apiClient.ts`, `courseService.ts`, `userService.ts`, `noteService.ts`, `governanceService.ts`) và nối `AppContext.tsx` kèm fallback `localStorage` + chỉ báo `API: JSON Server / Offline (Local)` ở footer.
-- **Lưu trữ Legacy & Vệ sinh Git:** Di chuyển `js/`, `style/`, `Pages/`, `assets/` sang [`legacy/`](./legacy/README.md); chuẩn hóa `.gitignore` và thêm `.env.example`.
+- **Lưu trữ Legacy & Vệ sinh Git:** Di chuyển `js/`, `style/`, `Pages/`, `assets/` sang `legacy/` (đã xóa khỏi repo ngày `2026-12-17` do không còn phụ thuộc); chuẩn hóa `.gitignore` và thêm `.env.example`.
 - **Tái cấu trúc & Bổ sung Tài liệu:** Đổi `docs/Prompt/` → `docs/prompts/`; phân tách `docs/requirements/`, `docs/design/`, `docs/technical-knowledge/`, `docs/project-experience/`, `docs/quality/`; cập nhật `README.md` và `PROJECT_PROGRESS.md`.
 
 ### Structure Comparison (Old vs New)

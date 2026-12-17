@@ -8,7 +8,6 @@ Tài liệu này mô tả **kiến trúc thực tế** của dự án **NetWiz**
 
 - **Application Root duy nhất tại gốc:** `package.json`, `vite.config.js`, `index.html`, `db.json`, `public/`, `src/`.
 - **Bộ CSS tham chiếu độc lập:** [`Design/Style/`](../../Design/Style/README.md) (`tokens.css`, `cyber-academy.css`).
-- **Tài nguyên khởi tạo cũ:** Đã lưu trữ an toàn vào [`legacy/`](../../legacy/README.md).
 - **Phạm vi hiện tại (CSE122 Frontend Prototype):** Frontend React + Pure JavaScript (`.js`/`.jsx` + JSDoc `@typedef`) + Pure CSS / CSS Modules + Vite giao tiếp với **Mock API (JSON Server + `db.json`)** qua tầng `src/services/api/`, có cơ chế fallback `localStorage` khi chạy offline. Backend Node.js thật, PostgreSQL, Production Auth và AI API thật **chưa triển khai (`NOT IMPLEMENTED / PLANNED`)**.
 
 ---
