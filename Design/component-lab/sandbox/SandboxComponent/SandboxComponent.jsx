@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Cpu, Sparkles } from 'lucide-react';
-import { Badge } from '../../../src/components/ui/Badge/Badge';
-import { Button } from '../../../src/components/ui/Button/Button';
+import { Badge } from '../../../../src/components/ui/Badge/Badge';
+import { Button } from '../../../../src/components/ui/Button/Button';
 import styles from './SandboxComponent.module.css';
 
 /**
@@ -36,7 +36,7 @@ export const SandboxComponent = ({
 
       <p className={styles.desc}>
         Đây là vùng phát triển component mới tách biệt hoàn toàn khỏi luồng ứng dụng chính.
-        Mọi chỉnh sửa tại <code className="mono">Design/component-lab/sandbox/</code> sẽ tự cập nhật qua Vite HMR.
+        Mọi chỉnh sửa tại <code className="mono">Design/component-lab/sandbox/SandboxComponent/</code> sẽ tự cập nhật qua Vite HMR.
       </p>
 
       <div className={styles.footer}>

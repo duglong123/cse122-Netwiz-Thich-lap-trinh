@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   Bell,
@@ -12,38 +12,40 @@ import {
   Trash2,
   Zap,
 } from 'lucide-react';
-import { Badge } from '../../src/components/ui/Badge/Badge';
-import { Button } from '../../src/components/ui/Button/Button';
+import { Badge } from '../../../src/components/ui/Badge/Badge';
+import { Button } from '../../../src/components/ui/Button/Button';
 import {
   DataTable,
   EmptyState,
   LoadingState,
   ToastContainer,
-} from '../../src/components/ui/DataFeedback/DataFeedback';
-import { Dropdown } from '../../src/components/ui/Dropdown/Dropdown';
-import { Input, Select, Textarea } from '../../src/components/ui/FormControls/FormControls';
-import { ConfirmDialog, Modal } from '../../src/components/ui/Modal/Modal';
+} from '../../../src/components/ui/DataFeedback/DataFeedback';
+import { Dropdown } from '../../../src/components/ui/Dropdown/Dropdown';
+import { Input, Select, Textarea } from '../../../src/components/ui/FormControls/FormControls';
+import { ConfirmDialog, Modal } from '../../../src/components/ui/Modal/Modal';
 import {
   Eyebrow,
   Panel,
   PanelContent,
   PanelHeader,
   PanelTitle,
-} from '../../src/components/ui/Panel/Panel';
+} from '../../../src/components/ui/Panel/Panel';
 import {
   BossHealthBar,
   HeroHealthBar,
   ProgressBar,
-} from '../../src/components/ui/ProgressBar/ProgressBar';
-import { Tabs } from '../../src/components/ui/Tabs/Tabs';
-import { SortableList } from '../../src/components/ui/SortableList/SortableList';
-import { TopologyBoard } from '../../src/components/ui/TopologyBoard/TopologyBoard';
+} from '../../../src/components/ui/ProgressBar/ProgressBar';
+import { Tabs } from '../../../src/components/ui/Tabs/Tabs';
+import { SortableList } from '../../../src/components/ui/SortableList/SortableList';
+import { TextLink } from '../../../src/components/ui/TextLink/TextLink';
+import { TopologyBoard } from '../../../src/components/ui/TopologyBoard/TopologyBoard';
 import styles from './ComponentLab.module.css';
 
 const SECTIONS = [
   { id: 'topology', label: 'TopologyBoard', tag: 'NEW' },
   { id: 'sortable', label: 'SortableList', tag: 'NEW' },
-  { id: 'all', label: 'Tất cả UI', tag: '11' },
+  { id: 'link', label: 'TextLink', tag: 'NEW' },
+  { id: 'all', label: 'Tất cả UI', tag: '12' },
   { id: 'button', label: 'Button' },
   { id: 'badge', label: 'Badge' },
   { id: 'panel', label: 'Panel & Eyebrow' },
@@ -83,11 +85,32 @@ const TABLE_ROWS = [
   { id: 'ch-5', chapter: 'Ch.5 · An toàn mạng', boss: 'Zero-Day Wraith', status: 'warn', score: '40%' },
 ];
 
+const SYNC_TYPE = 'netwiz-component-lab-sync';
+
+function getSearchParams() {
+  try {
+    return new URLSearchParams(window.location.search);
+  } catch {
+    return new URLSearchParams();
+  }
+}
+
+function readInitialSection() {
+  const s = getSearchParams().get('section');
+  if (s && SECTIONS.some((sec) => sec.id === s)) return s;
+  return 'topology';
+}
+
+function readInitialTheme() {
+  return getSearchParams().get('theme') === 'light' ? 'light' : 'dark';
+}
+
 export const ComponentLab = () => {
-  const [theme, setTheme] = useState('dark');
-  const [calmMode, setCalmMode] = useState(false);
+  const [isEmbed] = useState(() => getSearchParams().get('embed') === '1');
+  const [theme, setTheme] = useState(readInitialTheme);
+  const [calmMode, setCalmMode] = useState(() => getSearchParams().get('calm') === '1');
   const [viewport, setViewport] = useState('desktop');
-  const [activeSection, setActiveSection] = useState('topology');
+  const [activeSection, setActiveSection] = useState(readInitialSection);
   const [topology, setTopology] = useState(INITIAL_TOPOLOGY);
   const [topoReadOnly, setTopoReadOnly] = useState(false);
 
@@ -98,6 +121,16 @@ export const ComponentLab = () => {
   const [sortShowIndex, setSortShowIndex] = useState(true);
   const [sortShowFallback, setSortShowFallback] = useState(true);
   const [sortDisabled, setSortDisabled] = useState(false);
+
+  const [linkMode, setLinkMode] = useState('external');
+  const [linkTarget, setLinkTarget] = useState('https://datatracker.ietf.org/doc/html/rfc791');
+  const [linkTone, setLinkTone] = useState('blue');
+  const [linkUnderline, setLinkUnderline] = useState('hover');
+  const [linkSize, setLinkSize] = useState('inherit');
+  const [linkDisabled, setLinkDisabled] = useState(false);
+  const [linkShowExtIcon, setLinkShowExtIcon] = useState(true);
+  const [linkLeftIcon, setLinkLeftIcon] = useState(false);
+
   const [events, setEvents] = useState([]);
   const [toasts, setToasts] = useState([]);
 
@@ -132,6 +165,16 @@ export const ComponentLab = () => {
 
   const [tableEmpty, setTableEmpty] = useState(false);
 
+  const iframeRef = useRef(null);
+  const iframeSrcRef = useRef(
+    `./index.html?embed=1&section=${encodeURIComponent(activeSection)}&theme=${theme}&calm=${calmMode ? '1' : '0'}`,
+  );
+
+  const isFramed = !isEmbed && viewport !== 'desktop';
+  if (!isEmbed && !isFramed) {
+    iframeSrcRef.current = `./index.html?embed=1&section=${encodeURIComponent(activeSection)}&theme=${theme}&calm=${calmMode ? '1' : '0'}`;
+  }
+
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
@@ -139,6 +182,44 @@ export const ComponentLab = () => {
   useEffect(() => {
     document.documentElement.setAttribute('data-calm', calmMode ? 'true' : 'false');
   }, [calmMode]);
+
+  useEffect(() => {
+    if (!isEmbed) return undefined;
+    const onMessage = (e) => {
+      if (e.origin !== window.location.origin) return;
+      const d = e.data;
+      if (!d || d.type !== SYNC_TYPE) return;
+
+      if (typeof d.section === 'string' && SECTIONS.some((sec) => sec.id === d.section)) {
+        setActiveSection(d.section);
+      }
+      if (d.theme === 'light' || d.theme === 'dark') {
+        setTheme(d.theme);
+      }
+      if (typeof d.calmMode === 'boolean') {
+        setCalmMode(d.calmMode);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [isEmbed]);
+
+  const syncIframe = useCallback(() => {
+    if (!isFramed || !iframeRef.current?.contentWindow) return;
+    iframeRef.current.contentWindow.postMessage(
+      {
+        type: SYNC_TYPE,
+        section: activeSection,
+        theme,
+        calmMode,
+      },
+      window.location.origin,
+    );
+  }, [activeSection, calmMode, isFramed, theme]);
+
+  useEffect(() => {
+    syncIframe();
+  }, [syncIframe]);
 
   const logEvent = (msg) => {
     const time = new Date().toLocaleTimeString('vi-VN', { hour12: false });
@@ -156,13 +237,6 @@ export const ComponentLab = () => {
 
   const show = (id) => activeSection === 'all' || activeSection === id;
 
-  const viewportClass =
-    viewport === 'mobile'
-      ? styles.stageMobile
-      : viewport === 'tablet'
-        ? styles.stageTablet
-        : styles.stageDesktop;
-
   const tableColumns = [
     { key: 'chapter', header: 'Chương', render: (r) => <strong>{r.chapter}</strong> },
     { key: 'boss', header: 'Boss', render: (r) => <span className="mono">{r.boss}</span> },
@@ -178,80 +252,20 @@ export const ComponentLab = () => {
     { key: 'score', header: 'Độ chính xác', render: (r) => <span className="mono">{r.score}</span> },
   ];
 
-  return (
-    <div className={styles.shell}>
-      <header className={styles.toolbar}>
-        <div className={styles.toolbarInner}>
-          <div className={styles.brand}>
-            <span className={`brand-mark-slanted display-font ${styles.brandMark}`}>CL</span>
-            <div>
-              <div className={`display-font ${styles.brandTitle}`}>NETWIZ // COMPONENT LAB</div>
-              <div className={styles.brandSub}>React + Vite HMR · Test trực tiếp src/components/ui/</div>
-            </div>
+  const stageContent = (
+    <>
+      <div className={`${styles.stageFrame} ${isEmbed ? styles.stageEmbed : styles.stageDesktop}`}>
+        <div className={styles.stageHeader}>
+          <div>
+            <Eyebrow>Live React Workbench</Eyebrow>
+            <h1 className={`display-font ${styles.stageTitle}`}>
+              {SECTIONS.find((s) => s.id === activeSection)?.label}
+            </h1>
           </div>
-
-          <div className={styles.toolbarActions}>
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={theme === 'dark' ? <Moon size={14} /> : <Sun size={14} />}
-              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            >
-              {theme === 'dark' ? 'Dark' : 'Light'}
-            </Button>
-            <Button
-              variant={calmMode ? 'primary' : 'outline'}
-              size="sm"
-              leftIcon={<Sparkles size={14} />}
-              onClick={() => setCalmMode((c) => !c)}
-            >
-              Calm: {calmMode ? 'ON' : 'OFF'}
-            </Button>
-            <Select
-              aria-label="Chọn khung hiển thị"
-              value={viewport}
-              onChange={(e) => setViewport(e.target.value)}
-            >
-              <option value="desktop">Desktop (Full)</option>
-              <option value="tablet">Tablet (768px)</option>
-              <option value="mobile">Mobile (390px)</option>
-            </Select>
-          </div>
+          <Badge tone="blue" icon={<Layers size={12} />}>
+            {isEmbed ? 'VIEWPORT' : viewport.toUpperCase()}
+          </Badge>
         </div>
-      </header>
-
-      <div className={styles.workspace}>
-        <aside className={styles.sidebar} aria-label="Danh sách component">
-          <div className={styles.sidebarHeading}>Components</div>
-          {SECTIONS.map((sec) => {
-            const isActive = activeSection === sec.id;
-            return (
-              <button
-                key={sec.id}
-                type="button"
-                className={`${styles.navBtn} ${isActive ? styles.navBtnActive : ''}`}
-                onClick={() => setActiveSection(sec.id)}
-              >
-                <span>{sec.label}</span>
-                {sec.tag && <span className="mono">{sec.tag}</span>}
-              </button>
-            );
-          })}
-        </aside>
-
-        <main className={styles.main}>
-          <div className={`${styles.stageFrame} ${viewportClass}`}>
-            <div className={styles.stageHeader}>
-              <div>
-                <Eyebrow>Live React Workbench</Eyebrow>
-                <h1 className={`display-font ${styles.stageTitle}`}>
-                  {SECTIONS.find((s) => s.id === activeSection)?.label}
-                </h1>
-              </div>
-              <Badge tone="blue" icon={<Layers size={12} />}>
-                {viewport.toUpperCase()}
-              </Badge>
-            </div>
 
             {show('topology') && (
               <Panel>
@@ -295,6 +309,136 @@ export const ComponentLab = () => {
                 </PanelContent>
               </Panel>
             )}
+
+            {show('link') && (() => {
+              const handleLinkModeChange = (nextMode) => {
+                setLinkMode(nextMode);
+                if (nextMode === 'external') {
+                  setLinkTarget('https://datatracker.ietf.org/doc/html/rfc791');
+                } else if (nextMode === 'spa') {
+                  setLinkTarget('course-preview');
+                } else {
+                  setLinkTarget('#/shared-note/note-01');
+                }
+              };
+
+              const linkProps = {
+                tone: linkTone,
+                underline: linkUnderline,
+                size: linkSize,
+                disabled: linkDisabled,
+                showExternalIcon: linkShowExtIcon,
+                leftIcon: linkLeftIcon ? <BookOpen size={14} /> : undefined,
+                ...(linkMode === 'external'
+                  ? { href: linkTarget, external: true }
+                  : linkMode === 'spa'
+                    ? {
+                        to: linkTarget,
+                        onNavigate: (target) => {
+                          logEvent(`TextLink SPA navigate -> "${target}"`);
+                          pushToast('info', 'SPA Navigation', `Điều hướng tới route "${target}"`);
+                        },
+                      }
+                    : {
+                        href: linkTarget,
+                        onNavigate: (target) => {
+                          logEvent(`TextLink hash navigate -> "${target}"`);
+                          pushToast('info', 'Hash Link', `Mở liên kết "${target}"`);
+                        },
+                      }),
+              };
+
+              return (
+                <Panel>
+                  <PanelHeader>
+                    <PanelTitle>TextLink (Inline, SPA &amp; External Link)</PanelTitle>
+                  </PanelHeader>
+                  <PanelContent className={styles.demoStack}>
+                    <div className={styles.controlsGrid}>
+                      <Select
+                        label="Chế độ đích (Target Mode)"
+                        value={linkMode}
+                        onChange={(e) => handleLinkModeChange(e.target.value)}
+                      >
+                        <option value="external">external (URL ngoài)</option>
+                        <option value="spa">spa (Internal route `to`)</option>
+                        <option value="hash">hash (`href="#/..."`)</option>
+                      </Select>
+                      <Input
+                        label={linkMode === 'spa' ? 'Route `to`' : 'URL `href`'}
+                        value={linkTarget}
+                        onChange={(e) => setLinkTarget(e.target.value)}
+                      />
+                      <Select label="Tone" value={linkTone} onChange={(e) => setLinkTone(e.target.value)}>
+                        <option value="blue">blue</option>
+                        <option value="yellow">yellow</option>
+                        <option value="teal">teal</option>
+                        <option value="muted">muted</option>
+                        <option value="danger">danger</option>
+                        <option value="inherit">inherit</option>
+                      </Select>
+                      <Select label="Underline" value={linkUnderline} onChange={(e) => setLinkUnderline(e.target.value)}>
+                        <option value="hover">hover</option>
+                        <option value="always">always</option>
+                        <option value="none">none</option>
+                      </Select>
+                      <Select label="Size" value={linkSize} onChange={(e) => setLinkSize(e.target.value)}>
+                        <option value="inherit">inherit</option>
+                        <option value="sm">sm</option>
+                        <option value="md">md</option>
+                        <option value="lg">lg</option>
+                      </Select>
+                      <div className={styles.demoRow}>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={linkDisabled}
+                            onChange={(e) => setLinkDisabled(e.target.checked)}
+                          />
+                          disabled
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={linkShowExtIcon}
+                            onChange={(e) => setLinkShowExtIcon(e.target.checked)}
+                          />
+                          showExternalIcon
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={linkLeftIcon}
+                            onChange={(e) => setLinkLeftIcon(e.target.checked)}
+                          />
+                          leftIcon
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className={styles.demoStack}>
+                      <p style={{ margin: 0 }}>
+                        Liên kết nội dung (inline): Để hiểu rõ cấu trúc gói tin IPv4, xem thêm tài liệu{' '}
+                        <TextLink {...linkProps}>
+                          {linkMode === 'external'
+                            ? 'RFC 791 – Internet Protocol'
+                            : linkMode === 'spa'
+                              ? 'Xem trước khóa học'
+                              : 'Ghi chú chia sẻ #01'}
+                        </TextLink>{' '}
+                        trước khi vào đấu trường Boss.
+                      </p>
+
+                      <div className={styles.demoRow}>
+                        <TextLink {...linkProps}>
+                          Standalone TextLink ({linkMode})
+                        </TextLink>
+                      </div>
+                    </div>
+                  </PanelContent>
+                </Panel>
+              );
+            })()}
 
             {show('sortable') && (
               <Panel>
@@ -394,6 +538,136 @@ export const ComponentLab = () => {
                 </PanelContent>
               </Panel>
             )}
+
+            {show('link') && (() => {
+              const handleLinkModeChange = (nextMode) => {
+                setLinkMode(nextMode);
+                if (nextMode === 'external') {
+                  setLinkTarget('https://datatracker.ietf.org/doc/html/rfc791');
+                } else if (nextMode === 'spa') {
+                  setLinkTarget('course-preview');
+                } else {
+                  setLinkTarget('#/shared-note/note-01');
+                }
+              };
+
+              const linkProps = {
+                tone: linkTone,
+                underline: linkUnderline,
+                size: linkSize,
+                disabled: linkDisabled,
+                showExternalIcon: linkShowExtIcon,
+                leftIcon: linkLeftIcon ? <BookOpen size={14} /> : undefined,
+                ...(linkMode === 'external'
+                  ? { href: linkTarget, external: true }
+                  : linkMode === 'spa'
+                    ? {
+                        to: linkTarget,
+                        onNavigate: (target) => {
+                          logEvent(`TextLink SPA navigate -> "${target}"`);
+                          pushToast('info', 'SPA Navigation', `Điều hướng tới route "${target}"`);
+                        },
+                      }
+                    : {
+                        href: linkTarget,
+                        onNavigate: (target) => {
+                          logEvent(`TextLink hash navigate -> "${target}"`);
+                          pushToast('info', 'Hash Link', `Mở liên kết "${target}"`);
+                        },
+                      }),
+              };
+
+              return (
+                <Panel>
+                  <PanelHeader>
+                    <PanelTitle>TextLink (Inline, SPA &amp; External Link)</PanelTitle>
+                  </PanelHeader>
+                  <PanelContent className={styles.demoStack}>
+                    <div className={styles.controlsGrid}>
+                      <Select
+                        label="Chế độ đích (Target Mode)"
+                        value={linkMode}
+                        onChange={(e) => handleLinkModeChange(e.target.value)}
+                      >
+                        <option value="external">external (URL ngoài)</option>
+                        <option value="spa">spa (Internal route `to`)</option>
+                        <option value="hash">hash (`href="#/..."`)</option>
+                      </Select>
+                      <Input
+                        label={linkMode === 'spa' ? 'Route `to`' : 'URL `href`'}
+                        value={linkTarget}
+                        onChange={(e) => setLinkTarget(e.target.value)}
+                      />
+                      <Select label="Tone" value={linkTone} onChange={(e) => setLinkTone(e.target.value)}>
+                        <option value="blue">blue</option>
+                        <option value="yellow">yellow</option>
+                        <option value="teal">teal</option>
+                        <option value="muted">muted</option>
+                        <option value="danger">danger</option>
+                        <option value="inherit">inherit</option>
+                      </Select>
+                      <Select label="Underline" value={linkUnderline} onChange={(e) => setLinkUnderline(e.target.value)}>
+                        <option value="hover">hover</option>
+                        <option value="always">always</option>
+                        <option value="none">none</option>
+                      </Select>
+                      <Select label="Size" value={linkSize} onChange={(e) => setLinkSize(e.target.value)}>
+                        <option value="inherit">inherit</option>
+                        <option value="sm">sm</option>
+                        <option value="md">md</option>
+                        <option value="lg">lg</option>
+                      </Select>
+                      <div className={styles.demoRow}>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={linkDisabled}
+                            onChange={(e) => setLinkDisabled(e.target.checked)}
+                          />
+                          disabled
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={linkShowExtIcon}
+                            onChange={(e) => setLinkShowExtIcon(e.target.checked)}
+                          />
+                          showExternalIcon
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={linkLeftIcon}
+                            onChange={(e) => setLinkLeftIcon(e.target.checked)}
+                          />
+                          leftIcon
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className={styles.demoStack}>
+                      <p style={{ margin: 0 }}>
+                        Liên kết nội dung (inline): Để hiểu rõ cấu trúc gói tin IPv4, xem thêm tài liệu{' '}
+                        <TextLink {...linkProps}>
+                          {linkMode === 'external'
+                            ? 'RFC 791 – Internet Protocol'
+                            : linkMode === 'spa'
+                              ? 'Xem trước khóa học'
+                              : 'Ghi chú chia sẻ #01'}
+                        </TextLink>{' '}
+                        trước khi vào đấu trường Boss.
+                      </p>
+
+                      <div className={styles.demoRow}>
+                        <TextLink {...linkProps}>
+                          Standalone TextLink ({linkMode})
+                        </TextLink>
+                      </div>
+                    </div>
+                  </PanelContent>
+                </Panel>
+              );
+            })()}
 
             {show('button') && (
               <Panel>
@@ -563,6 +837,136 @@ export const ComponentLab = () => {
                 </PanelContent>
               </Panel>
             )}
+
+            {show('link') && (() => {
+              const handleLinkModeChange = (nextMode) => {
+                setLinkMode(nextMode);
+                if (nextMode === 'external') {
+                  setLinkTarget('https://datatracker.ietf.org/doc/html/rfc791');
+                } else if (nextMode === 'spa') {
+                  setLinkTarget('course-preview');
+                } else {
+                  setLinkTarget('#/shared-note/note-01');
+                }
+              };
+
+              const linkProps = {
+                tone: linkTone,
+                underline: linkUnderline,
+                size: linkSize,
+                disabled: linkDisabled,
+                showExternalIcon: linkShowExtIcon,
+                leftIcon: linkLeftIcon ? <BookOpen size={14} /> : undefined,
+                ...(linkMode === 'external'
+                  ? { href: linkTarget, external: true }
+                  : linkMode === 'spa'
+                    ? {
+                        to: linkTarget,
+                        onNavigate: (target) => {
+                          logEvent(`TextLink SPA navigate -> "${target}"`);
+                          pushToast('info', 'SPA Navigation', `Điều hướng tới route "${target}"`);
+                        },
+                      }
+                    : {
+                        href: linkTarget,
+                        onNavigate: (target) => {
+                          logEvent(`TextLink hash navigate -> "${target}"`);
+                          pushToast('info', 'Hash Link', `Mở liên kết "${target}"`);
+                        },
+                      }),
+              };
+
+              return (
+                <Panel>
+                  <PanelHeader>
+                    <PanelTitle>TextLink (Inline, SPA &amp; External Link)</PanelTitle>
+                  </PanelHeader>
+                  <PanelContent className={styles.demoStack}>
+                    <div className={styles.controlsGrid}>
+                      <Select
+                        label="Chế độ đích (Target Mode)"
+                        value={linkMode}
+                        onChange={(e) => handleLinkModeChange(e.target.value)}
+                      >
+                        <option value="external">external (URL ngoài)</option>
+                        <option value="spa">spa (Internal route `to`)</option>
+                        <option value="hash">hash (`href="#/..."`)</option>
+                      </Select>
+                      <Input
+                        label={linkMode === 'spa' ? 'Route `to`' : 'URL `href`'}
+                        value={linkTarget}
+                        onChange={(e) => setLinkTarget(e.target.value)}
+                      />
+                      <Select label="Tone" value={linkTone} onChange={(e) => setLinkTone(e.target.value)}>
+                        <option value="blue">blue</option>
+                        <option value="yellow">yellow</option>
+                        <option value="teal">teal</option>
+                        <option value="muted">muted</option>
+                        <option value="danger">danger</option>
+                        <option value="inherit">inherit</option>
+                      </Select>
+                      <Select label="Underline" value={linkUnderline} onChange={(e) => setLinkUnderline(e.target.value)}>
+                        <option value="hover">hover</option>
+                        <option value="always">always</option>
+                        <option value="none">none</option>
+                      </Select>
+                      <Select label="Size" value={linkSize} onChange={(e) => setLinkSize(e.target.value)}>
+                        <option value="inherit">inherit</option>
+                        <option value="sm">sm</option>
+                        <option value="md">md</option>
+                        <option value="lg">lg</option>
+                      </Select>
+                      <div className={styles.demoRow}>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={linkDisabled}
+                            onChange={(e) => setLinkDisabled(e.target.checked)}
+                          />
+                          disabled
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={linkShowExtIcon}
+                            onChange={(e) => setLinkShowExtIcon(e.target.checked)}
+                          />
+                          showExternalIcon
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={linkLeftIcon}
+                            onChange={(e) => setLinkLeftIcon(e.target.checked)}
+                          />
+                          leftIcon
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className={styles.demoStack}>
+                      <p style={{ margin: 0 }}>
+                        Liên kết nội dung (inline): Để hiểu rõ cấu trúc gói tin IPv4, xem thêm tài liệu{' '}
+                        <TextLink {...linkProps}>
+                          {linkMode === 'external'
+                            ? 'RFC 791 – Internet Protocol'
+                            : linkMode === 'spa'
+                              ? 'Xem trước khóa học'
+                              : 'Ghi chú chia sẻ #01'}
+                        </TextLink>{' '}
+                        trước khi vào đấu trường Boss.
+                      </p>
+
+                      <div className={styles.demoRow}>
+                        <TextLink {...linkProps}>
+                          Standalone TextLink ({linkMode})
+                        </TextLink>
+                      </div>
+                    </div>
+                  </PanelContent>
+                </Panel>
+              );
+            })()}
 
             {show('progress') && (
               <Panel>
@@ -743,26 +1147,28 @@ export const ComponentLab = () => {
             )}
           </div>
 
-          <div className={styles.eventLog}>
-            <div className={styles.eventLogHead}>
-              <span>Event Log</span>
-              <Button variant="ghost" size="sm" onClick={() => setEvents([])}>
-                Xóa log
-              </Button>
+      <div className={styles.eventLog}>
+        <div className={styles.eventLogHead}>
+          <span>Event Log</span>
+          <Button variant="ghost" size="sm" onClick={() => setEvents([])}>
+            Xóa log
+          </Button>
+        </div>
+        {events.length === 0 ? (
+          <div className={`${styles.eventEmpty} mono`}>Chưa có sự kiện — hãy tương tác với component phía trên.</div>
+        ) : (
+          events.map((ev, idx) => (
+            <div key={`${ev}-${idx}`} className="mono">
+              {ev}
             </div>
-            {events.length === 0 ? (
-              <div className={`${styles.eventEmpty} mono`}>Chưa có sự kiện — hãy tương tác với component phía trên.</div>
-            ) : (
-              events.map((ev, idx) => (
-                <div key={`${ev}-${idx}`} className="mono">
-                  {ev}
-                </div>
-              ))
-            )}
-          </div>
-        </main>
+          ))
+        )}
       </div>
+    </>
+  );
 
+  const dialogsAndToasts = (
+    <>
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -804,6 +1210,107 @@ export const ComponentLab = () => {
         toasts={toasts}
         onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
       />
+    </>
+  );
+
+  if (isEmbed) {
+    return (
+      <div className={styles.embedRoot}>
+        {stageContent}
+        {dialogsAndToasts}
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.shell}>
+      <header className={styles.toolbar}>
+        <div className={styles.toolbarInner}>
+          <div className={styles.brand}>
+            <span className={`brand-mark-slanted display-font ${styles.brandMark}`}>CL</span>
+            <div>
+              <div className={`display-font ${styles.brandTitle}`}>NETWIZ // COMPONENT LAB</div>
+              <div className={styles.brandSub}>React + Vite HMR · Test trực tiếp src/components/ui/</div>
+            </div>
+          </div>
+
+          <div className={styles.toolbarActions}>
+            <Button
+              variant="secondary"
+              size="sm"
+              leftIcon={theme === 'dark' ? <Moon size={14} /> : <Sun size={14} />}
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            >
+              {theme === 'dark' ? 'Dark' : 'Light'}
+            </Button>
+            <Button
+              variant={calmMode ? 'primary' : 'outline'}
+              size="sm"
+              leftIcon={<Sparkles size={14} />}
+              onClick={() => setCalmMode((c) => !c)}
+            >
+              Calm: {calmMode ? 'ON' : 'OFF'}
+            </Button>
+            <Select
+              aria-label="Chọn khung hiển thị"
+              value={viewport}
+              onChange={(e) => setViewport(e.target.value)}
+            >
+              <option value="desktop">Desktop (Full)</option>
+              <option value="tablet">Tablet (768px)</option>
+              <option value="mobile">Mobile (390px)</option>
+            </Select>
+          </div>
+        </div>
+      </header>
+
+      <div className={styles.workspace}>
+        <aside className={styles.sidebar} aria-label="Danh sách component">
+          <div className={styles.sidebarHeading}>Components</div>
+          {SECTIONS.map((sec) => {
+            const isActive = activeSection === sec.id;
+            return (
+              <button
+                key={sec.id}
+                type="button"
+                className={`${styles.navBtn} ${isActive ? styles.navBtnActive : ''}`}
+                onClick={() => setActiveSection(sec.id)}
+              >
+                <span>{sec.label}</span>
+                {sec.tag && <span className="mono">{sec.tag}</span>}
+              </button>
+            );
+          })}
+        </aside>
+
+        <main className={styles.main}>
+          {isFramed ? (
+            <div className={styles.iframeScrollHost}>
+              <div
+                className={`${styles.deviceFrame} ${
+                  viewport === 'tablet' ? styles.deviceFrameTablet : styles.deviceFrameMobile
+                }`}
+              >
+                <div className={`mono ${styles.deviceBar}`}>
+                  <span>{viewport === 'tablet' ? 'Tablet Viewport' : 'Mobile Viewport'}</span>
+                  <span>{viewport === 'tablet' ? '768px' : '390px'}</span>
+                </div>
+                <iframe
+                  ref={iframeRef}
+                  src={iframeSrcRef.current}
+                  title="Component Lab Viewport"
+                  className={styles.previewIframe}
+                  onLoad={syncIframe}
+                />
+              </div>
+            </div>
+          ) : (
+            stageContent
+          )}
+        </main>
+      </div>
+
+      {!isFramed && dialogsAndToasts}
     </div>
   );
 };
