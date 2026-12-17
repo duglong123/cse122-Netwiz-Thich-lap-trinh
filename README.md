@@ -94,7 +94,6 @@ NetWiz/
 ├── Design/
 │   ├── component-lab/                     # Workbench React + Vite HMR để test & phát triển UI components (`sandbox/`)
 │   └── Style/                             # Bộ CSS tokens & cyber-academy tách riêng để tham chiếu
-├── legacy/                                # Lưu trữ placeholder 0B & ảnh trùng lặp ban đầu
 └── docs/
     ├── README.md                          # Chỉ mục hệ thống tài liệu
     ├── project-proposal.md                # Đề xuất dự án BTL-23 (CSE122)
