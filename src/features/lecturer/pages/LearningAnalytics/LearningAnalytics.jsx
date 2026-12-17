@@ -1,9 +1,9 @@
-import React from 'react';
+﻿import React from 'react';
 import { AlertCircle, BarChart3, ShieldCheck, Swords, Users } from 'lucide-react';
-import { useApp } from '../../../store/AppContext';
-import { Badge } from '../../../components/ui/Badge/Badge';
-import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../components/ui/Panel/Panel';
-import { ProgressBar } from '../../../components/ui/ProgressBar/ProgressBar';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../../components/ui/Panel/Panel';
+import { ProgressBar } from '../../../../components/ui/ProgressBar/ProgressBar';
 import './LearningAnalytics.layout.css';
 
 export const LearningAnalytics = () => {

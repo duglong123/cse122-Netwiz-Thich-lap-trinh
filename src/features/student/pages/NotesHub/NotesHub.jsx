@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -11,14 +11,14 @@ import {
   Search,
   Trash2,
 } from 'lucide-react';
-import { useApp } from '../../../store/AppContext';
-import { Badge } from '../../../components/ui/Badge/Badge';
-import { Button } from '../../../components/ui/Button/Button';
-import { EmptyState } from '../../../components/ui/DataFeedback/DataFeedback';
-import { Input, Select, Textarea } from '../../../components/ui/FormControls/FormControls';
-import { ConfirmDialog, Modal } from '../../../components/ui/Modal/Modal';
-import { Eyebrow, Panel, PanelContent } from '../../../components/ui/Panel/Panel';
-import { Tabs } from '../../../components/ui/Tabs/Tabs';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Button } from '../../../../components/ui/Button/Button';
+import { EmptyState } from '../../../../components/ui/DataFeedback/DataFeedback';
+import { Input, Select, Textarea } from '../../../../components/ui/FormControls/FormControls';
+import { ConfirmDialog, Modal } from '../../../../components/ui/Modal/Modal';
+import { Eyebrow, Panel, PanelContent } from '../../../../components/ui/Panel/Panel';
+import { Tabs } from '../../../../components/ui/Tabs/Tabs';
 import './NotesHub.layout.css';
 
 export const NotesHub = () => {

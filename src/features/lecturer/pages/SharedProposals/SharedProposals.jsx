@@ -1,12 +1,12 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import { CheckCircle2, Clock, GitPullRequest, XCircle } from 'lucide-react';
-import { useApp } from '../../../store/AppContext';
-import { Badge } from '../../../components/ui/Badge/Badge';
-import { Button } from '../../../components/ui/Button/Button';
-import { EmptyState } from '../../../components/ui/DataFeedback/DataFeedback';
-import { Input } from '../../../components/ui/FormControls/FormControls';
-import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../components/ui/Panel/Panel';
-import { Tabs } from '../../../components/ui/Tabs/Tabs';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Button } from '../../../../components/ui/Button/Button';
+import { EmptyState } from '../../../../components/ui/DataFeedback/DataFeedback';
+import { Input } from '../../../../components/ui/FormControls/FormControls';
+import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../../components/ui/Panel/Panel';
+import { Tabs } from '../../../../components/ui/Tabs/Tabs';
 import './SharedProposals.layout.css';
 
 export const SharedProposals = () => {

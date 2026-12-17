@@ -1,9 +1,9 @@
 import { ArrowLeft, Copy, Globe, Lock } from 'lucide-react';
-import { useApp } from '../../../store/AppContext';
-import { Badge } from '../../../components/ui/Badge/Badge';
-import { Button } from '../../../components/ui/Button/Button';
-import { EmptyState } from '../../../components/ui/DataFeedback/DataFeedback';
-import { Eyebrow, Panel, PanelContent } from '../../../components/ui/Panel/Panel';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Button } from '../../../../components/ui/Button/Button';
+import { EmptyState } from '../../../../components/ui/DataFeedback/DataFeedback';
+import { Eyebrow, Panel, PanelContent } from '../../../../components/ui/Panel/Panel';
 import './SharedNoteView.layout.css';
 
 export const SharedNoteView = () => {

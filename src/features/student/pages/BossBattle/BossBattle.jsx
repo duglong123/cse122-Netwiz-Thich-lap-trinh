@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Backpack,
@@ -10,12 +10,12 @@ import {
   Trophy,
   XCircle,
 } from 'lucide-react';
-import { useApp } from '../../../store/AppContext';
-import { Badge } from '../../../components/ui/Badge/Badge';
-import { Button } from '../../../components/ui/Button/Button';
-import { Select } from '../../../components/ui/FormControls/FormControls';
-import { Eyebrow } from '../../../components/ui/Panel/Panel';
-import { BossHealthBar, HeroHealthBar } from '../../../components/ui/ProgressBar/ProgressBar';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Button } from '../../../../components/ui/Button/Button';
+import { Select } from '../../../../components/ui/FormControls/FormControls';
+import { Eyebrow } from '../../../../components/ui/Panel/Panel';
+import { BossHealthBar, HeroHealthBar } from '../../../../components/ui/ProgressBar/ProgressBar';
 import './BossBattle.layout.css';
 
 function buildBattleDeck(allQuestions, chapterId, passedIds, wrongIds, isFinalBoss) {
