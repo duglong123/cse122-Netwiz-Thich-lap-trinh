@@ -12,7 +12,7 @@ npm.cmd run dev
 
 Sau đó mở trình duyệt tại:
 
-- **Component Lab (React + HMR):** `http://localhost:5173/User/component-lab/index.html`
+- **Component Lab (React + HMR):** `http://localhost:5173/Design/component-lab/index.html`
 - **Style Showcase (Token & CSS tĩnh):** `http://localhost:5173/User/style-showcase/index.html`
 
 > Lưu ý: Khác với `User/style-showcase/` (trang HTML/CSS tĩnh để soi Design Tokens), `User/component-lab/` import và render trực tiếp các component React thật từ `src/components/ui/`.
