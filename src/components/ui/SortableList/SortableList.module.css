@@ -1,0 +1,204 @@
+.group {
+  width: 100%;
+  min-width: 0;
+}
+
+.listVertical {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 1 hàng duy nhất, không rớt phần tử cuối xuống dòng dưới */
+.listHorizontal {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.listGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--sortable-cols, 2), minmax(0, 1fr));
+  gap: 10px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, opacity 150ms ease;
+}
+
+.item:hover {
+  border-color: var(--line-strong);
+}
+
+.itemHorizontal {
+  flex: 1 0 180px;
+  min-width: 170px;
+}
+
+.itemDragging {
+  border-color: var(--yellow);
+  box-shadow: var(--shadow-panel);
+  opacity: 0.92;
+  z-index: 10;
+}
+
+.itemDropTarget {
+  border-style: dashed;
+  border-color: var(--yellow);
+}
+
+.itemSwapTarget {
+  border-style: dashed;
+  border-color: var(--blue);
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.itemDisabled {
+  opacity: 0.55;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  cursor: grab;
+  flex-shrink: 0;
+  touch-action: none;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.handle:hover:not(:disabled) {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.handle:active:not(:disabled) {
+  cursor: grabbing;
+}
+
+.handle:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.indexTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--yellow);
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.body {
+  min-width: 0;
+  flex: 1;
+}
+
+.defaultTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.defaultSub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.swapBadge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--blue);
+  color: var(--on-accent);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.fallbackActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.moveBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.moveBtn:hover:not(:disabled) {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.moveBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.empty {
+  padding: 24px 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--line-strong);
+  background: var(--bg);
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+:global([data-calm="true"]) .item {
+  transition: none;
+}
+
+@media (max-width: 640px) {
+  .listGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -17,10 +17,13 @@ Các component thuần trình bày, không chứa logic nghiệp vụ đặc th�
 - [`Modal.jsx`](../../src/components/ui/Modal/Modal.jsx): `Modal` (hỗ trợ `Escape`) và `ConfirmDialog`.
 - [`Panel.jsx`](../../src/components/ui/Panel/Panel.jsx): `Panel`, `PanelHeader`, `PanelTitle`, `PanelContent`, `Eyebrow`.
 - [`ProgressBar.jsx`](../../src/components/ui/ProgressBar/ProgressBar.jsx): `ProgressBar`, `BossHealthBar` (5 phân đoạn vát chéo), `HeroHealthBar`.
+- [`SortableList.jsx`](../../src/components/ui/SortableList/SortableList.jsx): Danh sách kéo thả sắp xếp (`@dnd-kit/react`) hỗ trợ layout `vertical`, `horizontal`, `grid`, chiến lược `insert` / `swap` và nút điều hướng `↑/↓`.
 - [`Tabs.jsx`](../../src/components/ui/Tabs/Tabs.jsx): Bộ tab điều hướng kèm badge số lượng.
+- [`TextLink.jsx`](../../src/components/ui/TextLink/TextLink.jsx): Liên kết nội tuyến (`inline`), điều hướng SPA (`to` + `onNavigate`), liên kết ngoài (`external` + icon) hoặc hash (`href`).
+- [`TopologyBoard.jsx`](../../src/components/ui/TopologyBoard/TopologyBoard.jsx): Bảng vẽ và kiểm tra sơ đồ mạng tương tác (PC, Switch, Router, dây nối & validate).
 
 ## 3. Feature Pages & Feature Components (`src/features/`)
-Mỗi vai trò sở hữu thư mục `pages/` và `components/` (khi có component riêng):
+Mỗi vai trò sở hữu thư mục `pages/<Page>/<Page>.{jsx,layout.css}` và `components/<Comp>/<Comp>.{jsx,module.css}` (khi có component riêng):
 - **Guest (`src/features/guest/`):**
   - `pages/`: `LandingPage`, `CourseDiscovery`, `CoursePreview`, `SharedNoteView`
   - `components/`: `LoginModal`
