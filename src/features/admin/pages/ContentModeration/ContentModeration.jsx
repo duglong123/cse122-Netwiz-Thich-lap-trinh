@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Eye, History, Lock, MessageSquareWarning, Search, Unlock } from 'lucide-react';
-import { useApp } from '../../../store/AppContext';
-import { Badge } from '../../../components/ui/Badge/Badge';
-import { Button } from '../../../components/ui/Button/Button';
-import { Input, Select, Textarea } from '../../../components/ui/FormControls/FormControls';
-import { ConfirmDialog, Modal } from '../../../components/ui/Modal/Modal';
-import { Eyebrow, Panel, PanelContent } from '../../../components/ui/Panel/Panel';
-import { Tabs } from '../../../components/ui/Tabs/Tabs';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Button } from '../../../../components/ui/Button/Button';
+import { Input, Select, Textarea } from '../../../../components/ui/FormControls/FormControls';
+import { ConfirmDialog, Modal } from '../../../../components/ui/Modal/Modal';
+import { Eyebrow, Panel, PanelContent } from '../../../../components/ui/Panel/Panel';
+import { Tabs } from '../../../../components/ui/Tabs/Tabs';
 import './ContentModeration.layout.css';
 
 export const ContentModeration = () => {

@@ -1,10 +1,10 @@
-import React from 'react';
+﻿import React from 'react';
 import { AlertTriangle, ArrowRight, BarChart3, BookOpen, GitPullRequest, GraduationCap, Lock, Users } from 'lucide-react';
-import { useApp } from '../../../store/AppContext';
-import { Badge } from '../../../components/ui/Badge/Badge';
-import { Button } from '../../../components/ui/Button/Button';
-import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../components/ui/Panel/Panel';
-import { ProgressBar } from '../../../components/ui/ProgressBar/ProgressBar';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Button } from '../../../../components/ui/Button/Button';
+import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../../components/ui/Panel/Panel';
+import { ProgressBar } from '../../../../components/ui/ProgressBar/ProgressBar';
 import './LecturerDashboard.layout.css';
 
 export const LecturerDashboard = () => {

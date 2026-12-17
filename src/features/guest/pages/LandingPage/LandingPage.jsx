@@ -1,9 +1,9 @@
 import { ArrowRight, Compass, FileText, GraduationCap, ShieldAlert, Swords, User } from 'lucide-react';
-import { CHAPTER_THEMES } from '../../../constants/inspectorData';
-import { useApp } from '../../../store/AppContext';
-import { Badge } from '../../../components/ui/Badge/Badge';
-import { Button } from '../../../components/ui/Button/Button';
-import { Eyebrow, Panel, PanelContent } from '../../../components/ui/Panel/Panel';
+import { CHAPTER_THEMES } from '../../../../constants/inspectorData';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Button } from '../../../../components/ui/Button/Button';
+import { Eyebrow, Panel, PanelContent } from '../../../../components/ui/Panel/Panel';
 import './LandingPage.layout.css';
 
 const TICKER_ITEMS = [

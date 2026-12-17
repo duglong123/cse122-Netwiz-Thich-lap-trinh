@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Copy, Edit3, Plus, ShieldCheck, UserPlus, Users } from 'lucide-react';
-import { useApp } from '../../../store/AppContext';
-import { Badge } from '../../../components/ui/Badge/Badge';
-import { Button } from '../../../components/ui/Button/Button';
-import { DataTable, EmptyState } from '../../../components/ui/DataFeedback/DataFeedback';
-import { Input, Select } from '../../../components/ui/FormControls/FormControls';
-import { Modal } from '../../../components/ui/Modal/Modal';
-import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../components/ui/Panel/Panel';
-import { ProgressBar } from '../../../components/ui/ProgressBar/ProgressBar';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Button } from '../../../../components/ui/Button/Button';
+import { DataTable, EmptyState } from '../../../../components/ui/DataFeedback/DataFeedback';
+import { Input, Select } from '../../../../components/ui/FormControls/FormControls';
+import { Modal } from '../../../../components/ui/Modal/Modal';
+import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../../components/ui/Panel/Panel';
+import { ProgressBar } from '../../../../components/ui/ProgressBar/ProgressBar';
 import './ClassroomManagement.layout.css';
 
 export const ClassroomManagement = () => {

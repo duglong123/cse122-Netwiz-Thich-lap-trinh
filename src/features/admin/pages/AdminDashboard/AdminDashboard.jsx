@@ -1,8 +1,8 @@
 import { AlertTriangle, BookOpen, History, Lock, Shield, ShieldAlert, Users } from 'lucide-react';
-import { useApp } from '../../../store/AppContext';
-import { Badge } from '../../../components/ui/Badge/Badge';
-import { Button } from '../../../components/ui/Button/Button';
-import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../components/ui/Panel/Panel';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Button } from '../../../../components/ui/Button/Button';
+import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../../components/ui/Panel/Panel';
 import './AdminDashboard.layout.css';
 
 export const AdminDashboard = () => {

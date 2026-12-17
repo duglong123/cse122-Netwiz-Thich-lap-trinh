@@ -1,11 +1,11 @@
-import React from 'react';
+﻿import React from 'react';
 import { AlertCircle, ArrowRight, Backpack, Clock, FileText, Swords } from 'lucide-react';
-import { CHAPTER_THEMES } from '../../../constants/inspectorData';
-import { useApp } from '../../../store/AppContext';
-import { Badge } from '../../../components/ui/Badge/Badge';
-import { Button } from '../../../components/ui/Button/Button';
-import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../components/ui/Panel/Panel';
-import { HeroHealthBar, ProgressBar } from '../../../components/ui/ProgressBar/ProgressBar';
+import { CHAPTER_THEMES } from '../../../../constants/inspectorData';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Button } from '../../../../components/ui/Button/Button';
+import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../../components/ui/Panel/Panel';
+import { HeroHealthBar, ProgressBar } from '../../../../components/ui/ProgressBar/ProgressBar';
 import './StudentDashboard.layout.css';
 
 export const StudentDashboard = () => {

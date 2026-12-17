@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,15 +14,15 @@ import {
   Swords,
   X,
 } from 'lucide-react';
-import { CHAPTER_THEMES } from '../../../constants/inspectorData';
-import { useApp } from '../../../store/AppContext';
-import { Badge } from '../../../components/ui/Badge/Badge';
-import { Button } from '../../../components/ui/Button/Button';
-import { Input, Textarea } from '../../../components/ui/FormControls/FormControls';
-import { Panel, PanelContent } from '../../../components/ui/Panel/Panel';
-import { ProgressBar } from '../../../components/ui/ProgressBar/ProgressBar';
-import { MissionPanel } from '../components/MissionPanel/MissionPanel';
-import { NetworkInspector } from '../components/NetworkInspector/NetworkInspector';
+import { CHAPTER_THEMES } from '../../../../constants/inspectorData';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Button } from '../../../../components/ui/Button/Button';
+import { Input, Textarea } from '../../../../components/ui/FormControls/FormControls';
+import { Panel, PanelContent } from '../../../../components/ui/Panel/Panel';
+import { ProgressBar } from '../../../../components/ui/ProgressBar/ProgressBar';
+import { MissionPanel } from '../../components/MissionPanel/MissionPanel';
+import { NetworkInspector } from '../../components/NetworkInspector/NetworkInspector';
 import './LearningInterface.layout.css';
 
 export const LearningInterface = () => {

@@ -60,6 +60,7 @@ npm.cmd run dev
 *(Nếu chỉ chạy `npm.cmd run dev`, ứng dụng vẫn hoạt động ở chế độ `API: Offline (Local)` sử dụng `localStorage` + `src/data/mockData.js`.)*
 
 - **Mở Component Lab (test & phát triển UI component với Vite HMR):** `http://localhost:5173/Design/component-lab/index.html`
+- **Mở Page Preview (xem trước & phát triển page cô lập với Vite HMR):** `http://localhost:5173/Design/page-preview/index.html`
 
 Build production (`vite build`):
 
@@ -82,9 +83,12 @@ NetWiz/
 ├── public/images/                         # Ảnh Hero & 5 Boss phục vụ tĩnh
 ├── src/
 │   ├── app/                               # Entry (`main.jsx`, `App.jsx`, `router/PageRouter.jsx`)
-│   ├── components/                        # `ui/` (Shared primitives `*.jsx` + `*.module.css`) & `layout/` (`AcademyShell.jsx`)
+│   ├── components/
+│   │   ├── layout/AcademyShell/           # Khung ứng dụng chính (`AcademyShell.jsx` + `AcademyShell.module.css`)
+│   │   └── ui/<Component>/                # 12 UI primitives (`Badge`, `Button`, `DataFeedback`, `Dropdown`, `FormControls`, `Modal`, `Panel`, `ProgressBar`, `SortableList`, `Tabs`, `TextLink`, `TopologyBoard`)
 │   ├── constants/                         # `inspectorData.js` (cấu hình trực quan hóa Network Lab)
-│   ├── features/                          # `guest/`, `student/`, `lecturer/`, `admin/` (`pages/` + `*.layout.css` & `components/`)
+│   ├── domain/                            # `topologyValidator.js` (logic kiểm tra sơ đồ mạng)
+│   ├── features/                          # `guest/`, `student/`, `lecturer/`, `admin/` (`pages/<Page>/<Page>.{jsx,layout.css}` & `components/<Comp>/<Comp>.{jsx,module.css}`)
 │   ├── services/api/                      # `apiClient.js`, `apiConfig.js`, `index.js` & domain services
 │   ├── data/                              # `mockData.js` (seed/fallback)
 │   ├── store/                             # `AppContext.jsx` (State + API sync + LocalStorage fallback)
@@ -92,8 +96,10 @@ NetWiz/
 │   ├── types/                             # JSDoc `@typedef` domain contracts (`user.js`, `course.js`, `game.js`, `note.js`, `governance.js`, `index.js`)
 │   └── utils/                             # `date.js`
 ├── Design/
-│   ├── component-lab/                     # Workbench React + Vite HMR để test & phát triển UI components (`sandbox/`)
+│   ├── component-lab/                     # Workbench React + Vite HMR (`ComponentLab/`, `sandbox/SandboxComponent/`, `index.html`, `main.jsx`)
+│   ├── page-preview/                      # Workbench React + Vite HMR xem trước & phát triển page cô lập (`PagePreview/`, `draft/DraftPage/`)
 │   └── Style/                             # Bộ CSS tokens & cyber-academy tách riêng để tham chiếu
+├── User/                                  # `style-showcase/` & tài liệu tham chiếu kiến trúc/stack
 └── docs/
     ├── README.md                          # Chỉ mục hệ thống tài liệu
     ├── project-proposal.md                # Đề xuất dự án BTL-23 (CSE122)
@@ -114,3 +120,4 @@ NetWiz/
 - [`docs/README.md`](./docs/README.md) — Chỉ mục và thứ tự đọc tài liệu bắt buộc cho AI Agent / thành viên mới.
 - [`PROJECT_PROGRESS.md`](./PROJECT_PROGRESS.md) — Tiến trình hiện tại, lịch sử thay đổi và các vấn đề đang mở.
 - [`Design/component-lab/README.md`](./Design/component-lab/README.md) — Hướng dẫn sử dụng Component Lab (`Design/component-lab/`) để test và phát triển component mới.
+- [`Design/page-preview/README.md`](./Design/page-preview/README.md) — Hướng dẫn sử dụng Page Preview (`Design/page-preview/`) để xem trước và phát triển page cô lập.
