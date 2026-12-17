@@ -146,12 +146,70 @@
   max-width: 100%;
 }
 
-.stageTablet {
-  max-width: 768px;
+.embedRoot {
+  min-height: 100vh;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--bg);
+  color: var(--text);
 }
 
-.stageMobile {
-  max-width: 390px;
+.stageEmbed {
+  max-width: 100%;
+  padding: 14px;
+}
+
+.iframeScrollHost {
+  width: 100%;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.deviceFrame {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
+  transition: width 180ms ease;
+}
+
+.deviceFrameTablet {
+  width: 768px;
+}
+
+.deviceFrameMobile {
+  width: 390px;
+}
+
+.deviceBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.previewIframe {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 150px);
+  min-height: 640px;
+  border: 0;
+  background: var(--bg);
+}
+
+:global([data-calm="true"]) .deviceFrame {
+  transition: none;
 }
 
 .stageHeader {
