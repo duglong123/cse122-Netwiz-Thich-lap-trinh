@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { ArrowLeft, LogIn, UserPlus } from 'lucide-react';
+import { UserPlus } from 'lucide-react';
 import { useApp } from '../../../../src/store/AppContext';
 import { Button } from '../../../../src/components/ui/Button/Button';
 import { Input } from '../../../../src/components/ui/FormControls/FormControls';
 import { Eyebrow, Panel, PanelContent } from '../../../../src/components/ui/Panel/Panel';
+import { TextLink } from '../../../../src/components/ui/TextLink/TextLink';
 import './RegisterPage.layout.css';
 
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -94,25 +95,13 @@ export const RegisterPage = () => {
           </form>
 
           <footer className="register-page__foot">
-            <span className="register-page__foot-text">Đã có tài khoản?</span>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              leftIcon={<LogIn className="register-page__icon-xs" />}
-              onClick={() => navigate('login')}
-            >
-              Đăng nhập
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              leftIcon={<ArrowLeft className="register-page__icon-xs" />}
-              onClick={() => navigate('landing')}
-            >
+            <span className="register-page__foot-text">
+              Đã có tài khoản?{' '}
+              <TextLink onClick={() => navigate('login')}>Đăng nhập</TextLink>
+            </span>
+            <TextLink tone="muted" onClick={() => navigate('landing')}>
               Trang chủ
-            </Button>
+            </TextLink>
           </footer>
         </PanelContent>
       </Panel>
