@@ -8,7 +8,9 @@ import { LoginModal } from '../../../src/features/guest/components/LoginModal/Lo
 import { CourseDiscovery } from '../../../src/features/guest/pages/CourseDiscovery/CourseDiscovery';
 import { CoursePreview } from '../../../src/features/guest/pages/CoursePreview/CoursePreview';
 import { LandingPage } from '../../../src/features/guest/pages/LandingPage/LandingPage';
+import { PacketPreview } from '../../../src/features/guest/pages/PacketPreview/PacketPreview';
 import { SharedNoteView } from '../../../src/features/guest/pages/SharedNoteView/SharedNoteView';
+import { TopicFeedback } from '../../../src/features/guest/pages/TopicFeedback/TopicFeedback';
 import { ClassroomManagement } from '../../../src/features/lecturer/pages/ClassroomManagement/ClassroomManagement';
 import { KnowledgeManagement } from '../../../src/features/lecturer/pages/KnowledgeManagement/KnowledgeManagement';
 import { LearningAnalytics } from '../../../src/features/lecturer/pages/LearningAnalytics/LearningAnalytics';
@@ -16,11 +18,17 @@ import { LecturerDashboard } from '../../../src/features/lecturer/pages/Lecturer
 import { SharedProposals } from '../../../src/features/lecturer/pages/SharedProposals/SharedProposals';
 import { BossBattle } from '../../../src/features/student/pages/BossBattle/BossBattle';
 import { LearningInterface } from '../../../src/features/student/pages/LearningInterface/LearningInterface';
+import { NetworkCalculation } from '../../../src/features/student/pages/NetworkCalculation/NetworkCalculation';
 import { NotesHub } from '../../../src/features/student/pages/NotesHub/NotesHub';
+import { PacketSimulation } from '../../../src/features/student/pages/PacketSimulation/PacketSimulation';
+import { ProtocolFlashcards } from '../../../src/features/student/pages/ProtocolFlashcards/ProtocolFlashcards';
 import { StudentDashboard } from '../../../src/features/student/pages/StudentDashboard/StudentDashboard';
+import { TopologyEditor } from '../../../src/features/student/pages/TopologyEditor/TopologyEditor';
 import { useApp } from '../../../src/store/AppContext';
 import { DraftPage } from '../draft/DraftPage/DraftPage';
+import { ForbiddenPage } from '../draft/ForbiddenPage/ForbiddenPage';
 import { LoginPage } from '../draft/LoginPage/LoginPage';
+import { NotFoundPage } from '../draft/NotFoundPage/NotFoundPage';
 import { RegisterPage } from '../draft/RegisterPage/RegisterPage';
 import styles from './PagePreview.module.css';
 
@@ -29,14 +37,22 @@ const PAGES = [
   { id: 'draft', label: 'DraftPage (Trang nháp mẫu)', group: 'Nháp', Component: DraftPage },
   { id: 'login', label: 'LoginPage (Đăng nhập)', group: 'Nháp', Component: LoginPage },
   { id: 'register', label: 'RegisterPage (Đăng ký)', group: 'Nháp', Component: RegisterPage },
+  { id: '403', label: 'ForbiddenPage — 403 (Nháp)', group: 'Nháp', Component: ForbiddenPage },
+  { id: '404', label: 'NotFoundPage — 404 (Nháp)', group: 'Nháp', Component: NotFoundPage },
   { id: 'landing', label: 'LandingPage', group: 'Guest', Component: LandingPage },
   { id: 'discovery', label: 'CourseDiscovery', group: 'Guest', Component: CourseDiscovery },
   { id: 'course-preview', label: 'CoursePreview', group: 'Guest', Component: CoursePreview },
   { id: 'shared-note', label: 'SharedNoteView', group: 'Guest', Component: SharedNoteView },
+  { id: 'packet-preview', label: 'PacketPreview (Mới)', group: 'Guest', Component: PacketPreview },
+  { id: 'topic-feedback', label: 'TopicFeedback (Mới)', group: 'Guest', Component: TopicFeedback },
   { id: 'student-dashboard', label: 'StudentDashboard', group: 'Student', Component: StudentDashboard },
   { id: 'learning', label: 'LearningInterface', group: 'Student', Component: LearningInterface },
   { id: 'boss-battle', label: 'BossBattle', group: 'Student', Component: BossBattle },
   { id: 'notes', label: 'NotesHub', group: 'Student', Component: NotesHub },
+  { id: 'topology-editor', label: 'TopologyEditor (Mới)', group: 'Student', Component: TopologyEditor },
+  { id: 'packet-sim', label: 'PacketSimulation (Mới)', group: 'Student', Component: PacketSimulation },
+  { id: 'network-calc', label: 'NetworkCalculation (Mới)', group: 'Student', Component: NetworkCalculation },
+  { id: 'protocol-flashcards', label: 'ProtocolFlashcards (Mới)', group: 'Student', Component: ProtocolFlashcards },
   { id: 'lecturer-dashboard', label: 'LecturerDashboard', group: 'Lecturer', Component: LecturerDashboard },
   { id: 'classrooms', label: 'ClassroomManagement', group: 'Lecturer', Component: ClassroomManagement },
   { id: 'knowledge', label: 'KnowledgeManagement', group: 'Lecturer', Component: KnowledgeManagement },
