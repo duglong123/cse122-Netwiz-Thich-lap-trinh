@@ -1,0 +1,89 @@
+.register-page {
+  display: flex;
+  justify-content: center;
+  padding-block: 32px;
+}
+
+.register-page__card {
+  width: 100%;
+  max-width: 460px;
+}
+
+.register-page__content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.register-page__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.register-page__title {
+  font-size: clamp(28px, 6vw, 38px);
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.register-page__desc {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 42ch;
+  margin-inline: auto;
+}
+
+.register-page__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.register-page__submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.register-page__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.register-page__foot-text {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.register-page__icon-xs {
+  width: 14px;
+  height: 14px;
+}
+
+.register-page__icon-sm {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 390px) {
+  .register-page {
+    padding-block: 16px;
+  }
+
+  .register-page__foot {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .register-page__foot .register-page__foot-text {
+    margin-bottom: 4px;
+  }
+}
