@@ -1,0 +1,577 @@
+/* ==========================================================================
+   NetworkCalculation — Quiet, Distraction-Free Subnetting Workspace
+   Prefix: snc-
+   ========================================================================== */
+
+.snc-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.snc-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.snc-header-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 68ch;
+}
+
+.snc-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.snc-subtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.snc-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.snc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* --- Tab 1: Exercise Split Workspace --- */
+.snc-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .snc-workspace--with-nav {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+}
+
+.snc-workspace--zen {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.snc-nav-panel {
+  min-width: 0;
+}
+
+.snc-nav-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.snc-filter-chip {
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+  color: var(--text-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.snc-filter-chip:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.snc-filter-chip--active {
+  background: var(--yellow-soft);
+  border-color: var(--yellow-border);
+  color: var(--yellow-fg);
+}
+
+.snc-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.snc-nav-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  text-align: left;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.snc-nav-item:hover {
+  border-color: var(--line-strong);
+}
+
+.snc-nav-item--active {
+  background: var(--surface);
+  border-color: var(--yellow-border);
+}
+
+.snc-nav-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.snc-nav-item-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.snc-nav-item-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.snc-nav-status-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.snc-status--passed {
+  color: var(--green-fg);
+}
+
+.snc-status--retry {
+  color: var(--red-fg);
+}
+
+.snc-status--draft {
+  color: var(--yellow-fg);
+}
+
+.snc-status--idle {
+  color: var(--muted);
+}
+
+/* --- Focused Problem Reading Card --- */
+.snc-problem-shell {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.snc-problem-card {
+  width: 100%;
+  max-width: 72ch;
+  background: var(--reading-bg);
+  min-width: 0;
+}
+
+.snc-problem-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.snc-problem-prompt {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.snc-given-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+}
+
+.snc-given-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.snc-given-key {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.snc-given-val {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--blue-fg);
+}
+
+.snc-form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .snc-form-fields--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.snc-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.snc-actions-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* --- Progressive Hints & Feedback --- */
+.snc-hints-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+}
+
+.snc-hint-item {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.snc-feedback-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+}
+
+.snc-feedback-box--pass {
+  border-color: var(--green-border);
+}
+
+.snc-feedback-box--fail {
+  border-color: var(--red-border);
+}
+
+.snc-feedback-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.snc-feedback-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--text);
+}
+
+.snc-field-checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.snc-field-check-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+
+.snc-steps-list {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+/* --- Tab 2: Interactive Subnet & Bit Calculator --- */
+.snc-calc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.snc-calc-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: end;
+}
+
+@media (min-width: 640px) {
+  .snc-calc-inputs {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.snc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.snc-presets-label {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-right: var(--space-1);
+}
+
+.snc-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .snc-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .snc-summary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.snc-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.snc-stat-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.snc-stat-value {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-word;
+}
+
+/* --- 32-bit Binary Split Visualizer --- */
+.snc-binary-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--text-body);
+}
+
+.snc-legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-sm);
+  margin-right: var(--space-2);
+}
+
+.snc-legend-dot--net {
+  background: var(--blue);
+}
+
+.snc-legend-dot--host {
+  background: var(--yellow);
+}
+
+.snc-binary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.snc-binary-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.snc-binary-row-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-body);
+}
+
+.snc-binary-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.snc-octet {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.snc-octet-sep {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.snc-bit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.snc-bit--net {
+  background: var(--blue-soft);
+  color: var(--blue-fg);
+  border: 1px solid var(--blue-border);
+}
+
+.snc-bit--host {
+  background: var(--yellow-soft);
+  color: var(--yellow-fg);
+  border: 1px solid var(--yellow-border);
+}
+
+.snc-cheatsheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.snc-cheatsheet-wrap {
+  overflow-x: auto;
+}
+
+.snc-cheatsheet-table th,
+.snc-cheatsheet-table td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.snc-cheatsheet-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.snc-cheatsheet-table td {
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+/* --- Calm & Reduced Motion Compliance --- */
+[data-calm="true"] .snc-filter-chip,
+[data-calm="true"] .snc-nav-item {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snc-filter-chip,
+  .snc-nav-item {
+    transition: none;
+  }
+}
