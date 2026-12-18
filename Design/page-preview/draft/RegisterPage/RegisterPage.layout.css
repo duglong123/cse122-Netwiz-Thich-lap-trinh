@@ -62,11 +62,6 @@
   color: var(--muted);
 }
 
-.register-page__icon-xs {
-  width: 14px;
-  height: 14px;
-}
-
 .register-page__icon-sm {
   width: 16px;
   height: 16px;

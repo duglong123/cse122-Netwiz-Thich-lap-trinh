@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { ArrowLeft, LogIn, UserPlus } from 'lucide-react';
+import { LogIn } from 'lucide-react';
 import { useApp } from '../../../../src/store/AppContext';
 import { Button } from '../../../../src/components/ui/Button/Button';
 import { Input } from '../../../../src/components/ui/FormControls/FormControls';
 import { Eyebrow, Panel, PanelContent } from '../../../../src/components/ui/Panel/Panel';
+import { TextLink } from '../../../../src/components/ui/TextLink/TextLink';
 import './LoginPage.layout.css';
 
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -79,16 +80,14 @@ export const LoginPage = () => {
             />
 
             <div className="login-page__row">
-              <Button
-                type="button"
-                variant="ghost"
+              <TextLink
                 size="sm"
                 onClick={() =>
                   addToast({ type: 'info', title: 'Chức năng khôi phục mật khẩu đang hoàn thiện (Demo).' })
                 }
               >
                 Quên mật khẩu?
-              </Button>
+              </TextLink>
             </div>
 
             <Button
@@ -101,25 +100,13 @@ export const LoginPage = () => {
           </form>
 
           <footer className="login-page__foot">
-            <span className="login-page__foot-text">Chưa có tài khoản?</span>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              leftIcon={<UserPlus className="login-page__icon-xs" />}
-              onClick={() => navigate('register')}
-            >
-              Đăng ký
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              leftIcon={<ArrowLeft className="login-page__icon-xs" />}
-              onClick={() => navigate('landing')}
-            >
+            <span className="login-page__foot-text">
+              Chưa có tài khoản?{' '}
+              <TextLink onClick={() => navigate('register')}>Đăng ký</TextLink>
+            </span>
+            <TextLink tone="muted" onClick={() => navigate('landing')}>
               Trang chủ
-            </Button>
+            </TextLink>
           </footer>
         </PanelContent>
       </Panel>
