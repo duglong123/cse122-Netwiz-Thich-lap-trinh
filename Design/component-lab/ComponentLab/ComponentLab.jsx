@@ -36,16 +36,18 @@ import {
   ProgressBar,
 } from '../../../src/components/ui/ProgressBar/ProgressBar';
 import { Tabs } from '../../../src/components/ui/Tabs/Tabs';
+import { FileDropzone, formatFileSize } from '../../../src/components/ui/FileDropzone/FileDropzone';
 import { SortableList } from '../../../src/components/ui/SortableList/SortableList';
 import { TextLink } from '../../../src/components/ui/TextLink/TextLink';
 import { TopologyBoard } from '../../../src/components/ui/TopologyBoard/TopologyBoard';
 import styles from './ComponentLab.module.css';
 
 const SECTIONS = [
+  { id: 'dropzone', label: 'FileDropzone', tag: 'NEW' },
   { id: 'topology', label: 'TopologyBoard', tag: 'NEW' },
   { id: 'sortable', label: 'SortableList', tag: 'NEW' },
   { id: 'link', label: 'TextLink', tag: 'NEW' },
-  { id: 'all', label: 'Tất cả UI', tag: '12' },
+  { id: 'all', label: 'Tất cả UI', tag: '13' },
   { id: 'button', label: 'Button' },
   { id: 'badge', label: 'Badge' },
   { id: 'panel', label: 'Panel & Eyebrow' },
@@ -130,6 +132,13 @@ export const ComponentLab = () => {
   const [linkDisabled, setLinkDisabled] = useState(false);
   const [linkShowExtIcon, setLinkShowExtIcon] = useState(true);
   const [linkLeftIcon, setLinkLeftIcon] = useState(false);
+
+  const [dropAcceptPreset, setDropAcceptPreset] = useState('all');
+  const [dropMaxSize, setDropMaxSize] = useState(0);
+  const [dropMaxFiles, setDropMaxFiles] = useState(0);
+  const [dropAllowFolders, setDropAllowFolders] = useState(true);
+  const [dropMultiple, setDropMultiple] = useState(true);
+  const [dropDisabled, setDropDisabled] = useState(false);
 
   const [events, setEvents] = useState([]);
   const [toasts, setToasts] = useState([]);
@@ -309,6 +318,104 @@ export const ComponentLab = () => {
                 </PanelContent>
               </Panel>
             )}
+
+            {show('dropzone') && (() => {
+              const acceptMap =
+                dropAcceptPreset === 'docs'
+                  ? { 'text/*': ['.md', '.txt'], 'application/pdf': ['.pdf'], 'application/json': ['.json'] }
+                  : dropAcceptPreset === 'images'
+                    ? { 'image/*': ['.png', '.jpg', '.jpeg', '.webp'] }
+                    : undefined;
+
+              return (
+                <Panel>
+                  <PanelHeader>
+                    <PanelTitle>FileDropzone (Kéo thả tệp &amp; thư mục — react-dropzone)</PanelTitle>
+                  </PanelHeader>
+                  <PanelContent className={styles.demoStack}>
+                    <div className={styles.controlsGrid}>
+                      <Select
+                        label="Bộ lọc định dạng"
+                        value={dropAcceptPreset}
+                        onChange={(e) => setDropAcceptPreset(e.target.value)}
+                      >
+                        <option value="all">Mọi tệp (All)</option>
+                        <option value="docs">Tài liệu (.pdf, .md, .txt, .json)</option>
+                        <option value="images">Hình ảnh (.png, .jpg, .webp)</option>
+                      </Select>
+                      <Select
+                        label="Giới hạn dung lượng"
+                        value={String(dropMaxSize)}
+                        onChange={(e) => setDropMaxSize(Number(e.target.value))}
+                      >
+                        <option value="0">Không giới hạn</option>
+                        <option value="51200">50 KB (dễ test báo lỗi)</option>
+                        <option value="5242880">5 MB / tệp</option>
+                      </Select>
+                      <Select
+                        label="Giới hạn số tệp"
+                        value={String(dropMaxFiles)}
+                        onChange={(e) => setDropMaxFiles(Number(e.target.value))}
+                      >
+                        <option value="0">Không giới hạn</option>
+                        <option value="3">Tối đa 3 tệp</option>
+                        <option value="10">Tối đa 10 tệp</option>
+                      </Select>
+                      <div className={styles.demoRow}>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={dropAllowFolders}
+                            onChange={(e) => setDropAllowFolders(e.target.checked)}
+                          />
+                          allowFolders
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={dropMultiple}
+                            onChange={(e) => setDropMultiple(e.target.checked)}
+                          />
+                          multiple
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={dropDisabled}
+                            onChange={(e) => setDropDisabled(e.target.checked)}
+                          />
+                          disabled
+                        </label>
+                      </div>
+                    </div>
+
+                    <FileDropzone
+                      label="Tải lên học liệu hoặc thư mục lab"
+                      accept={acceptMap}
+                      allowFolders={dropAllowFolders}
+                      multiple={dropMultiple}
+                      maxSize={dropMaxSize}
+                      maxFiles={dropMaxFiles}
+                      disabled={dropDisabled}
+                      onFilesChange={(next) => {
+                        logEvent(`FileDropzone files changed -> ${next.length} file(s)`);
+                      }}
+                      onUpload={async (items) => {
+                        await new Promise((r) => setTimeout(r, 400));
+                        const totalBytes = items.reduce((sum, it) => sum + (it.size || 0), 0);
+                        const folderCount = new Set(items.map((it) => it.folder).filter(Boolean)).size;
+                        pushToast(
+                          'success',
+                          'Tải lên thành công (Demo)',
+                          `${items.length} tệp${folderCount ? ` từ ${folderCount} thư mục` : ''} (${formatFileSize(totalBytes)}).`,
+                        );
+                        logEvent(`FileDropzone uploaded ${items.length} file(s) (${formatFileSize(totalBytes)})`);
+                      }}
+                    />
+                  </PanelContent>
+                </Panel>
+              );
+            })()}
 
             {show('link') && (() => {
               const handleLinkModeChange = (nextMode) => {
@@ -538,6 +645,104 @@ export const ComponentLab = () => {
                 </PanelContent>
               </Panel>
             )}
+
+            {show('dropzone') && (() => {
+              const acceptMap =
+                dropAcceptPreset === 'docs'
+                  ? { 'text/*': ['.md', '.txt'], 'application/pdf': ['.pdf'], 'application/json': ['.json'] }
+                  : dropAcceptPreset === 'images'
+                    ? { 'image/*': ['.png', '.jpg', '.jpeg', '.webp'] }
+                    : undefined;
+
+              return (
+                <Panel>
+                  <PanelHeader>
+                    <PanelTitle>FileDropzone (Kéo thả tệp &amp; thư mục — react-dropzone)</PanelTitle>
+                  </PanelHeader>
+                  <PanelContent className={styles.demoStack}>
+                    <div className={styles.controlsGrid}>
+                      <Select
+                        label="Bộ lọc định dạng"
+                        value={dropAcceptPreset}
+                        onChange={(e) => setDropAcceptPreset(e.target.value)}
+                      >
+                        <option value="all">Mọi tệp (All)</option>
+                        <option value="docs">Tài liệu (.pdf, .md, .txt, .json)</option>
+                        <option value="images">Hình ảnh (.png, .jpg, .webp)</option>
+                      </Select>
+                      <Select
+                        label="Giới hạn dung lượng"
+                        value={String(dropMaxSize)}
+                        onChange={(e) => setDropMaxSize(Number(e.target.value))}
+                      >
+                        <option value="0">Không giới hạn</option>
+                        <option value="51200">50 KB (dễ test báo lỗi)</option>
+                        <option value="5242880">5 MB / tệp</option>
+                      </Select>
+                      <Select
+                        label="Giới hạn số tệp"
+                        value={String(dropMaxFiles)}
+                        onChange={(e) => setDropMaxFiles(Number(e.target.value))}
+                      >
+                        <option value="0">Không giới hạn</option>
+                        <option value="3">Tối đa 3 tệp</option>
+                        <option value="10">Tối đa 10 tệp</option>
+                      </Select>
+                      <div className={styles.demoRow}>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={dropAllowFolders}
+                            onChange={(e) => setDropAllowFolders(e.target.checked)}
+                          />
+                          allowFolders
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={dropMultiple}
+                            onChange={(e) => setDropMultiple(e.target.checked)}
+                          />
+                          multiple
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={dropDisabled}
+                            onChange={(e) => setDropDisabled(e.target.checked)}
+                          />
+                          disabled
+                        </label>
+                      </div>
+                    </div>
+
+                    <FileDropzone
+                      label="Tải lên học liệu hoặc thư mục lab"
+                      accept={acceptMap}
+                      allowFolders={dropAllowFolders}
+                      multiple={dropMultiple}
+                      maxSize={dropMaxSize}
+                      maxFiles={dropMaxFiles}
+                      disabled={dropDisabled}
+                      onFilesChange={(next) => {
+                        logEvent(`FileDropzone files changed -> ${next.length} file(s)`);
+                      }}
+                      onUpload={async (items) => {
+                        await new Promise((r) => setTimeout(r, 400));
+                        const totalBytes = items.reduce((sum, it) => sum + (it.size || 0), 0);
+                        const folderCount = new Set(items.map((it) => it.folder).filter(Boolean)).size;
+                        pushToast(
+                          'success',
+                          'Tải lên thành công (Demo)',
+                          `${items.length} tệp${folderCount ? ` từ ${folderCount} thư mục` : ''} (${formatFileSize(totalBytes)}).`,
+                        );
+                        logEvent(`FileDropzone uploaded ${items.length} file(s) (${formatFileSize(totalBytes)})`);
+                      }}
+                    />
+                  </PanelContent>
+                </Panel>
+              );
+            })()}
 
             {show('link') && (() => {
               const handleLinkModeChange = (nextMode) => {
@@ -837,6 +1042,104 @@ export const ComponentLab = () => {
                 </PanelContent>
               </Panel>
             )}
+
+            {show('dropzone') && (() => {
+              const acceptMap =
+                dropAcceptPreset === 'docs'
+                  ? { 'text/*': ['.md', '.txt'], 'application/pdf': ['.pdf'], 'application/json': ['.json'] }
+                  : dropAcceptPreset === 'images'
+                    ? { 'image/*': ['.png', '.jpg', '.jpeg', '.webp'] }
+                    : undefined;
+
+              return (
+                <Panel>
+                  <PanelHeader>
+                    <PanelTitle>FileDropzone (Kéo thả tệp &amp; thư mục — react-dropzone)</PanelTitle>
+                  </PanelHeader>
+                  <PanelContent className={styles.demoStack}>
+                    <div className={styles.controlsGrid}>
+                      <Select
+                        label="Bộ lọc định dạng"
+                        value={dropAcceptPreset}
+                        onChange={(e) => setDropAcceptPreset(e.target.value)}
+                      >
+                        <option value="all">Mọi tệp (All)</option>
+                        <option value="docs">Tài liệu (.pdf, .md, .txt, .json)</option>
+                        <option value="images">Hình ảnh (.png, .jpg, .webp)</option>
+                      </Select>
+                      <Select
+                        label="Giới hạn dung lượng"
+                        value={String(dropMaxSize)}
+                        onChange={(e) => setDropMaxSize(Number(e.target.value))}
+                      >
+                        <option value="0">Không giới hạn</option>
+                        <option value="51200">50 KB (dễ test báo lỗi)</option>
+                        <option value="5242880">5 MB / tệp</option>
+                      </Select>
+                      <Select
+                        label="Giới hạn số tệp"
+                        value={String(dropMaxFiles)}
+                        onChange={(e) => setDropMaxFiles(Number(e.target.value))}
+                      >
+                        <option value="0">Không giới hạn</option>
+                        <option value="3">Tối đa 3 tệp</option>
+                        <option value="10">Tối đa 10 tệp</option>
+                      </Select>
+                      <div className={styles.demoRow}>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={dropAllowFolders}
+                            onChange={(e) => setDropAllowFolders(e.target.checked)}
+                          />
+                          allowFolders
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={dropMultiple}
+                            onChange={(e) => setDropMultiple(e.target.checked)}
+                          />
+                          multiple
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input
+                            type="checkbox"
+                            checked={dropDisabled}
+                            onChange={(e) => setDropDisabled(e.target.checked)}
+                          />
+                          disabled
+                        </label>
+                      </div>
+                    </div>
+
+                    <FileDropzone
+                      label="Tải lên học liệu hoặc thư mục lab"
+                      accept={acceptMap}
+                      allowFolders={dropAllowFolders}
+                      multiple={dropMultiple}
+                      maxSize={dropMaxSize}
+                      maxFiles={dropMaxFiles}
+                      disabled={dropDisabled}
+                      onFilesChange={(next) => {
+                        logEvent(`FileDropzone files changed -> ${next.length} file(s)`);
+                      }}
+                      onUpload={async (items) => {
+                        await new Promise((r) => setTimeout(r, 400));
+                        const totalBytes = items.reduce((sum, it) => sum + (it.size || 0), 0);
+                        const folderCount = new Set(items.map((it) => it.folder).filter(Boolean)).size;
+                        pushToast(
+                          'success',
+                          'Tải lên thành công (Demo)',
+                          `${items.length} tệp${folderCount ? ` từ ${folderCount} thư mục` : ''} (${formatFileSize(totalBytes)}).`,
+                        );
+                        logEvent(`FileDropzone uploaded ${items.length} file(s) (${formatFileSize(totalBytes)})`);
+                      }}
+                    />
+                  </PanelContent>
+                </Panel>
+              );
+            })()}
 
             {show('link') && (() => {
               const handleLinkModeChange = (nextMode) => {

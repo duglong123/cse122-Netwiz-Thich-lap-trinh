@@ -13,6 +13,7 @@ Các component thuần trình bày, không chứa logic nghiệp vụ đặc th�
 - [`Button.jsx`](../../src/components/ui/Button/Button.jsx): 6 biến thể (`primary`, `secondary`, `outline`, `ghost`, `danger`, `success`) và 3 kích cỡ (`sm`, `md`, `lg`).
 - [`DataFeedback.jsx`](../../src/components/ui/DataFeedback/DataFeedback.jsx): `DataTable`, `EmptyState`, `LoadingState`, `ToastContainer`.
 - [`Dropdown.jsx`](../../src/components/ui/Dropdown/Dropdown.jsx): Menu thả xuống đóng khi click ngoài.
+- [`FileDropzone.jsx`](../../src/components/ui/FileDropzone/FileDropzone.jsx): Vùng kéo thả tệp và thư mục (`react-dropzone`), hỗ trợ chọn thư mục (`webkitdirectory`), kiểm tra định dạng/dung lượng/số lượng và danh sách tệp tải lên.
 - [`FormControls.jsx`](../../src/components/ui/FormControls/FormControls.jsx): `Input`, `Textarea`, `Select` hỗ trợ `label`, `error`, `hint`.
 - [`Modal.jsx`](../../src/components/ui/Modal/Modal.jsx): `Modal` (hỗ trợ `Escape`) và `ConfirmDialog`.
 - [`Panel.jsx`](../../src/components/ui/Panel/Panel.jsx): `Panel`, `PanelHeader`, `PanelTitle`, `PanelContent`, `Eyebrow`.
