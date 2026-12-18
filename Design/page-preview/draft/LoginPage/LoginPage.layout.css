@@ -1,0 +1,95 @@
+.login-page {
+  display: flex;
+  justify-content: center;
+  padding-block: 32px;
+}
+
+.login-page__card {
+  width: 100%;
+  max-width: 460px;
+}
+
+.login-page__content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.login-page__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.login-page__title {
+  font-size: clamp(28px, 6vw, 38px);
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.login-page__desc {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 40ch;
+  margin-inline: auto;
+}
+
+.login-page__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-page__row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: -8px;
+}
+
+.login-page__submit {
+  width: 100%;
+  justify-content: center;
+}
+
+.login-page__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.login-page__foot-text {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.login-page__icon-xs {
+  width: 14px;
+  height: 14px;
+}
+
+.login-page__icon-sm {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 390px) {
+  .login-page {
+    padding-block: 16px;
+  }
+
+  .login-page__foot {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .login-page__foot .login-page__foot-text {
+    margin-bottom: 4px;
+  }
+}

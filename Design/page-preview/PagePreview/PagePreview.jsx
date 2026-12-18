@@ -20,11 +20,15 @@ import { NotesHub } from '../../../src/features/student/pages/NotesHub/NotesHub'
 import { StudentDashboard } from '../../../src/features/student/pages/StudentDashboard/StudentDashboard';
 import { useApp } from '../../../src/store/AppContext';
 import { DraftPage } from '../draft/DraftPage/DraftPage';
+import { LoginPage } from '../draft/LoginPage/LoginPage';
+import { RegisterPage } from '../draft/RegisterPage/RegisterPage';
 import styles from './PagePreview.module.css';
 
 // Thêm trang mới vào danh sách này để xem trước tại /Design/page-preview/index.html?page=<id>
 const PAGES = [
   { id: 'draft', label: 'DraftPage (Trang nháp mẫu)', group: 'Nháp', Component: DraftPage },
+  { id: 'login', label: 'LoginPage (Đăng nhập)', group: 'Nháp', Component: LoginPage },
+  { id: 'register', label: 'RegisterPage (Đăng ký)', group: 'Nháp', Component: RegisterPage },
   { id: 'landing', label: 'LandingPage', group: 'Guest', Component: LandingPage },
   { id: 'discovery', label: 'CourseDiscovery', group: 'Guest', Component: CourseDiscovery },
   { id: 'course-preview', label: 'CoursePreview', group: 'Guest', Component: CoursePreview },
