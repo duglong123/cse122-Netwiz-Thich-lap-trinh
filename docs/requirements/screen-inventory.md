@@ -1,6 +1,12 @@
 # Danh mục Màn hình (Screen Inventory)
 
-Toàn bộ 15 màn hình (`RoutePage`) đã triển khai trong [`src/app/router/PageRouter.jsx`](../../src/app/router/PageRouter.jsx):
+Toàn bộ 15 màn hình (`RoutePage`) đã triển khai trong [`src/app/router/PageRouter.jsx`](../../src/app/router/PageRouter.jsx). Page Preview còn có ba bản nháp Design riêng cho các nghiệp vụ giảng viên cần demo; chúng chưa phải route SPA:
+
+| Nhóm | Preview ID | Tên màn hình | File Design |
+|---|---|---|---|
+| Lecturer · Design draft | `teacher-topology-builder` | Xây tô pô mẫu | [`Design/page-preview/draft/LecturerTopologyBuilder/`](../../Design/page-preview/draft/LecturerTopologyBuilder/LecturerTopologyBuilder.jsx) |
+| Lecturer · Design draft | `teacher-exercise-build` | Xây bài tập | [`Design/page-preview/draft/LecturerExerciseBuild/`](../../Design/page-preview/draft/LecturerExerciseBuild/LecturerExerciseBuild.jsx) |
+| Lecturer · Design draft | `teacher-grading` | Chấm bài | [`Design/page-preview/draft/LecturerGrading/`](../../Design/page-preview/draft/LecturerGrading/LecturerGrading.jsx) |
 
 | Nhóm vai trò | Route ID | Tên màn hình | File triển khai |
 |---|---|---|---|
