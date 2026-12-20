@@ -1,0 +1,139 @@
+.ltb-page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 24px 44px;
+}
+
+.ltb-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.ltb-title {
+  font-size: clamp(28px, 4vw, 38px);
+  margin: 8px 0;
+}
+
+.ltb-header p,
+.ltb-muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ltb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 18px;
+  align-items: start;
+}
+
+.ltb-workspace,
+.ltb-side,
+.ltb-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.ltb-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.ltb-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ltb-device,
+.ltb-saved {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.ltb-saved small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.ltb-issue {
+  font-size: 13px;
+  color: var(--red-fg);
+  margin: 0;
+}
+
+.ltb-header .eyebrow {
+  display: block;
+}
+
+.ltb-header .ltb-title {
+  color: var(--text);
+}
+
+.ltb-header > div:first-child {
+  max-width: 700px;
+}
+
+.ltb-page .panelHeader {
+  gap: 12px;
+}
+
+.ltb-page .panelHeader .ltb-muted {
+  display: block;
+  margin-top: 5px;
+}
+
+@media (max-width: 900px) {
+  .ltb-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ltb-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ltb-side > .panel:last-child {
+    grid-column: 1/-1;
+  }
+}
+
+@media (max-width: 560px) {
+  .ltb-page {
+    padding: 20px 14px 32px;
+  }
+
+  .ltb-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ltb-meta,
+  .ltb-side {
+    grid-template-columns: 1fr;
+  }
+
+  .ltb-side > .panel:last-child {
+    grid-column: auto;
+  }
+
+  .ltb-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .ltb-page .panelHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

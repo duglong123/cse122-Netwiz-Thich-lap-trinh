@@ -12,10 +12,13 @@ import { PacketPreview } from '../../../src/features/guest/pages/PacketPreview/P
 import { SharedNoteView } from '../../../src/features/guest/pages/SharedNoteView/SharedNoteView';
 import { TopicFeedback } from '../../../src/features/guest/pages/TopicFeedback/TopicFeedback';
 import { ClassroomManagement } from '../../../src/features/lecturer/pages/ClassroomManagement/ClassroomManagement';
-import { KnowledgeManagement } from '../../../src/features/lecturer/pages/KnowledgeManagement/KnowledgeManagement';
 import { LearningAnalytics } from '../../../src/features/lecturer/pages/LearningAnalytics/LearningAnalytics';
 import { LecturerDashboard } from '../../../src/features/lecturer/pages/LecturerDashboard/LecturerDashboard';
-import { SharedProposals } from '../../../src/features/lecturer/pages/SharedProposals/SharedProposals';
+import { LecturerTopologyBuilder } from '../draft/LecturerTopologyBuilder/LecturerTopologyBuilder';
+import { LecturerExerciseBuild } from '../draft/LecturerExerciseBuild/LecturerExerciseBuild';
+import { LecturerGrading } from '../draft/LecturerGrading/LecturerGrading';
+import { LecturerKnowledgeManagement } from '../draft/LecturerKnowledgeManagement/LecturerKnowledgeManagement';
+import { LecturerSharedProposals } from '../draft/LecturerSharedProposals/LecturerSharedProposals';
 import { BossBattle } from '../../../src/features/student/pages/BossBattle/BossBattle';
 import { LearningInterface } from '../../../src/features/student/pages/LearningInterface/LearningInterface';
 import { NetworkCalculation } from '../../../src/features/student/pages/NetworkCalculation/NetworkCalculation';
@@ -55,9 +58,12 @@ const PAGES = [
   { id: 'protocol-flashcards', label: 'ProtocolFlashcards (Mới)', group: 'Student', Component: ProtocolFlashcards },
   { id: 'lecturer-dashboard', label: 'LecturerDashboard', group: 'Lecturer', Component: LecturerDashboard },
   { id: 'classrooms', label: 'ClassroomManagement', group: 'Lecturer', Component: ClassroomManagement },
-  { id: 'knowledge', label: 'KnowledgeManagement', group: 'Lecturer', Component: KnowledgeManagement },
-  { id: 'proposals', label: 'SharedProposals', group: 'Lecturer', Component: SharedProposals },
+  { id: 'knowledge', label: 'KnowledgeManagement · Design drag demo', group: 'Lecturer', Component: LecturerKnowledgeManagement },
+  { id: 'proposals', label: 'SharedProposals · Design review dialog', group: 'Lecturer', Component: LecturerSharedProposals },
   { id: 'analytics', label: 'LearningAnalytics', group: 'Lecturer', Component: LearningAnalytics },
+  { id: 'teacher-topology-builder', label: 'Xây tô pô mẫu (Nháp Design)', group: 'Lecturer', Component: LecturerTopologyBuilder },
+  { id: 'teacher-exercise-build', label: 'Xây bài tập (Nháp Design)', group: 'Lecturer', Component: LecturerExerciseBuild },
+  { id: 'teacher-grading', label: 'Chấm bài (Nháp Design)', group: 'Lecturer', Component: LecturerGrading },
   { id: 'admin-dashboard', label: 'AdminDashboard', group: 'Admin', Component: AdminDashboard },
   { id: 'moderation', label: 'ContentModeration', group: 'Admin', Component: ContentModeration },
 ];
