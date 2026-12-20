@@ -16,6 +16,9 @@ import { KnowledgeManagement } from '../../../src/features/lecturer/pages/Knowle
 import { LearningAnalytics } from '../../../src/features/lecturer/pages/LearningAnalytics/LearningAnalytics';
 import { LecturerDashboard } from '../../../src/features/lecturer/pages/LecturerDashboard/LecturerDashboard';
 import { SharedProposals } from '../../../src/features/lecturer/pages/SharedProposals/SharedProposals';
+import { LecturerTopologyBuilder } from '../draft/LecturerTopologyBuilder/LecturerTopologyBuilder';
+import { LecturerExerciseBuild } from '../draft/LecturerExerciseBuild/LecturerExerciseBuild';
+import { LecturerGrading } from '../draft/LecturerGrading/LecturerGrading';
 import { BossBattle } from '../../../src/features/student/pages/BossBattle/BossBattle';
 import { LearningInterface } from '../../../src/features/student/pages/LearningInterface/LearningInterface';
 import { NetworkCalculation } from '../../../src/features/student/pages/NetworkCalculation/NetworkCalculation';
@@ -58,6 +61,9 @@ const PAGES = [
   { id: 'knowledge', label: 'KnowledgeManagement', group: 'Lecturer', Component: KnowledgeManagement },
   { id: 'proposals', label: 'SharedProposals', group: 'Lecturer', Component: SharedProposals },
   { id: 'analytics', label: 'LearningAnalytics', group: 'Lecturer', Component: LearningAnalytics },
+  { id: 'teacher-topology-builder', label: 'Xây tô pô mẫu (Nháp Design)', group: 'Lecturer', Component: LecturerTopologyBuilder },
+  { id: 'teacher-exercise-build', label: 'Xây bài tập (Nháp Design)', group: 'Lecturer', Component: LecturerExerciseBuild },
+  { id: 'teacher-grading', label: 'Chấm bài (Nháp Design)', group: 'Lecturer', Component: LecturerGrading },
   { id: 'admin-dashboard', label: 'AdminDashboard', group: 'Admin', Component: AdminDashboard },
   { id: 'moderation', label: 'ContentModeration', group: 'Admin', Component: ContentModeration },
 ];

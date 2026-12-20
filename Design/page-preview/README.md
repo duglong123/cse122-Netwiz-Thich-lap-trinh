@@ -16,10 +16,14 @@ Sau đó mở trình duyệt tại:
 - **Mở nhanh theo `?page=<id>`:** `http://localhost:5173/Design/page-preview/index.html?page=student-dashboard`
 
 Thanh điều khiển phía trên hỗ trợ:
-- Chọn trang nháp (`DraftPage`) hoặc bất kỳ trang nào trong 15 trang của 4 vai trò (`Guest`, `Student`, `Lecturer`, `Admin`).
+- Chọn các trang nháp, 15 trang SPA đang có, hoặc 3 trang Lecturer đang dựng riêng trong Design: `teacher-topology-builder`, `teacher-exercise-build`, `teacher-grading`.
 - Đổi vai trò demo (`guest`, `student`, `lecturer`, `admin`).
 - Bật/tắt bọc `<AcademyShell>` (Header + Footer thật của ứng dụng).
 - Đổi giao diện Sáng/Tối, Calm Mode và khung kích thước `Desktop / Tablet (768px) / Mobile (390px)` (chế độ Tablet/Mobile chạy trong `<iframe>` viewport thật nên `@media` khớp với DevTools).
+
+### Trang Lecturer đang dựng trong Design
+
+Ba route `teacher-topology-builder`, `teacher-exercise-build` và `teacher-grading` là bản demo nháp độc lập trong `draft/`. Chọn từ thanh Page Preview hoặc mở trực tiếp qua `?page=<id>`. Các trang dùng component/token hiện có trong `src/`; chúng chưa được đăng ký làm route của SPA.
 
 ## 2. Phát triển trang mới
 
