@@ -14,11 +14,11 @@ import { TopicFeedback } from '../../../src/features/guest/pages/TopicFeedback/T
 import { ClassroomManagement } from '../../../src/features/lecturer/pages/ClassroomManagement/ClassroomManagement';
 import { LearningAnalytics } from '../../../src/features/lecturer/pages/LearningAnalytics/LearningAnalytics';
 import { LecturerDashboard } from '../../../src/features/lecturer/pages/LecturerDashboard/LecturerDashboard';
-import { SharedProposals } from '../../../src/features/lecturer/pages/SharedProposals/SharedProposals';
 import { LecturerTopologyBuilder } from '../draft/LecturerTopologyBuilder/LecturerTopologyBuilder';
 import { LecturerExerciseBuild } from '../draft/LecturerExerciseBuild/LecturerExerciseBuild';
 import { LecturerGrading } from '../draft/LecturerGrading/LecturerGrading';
 import { LecturerKnowledgeManagement } from '../draft/LecturerKnowledgeManagement/LecturerKnowledgeManagement';
+import { LecturerSharedProposals } from '../draft/LecturerSharedProposals/LecturerSharedProposals';
 import { BossBattle } from '../../../src/features/student/pages/BossBattle/BossBattle';
 import { LearningInterface } from '../../../src/features/student/pages/LearningInterface/LearningInterface';
 import { NetworkCalculation } from '../../../src/features/student/pages/NetworkCalculation/NetworkCalculation';
@@ -59,7 +59,7 @@ const PAGES = [
   { id: 'lecturer-dashboard', label: 'LecturerDashboard', group: 'Lecturer', Component: LecturerDashboard },
   { id: 'classrooms', label: 'ClassroomManagement', group: 'Lecturer', Component: ClassroomManagement },
   { id: 'knowledge', label: 'KnowledgeManagement · Design drag demo', group: 'Lecturer', Component: LecturerKnowledgeManagement },
-  { id: 'proposals', label: 'SharedProposals', group: 'Lecturer', Component: SharedProposals },
+  { id: 'proposals', label: 'SharedProposals · Design review dialog', group: 'Lecturer', Component: LecturerSharedProposals },
   { id: 'analytics', label: 'LearningAnalytics', group: 'Lecturer', Component: LearningAnalytics },
   { id: 'teacher-topology-builder', label: 'Xây tô pô mẫu (Nháp Design)', group: 'Lecturer', Component: LecturerTopologyBuilder },
   { id: 'teacher-exercise-build', label: 'Xây bài tập (Nháp Design)', group: 'Lecturer', Component: LecturerExerciseBuild },
