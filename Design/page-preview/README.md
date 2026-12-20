@@ -23,7 +23,7 @@ Thanh điều khiển phía trên hỗ trợ:
 
 ### Trang Lecturer đang dựng trong Design
 
-Ba route `teacher-topology-builder`, `teacher-exercise-build` và `teacher-grading` là bản demo nháp độc lập trong `draft/`. Chọn từ thanh Page Preview hoặc mở trực tiếp qua `?page=<id>`. Các trang dùng component/token hiện có trong `src/`; chúng chưa được đăng ký làm route của SPA.
+Các route `teacher-topology-builder`, `teacher-exercise-build`, `teacher-grading` và `knowledge` (bản Design kéo thả) là demo nháp trong `draft/`. Chọn từ thanh Page Preview hoặc mở trực tiếp qua `?page=<id>`. Các trang dùng component/token dùng chung trong `src/`; phần giao diện và tương tác demo được giữ trong `Design/`, chưa đăng ký route SPA.
 
 ## 2. Phát triển trang mới
 
