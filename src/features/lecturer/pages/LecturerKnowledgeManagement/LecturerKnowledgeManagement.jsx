@@ -184,16 +184,29 @@ export const LecturerKnowledgeManagement = () => {
                 <SortableList
                   items={ch.lessons.map((les) => ({ ...les, label: les.title }))}
                   showIndex
-                  showFallbackControls={false}
+                  showFallbackControls
                   enableShiftSwap={false}
-                  onReorder={(next) => {
-                    const targetIndex = next.findIndex((lesson, idx) => lesson.id !== ch.lessons[idx]?.id);
-                    if (targetIndex < 0) return;
-                    const moved = next[targetIndex];
-                    const fromIndex = ch.lessons.findIndex((lesson) => lesson.id === moved.id);
-                    const direction = targetIndex < fromIndex ? 'up' : 'down';
-                    for (let i = 0; i < Math.abs(targetIndex - fromIndex); i += 1) {
-                      reorderLesson(course.id, ch.id, moved.id, direction);
+                  onReorder={(next, meta) => {
+                    if (meta && typeof meta.fromIndex === 'number' && typeof meta.toIndex === 'number' && meta.item?.id) {
+                      const steps = Math.abs(meta.toIndex - meta.fromIndex);
+                      const direction = meta.toIndex < meta.fromIndex ? 'up' : 'down';
+                      for (let i = 0; i < steps; i += 1) {
+                        reorderLesson(course.id, ch.id, meta.item.id, direction);
+                      }
+                      return;
+                    }
+                    const firstDiff = next.findIndex((lesson, idx) => lesson.id !== ch.lessons[idx]?.id);
+                    if (firstDiff < 0) return;
+                    const candA = next[firstDiff];
+                    const oldIdxA = ch.lessons.findIndex((l) => l.id === candA.id);
+                    const candB = ch.lessons[firstDiff];
+                    const newIdxB = next.findIndex((l) => l.id === candB.id);
+                    const movedDown = newIdxB - firstDiff > oldIdxA - firstDiff;
+                    const movedId = movedDown ? candB.id : candA.id;
+                    const steps = movedDown ? newIdxB - firstDiff : oldIdxA - firstDiff;
+                    const direction = movedDown ? 'down' : 'up';
+                    for (let i = 0; i < steps; i += 1) {
+                      reorderLesson(course.id, ch.id, movedId, direction);
                     }
                   }}
                   renderItem={(les, { index }) => (

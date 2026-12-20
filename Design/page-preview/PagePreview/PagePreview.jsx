@@ -30,15 +30,15 @@ import { StudentDashboard } from '../../../src/features/student/pages/StudentDas
 import { TopologyEditor } from '../../../src/features/student/pages/TopologyEditor/TopologyEditor';
 import { useApp } from '../../../src/store/AppContext';
 import { DraftPage } from '../draft/DraftPage/DraftPage';
-import { ForbiddenPage } from '../draft/ForbiddenPage/ForbiddenPage';
-import { NotFoundPage } from '../draft/NotFoundPage/NotFoundPage';
+import { ForbiddenPage } from '../../../src/app/router/ForbiddenPage/ForbiddenPage';
+import { NotFoundPage } from '../../../src/app/router/NotFoundPage/NotFoundPage';
 import styles from './PagePreview.module.css';
 
 // Thêm trang mới vào danh sách này để xem trước tại /Design/page-preview/index.html?page=<id>
 const PAGES = [
   { id: 'draft', label: 'DraftPage (Trang nháp mẫu)', group: 'Nháp', Component: DraftPage },
-  { id: '403', label: 'ForbiddenPage — 403 (Nháp)', group: 'Nháp', Component: ForbiddenPage },
-  { id: '404', label: 'NotFoundPage — 404 (Nháp)', group: 'Nháp', Component: NotFoundPage },
+  { id: '403', label: 'ForbiddenPage (403)', group: 'Nháp', Component: ForbiddenPage },
+  { id: '404', label: 'NotFoundPage (404)', group: 'Nháp', Component: NotFoundPage },
   { id: 'landing', label: 'LandingPage', group: 'Guest', Component: LandingPage },
   { id: 'login', label: 'LoginPage', group: 'Guest', Component: LoginPage },
   { id: 'register', label: 'RegisterPage', group: 'Guest', Component: RegisterPage },

@@ -29,10 +29,11 @@
   margin-bottom: 18px;
 }
 
-.leb-stats .panelContent {
+.leb-stats .leb-stat-body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   color: var(--muted);
   font-size: 13px;
 }
@@ -99,6 +100,51 @@
 .leb-form {
   display: grid;
   gap: 15px;
+}
+
+.leb-error {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--red-border);
+  background: var(--red-soft);
+  color: var(--red-fg);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.leb-preview {
+  display: grid;
+  gap: 14px;
+}
+
+.leb-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.leb-preview-prompt {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+  display: grid;
+  gap: 8px;
+}
+
+.leb-preview-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.leb-preview-prompt p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-body);
+  white-space: pre-wrap;
 }
 
 .leb-fields {

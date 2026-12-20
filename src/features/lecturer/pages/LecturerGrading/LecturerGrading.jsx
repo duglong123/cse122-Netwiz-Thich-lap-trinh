@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Check, Send } from "lucide-react";
+import { useApp } from "../../../../store/AppContext";
 import { Badge } from "../../../../components/ui/Badge/Badge";
 import { Button } from "../../../../components/ui/Button/Button";
 import {
@@ -15,6 +16,9 @@ import {
   PanelTitle,
 } from "../../../../components/ui/Panel/Panel";
 import "./LecturerGrading.layout.css";
+
+const STORAGE_KEY = "netwiz_lecturer_grading_v1";
+
 const initial = [
   {
     id: "S24018",
@@ -61,11 +65,35 @@ const initial = [
       "HTTPS đi qua cổng 443; máy trạm đóng gói HTTP và gửi qua router đến web server.",
   },
 ];
+
+function loadSubmissions() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return initial;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) return initial;
+    return parsed;
+  } catch {
+    return initial;
+  }
+}
+
 export const LecturerGrading = () => {
-  const [submissions, setSubmissions] = useState(initial);
-  const [selectedId, setSelectedId] = useState(initial[0].id);
+  const { addToast } = useApp();
+  const [submissions, setSubmissions] = useState(() => loadSubmissions());
+  const [selectedId, setSelectedId] = useState(() => submissions[0]?.id ?? initial[0].id);
   const [statusFilter, setStatusFilter] = useState("Tất cả trạng thái");
   const [query, setQuery] = useState("");
+  const [validationError, setValidationError] = useState("");
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(submissions));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [submissions]);
+
   const selected = submissions.find((s) => s.id === selectedId);
   const visible = useMemo(
     () =>
@@ -94,6 +122,34 @@ export const LecturerGrading = () => {
           : s,
       ),
     );
+
+  const handleGrade = (nextStatus) => {
+    if (!selected) return;
+    const rawScore = String(selected.score ?? "").trim();
+    if (rawScore !== "") {
+      const numeric = Number(rawScore);
+      if (!Number.isFinite(numeric) || numeric < 0 || numeric > 30) {
+        const msg = "Điểm phải để trống hoặc nằm trong khoảng 0–30.";
+        setValidationError(msg);
+        addToast({ type: "warning", title: "Điểm không hợp lệ", message: msg });
+        return;
+      }
+    }
+    if (nextStatus === "Chưa đạt" && !String(selected.comment ?? "").trim()) {
+      const msg = "Vui lòng nhập nhận xét lý do trước khi yêu cầu làm lại.";
+      setValidationError(msg);
+      addToast({ type: "warning", title: "Thiếu nhận xét", message: msg });
+      return;
+    }
+
+    setValidationError("");
+    update({}, nextStatus);
+    addToast({
+      type: nextStatus === "Đạt" ? "success" : "info",
+      title: nextStatus === "Đạt" ? "Đã lưu & chấm Đạt" : "Đã gửi yêu cầu làm lại",
+      message: `${selected.name} (${selected.id})${rawScore !== "" ? ` · ${rawScore}/30 điểm` : ""}`,
+    });
+  };
   const counts = {
     pending: submissions.filter((s) => s.status === "Chờ chấm").length,
     passed: submissions.filter((s) => s.status === "Đạt").length,
@@ -113,19 +169,19 @@ export const LecturerGrading = () => {
       </header>
       <div className="lgd-stats">
         <Panel>
-          <PanelContent>
+          <PanelContent className="lgd-stat-body">
             <span>Chờ chấm</span>
             <strong>{counts.pending}</strong>
           </PanelContent>
         </Panel>
         <Panel>
-          <PanelContent>
+          <PanelContent className="lgd-stat-body">
             <span>Đạt</span>
             <strong>{counts.passed}</strong>
           </PanelContent>
         </Panel>
         <Panel>
-          <PanelContent>
+          <PanelContent className="lgd-stat-body">
             <span>Cần làm lại</span>
             <strong>{counts.retry}</strong>
           </PanelContent>
@@ -158,8 +214,12 @@ export const LecturerGrading = () => {
             {visible.map((s) => (
               <button
                 key={s.id}
+                type="button"
                 className={`lgd-row ${selectedId === s.id ? "is-active" : ""}`}
-                onClick={() => setSelectedId(s.id)}
+                onClick={() => {
+                  setSelectedId(s.id);
+                  setValidationError("");
+                }}
               >
                 <span>
                   <strong>{s.name}</strong>
@@ -223,52 +283,65 @@ export const LecturerGrading = () => {
                 </div>
               </div>
               <div className="lgd-grade">
+                {validationError && (
+                  <div role="alert">
+                    <Badge tone="red">{validationError}</Badge>
+                  </div>
+                )}
                 <Input
                   label="Điểm"
                   type="number"
                   min="0"
                   max="30"
                   value={selected.score}
-                  onChange={(e) =>
+                  onChange={(e) => {
                     update({
                       score: e.target.value,
-                    })
-                  }
+                    });
+                    if (validationError) setValidationError("");
+                  }}
                   placeholder="/ 30"
                 />
                 <Textarea
                   label="Nhận xét"
                   rows={4}
                   value={selected.comment}
-                  onChange={(e) =>
+                  onChange={(e) => {
                     update({
                       comment: e.target.value,
-                    })
-                  }
+                    });
+                    if (validationError) setValidationError("");
+                  }}
                   placeholder="Ghi nhận xét cụ thể cho sinh viên…"
                 />
                 <div className="lgd-actions">
                   <Button
+                    type="button"
                     variant="ghost"
                     leftIcon={<ArrowLeft size={15} />}
                     onClick={() => {
                       const idx = visible.findIndex((s) => s.id === selectedId);
-                      if (idx > 0) setSelectedId(visible[idx - 1].id);
+                      if (idx > 0) {
+                        setSelectedId(visible[idx - 1].id);
+                        setValidationError("");
+                      }
                     }}
                   >
                     Bài trước
                   </Button>
                   <Button
+                    type="button"
                     variant="secondary"
                     leftIcon={<Send size={15} />}
-                    onClick={() => update({}, "Chưa đạt")}
+                    onClick={() => handleGrade("Chưa đạt")}
                   >
                     Yêu cầu làm lại
                   </Button>
                   <Button
+                    type="button"
                     variant="success"
                     leftIcon={<Check size={15} />}
-                    onClick={() => update({}, "Đạt")}
+                    onClick={() => handleGrade("Đạt")}
                   >
                     Lưu &amp; đạt
                   </Button>

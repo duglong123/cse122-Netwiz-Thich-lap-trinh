@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, FileText, GraduationCap, ShieldAlert, Swords, User } from 'lucide-react';
+import { ArrowRight, Compass, FileText, GraduationCap, MessageSquarePlus, Play, ShieldAlert, Swords, User } from 'lucide-react';
 import { CHAPTER_THEMES } from '../../../../constants/inspectorData';
 import { useApp } from '../../../../store/AppContext';
 import { Badge } from '../../../../components/ui/Badge/Badge';
@@ -46,6 +46,9 @@ export const LandingPage = () => {
               </Button>
               <Button size="lg" variant="secondary" leftIcon={<Compass className="landing-icon-sm" />} onClick={() => navigate('discovery')}>
                 Xem danh mục khóa học
+              </Button>
+              <Button size="lg" variant="outline" leftIcon={<Play className="landing-icon-sm" />} onClick={() => navigate('packet-preview')}>
+                Xem mô phỏng mẫu
               </Button>
             </div>
             <div className="landing-hero-stats">
@@ -277,6 +280,9 @@ export const LandingPage = () => {
             <div className="landing-public-note-actions">
               <Button size="sm" variant="outline" onClick={() => navigate('shared-note', { noteId: publicNotes[0].id })}>
                 Đọc ghi chú công khai
+              </Button>
+              <Button size="sm" variant="secondary" leftIcon={<MessageSquarePlus className="landing-icon-xs" />} onClick={() => navigate('topic-feedback')}>
+                Góp ý chủ đề mạng
               </Button>
               <Button size="sm" variant="danger" leftIcon={<Swords className="landing-icon-xs" />} onClick={() => loginAs('student', state.demoStudent.id)}>
                 Thử đánh Boss
