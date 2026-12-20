@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import { AlertTriangle, ArrowRight, BarChart3, BookOpen, GitPullRequest, GraduationCap, Lock, Users } from 'lucide-react';
+import { AlertTriangle, ArrowRight, BarChart3, BookOpen, ClipboardCheck, GitPullRequest, GraduationCap, Lock, Network, PenSquare, Users } from 'lucide-react';
 import { useApp } from '../../../../store/AppContext';
 import { Badge } from '../../../../components/ui/Badge/Badge';
 import { Button } from '../../../../components/ui/Button/Button';
@@ -142,14 +142,23 @@ export const LecturerDashboard = () => {
       </div>
 
       <div className="ld-actions-grid">
-        <Button variant="secondary" rightIcon={<ArrowRight className="ld-icon-sm" />} onClick={() => navigate('classrooms')}>
+        <Button variant="secondary" leftIcon={<Users className="ld-icon-sm" />} rightIcon={<ArrowRight className="ld-icon-sm" />} onClick={() => navigate('classrooms')}>
           Quản lý lớp học
         </Button>
-        <Button variant="secondary" rightIcon={<ArrowRight className="ld-icon-sm" />} onClick={() => navigate('knowledge')}>
-          Quản lý kiến thức
+        <Button variant="secondary" leftIcon={<ClipboardCheck className="ld-icon-sm" />} rightIcon={<ArrowRight className="ld-icon-sm" />} onClick={() => navigate('teacher-grading')}>
+          Chấm bài sinh viên
         </Button>
-        <Button variant="secondary" rightIcon={<ArrowRight className="ld-icon-sm" />} onClick={() => navigate('analytics')}>
-          <BarChart3 className="ld-icon-sm" /> Thống kê
+        <Button variant="secondary" leftIcon={<BookOpen className="ld-icon-sm" />} rightIcon={<ArrowRight className="ld-icon-sm" />} onClick={() => navigate('knowledge')}>
+          Kiến thức &amp; Đề
+        </Button>
+        <Button variant="secondary" leftIcon={<Network className="ld-icon-sm" />} rightIcon={<ArrowRight className="ld-icon-sm" />} onClick={() => navigate('teacher-topology-builder')}>
+          Xây tô pô mẫu
+        </Button>
+        <Button variant="secondary" leftIcon={<PenSquare className="ld-icon-sm" />} rightIcon={<ArrowRight className="ld-icon-sm" />} onClick={() => navigate('teacher-exercise-build')}>
+          Xây bài tập
+        </Button>
+        <Button variant="secondary" leftIcon={<BarChart3 className="ld-icon-sm" />} rightIcon={<ArrowRight className="ld-icon-sm" />} onClick={() => navigate('analytics')}>
+          Thống kê
         </Button>
       </div>
     </div>

@@ -7,7 +7,7 @@
 .header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 40;
   height: 78px;
   border-bottom: 1px solid var(--line);
   background: var(--header-bg);
@@ -16,18 +16,19 @@
 }
 
 .headerInner {
-  width: min(1240px, calc(100% - 32px));
+  width: min(1240px, calc(100% - 24px));
   height: 100%;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
 @media (min-width: 480px) {
   .headerInner {
+    width: min(1240px, calc(100% - 32px));
     gap: 12px;
   }
 }
@@ -39,10 +40,17 @@
   }
 }
 
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .headerInner {
+    width: min(1240px, calc(100% - 24px));
+    gap: 8px;
+  }
+}
+
 .brandBtn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
   flex-shrink: 1;
   cursor: pointer;
@@ -53,8 +61,8 @@
 }
 
 .brandMark {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   background: var(--yellow);
   color: var(--yellow-on);
@@ -63,15 +71,15 @@
 }
 
 .brandIcon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 .brandText {
   font-weight: 800;
   line-height: 1;
-  letter-spacing: 0.04em;
-  font-size: 13px;
+  letter-spacing: 0.02em;
+  font-size: 12px;
   color: var(--text);
   white-space: nowrap;
 }
@@ -98,7 +106,23 @@
   }
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .brandBtn {
+    gap: 8px;
+  }
+
+  .brandMark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brandText {
+    font-size: 14px;
+    letter-spacing: 0.05em;
+  }
+}
+
+@media (min-width: 1200px) {
   .brandText {
     font-size: 17px;
   }
@@ -135,7 +159,7 @@
 .desktopNav {
   display: none;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   padding: 4px;
   border-radius: 12px;
   border: 1px solid var(--line);
@@ -150,10 +174,16 @@
   }
 }
 
+@media (min-width: 1200px) {
+  .desktopNav {
+    gap: 4px;
+  }
+}
+
 .navBtn {
   white-space: nowrap;
   flex-shrink: 0;
-  padding: 6px 12px;
+  padding: 6px 8px;
   border-radius: 8px;
   border: none;
   background: transparent;
@@ -163,8 +193,15 @@
   transition: background-color 150ms ease, color 150ms ease;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   cursor: pointer;
+}
+
+@media (min-width: 1200px) {
+  .navBtn {
+    padding: 6px 12px;
+    gap: 6px;
+  }
 }
 
 .navBtn:hover {
@@ -183,6 +220,67 @@
   color: var(--yellow-on);
 }
 
+.navDropdown {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navDropdownLabel {
+  white-space: nowrap;
+}
+
+.navDropdown > div > button {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 6px 6px 8px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-body);
+  transition: background-color 150ms ease, color 150ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+@media (min-width: 1200px) {
+  .navDropdown > div > button {
+    padding: 6px 10px 6px 12px;
+    gap: 4px;
+  }
+}
+
+.navDropdown > div > button:hover {
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+.navDropdown > div > button > svg {
+  width: 13px;
+  height: 13px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.navDropdownActive > div > button {
+  background: var(--yellow);
+  color: var(--yellow-on);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+}
+
+.navDropdownActive > div > button:hover {
+  background: var(--yellow);
+  color: var(--yellow-on);
+}
+
+.navDropdownActive > div > button > svg {
+  color: var(--yellow-on);
+}
+
 .navBadge {
   padding: 2px 6px;
   font-size: 10px;
@@ -192,8 +290,8 @@
 }
 
 .navBadgeActive {
-  background: rgb(0 0 0 / 0.2);
-  color: var(--yellow-on);
+  background: var(--yellow-on);
+  color: var(--yellow);
 }
 
 /* Header Course Progress Meter */
@@ -212,7 +310,14 @@
 
 @media (min-width: 1024px) {
   .progressMeter {
+    width: 92px;
     margin-left: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .progressMeter {
+    width: 112px;
   }
 }
 
@@ -409,9 +514,23 @@
   color: var(--green-fg);
 }
 
-.lecturerTrigger {
+.lecturerDropdownWrap {
   display: none;
-  padding: 6px 10px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .lecturerDropdownWrap {
+    display: inline-flex;
+  }
+}
+
+.lecturerTrigger {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 5px 8px;
   border-radius: 8px;
   border: 1px solid var(--green-border);
   background: var(--green-soft);
@@ -420,9 +539,25 @@
   font-weight: 700;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1200px) {
   .lecturerTrigger {
-    display: inline-flex;
+    padding: 6px 10px;
+  }
+}
+
+.roleDropdownWrap {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 479px) {
+  .roleDropdownWrap > div > button {
+    gap: 0;
+  }
+
+  .roleDropdownWrap > div > button > svg {
+    display: none;
   }
 }
 
@@ -430,7 +565,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 5px;
+  padding: 2px 3px;
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--panel);
@@ -456,7 +591,7 @@
   gap: 0;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1200px) {
   .authBtn {
     padding: 0 14px;
     min-height: 38px;
@@ -468,7 +603,7 @@
   display: none;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1200px) {
   .authLabel {
     display: inline;
   }
@@ -508,12 +643,33 @@
   flex-direction: column;
   gap: 4px;
   box-shadow: var(--shadow-panel);
+  max-height: calc(100vh - 78px);
+  overflow-y: auto;
 }
 
 @media (min-width: 1024px) {
   .mobileNav {
     display: none;
   }
+}
+
+.mobileNavGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 4px 0;
+}
+
+.mobileNavGroupLabel {
+  padding: 4px 14px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
 }
 
 .mobileNavBtn {
@@ -532,6 +688,36 @@
   justify-content: space-between;
   color: var(--text-body);
   cursor: pointer;
+}
+
+.mobileNavChildBtn {
+  padding: 8px 14px 8px 22px;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.mobileNavChildText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mobileNavChildLabel {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mobileNavChildDesc {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.mobileNavChildDescActive {
+  color: var(--yellow-on);
+  opacity: 0.85;
 }
 
 .mobileNavBtn:hover {

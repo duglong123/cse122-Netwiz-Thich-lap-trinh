@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Eye, Plus, Save, Trash2 } from "lucide-react";
+import { useApp } from "../../../../store/AppContext";
 import { Badge } from "../../../../components/ui/Badge/Badge";
 import { Button } from "../../../../components/ui/Button/Button";
 import {
@@ -7,6 +8,7 @@ import {
   Select,
   Textarea,
 } from "../../../../components/ui/FormControls/FormControls";
+import { Modal } from "../../../../components/ui/Modal/Modal";
 import {
   Eyebrow,
   Panel,
@@ -15,6 +17,9 @@ import {
   PanelTitle,
 } from "../../../../components/ui/Panel/Panel";
 import "./LecturerExerciseBuild.layout.css";
+
+const STORAGE_KEY = "netwiz_lecturer_exercises_v1";
+
 const initial = [
   {
     id: 1,
@@ -23,7 +28,10 @@ const initial = [
     chapter: "Chương 3",
     status: "Đang mở",
     due: "28/12/2026",
+    dueIso: "2026-12-28",
     points: 20,
+    prompt:
+      "Cho mạng 192.168.10.0/24, hãy chia subnet cho 4 phòng ban cần lần lượt 60, 28, 12 và 6 host. Trình bày network, broadcast và dải IP dùng được.",
   },
   {
     id: 2,
@@ -32,7 +40,10 @@ const initial = [
     chapter: "Chương 2",
     status: "Bản nháp",
     due: "—",
+    dueIso: "",
     points: 30,
+    prompt:
+      "Thiết kế mô hình mạng Star cho phòng thực hành gồm 24 máy trạm PC, 1 máy chủ nội bộ, 1 Switch trung tâm và 1 Router làm Default Gateway.",
   },
   {
     id: 3,
@@ -41,22 +52,49 @@ const initial = [
     chapter: "Chương 4",
     status: "Đã đóng",
     due: "12/12/2026",
+    dueIso: "2026-12-12",
     points: 15,
+    prompt:
+      "Mô tả hành trình của một gói tin HTTPS từ trình duyệt đến máy chủ web (DNS, TCP 3-Way Handshake, TLS và quá trình đóng gói qua các tầng OSI).",
   },
 ];
+
+function loadExercises() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return initial;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) return initial;
+    return parsed;
+  } catch {
+    return initial;
+  }
+}
+
 export const LecturerExerciseBuild = () => {
-  const [items, setItems] = useState(initial);
-  const [selected, setSelected] = useState(initial[0].id);
+  const { addToast } = useApp();
+  const [items, setItems] = useState(() => loadExercises());
+  const firstItem = items[0] ?? initial[0];
+  const [selected, setSelected] = useState(firstItem.id);
   const [filter, setFilter] = useState("Tất cả trạng thái");
   const [query, setQuery] = useState("");
-  const [title, setTitle] = useState(initial[0].title);
-  const [type, setType] = useState(initial[0].type);
-  const [chapter, setChapter] = useState(initial[0].chapter);
-  const [points, setPoints] = useState(initial[0].points);
-  const [due, setDue] = useState("2026-12-28");
-  const [prompt, setPrompt] = useState(
-    "Cho mạng 192.168.10.0/24, hãy chia subnet cho 4 phòng ban cần lần lượt 60, 28, 12 và 6 host. Trình bày network, broadcast và dải IP dùng được.",
-  );
+  const [title, setTitle] = useState(firstItem.title);
+  const [type, setType] = useState(firstItem.type);
+  const [chapter, setChapter] = useState(firstItem.chapter);
+  const [points, setPoints] = useState(firstItem.points);
+  const [due, setDue] = useState(firstItem.dueIso || "");
+  const [prompt, setPrompt] = useState(firstItem.prompt || "");
+  const [formError, setFormError] = useState("");
+  const [previewOpen, setPreviewOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [items]);
+
   const visible = useMemo(
     () =>
       items.filter(
@@ -66,22 +104,57 @@ export const LecturerExerciseBuild = () => {
       ),
     [items, filter, query],
   );
+
   const choose = (item) => {
     setSelected(item.id);
     setTitle(item.title);
     setType(item.type);
     setChapter(item.chapter);
     setPoints(item.points);
+    setDue(item.dueIso || "");
+    setPrompt(item.prompt || "");
+    setFormError("");
   };
+
+  const formatDue = (iso) =>
+    iso ? new Date(`${iso}T00:00:00`).toLocaleDateString("vi-VN") : "—";
+
   const save = (status) => {
+    const trimmedTitle = title.trim();
+    const trimmedPrompt = prompt.trim();
+    const rawPoints = String(points ?? "").trim();
+    const numericPoints = Number(rawPoints);
+
+    if (!trimmedTitle) {
+      const msg = "Vui lòng nhập tên bài tập trước khi lưu.";
+      setFormError(msg);
+      addToast({ type: "warning", title: "Thiếu tên bài tập", message: msg });
+      return;
+    }
+    if (!trimmedPrompt) {
+      const msg = "Vui lòng nhập đề bài / tình huống trước khi lưu.";
+      setFormError(msg);
+      addToast({ type: "warning", title: "Thiếu đề bài", message: msg });
+      return;
+    }
+    if (rawPoints === "" || !Number.isFinite(numericPoints) || numericPoints < 0) {
+      const msg = "Điểm tối đa phải là số không âm.";
+      setFormError(msg);
+      addToast({ type: "warning", title: "Điểm không hợp lệ", message: msg });
+      return;
+    }
+
+    setFormError("");
     const next = {
       id: selected ?? Date.now(),
-      title: title.trim() || "Bài tập mới",
+      title: trimmedTitle,
       type,
       chapter,
       status,
-      due: due ? new Date(`${due}T00:00:00`).toLocaleDateString("vi-VN") : "—",
-      points: Number(points) || 0,
+      due: formatDue(due),
+      dueIso: due,
+      points: numericPoints,
+      prompt: trimmedPrompt,
     };
     setItems((prev) =>
       selected
@@ -89,6 +162,37 @@ export const LecturerExerciseBuild = () => {
         : [next, ...prev],
     );
     setSelected(next.id);
+    addToast({
+      type: "success",
+      title: status === "Đang mở" ? "Đã mở bài tập" : "Đã lưu bản nháp",
+      message: `${next.title} (${next.chapter} · ${next.points} điểm)`,
+    });
+  };
+
+  const handleDelete = () => {
+    if (!selected) return;
+    const removed = items.find((item) => item.id === selected);
+    setItems((prev) => prev.filter((item) => item.id !== selected));
+    setSelected(null);
+    setTitle("");
+    setPrompt("");
+    setDue("");
+    setFormError("");
+    addToast({
+      type: "info",
+      title: "Đã xóa bài tập",
+      message: removed ? `Đã xóa “${removed.title}”.` : undefined,
+    });
+  };
+
+  const openPreview = () => {
+    if (!title.trim() && !prompt.trim()) {
+      const msg = "Chưa có tiêu đề hoặc đề bài để xem trước.";
+      setFormError(msg);
+      addToast({ type: "warning", title: "Không thể xem trước", message: msg });
+      return;
+    }
+    setPreviewOpen(true);
   };
   return (
     <div className="leb-page">
@@ -108,7 +212,9 @@ export const LecturerExerciseBuild = () => {
             setType("Tính subnet");
             setChapter("Chương 3");
             setPoints(20);
+            setDue("");
             setPrompt("");
+            setFormError("");
           }}
         >
           Tạo bài tập
@@ -116,7 +222,7 @@ export const LecturerExerciseBuild = () => {
       </header>
       <div className="leb-stats">
         <Panel>
-          <PanelContent>
+          <PanelContent className="leb-stat-body">
             <span>Đang mở</span>
             <strong>
               {items.filter((x) => x.status === "Đang mở").length}
@@ -124,7 +230,7 @@ export const LecturerExerciseBuild = () => {
           </PanelContent>
         </Panel>
         <Panel>
-          <PanelContent>
+          <PanelContent className="leb-stat-body">
             <span>Bản nháp</span>
             <strong>
               {items.filter((x) => x.status === "Bản nháp").length}
@@ -132,7 +238,7 @@ export const LecturerExerciseBuild = () => {
           </PanelContent>
         </Panel>
         <Panel>
-          <PanelContent>
+          <PanelContent className="leb-stat-body">
             <span>Đã đóng</span>
             <strong>
               {items.filter((x) => x.status === "Đã đóng").length}
@@ -167,6 +273,7 @@ export const LecturerExerciseBuild = () => {
             {visible.map((item) => (
               <button
                 key={item.id}
+                type="button"
                 className={`leb-item ${selected === item.id ? "is-active" : ""}`}
                 onClick={() => choose(item)}
               >
@@ -207,15 +314,24 @@ export const LecturerExerciseBuild = () => {
           <PanelContent>
             <form
               className="leb-form"
+              noValidate
               onSubmit={(e) => {
                 e.preventDefault();
                 save("Bản nháp");
               }}
             >
+              {formError && (
+                <div className="leb-error" role="alert">
+                  {formError}
+                </div>
+              )}
               <Input
                 label="Tên bài tập"
                 value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                onChange={(e) => {
+                  setTitle(e.target.value);
+                  if (formError) setFormError("");
+                }}
                 required
               />
               <div className="leb-fields">
@@ -245,7 +361,10 @@ export const LecturerExerciseBuild = () => {
                 label="Đề bài / tình huống"
                 rows={5}
                 value={prompt}
-                onChange={(e) => setPrompt(e.target.value)}
+                onChange={(e) => {
+                  setPrompt(e.target.value);
+                  if (formError) setFormError("");
+                }}
                 required
               />
               <div className="leb-fields">
@@ -287,15 +406,9 @@ export const LecturerExerciseBuild = () => {
                 <Button
                   type="button"
                   variant="ghost"
+                  disabled={!selected}
                   leftIcon={<Trash2 size={15} />}
-                  onClick={() => {
-                    if (!selected) return;
-                    setItems((prev) =>
-                      prev.filter((item) => item.id !== selected),
-                    );
-                    setSelected(null);
-                    setTitle("");
-                  }}
+                  onClick={handleDelete}
                 >
                   Xóa
                 </Button>
@@ -303,7 +416,7 @@ export const LecturerExerciseBuild = () => {
                   type="button"
                   variant="outline"
                   leftIcon={<Eye size={15} />}
-                  onClick={() => window.alert(`${title}\n\n${prompt}`)}
+                  onClick={openPreview}
                 >
                   Xem trước
                 </Button>
@@ -322,6 +435,32 @@ export const LecturerExerciseBuild = () => {
           </PanelContent>
         </Panel>
       </div>
+
+      <Modal
+        open={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        title={title.trim() || "Xem trước bài tập"}
+        description={`${chapter} · ${type} · ${points || 0} điểm · Hạn nộp: ${formatDue(due)}`}
+        size="md"
+        footer={
+          <Button variant="secondary" onClick={() => setPreviewOpen(false)}>
+            Đóng xem trước
+          </Button>
+        }
+      >
+        <div className="leb-preview">
+          <div className="leb-preview-meta">
+            <Badge tone="blue">{chapter}</Badge>
+            <Badge tone="green">{type}</Badge>
+            <Badge tone="yellow">{points || 0} điểm</Badge>
+            <Badge tone="muted">Hạn: {formatDue(due)}</Badge>
+          </div>
+          <div className="leb-preview-prompt">
+            <span className="leb-preview-label">ĐỀ BÀI / TÌNH HUỐNG</span>
+            <p>{prompt.trim() || "Chưa nhập nội dung đề bài."}</p>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

@@ -272,6 +272,91 @@
   color: var(--red-on);
 }
 
+.sd-lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.sd-lab-card {
+  min-width: 0;
+  height: 100%;
+}
+
+.sd-lab-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-5);
+  min-width: 0;
+}
+
+.sd-lab-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sd-lab-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+  flex-shrink: 0;
+}
+
+.sd-lab-icon--yellow {
+  color: var(--yellow-fg);
+  border-color: var(--yellow-border);
+  background: var(--yellow-soft);
+}
+
+.sd-lab-icon--blue {
+  color: var(--blue-fg);
+  border-color: var(--blue-border);
+  background: var(--blue-soft);
+}
+
+.sd-lab-icon--green {
+  color: var(--green-fg);
+  border-color: var(--green-border);
+  background: var(--green-soft);
+}
+
+.sd-lab-icon--red {
+  color: var(--red-fg);
+  border-color: var(--red-border);
+  background: var(--red-soft);
+}
+
+.sd-lab-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  flex: 1;
+}
+
+.sd-lab-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.sd-lab-desc {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 .sd-bottom-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -408,6 +493,10 @@
   .sd-mission-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .sd-lab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 1024px) {
@@ -425,6 +514,10 @@
 
   .sd-mission-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sd-lab-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .sd-bottom-grid {

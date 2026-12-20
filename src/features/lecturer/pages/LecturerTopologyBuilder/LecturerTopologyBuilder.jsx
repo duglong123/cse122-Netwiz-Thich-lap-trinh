@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Plus, RotateCcw, Save, Trash2 } from "lucide-react";
+import { useApp } from "../../../../store/AppContext";
 import { Badge } from "../../../../components/ui/Badge/Badge";
 import { Button } from "../../../../components/ui/Button/Button";
 import {
@@ -19,6 +20,9 @@ import {
   validateTopology,
 } from "../../../../domain/topologyValidator";
 import "./LecturerTopologyBuilder.layout.css";
+
+const STORAGE_KEY = "netwiz_lecturer_topologies_v1";
+
 const starter = {
   nodes: [
     {
@@ -75,13 +79,93 @@ const starter = {
     },
   ],
 };
+const cloneTopology = (tpl) => JSON.parse(JSON.stringify(tpl));
+
+const initialTemplates = [
+  {
+    id: "tpl-star-lab",
+    name: "Star · Phòng lab 24 máy",
+    chapter: "Chương 2 · Mô hình mạng",
+    topology: starter,
+  },
+];
+
+function loadTemplates() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return initialTemplates;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) return initialTemplates;
+    return parsed;
+  } catch {
+    return initialTemplates;
+  }
+}
+
 const devices = Object.values(DEVICE_CATALOG);
 export const LecturerTopologyBuilder = () => {
+  const { addToast } = useApp();
+  const [templates, setTemplates] = useState(() => loadTemplates());
+  const [activeTemplateId, setActiveTemplateId] = useState(null);
   const [name, setName] = useState("Mạng LAN phòng thực hành");
   const [chapter, setChapter] = useState("Chương 2 · Mô hình mạng");
-  const [topology, setTopology] = useState(starter);
+  const [topology, setTopology] = useState(() => cloneTopology(starter));
   const [saved, setSaved] = useState(false);
   const result = useMemo(() => validateTopology(topology), [topology]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(templates));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [templates]);
+
+  const handleSaveTemplate = () => {
+    const trimmedName = name.trim();
+    if (!trimmedName) {
+      addToast({
+        type: "warning",
+        title: "Thiếu tên tô pô",
+        message: "Vui lòng nhập tên trước khi lưu mẫu vào thư viện.",
+      });
+      return;
+    }
+
+    const existing =
+      (activeTemplateId && templates.find((t) => t.id === activeTemplateId)) ||
+      templates.find((t) => t.name.toLowerCase() === trimmedName.toLowerCase());
+    const entry = {
+      id: existing ? existing.id : `tpl-${Date.now()}`,
+      name: trimmedName,
+      chapter,
+      topology: cloneTopology(topology),
+    };
+
+    setTemplates((prev) =>
+      existing ? prev.map((t) => (t.id === existing.id ? entry : t)) : [entry, ...prev],
+    );
+    setActiveTemplateId(entry.id);
+    setSaved(true);
+    addToast({
+      type: "success",
+      title: existing ? "Đã cập nhật mẫu tô pô" : "Đã lưu mẫu tô pô",
+      message: `${entry.name} (${entry.topology.nodes.length} thiết bị · ${entry.topology.links.length} kết nối)`,
+    });
+  };
+
+  const handleOpenTemplate = (tpl) => {
+    setActiveTemplateId(tpl.id);
+    setName(tpl.name);
+    setChapter(tpl.chapter || "Chương 2 · Mô hình mạng");
+    setTopology(cloneTopology(tpl.topology));
+    setSaved(true);
+    addToast({
+      type: "info",
+      title: "Đã mở mẫu tô pô",
+      message: tpl.name,
+    });
+  };
   return (
     <div className="ltb-page">
       <header className="ltb-header">
@@ -113,7 +197,10 @@ export const LecturerTopologyBuilder = () => {
               <Select
                 label="Gắn vào chương"
                 value={chapter}
-                onChange={(e) => setChapter(e.target.value)}
+                onChange={(e) => {
+                  setChapter(e.target.value);
+                  setSaved(false);
+                }}
               >
                 <option>Chương 1 · Tổng quan mạng</option>
                 <option>Chương 2 · Mô hình mạng</option>
@@ -122,7 +209,7 @@ export const LecturerTopologyBuilder = () => {
             </PanelContent>
           </Panel>
           <Panel>
-            <PanelHeader>
+            <PanelHeader className="ltb-panel-header">
               <div>
                 <PanelTitle>Bản vẽ mạng</PanelTitle>
                 <span className="ltb-muted">
@@ -136,8 +223,10 @@ export const LecturerTopologyBuilder = () => {
                   variant="ghost"
                   leftIcon={<RotateCcw size={15} />}
                   onClick={() => {
-                    setTopology(starter);
+                    setTopology(cloneTopology(starter));
+                    setActiveTemplateId(null);
                     setSaved(false);
+                    addToast({ type: "info", title: "Đã đặt lại sơ đồ mặc định" });
                   }}
                 >
                   Đặt lại
@@ -145,7 +234,7 @@ export const LecturerTopologyBuilder = () => {
                 <Button
                   size="sm"
                   leftIcon={<Save size={15} />}
-                  onClick={() => setSaved(true)}
+                  onClick={handleSaveTemplate}
                 >
                   Lưu mẫu
                 </Button>
@@ -164,7 +253,7 @@ export const LecturerTopologyBuilder = () => {
         </main>
         <aside className="ltb-side">
           <Panel>
-            <PanelHeader>
+            <PanelHeader className="ltb-panel-header">
               <PanelTitle>Thiết bị chuẩn</PanelTitle>
             </PanelHeader>
             <PanelContent className="ltb-stack">
@@ -181,7 +270,7 @@ export const LecturerTopologyBuilder = () => {
             </PanelContent>
           </Panel>
           <Panel accent={result.valid ? "var(--green)" : "var(--yellow)"}>
-            <PanelHeader>
+            <PanelHeader className="ltb-panel-header">
               <PanelTitle>Kiểm tra sơ đồ</PanelTitle>
             </PanelHeader>
             <PanelContent className="ltb-stack">
@@ -206,31 +295,33 @@ export const LecturerTopologyBuilder = () => {
             </PanelContent>
           </Panel>
           <Panel>
-            <PanelHeader>
+            <PanelHeader className="ltb-panel-header">
               <PanelTitle>Thư viện mẫu</PanelTitle>
             </PanelHeader>
             <PanelContent className="ltb-stack">
-              <div className="ltb-saved">
-                <div>
-                  <strong>Star · Phòng lab 24 máy</strong>
-                  <small>Chương 2 · 26 thiết bị</small>
+              {templates.map((tpl) => (
+                <div className="ltb-saved" key={tpl.id}>
+                  <div>
+                    <strong>{tpl.name}</strong>
+                    <small>
+                      {tpl.chapter.split(" · ")[0]} · {tpl.topology.nodes.length} thiết bị
+                    </small>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant={activeTemplateId === tpl.id ? "secondary" : "outline"}
+                    onClick={() => handleOpenTemplate(tpl)}
+                  >
+                    Mở
+                  </Button>
                 </div>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    setTopology(starter);
-                    setSaved(false);
-                  }}
-                >
-                  Mở
-                </Button>
-              </div>
+              ))}
               <Button
                 size="sm"
                 variant="ghost"
                 leftIcon={<Plus size={15} />}
                 onClick={() => {
+                  setActiveTemplateId(null);
                   setName("Tô pô mới");
                   setTopology({
                     nodes: [],

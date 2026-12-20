@@ -55,7 +55,7 @@ export const AcademyShell = ({ children }) => {
 
   const mainCourse = state.courses[0];
   const defeatedCount = Object.values(state.bossProgress).filter((b) => b.defeated).length;
-  const totalChapters = mainCourse.chapters.length;
+  const totalChapters = mainCourse?.chapters?.length ?? 0;
   const headerPct = totalChapters > 0 ? Math.round((defeatedCount / totalChapters) * 100) : 0;
 
   const pendingProposalsCount = state.proposals.filter((p) => p.status === 'pending').length;
@@ -68,31 +68,103 @@ export const AcademyShell = ({ children }) => {
   const navByRole = {
     guest: [
       { id: 'landing', label: 'Học viện' },
-      { id: 'discovery', label: 'Khóa học' },
-      { id: 'course-preview', label: 'CN-101' },
+      { id: 'discovery', label: 'Khóa học', matchIds: ['discovery', 'course-preview'] },
+      { id: 'packet-preview', label: 'Mô phỏng' },
       { id: 'shared-note', label: 'Ghi chú' },
+      { id: 'topic-feedback', label: 'Góp ý' },
     ],
     student: [
       { id: 'student-dashboard', label: 'Bản đồ' },
-      { id: 'learning', label: 'Học & Inspector' },
+      { id: 'learning', label: 'Học bài' },
+      {
+        id: 'student-practice',
+        label: 'Thực hành',
+        children: [
+          {
+            id: 'topology-editor',
+            label: 'Vẽ Tô pô mạng',
+            description: 'Kéo thả thiết bị, nối dây & kiểm tra lỗi IP',
+          },
+          {
+            id: 'packet-sim',
+            label: 'Mô phỏng Gói tin',
+            description: 'Diễn hoạt luồng gói tin & tạo kịch bản',
+          },
+          {
+            id: 'network-calc',
+            label: 'Tính toán Subnet',
+            description: 'Bài tập IP/CIDR & máy tính 32-bit',
+          },
+          {
+            id: 'protocol-flashcards',
+            label: 'Thẻ Giao thức',
+            description: 'Flashcard số cổng/giao thức & đố nhanh',
+          },
+        ],
+      },
       { id: 'boss-battle', label: 'Trận Boss' },
-      { id: 'notes', label: 'Sổ tay & Câu sai', badge: needsReviewWrongCount || undefined },
+      { id: 'notes', label: 'Sổ tay', badge: needsReviewWrongCount || undefined },
     ],
     lecturer: [
       { id: 'lecturer-dashboard', label: 'Tổng quan' },
-      { id: 'classrooms', label: 'Lớp học' },
-      { id: 'knowledge', label: 'Kiến thức & Đề' },
+      {
+        id: 'lecturer-class-grading',
+        label: 'Lớp & Chấm',
+        children: [
+          {
+            id: 'classrooms',
+            label: 'Quản lý lớp học',
+            description: 'Danh sách lớp, mã tham gia & tiến độ SV',
+          },
+          {
+            id: 'teacher-grading',
+            label: 'Chấm bài',
+            description: 'Đọc bài nộp, chấm điểm & phản hồi',
+          },
+        ],
+      },
+      {
+        id: 'lecturer-content',
+        label: 'Học liệu',
+        children: [
+          {
+            id: 'knowledge',
+            label: 'Kiến thức & Ngân hàng đề',
+            description: 'Khóa học, chương, bài học kéo thả & Boss',
+          },
+          {
+            id: 'teacher-topology-builder',
+            label: 'Xây tô pô mẫu',
+            description: 'Dựng sơ đồ mạng chuẩn cho học liệu',
+          },
+          {
+            id: 'teacher-exercise-build',
+            label: 'Xây bài tập',
+            description: 'Tạo bài tập subnet, tô pô & gói tin',
+          },
+        ],
+      },
       { id: 'proposals', label: 'Đồng thuận', badge: pendingProposalsCount || undefined },
       { id: 'analytics', label: 'Thống kê' },
     ],
     admin: [
       { id: 'admin-dashboard', label: 'Giám sát' },
       { id: 'moderation', label: 'Kiểm duyệt', badge: flaggedCount || undefined },
-      { id: 'discovery', label: 'Khóa học' },
+      { id: 'discovery', label: 'Khóa học', matchIds: ['discovery', 'course-preview'] },
     ],
   };
 
-  const activeNav = navByRole[state.role];
+  const activeNav = navByRole[state.role] ?? navByRole.guest;
+
+  const isNavItemActive = (item) => {
+    if (item.children) {
+      return item.children.some((child) => child.id === page);
+    }
+    if (item.matchIds) {
+      return item.matchIds.includes(page);
+    }
+    return page === item.id;
+  };
 
   const handleNav = (target) => {
     if (target === 'shared-note') {
@@ -103,6 +175,8 @@ export const AcademyShell = ({ children }) => {
     }
     setMobileMenuOpen(false);
   };
+
+  const showProgressMeter = state.role === 'guest' || state.role === 'student';
 
   return (
     <div className={styles.shell}>
@@ -126,7 +200,28 @@ export const AcademyShell = ({ children }) => {
           {/* Framed Top Navigation Links */}
           <nav className={styles.desktopNav} aria-label="Điều hướng chính">
             {activeNav.map((item) => {
-              const active = page === item.id;
+              const active = isNavItemActive(item);
+              if (item.children) {
+                return (
+                  <div
+                    key={item.id}
+                    className={`${styles.navDropdown} ${active ? styles.navDropdownActive : ''}`.trim()}
+                  >
+                    <Dropdown
+                      align="left"
+                      trigger={
+                        <span className={styles.navDropdownLabel}>{item.label}</span>
+                      }
+                      items={item.children.map((child) => ({
+                        id: child.id,
+                        label: child.label,
+                        description: child.description,
+                        onClick: () => handleNav(child.id),
+                      }))}
+                    />
+                  </div>
+                );
+              }
               return (
                 <button
                   key={item.id}
@@ -146,17 +241,19 @@ export const AcademyShell = ({ children }) => {
           </nav>
 
           {/* Header Course Progress Meter */}
-          <div className={styles.progressMeter} aria-label="Tiến độ Boss">
-            <div className={styles.progressHeader}>
-              <span>Boss</span>
-              <strong className={`mono ${styles.progressCount}`}>
-                {defeatedCount} / {totalChapters}
-              </strong>
+          {showProgressMeter && (
+            <div className={styles.progressMeter} aria-label="Tiến độ Boss">
+              <div className={styles.progressHeader}>
+                <span>Boss</span>
+                <strong className={`mono ${styles.progressCount}`}>
+                  {defeatedCount} / {totalChapters}
+                </strong>
+              </div>
+              <div className={styles.progressTrack}>
+                <div className={styles.progressFill} style={{ width: `${headerPct}%` }} />
+              </div>
             </div>
-            <div className={styles.progressTrack}>
-              <div className={styles.progressFill} style={{ width: `${headerPct}%` }} />
-            </div>
-          </div>
+          )}
 
           {/* Right Controls: Unified Icon Display Control + Role Switch + Auth */}
           <div className={styles.rightControls}>
@@ -219,35 +316,39 @@ export const AcademyShell = ({ children }) => {
             </div>
 
             {state.role === 'lecturer' && (
-              <Dropdown
-                trigger={
-                  <span className={styles.lecturerTrigger}>
-                    {currentUser?.name.split(' ').slice(-2).join(' ')}
-                  </span>
-                }
-                items={state.lecturers.map((lec) => ({
-                  id: lec.id,
-                  label: lec.name,
-                  description: lec.title,
-                  onClick: () => switchActiveLecturer(lec.id),
-                }))}
-              />
+              <div className={styles.lecturerDropdownWrap}>
+                <Dropdown
+                  trigger={
+                    <span className={styles.lecturerTrigger}>
+                      {currentUser?.name.split(' ').slice(-2).join(' ')}
+                    </span>
+                  }
+                  items={state.lecturers.map((lec) => ({
+                    id: lec.id,
+                    label: lec.name,
+                    description: lec.title,
+                    onClick: () => switchActiveLecturer(lec.id),
+                  }))}
+                />
+              </div>
             )}
 
-            <Dropdown
-              trigger={
-                <span className={styles.roleTrigger}>
-                  <Badge tone={ROLE_META[state.role].tone}>{ROLE_META[state.role].label}</Badge>
-                </span>
-              }
-              items={[
-                { id: 'g', label: 'Guest – Khách', description: 'Landing, Khóa học, Ghi chú công khai', onClick: () => logout() },
-                { id: 's', label: 'Student – Nguyễn Minh Anh', description: 'Hero Aegis-01, Inspector, Boss Arena', onClick: () => loginAs('student', state.demoStudent.id) },
-                { id: 'l', label: 'Lecturer – TS. Nguyễn Minh Quân', description: 'Lớp học, Kiến thức, Đồng thuận 100%', onClick: () => loginAs('lecturer', state.lecturers[0].id) },
-                { id: 'a', label: 'Admin – Phạm Quốc Bảo', description: 'Kiểm duyệt chỉ đọc, Cảnh báo & Khóa', onClick: () => loginAs('admin', state.demoAdmin.id) },
-                { id: 'r', label: 'Đặt lại dữ liệu UI Final', description: 'Khôi phục LocalStorage về mặc định', icon: <RotateCcw className={styles.iconXs} />, onClick: () => setResetOpen(true) },
-              ]}
-            />
+            <div className={styles.roleDropdownWrap}>
+              <Dropdown
+                trigger={
+                  <span className={styles.roleTrigger}>
+                    <Badge tone={ROLE_META[state.role].tone}>{ROLE_META[state.role].label}</Badge>
+                  </span>
+                }
+                items={[
+                  { id: 'g', label: 'Guest – Khách', description: 'Landing, Khóa học, Ghi chú công khai', onClick: () => logout() },
+                  { id: 's', label: 'Student – Nguyễn Minh Anh', description: 'Hero Aegis-01, Inspector, Boss Arena', onClick: () => loginAs('student', state.demoStudent.id) },
+                  { id: 'l', label: 'Lecturer – TS. Nguyễn Minh Quân', description: 'Lớp học, Kiến thức, Đồng thuận 100%', onClick: () => loginAs('lecturer', state.lecturers[0].id) },
+                  { id: 'a', label: 'Admin – Phạm Quốc Bảo', description: 'Kiểm duyệt chỉ đọc, Cảnh báo & Khóa', onClick: () => loginAs('admin', state.demoAdmin.id) },
+                  { id: 'r', label: 'Đặt lại dữ liệu UI Final', description: 'Khôi phục LocalStorage về mặc định', icon: <RotateCcw className={styles.iconXs} />, onClick: () => setResetOpen(true) },
+                ]}
+              />
+            </div>
 
             {state.role === 'guest' ? (
               <Button size="sm" className={styles.authBtn} leftIcon={<LogIn className={styles.iconXs} />} onClick={() => { navigate('login'); setMobileMenuOpen(false); }}>
@@ -272,19 +373,82 @@ export const AcademyShell = ({ children }) => {
 
         {/* Mobile Nav */}
         {mobileMenuOpen && (
-          <div className={styles.mobileNav}>
-            {activeNav.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNav(item.id)}
-                className={`${styles.mobileNavBtn} ${page === item.id ? styles.mobileNavBtnActive : ''}`.trim()}
-              >
-                <span>{item.label}</span>
-                {item.badge !== undefined && <Badge tone="red">{item.badge}</Badge>}
-              </button>
-            ))}
-          </div>
+          <nav className={styles.mobileNav} aria-label="Điều hướng di động">
+            {activeNav.map((item) => {
+              if (item.children) {
+                return (
+                  <div key={item.id} className={styles.mobileNavGroup}>
+                    <div className={styles.mobileNavGroupLabel}>{item.label}</div>
+                    {item.children.map((child) => {
+                      const childActive = page === child.id;
+                      return (
+                        <button
+                          key={child.id}
+                          type="button"
+                          onClick={() => handleNav(child.id)}
+                          className={`${styles.mobileNavBtn} ${styles.mobileNavChildBtn} ${childActive ? styles.mobileNavBtnActive : ''}`.trim()}
+                        >
+                          <span className={styles.mobileNavChildText}>
+                            <span className={styles.mobileNavChildLabel}>{child.label}</span>
+                            {child.description && (
+                              <span
+                                className={`${styles.mobileNavChildDesc} ${childActive ? styles.mobileNavChildDescActive : ''}`.trim()}
+                              >
+                                {child.description}
+                              </span>
+                            )}
+                          </span>
+                          {child.badge !== undefined && <Badge tone="red">{child.badge}</Badge>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                );
+              }
+              const active = isNavItemActive(item);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNav(item.id)}
+                  className={`${styles.mobileNavBtn} ${active ? styles.mobileNavBtnActive : ''}`.trim()}
+                >
+                  <span>{item.label}</span>
+                  {item.badge !== undefined && <Badge tone="red">{item.badge}</Badge>}
+                </button>
+              );
+            })}
+            {state.role === 'lecturer' && (
+              <div className={styles.mobileNavGroup}>
+                <div className={styles.mobileNavGroupLabel}>Chuyển giảng viên</div>
+                {state.lecturers.map((lec) => {
+                  const isActiveLec = currentUser?.id === lec.id;
+                  return (
+                    <button
+                      key={lec.id}
+                      type="button"
+                      onClick={() => {
+                        switchActiveLecturer(lec.id);
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`${styles.mobileNavBtn} ${styles.mobileNavChildBtn} ${isActiveLec ? styles.mobileNavBtnActive : ''}`.trim()}
+                    >
+                      <span className={styles.mobileNavChildText}>
+                        <span className={styles.mobileNavChildLabel}>{lec.name}</span>
+                        {lec.title && (
+                          <span
+                            className={`${styles.mobileNavChildDesc} ${isActiveLec ? styles.mobileNavChildDescActive : ''}`.trim()}
+                          >
+                            {lec.title}
+                          </span>
+                        )}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </nav>
         )}
       </header>
 

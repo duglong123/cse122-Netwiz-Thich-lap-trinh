@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import { AlertCircle, ArrowRight, Backpack, Clock, FileText, Swords } from 'lucide-react';
+import { AlertCircle, ArrowRight, Backpack, Calculator, Clock, FileText, Layers, Network, Route, Swords } from 'lucide-react';
 import { CHAPTER_THEMES } from '../../../../constants/inspectorData';
 import { useApp } from '../../../../store/AppContext';
 import { Badge } from '../../../../components/ui/Badge/Badge';
@@ -7,6 +7,49 @@ import { Button } from '../../../../components/ui/Button/Button';
 import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../../components/ui/Panel/Panel';
 import { HeroHealthBar, ProgressBar } from '../../../../components/ui/ProgressBar/ProgressBar';
 import './StudentDashboard.layout.css';
+
+const NETWORK_LAB_ITEMS = [
+  {
+    id: 'topology-editor',
+    title: 'Topology Editor',
+    badge: 'Lab 01',
+    tone: 'yellow',
+    accent: 'var(--yellow)',
+    icon: Network,
+    description: 'Vẽ sơ đồ LAN, nối cáp và kiểm tra tính hợp lệ của mạng.',
+    cta: 'Mở Topology',
+  },
+  {
+    id: 'packet-sim',
+    title: 'Packet Simulation',
+    badge: 'Lab 02',
+    tone: 'blue',
+    accent: 'var(--blue)',
+    icon: Route,
+    description: 'Theo dấu gói tin qua từng tầng OSI và hop định tuyến.',
+    cta: 'Mô phỏng gói tin',
+  },
+  {
+    id: 'network-calc',
+    title: 'Tính toán Subnet',
+    badge: 'Lab 03',
+    tone: 'green',
+    accent: 'var(--green)',
+    icon: Calculator,
+    description: 'Luyện chia subnet CIDR, network, broadcast và dải host.',
+    cta: 'Tính Subnet',
+  },
+  {
+    id: 'protocol-flashcards',
+    title: 'Thẻ Giao thức',
+    badge: 'Lab 04',
+    tone: 'red',
+    accent: 'var(--red)',
+    icon: Layers,
+    description: 'Ôn nhanh port, giao thức cốt lõi và thử sức đố nhanh.',
+    cta: 'Ôn thẻ giao thức',
+  },
+];
 
 export const StudentDashboard = () => {
   const { state, navigate } = useApp();
@@ -134,6 +177,48 @@ export const StudentDashboard = () => {
                   </div>
                 </div>
               </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Network Labs Section */}
+      <section className="sd-section" aria-labelledby="sd-lab-heading">
+        <div className="sd-section-head">
+          <div>
+            <Eyebrow color="var(--blue-fg)">Interactive Network Lab</Eyebrow>
+            <h2 id="sd-lab-heading" className="display-font sd-section-title">Phòng thực hành Mạng máy tính</h2>
+          </div>
+          <span className="sd-section-hint">Mở nhanh 4 công cụ thực hành trực quan mọi lúc</span>
+        </div>
+
+        <div className="sd-lab-grid">
+          {NETWORK_LAB_ITEMS.map((lab) => {
+            const Icon = lab.icon;
+            return (
+              <Panel key={lab.id} accent={lab.accent} className="sd-lab-card">
+                <PanelContent className="sd-lab-card-body">
+                  <div className="sd-lab-card-top">
+                    <span className={`sd-lab-icon sd-lab-icon--${lab.tone}`}>
+                      <Icon className="sd-icon-md" />
+                    </span>
+                    <Badge tone={lab.tone}>{lab.badge}</Badge>
+                  </div>
+                  <div className="sd-lab-copy">
+                    <h3 className="display-font sd-lab-title">{lab.title}</h3>
+                    <p className="sd-lab-desc">{lab.description}</p>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="sd-full-width"
+                    rightIcon={<ArrowRight className="sd-icon-md" />}
+                    onClick={() => navigate(lab.id)}
+                  >
+                    {lab.cta}
+                  </Button>
+                </PanelContent>
+              </Panel>
             );
           })}
         </div>
