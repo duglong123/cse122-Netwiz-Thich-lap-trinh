@@ -18,16 +18,16 @@ NetWiz giúp sinh viên tiếp cận kiến thức Mạng máy tính qua bài gi
 
 | Vai trò | Trách nhiệm chính |
 |---|---|
-| **Guest** | Khám phá nền tảng, tìm kiếm/lọc khóa học công khai, xem trước chương trình và đọc ghi chú công khai. |
-| **Student** | Học kiến thức theo chương, thực hành Network Lab, làm nhiệm vụ nhận vật phẩm cho 1 Hero (`Aegis-01`), đánh Boss, ôn câu sai và quản lý ghi chú. |
-| **Lecturer** | Quản lý lớp học, biên soạn `Course → Chapter → Lesson`, ngân hàng câu hỏi tách rời, cấu hình Boss, biểu quyết đồng thuận khóa học chung và xem thống kê. |
+| **Guest** | Khám phá nền tảng, tìm kiếm/lọc khóa học công khai, xem mô phỏng gói tin mẫu (`PacketPreview`), góp ý chủ đề (`TopicFeedback`), đọc ghi chú công khai và đăng nhập/đăng ký (`LoginPage` / `RegisterPage`). |
+| **Student** | Học kiến thức theo chương, thực hành 4 phòng Lab (`TopologyEditor`, `PacketSimulation`, `NetworkCalculation`, `ProtocolFlashcards`), làm nhiệm vụ nhận vật phẩm cho 1 Hero (`Aegis-01`), đánh Boss, ôn câu sai và quản lý ghi chú. |
+| **Lecturer** | Quản lý lớp học, chấm bài (`LecturerGrading`), biên soạn `Course → Chapter → Lesson` có kéo thả (`LecturerKnowledgeManagement`), dựng tô pô mẫu (`LecturerTopologyBuilder`), xây bài tập (`LecturerExerciseBuild`), biểu quyết đồng thuận kèm đối chiếu (`LecturerSharedProposals`) và xem thống kê. |
 | **Admin** | Giám sát hệ thống, xem nội dung chỉ đọc, gửi cảnh báo/nhắc nhở và khóa/mở khóa học liệu kèm lý do & lịch sử. |
 
 ---
 
 ## 4. Tính năng cốt lõi & Quy tắc nghiệp vụ
 
-- **15 màn hình tương tác** cho 4 vai trò (`src/features/{guest,student,lecturer,admin}/`), đồng bộ REST Mock API qua `src/services/api/`.
+- **28 màn hình tương tác** (`8` Guest, `8` Student, `8` Lecturer, `2` Admin và `2` trang lỗi hệ thống `403`/`404` kèm kiểm soát quyền RBAC & đồng bộ hash routing), đồng bộ REST Mock API qua `src/services/api/` với fallback `localStorage`.
 - **Đồng thuận 100% khóa học chung:** Chỉnh sửa bài học `published` trên khóa nhiều giảng viên tạo `ChangeProposal`, chỉ công bố khi tất cả giảng viên đồng ý.
 - **Ranh giới Admin & Quyền riêng tư:** Admin chỉ đọc kiến thức, không tự sửa nội dung; ghi chú sinh viên mặc định `private`, ẩn hoàn toàn khỏi Giảng viên/Admin.
 - **Game & Tái đấu Boss:** 1 Hero duy nhất (`Aegis-01`); đánh Boss lại giữ câu sai kèm giải thích và hoán đổi câu đã đúng sang câu mới cùng `knowledgeObjective`.
@@ -82,12 +82,12 @@ NetWiz/
 ├── .env.example, .gitignore
 ├── public/images/                         # Ảnh Hero & 5 Boss phục vụ tĩnh
 ├── src/
-│   ├── app/                               # Entry (`main.jsx`, `App.jsx`, `router/PageRouter.jsx`)
+│   ├── app/                               # Entry (`main.jsx`, `App.jsx`, `router/{PageRouter.jsx, ForbiddenPage/, NotFoundPage/}`)
 │   ├── components/
 │   │   ├── layout/AcademyShell/           # Khung ứng dụng chính (`AcademyShell.jsx` + `AcademyShell.module.css`)
 │   │   └── ui/<Component>/                # 13 UI primitives (`Badge`, `Button`, `DataFeedback`, `Dropdown`, `FileDropzone`, `FormControls`, `Modal`, `Panel`, `ProgressBar`, `SortableList`, `Tabs`, `TextLink`, `TopologyBoard`)
-│   ├── constants/                         # `inspectorData.js` (cấu hình trực quan hóa Network Lab)
-│   ├── domain/                            # `topologyValidator.js` (logic kiểm tra sơ đồ mạng)
+│   ├── constants/                         # `inspectorData.js`, `packetScenarios.js`, `protocolDeck.js`
+│   ├── domain/                            # `topologyValidator.js`, `subnetCalculator.js`
 │   ├── features/                          # `guest/`, `student/`, `lecturer/`, `admin/` (`pages/<Page>/<Page>.{jsx,layout.css}` & `components/<Comp>/<Comp>.{jsx,module.css}`)
 │   ├── services/api/                      # `apiClient.js`, `apiConfig.js`, `index.js` & domain services
 │   ├── data/                              # `mockData.js` (seed/fallback)
@@ -104,12 +104,15 @@ NetWiz/
     ├── project-proposal.md                # Đề xuất dự án BTL-23 (CSE122)
     ├── screen-list.md                     # Bảng kiểm kê màn hình & đối chiếu SPA
     ├── team-assignment.md                 # Phân công nhóm 3 thành viên (SV1–SV3)
+    ├── architecture.md                    # Kiến trúc mục tiêu (Target Architecture)
+    ├── project-structure.md               # Tổ chức thư mục mục tiêu
+    ├── workflow.md                        # Quy trình làm việc chuẩn (src -> Design -> web chính)
     ├── requirements/                      # Tổng quan, nghiệp vụ, user flows, screens, nghiệm thu
     ├── design/                            # Design System, UI guidelines, responsive guidelines
     ├── technical-knowledge/               # Kiến trúc, component, data model, mock API, tech stack
     ├── project-experience/                # Bài học, bug log, guidelines, checklist
     ├── quality/                           # Test plan & testing checklist
-    └── prompts/                           # Đặc tả yêu cầu gốc (`Prompt UI.md`, `Prompt Init.md`)
+    └── Usage/                             # Báo cáo AI (`ai-usage-report.md`) & `Prompts/` (`Prompt UI.md`, `Prompt Init.md`)
 ```
 
 ---

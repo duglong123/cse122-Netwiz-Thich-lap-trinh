@@ -11,16 +11,16 @@ Hệ thống tài liệu này là **bộ nhớ dài hạn** của dự án **Net
 | [`docs/project-proposal.md`](./project-proposal.md) | Đề xuất dự án BTL-23 (mục tiêu, vấn đề, điểm nhấn trực quan, MVP, thang điểm). |
 | [`docs/architecture.md`](./architecture.md) | Kiến trúc mục tiêu (Target Architecture) tổng hợp từ `User/architecture.md`. |
 | [`docs/project-structure.md`](./project-structure.md) | Tổ chức thư mục & mã nguồn mục tiêu theo kiến trúc mới. |
-| [`docs/screen-list.md`](./screen-list.md) | Bảng kiểm kê màn hình BTL-23, đối chiếu 15 RoutePage SPA & Definition of Done. |
+| [`docs/screen-list.md`](./screen-list.md) | Bảng kiểm kê màn hình BTL-23, đối chiếu 28 RoutePage SPA & Definition of Done. |
 | [`docs/team-assignment.md`](./team-assignment.md) | Phân công nhóm 3 sinh viên (SV1–SV3), quy trình Git, Trello & chuẩn video OBS. |
 | [`docs/workflow.md`](./workflow.md) | Quy trình làm việc hiện tại (đọc ngữ cảnh, Component Lab, Page Preview, kiểm thử, Git & CI/CD). |
-| [`docs/requirements/`](./requirements/project-overview.md) | Tổng quan sản phẩm, quy tắc nghiệp vụ, luồng người dùng, danh mục 15 màn hình và tiêu chí nghiệm thu. |
+| [`docs/requirements/`](./requirements/project-overview.md) | Tổng quan sản phẩm, quy tắc nghiệp vụ, luồng người dùng, danh mục 28 màn hình và tiêu chí nghiệm thu. |
 | [`docs/design/`](./design/design-system.md) | Hệ thống thiết kế Cyber Academy, hướng dẫn công thái học UI/UX và quy tắc responsive. |
 | [`docs/technical-knowledge/`](./technical-knowledge/README.md) | Kiến trúc thực tế tại root, phân lớp component, mô hình dữ liệu (`db.json` & `src/types/`), Mock API và tech stack. |
 | [`docs/project-experience/`](./project-experience/README.md) | Kinh nghiệm triển khai, nhật ký lỗi (`bug-and-fix-log.md`), bài học thực tế và checklist phòng ngừa lỗi. |
 | [`docs/quality/`](./quality/test-plan.md) | Kế hoạch kiểm thử và checklist kiểm tra hồi quy cho 4 vai trò + Mock API. |
-| [`docs/prompts/Prompt UI.md`](./prompts/Prompt%20UI.md) | Đặc tả yêu cầu gốc ban đầu của sản phẩm (428 dòng). |
-| [`docs/prompts/Prompt Init.md`](./prompts/Prompt%20Init.md) | Đặc tả yêu cầu tái cấu trúc repository, Mock API và hệ thống tài liệu. |
+| [`docs/Usage/Prompts/Prompt UI.md`](./Usage/Prompts/Prompt%20UI.md) | Đặc tả yêu cầu gốc ban đầu của sản phẩm (428 dòng). |
+| [`docs/Usage/Prompts/Prompt Init.md`](./Usage/Prompts/Prompt%20Init.md) | Đặc tả yêu cầu tái cấu trúc repository, Mock API và hệ thống tài liệu. |
 | [`PROJECT_PROGRESS.md`](../PROJECT_PROGRESS.md) | Nguồn theo dõi tiến trình chính thức của dự án qua nhiều phiên làm việc. |
 | [`README.md`](../README.md) | Trang giới thiệu tổng quan, hướng dẫn cài đặt và chạy 2 terminal (`mock-api` + `dev`). |
 

@@ -79,14 +79,14 @@ Bảng điều khiển / báo cáo / hoàn tất
 
 ## 6. Kỹ năng truyền đạt kiến thức trực quan (Điểm nhấn sáng tạo)
 
-Theo mục 11 của [`NetWiz.md`](../NetWiz.md), sản phẩm tập trung vào tối thiểu 3 cách truyền đạt kiến thức trực quan gắn với môn Mạng máy tính:
+Theo mục 11 của `NetWiz.md`, sản phẩm tập trung vào tối thiểu 3 cách truyền đạt kiến thức trực quan gắn với môn Mạng máy tính:
 
 | Phương pháp trực quan | Mô tả theo `BTL-23` | Trạng thái hiện tại trong `src/` |
 |---|---|---|
-| **1. Mô phỏng luồng gói tin từng bước** | Diễn hoạt gói dữ liệu qua Application → Transport → Network → Data Link trên máy gửi, qua router và mở gói ở máy nhận, có điều khiển tiến/lùi. | `PARTIAL / IMPLEMENTED` qua [`NetworkInspector.jsx`](../src/features/student/components/NetworkInspector/NetworkInspector.jsx) (4 tầng đóng gói & TCP handshake/CIDR); bản màn hình độc lập `student-packet-sim` đang ở mức quy hoạch. |
-| **2. Sơ đồ tô pô kéo–thả tương tác (SVG/Canvas)** | Kéo PC, switch, router lên canvas, nối dây, chọn giao thức và gợi ý lỗi (chưa cấu hình IP, mất liên kết). | `PLANNED` (chưa triển khai canvas kéo–thả tô pô trong SPA hiện tại). |
-| **3. Bảng tính subnet tương tác + giải thích bit** | Nhập IP/subnet mask để tính network, broadcast, số host hợp lệ và minh họa nhị phân. | `PLANNED` (hiện mới có câu hỏi trắc nghiệm subnet/IP trong ngân hàng đề và `BossBattle`). |
-| **4. Thẻ flashcard & trắc nghiệm nhanh cổng/giao thức** | Flashcard số cổng (HTTP 80, HTTPS 443, FTP 21, DNS 53...) kèm đố nhanh. | `PARTIAL` (đã có nhiệm vụ tương tác & câu hỏi cổng/giao thức trong `LearningInterface` / `BossBattle`, chưa có màn hình Flashcard riêng). |
+| **1. Mô phỏng luồng gói tin từng bước** | Diễn hoạt gói dữ liệu qua Application → Transport → Network → Data Link trên máy gửi, qua router và mở gói ở máy nhận, có điều khiển tiến/lùi. | `IMPLEMENTED` qua [`PacketSimulation.jsx`](../src/features/student/pages/PacketSimulation/PacketSimulation.jsx), [`PacketPreview.jsx`](../src/features/guest/pages/PacketPreview/PacketPreview.jsx) và [`NetworkInspector.jsx`](../src/features/student/components/NetworkInspector/NetworkInspector.jsx). |
+| **2. Sơ đồ tô pô kéo–thả tương tác (SVG/Canvas)** | Kéo PC, switch, router lên canvas, nối dây, chọn giao thức và gợi ý lỗi (chưa cấu hình IP, mất liên kết). | `IMPLEMENTED` qua [`TopologyEditor.jsx`](../src/features/student/pages/TopologyEditor/TopologyEditor.jsx), [`LecturerTopologyBuilder.jsx`](../src/features/lecturer/pages/LecturerTopologyBuilder/LecturerTopologyBuilder.jsx) và [`TopologyBoard.jsx`](../src/components/ui/TopologyBoard/TopologyBoard.jsx) *(lưu tạm `localStorage`)*. |
+| **3. Bảng tính subnet tương tác + giải thích bit** | Nhập IP/subnet mask để tính network, broadcast, số host hợp lệ và minh họa nhị phân. | `IMPLEMENTED` qua [`NetworkCalculation.jsx`](../src/features/student/pages/NetworkCalculation/NetworkCalculation.jsx) và [`subnetCalculator.js`](../src/domain/subnetCalculator.js) *(lưu tạm `localStorage`)*. |
+| **4. Thẻ flashcard & trắc nghiệm nhanh cổng/giao thức** | Flashcard số cổng (HTTP 80, HTTPS 443, FTP 21, DNS 53...) kèm đố nhanh. | `IMPLEMENTED` qua [`ProtocolFlashcards.jsx`](../src/features/student/pages/ProtocolFlashcards/ProtocolFlashcards.jsx) và [`protocolDeck.js`](../src/constants/protocolDeck.js) *(lưu tạm `localStorage`)*. |
 
 ---
 
@@ -139,7 +139,7 @@ Phần AI **không bắt buộc**, chỉ mở rộng sau khi hoàn thành phần
 
 ## 10. Công nghệ, Quy trình & Tiêu chí duyệt đề
 
-- **Tech Stack thực tế:** `React 18.3.1`, `TypeScript 5.6`, `Vite 6`, `Tailwind CSS v4`, `lucide-react`, `json-server` (xem chi tiết tại [`docs/technical-knowledge/tech-stack.md`](./technical-knowledge/tech-stack.md)).
+- **Tech Stack thực tế:** `React 18.3.1`, Pure JavaScript (ES Modules + JSDoc), `Vite 6`, Pure CSS + CSS Modules, `lucide-react`, `@dnd-kit/react`, `react-dropzone`, `motion`, `json-server` (xem chi tiết tại [`docs/technical-knowledge/tech-stack.md`](./technical-knowledge/tech-stack.md)).
 - **Công cụ phối hợp:** GitHub (`main` / `dev` / `feature/...`), Trello/Jira/Notion, Figma/Canva, OBS Studio.
 - **Chuỗi kiểm tra duyệt đề (Mục 23):**
   `Ngữ cảnh → Vấn đề → Mục tiêu → Vai trò → Màn hình → Bản mô phỏng → Công việc → Nhánh → Commit → PR → Video OBS giảng giải → Làm lại được → Sản phẩm`.
