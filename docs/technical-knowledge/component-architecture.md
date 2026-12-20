@@ -5,7 +5,7 @@ Toàn bộ giao diện trong `src/` được tổ chức tách biệt theo 3 l�
 ---
 
 ## 1. Application Shell & Layout (`src/components/layout/`)
-- [`AcademyShell.jsx`](../../src/components/layout/AcademyShell/AcademyShell.jsx): Khung bao toàn ứng dụng (Header 78px với logo nghiêng, thanh điều hướng đóng khung theo vai trò, tiến độ Boss, 1 nút icon gộp Sáng/Tối + Dịu mắt, chuyển đổi vai trò/giảng viên, menu Mobile, Footer hiển thị trạng thái `API: JSON Server / Offline (Local)` và `ConfirmDialog` khôi phục dữ liệu).
+- [`AcademyShell.jsx`](../../src/components/layout/AcademyShell/AcademyShell.jsx): Khung bao toàn ứng dụng (Header với logo nghiêng, thanh điều hướng đóng khung theo nhóm tối đa 5 mục cấp 1 trên desktop — Student có `Thực hành ▾`, Lecturer có `Lớp & Chấm ▾` và `Học liệu ▾`; thanh tiến độ Boss chỉ hiển thị cho `Guest`/`Student`; 1 nút icon gộp Sáng/Tối + Dịu mắt; chuyển đổi vai trò/giảng viên; menu Mobile theo nhóm có mục `Chuyển giảng viên`; Footer hiển thị trạng thái `API: JSON Server / Offline (Local)` và `ConfirmDialog` khôi phục dữ liệu).
 
 ## 2. Shared UI Primitives (`src/components/ui/`)
 Các component thuần trình bày, không chứa logic nghiệp vụ đặc thù vai trò:
@@ -26,11 +26,15 @@ Các component thuần trình bày, không chứa logic nghiệp vụ đặc th�
 ## 3. Feature Pages & Feature Components (`src/features/`)
 Mỗi vai trò sở hữu thư mục `pages/<Page>/<Page>.{jsx,layout.css}` và `components/<Comp>/<Comp>.{jsx,module.css}` (khi có component riêng):
 - **Guest (`src/features/guest/`):**
-  - `pages/`: `LandingPage`, `CourseDiscovery`, `CoursePreview`, `SharedNoteView`, `LoginPage`, `RegisterPage`
+  - `pages/`: `LandingPage`, `CourseDiscovery`, `CoursePreview`, `SharedNoteView`, `PacketPreview`, `TopicFeedback`, `LoginPage`, `RegisterPage`
 - **Student (`src/features/student/`):**
-  - `pages/`: `StudentDashboard`, `LearningInterface`, `BossBattle`, `NotesHub`
+  - `pages/`: `StudentDashboard`, `LearningInterface`, `TopologyEditor`, `PacketSimulation`, `NetworkCalculation`, `ProtocolFlashcards`, `BossBattle`, `NotesHub`
   - `components/`: `MissionPanel` (ghép cặp, sắp xếp, tình huống), `NetworkInspector` (5 mô hình trực quan theo chương + CLI console)
 - **Lecturer (`src/features/lecturer/`):**
-  - `pages/`: `LecturerDashboard`, `ClassroomManagement`, `KnowledgeManagement`, `SharedProposals`, `LearningAnalytics`
+  - `pages/` (đang hoạt động trên `PageRouter`): `LecturerDashboard`, `ClassroomManagement`, `LecturerGrading`, `LecturerKnowledgeManagement`, `LecturerTopologyBuilder`, `LecturerExerciseBuild`, `LecturerSharedProposals`, `LearningAnalytics` *(2 bản cũ `KnowledgeManagement` và `SharedProposals` vẫn còn trong `src/` nhưng đã được thay thế trên route `knowledge`/`proposals`)*
 - **Admin (`src/features/admin/`):**
   - `pages/`: `AdminDashboard`, `ContentModeration`
+
+## 4. Router Error Pages (`src/app/router/`)
+- [`ForbiddenPage.jsx`](../../src/app/router/ForbiddenPage/ForbiddenPage.jsx): Màn hình `403` hiển thị khi vai trò hiện tại không có quyền truy cập route.
+- [`NotFoundPage.jsx`](../../src/app/router/NotFoundPage/NotFoundPage.jsx): Màn hình `404` hiển thị khi đường dẫn/route không tồn tại.

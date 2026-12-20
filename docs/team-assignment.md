@@ -11,7 +11,7 @@
 | 2 | **Nguyễn Phương Đông** | **Giảng viên (Lecturer)** | Xây tô pô mẫu, tạo bài tập, chấm điểm, JavaScript / dữ liệu / Mock API (`db.json`, `src/services/api/`), Review Pull Request. |
 | 3 | **Khuất Quang Huy** | **Quản trị viên (Admin) & Tích hợp hệ thống** | Hỗ trợ vẽ tô pô SVG/Canvas, Design System / điều hướng / bố cục dùng chung, bao phủ trạng thái UI, nhất quán toàn dự án, QA & phát hành. |
 
-> **Ghi chú đối chiếu với `NetWiz.md`:** Trong [`NetWiz.md`](../NetWiz.md), bảng mẫu mục 7 phân tạm `student-network-calculation` và `student-dashboard` cho Nguyễn Phương Đông và `teacher-dashboard` cho Khuất Quang Huy, trong khi **Mục 15** phân rõ theo vai trò (**Nông Tiến Dũng** = Khách + Sinh viên, **Nguyễn Phương Đông** = Giảng viên, **Khuất Quang Huy** = Quản trị viên + Tích hợp). Nhóm thống nhất áp dụng phân vai trọn vẹn theo **Mục 15** để mỗi thành viên làm chủ xuyên suốt hành trình vai trò của mình, đồng thời giữ phối hợp chéo ở phần dữ liệu bài tập (Nguyễn Phương Đông hỗ trợ Nông Tiến Dũng) và tích hợp dashboard/SVG (Khuất Quang Huy hỗ trợ toàn nhóm).
+> **Ghi chú đối chiếu với `NetWiz.md`:** Trong `NetWiz.md`, bảng mẫu mục 7 phân tạm `student-network-calculation` và `student-dashboard` cho Nguyễn Phương Đông và `teacher-dashboard` cho Khuất Quang Huy, trong khi **Mục 15** phân rõ theo vai trò (**Nông Tiến Dũng** = Khách + Sinh viên, **Nguyễn Phương Đông** = Giảng viên, **Khuất Quang Huy** = Quản trị viên + Tích hợp). Nhóm thống nhất áp dụng phân vai trọn vẹn theo **Mục 15** để mỗi thành viên làm chủ xuyên suốt hành trình vai trò của mình, đồng thời giữ phối hợp chéo ở phần dữ liệu bài tập (Nguyễn Phương Đông hỗ trợ Nông Tiến Dũng) và tích hợp dashboard/SVG (Khuất Quang Huy hỗ trợ toàn nhóm).
 
 ---
 
@@ -21,24 +21,24 @@
 
 | # | Màn hình (`BTL-23`) | Module SPA tương ứng (`src/`) | CRUD | Nội dung & Trách nhiệm chính | Nhánh Git gợi ý | Video OBS |
 |---|---|---|---|---|---|---|
-| 1 | `index.html` – Trang chủ | `LandingPage.tsx` | `R` | Giới thiệu NetWiz, bản đồ 5 chương, điểm nhấn môn Mạng máy tính | `feature/sv1-guest-landing` | `SV1-01-index.mp4` |
-| 2 | `visitor-packet-preview.html` | `CourseDiscovery.tsx`, `CoursePreview.tsx` | `R` | Khám phá khóa học công khai, xem mô phỏng gói tin mẫu | `feature/sv1-visitor-preview` | `SV1-02-visitor-packet-preview.mp4` |
-| 3 | `visitor-topic-feedback.html` | `SharedNoteView.tsx` (+ form góp ý) | `C/R` | Đọc ghi chú công khai, gửi góp ý chủ đề cần bổ sung | `feature/sv1-visitor-feedback` | `SV1-03-visitor-topic-feedback.mp4` |
-| 4 | `student-dashboard.html` | `StudentDashboard.tsx` | `R` | Tiến độ học tập, điểm số, Hero `Aegis-01`, câu sai & túi đồ | `feature/sv1-student-dashboard` | `SV1-04-student-dashboard.mp4` |
-| 5 | `student-topology-editor.html` | *(Planned)* | `C/R/U` | Kéo–thả thiết bị (PC, Switch, Router, Hub), nối dây SVG/Canvas, kiểm tra lỗi IP/kết nối | `feature/sv1-topology-editor` | `SV1-05-student-topology-editor.mp4` |
-| 6 | `student-packet-sim.html` | `LearningInterface.tsx`, `NetworkInspector.tsx` | `C/R` | Diễn hoạt luồng gói tin qua các lớp OSI/TCP/IP, điều khiển tiến/lùi | `feature/sv1-packet-sim` | `SV1-06-student-packet-sim.mp4` |
-| 7 | `student-network-calculation.html` | `BossBattle.tsx`, `NotesHub.tsx` (+ Subnet Calc) | `C/R/U` | Luyện tính subnet, IP, cổng, đối chiếu đáp án giải thích từng bước | `feature/sv1-network-calc` | `SV1-07-student-network-calculation.mp4` |
-| 8 | `student-protocol-flashcards.html` | *(Planned / tích hợp Learning)* | `R` | Flashcard số cổng/giao thức và trắc nghiệm nhanh | `feature/sv1-flashcards` | `SV1-08-student-protocol-flashcards.mp4` |
+| 1 | `index.html` – Trang chủ | `LandingPage.jsx` | `R` | Giới thiệu NetWiz, bản đồ 5 chương, điểm nhấn môn Mạng máy tính | `feature/sv1-guest-landing` | `SV1-01-index.mp4` |
+| 2 | `visitor-packet-preview.html` | `PacketPreview.jsx`, `CourseDiscovery.jsx`, `CoursePreview.jsx` | `R` | Khám phá khóa học công khai, xem mô phỏng gói tin mẫu | `feature/sv1-visitor-preview` | `SV1-02-visitor-packet-preview.mp4` |
+| 3 | `visitor-topic-feedback.html` | `TopicFeedback.jsx`, `SharedNoteView.jsx` | `C/R` | Đọc ghi chú công khai, gửi góp ý chủ đề cần bổ sung | `feature/sv1-visitor-feedback` | `SV1-03-visitor-topic-feedback.mp4` |
+| 4 | `student-dashboard.html` | `StudentDashboard.jsx` | `R` | Tiến độ học tập, 4 phòng Lab, Hero `Aegis-01`, câu sai & túi đồ | `feature/sv1-student-dashboard` | `SV1-04-student-dashboard.mp4` |
+| 5 | `student-topology-editor.html` | `TopologyEditor.jsx` + `TopologyBoard.jsx` | `C/R/U` | Kéo–thả thiết bị (PC, Switch, Router, Hub), nối dây SVG/Canvas, kiểm tra lỗi IP/kết nối | `feature/sv1-topology-editor` | `SV1-05-student-topology-editor.mp4` |
+| 6 | `student-packet-sim.html` | `PacketSimulation.jsx`, `LearningInterface.jsx`, `NetworkInspector.jsx` | `C/R` | Diễn hoạt luồng gói tin qua các lớp OSI/TCP/IP, điều khiển tiến/lùi | `feature/sv1-packet-sim` | `SV1-06-student-packet-sim.mp4` |
+| 7 | `student-network-calculation.html` | `NetworkCalculation.jsx`, `BossBattle.jsx`, `NotesHub.jsx` | `C/R/U` | Luyện tính subnet, IP, cổng, đối chiếu đáp án giải thích từng bước | `feature/sv1-network-calc` | `SV1-07-student-network-calculation.mp4` |
+| 8 | `student-protocol-flashcards.html` | `ProtocolFlashcards.jsx` + `protocolDeck.js` | `R` | Flashcard số cổng/giao thức và trắc nghiệm nhanh | `feature/sv1-flashcards` | `SV1-08-student-protocol-flashcards.mp4` |
 
 ### 2.2. Nguyễn Phương Đông (Lecturer & Mock API)
 
 | # | Màn hình (`BTL-23`) | Module SPA tương ứng (`src/`) | CRUD | Nội dung & Trách nhiệm chính | Nhánh Git gợi ý | Video OBS |
 |---|---|---|---|---|---|---|
-| 1 | `teacher-dashboard.html` | `LecturerDashboard.tsx` | `R` | Tổng quan lớp học, khóa học, cảnh báo Admin, đề xuất chờ duyệt | `feature/sv2-teacher-dashboard` | `SV2-01-teacher-dashboard.mp4` |
-| 2 | `teacher-topology-builder.html` | *(Planned)* | `C/R/U` | Xây dựng sơ đồ tô pô mẫu chuẩn để gắn vào bài giảng/bài tập | `feature/sv2-topology-builder` | `SV2-02-teacher-topology-builder.mp4` |
-| 3 | `teacher-exercise-build.html` | `KnowledgeManagement.tsx`, `SharedProposals.tsx` | `C/R/U/D` | Soạn khóa học, chương, bài học, ngân hàng đề, Boss & biểu quyết đồng thuận 100% | `feature/sv2-exercise-build` | `SV2-03-teacher-exercise-build.mp4` |
-| 4 | `teacher-grading.html` | `ClassroomManagement.tsx` (+ hàng đợi chấm) | `R/U` | Xem bài nộp sinh viên, chấm điểm, cập nhật trạng thái Đạt/Chưa đạt & phản hồi | `feature/sv2-teacher-grading` | `SV2-04-teacher-grading.mp4` |
-| 5 | `teacher-class-analysis.html` | `LearningAnalytics.tsx` | `R` | Thống kê tỷ lệ đúng, hoàn thành chương, chủ đề sinh viên hay sai | `feature/sv2-class-analysis` | `SV2-05-teacher-class-analysis.mp4` |
+| 1 | `teacher-dashboard.html` | `LecturerDashboard.jsx` | `R` | Tổng quan lớp học, 6 workspace, cảnh báo Admin, đề xuất chờ duyệt | `feature/sv2-teacher-dashboard` | `SV2-01-teacher-dashboard.mp4` |
+| 2 | `teacher-topology-builder.html` | `LecturerTopologyBuilder.jsx` | `C/R/U` | Xây dựng sơ đồ tô pô mẫu chuẩn để gắn vào bài giảng/bài tập | `feature/sv2-topology-builder` | `SV2-02-teacher-topology-builder.mp4` |
+| 3 | `teacher-exercise-build.html` | `LecturerExerciseBuild.jsx`, `LecturerKnowledgeManagement.jsx`, `LecturerSharedProposals.jsx` | `C/R/U/D` | Soạn khóa học, chương, bài học (kéo thả), bài tập, ngân hàng đề, Boss & đồng thuận 100% | `feature/sv2-exercise-build` | `SV2-03-teacher-exercise-build.mp4` |
+| 4 | `teacher-grading.html` | `LecturerGrading.jsx`, `ClassroomManagement.jsx` | `R/U` | Xem bài nộp sinh viên, chấm điểm, cập nhật trạng thái Đạt/Chưa đạt & phản hồi | `feature/sv2-teacher-grading` | `SV2-04-teacher-grading.mp4` |
+| 5 | `teacher-class-analysis.html` | `LearningAnalytics.jsx` | `R` | Thống kê tỷ lệ đúng, hoàn thành chương, chủ đề sinh viên hay sai | `feature/sv2-class-analysis` | `SV2-05-teacher-class-analysis.mp4` |
 
 **Trách nhiệm kỹ thuật chéo của Nguyễn Phương Đông:** Chuẩn hóa cấu trúc [`db.json`](../db.json), tầng [`src/services/api/`](../src/services/api/index.js), dữ liệu bài tập/câu hỏi và Review Pull Request cho các thành viên.
 
@@ -46,10 +46,10 @@
 
 | # | Màn hình (`BTL-23`) | Module SPA tương ứng (`src/`) | CRUD | Nội dung & Trách nhiệm chính | Nhánh Git gợi ý | Video OBS |
 |---|---|---|---|---|---|---|
-| 1 | `admin-dashboard.html` | `AdminDashboard.tsx` | `R` | Giám sát tổng quan người dùng, khóa học, lớp học, cảnh báo & nhật ký | `feature/sv3-admin-dashboard` | `SV3-01-admin-dashboard.mp4` |
-| 2 | `admin-user-management.html` | `ContentModeration.tsx` (+ CRUD user) | `C/R/U/D` | Quản lý tài khoản SV/GV, phân quyền, kiểm duyệt chỉ đọc & khóa/mở khóa học liệu | `feature/sv3-admin-users` | `SV3-02-admin-user-management.mp4` |
+| 1 | `admin-dashboard.html` | `AdminDashboard.jsx` | `R` | Giám sát tổng quan người dùng, khóa học, lớp học, cảnh báo & nhật ký | `feature/sv3-admin-dashboard` | `SV3-01-admin-dashboard.mp4` |
+| 2 | `admin-user-management.html` | `ContentModeration.jsx` (+ CRUD user) | `C/R/U/D` | Quản lý tài khoản SV/GV, phân quyền, kiểm duyệt chỉ đọc & khóa/mở khóa học liệu | `feature/sv3-admin-users` | `SV3-02-admin-user-management.mp4` |
 | 3 | `admin-device-config.html` | *(Planned)* | `C/R/U` | Cấu hình bộ thiết bị chuẩn (PC, Switch, Router, Hub) & danh mục chương trình | `feature/sv3-device-config` | `SV3-03-admin-device-config.mp4` |
-| 4 | Tích hợp & Điều hướng | `App.tsx`, `PageRouter.tsx`, `AcademyShell.tsx`, `ui/*` | — | Hợp nhất layout, điều hướng 4 vai trò, Light/Dark + Calm Mode, bao phủ trạng thái & QA | `feature/sv3-integration-qa` | *(Tích hợp cùng các video Admin)* |
+| 4 | Tích hợp & Điều hướng | `App.jsx`, `PageRouter.jsx`, `ForbiddenPage.jsx`, `NotFoundPage.jsx`, `AcademyShell.jsx`, `ui/*` | — | Hợp nhất layout, điều hướng nhóm 4 vai trò, RBAC `403`/`404`, Light/Dark + Calm Mode & QA | `feature/sv3-integration-qa` | *(Tích hợp cùng các video Admin)* |
 
 ---
 
@@ -103,9 +103,9 @@ Mỗi video bắt buộc có đủ 7 bước:
 6. Commit thay đổi lên GitHub (nêu rõ task / nhánh / commit).
 7. **Làm lại một thao tác trực tiếp** theo yêu cầu (kéo thêm thiết bị vào tô pô, chạy lại mô phỏng gói tin).
 
-### 5.2. Khai báo công cụ AI (`docs/ai-usage-report.md`)
+### 5.2. Khai báo công cụ AI ([`docs/Usage/ai-usage-report.md`](./Usage/ai-usage-report.md))
 
-Theo mục 21 của `NetWiz.md`, trước khi nộp bài cả nhóm cần lập báo cáo sử dụng AI tại `docs/ai-usage-report.md` *(trạng thái hiện tại: `PLANNED`)* ghi rõ công cụ, prompt chính, phần AI sinh, phần tự chỉnh sửa, cách kiểm chứng và ranh giới mock vs thật.
+Theo mục 21 của `NetWiz.md`, trước khi nộp bài cả nhóm cần hoàn thiện báo cáo sử dụng AI tại [`docs/Usage/ai-usage-report.md`](./Usage/ai-usage-report.md) ghi rõ công cụ, prompt chính, phần AI sinh, phần tự chỉnh sửa, cách kiểm chứng và ranh giới mock vs thật.
 
 ### 5.3. Nguyên tắc phối hợp & Nghiệm thu cá nhân
 

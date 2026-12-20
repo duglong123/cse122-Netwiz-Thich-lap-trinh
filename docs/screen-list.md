@@ -14,54 +14,55 @@
 
 ## 2. Bảng kiểm kê 16 màn hình nền tảng theo đề bài `BTL-23`
 
-Bảng dưới đây đối chiếu chuẩn màn hình theo [`NetWiz.md`](../NetWiz.md) với phân công thành viên ([`docs/team-assignment.md`](./team-assignment.md)) và mức độ triển khai thực tế trong nguyên mẫu React SPA (`src/features/`).
+Bảng dưới đây đối chiếu chuẩn màn hình theo `NetWiz.md` với phân công thành viên ([`docs/team-assignment.md`](./team-assignment.md)) và mức độ triển khai thực tế trong nguyên mẫu React SPA (`src/features/`).
 
 ### 2.1. Vai trò Khách (Guest) — 3 màn hình cơ bản
 
 | # | Tệp đề xuất (`BTL-23`) | Tên màn hình | CRUD / Trạng thái | Chức năng chính | Phụ trách | Video OBS | Ánh xạ SPA hiện tại & Trạng thái |
 |---|---|---|---|---|---|---|---|
-| 1 | `index.html` | Trang chủ | `R` | Giới thiệu NetWiz, khóa Mạng máy tính, các module tô pô/gói tin/giao thức | SV1 – Nông Tiến Dũng | `SV1-01-index.mp4` | `LandingPage.tsx` (`IMPLEMENTED`) |
-| 2 | `visitor-packet-preview.html` | Xem mô phỏng mẫu | `R` | Xem minh họa gói tin qua các lớp TCP/IP & khóa học công khai | SV1 – Nông Tiến Dũng | `SV1-02-visitor-packet-preview.mp4` | `CourseDiscovery.tsx`, `CoursePreview.tsx` (`PARTIAL` — chưa có widget packet preview riêng cho Guest) |
-| 3 | `visitor-topic-feedback.html` | Góp ý chủ đề | `C/R` | Đề xuất chủ đề giao thức/tô pô cần bổ sung, xem ghi chú chia sẻ | SV1 – Nông Tiến Dũng | `SV1-03-visitor-topic-feedback.mp4` | `SharedNoteView.tsx` (`PARTIAL` — form góp ý chủ đề `PLANNED`) |
+| 1 | `index.html` | Trang chủ | `R` | Giới thiệu NetWiz, khóa Mạng máy tính, các module tô pô/gói tin/giao thức | SV1 – Nông Tiến Dũng | `SV1-01-index.mp4` | `LandingPage.jsx` (`IMPLEMENTED`) |
+| 2 | `visitor-packet-preview.html` | Xem mô phỏng mẫu | `R` | Xem minh họa gói tin qua các lớp TCP/IP & khóa học công khai | SV1 – Nông Tiến Dũng | `SV1-02-visitor-packet-preview.mp4` | `PacketPreview.jsx`, `CourseDiscovery.jsx`, `CoursePreview.jsx` (`IMPLEMENTED`) |
+| 3 | `visitor-topic-feedback.html` | Góp ý chủ đề | `C/R` | Đề xuất chủ đề giao thức/tô pô cần bổ sung, xem ghi chú chia sẻ | SV1 – Nông Tiến Dũng | `SV1-03-visitor-topic-feedback.mp4` | `TopicFeedback.jsx`, `SharedNoteView.jsx` (`IMPLEMENTED` — góp ý lưu `localStorage`) |
 
 ### 2.2. Vai trò Sinh viên (Student) — 5 màn hình sát môn Mạng máy tính
 
 | # | Tệp đề xuất (`BTL-23`) | Tên màn hình | CRUD / Trạng thái | Chức năng chính | Phụ trách | Video OBS | Ánh xạ SPA hiện tại & Trạng thái |
 |---|---|---|---|---|---|---|---|
-| 4 | `student-dashboard.html` | Bảng điều khiển SV | `R` | Tiến độ học tập, điểm các module tô pô / gói tin / tính toán, nhiệm vụ | SV1 – Nông Tiến Dũng | `SV1-04-student-dashboard.mp4` | `StudentDashboard.tsx` (`IMPLEMENTED`) |
-| 5 | `student-topology-editor.html` | Topology Editor | `C/R/U` — Lưu / Lưu nháp | Vẽ sơ đồ tô pô SVG/Canvas, kéo–thả thiết bị, nối dây, kiểm tra kết nối | SV1 – Nông Tiến Dũng | `SV1-05-student-topology-editor.mp4` | `PLANNED` (chưa có canvas kéo–thả tô pô trong `src/`) |
-| 6 | `student-packet-sim.html` | Packet Flow Simulation | `C/R` | Mô phỏng gói tin di chuyển qua các lớp OSI/TCP/IP, điều khiển tiến/lùi | SV1 – Nông Tiến Dũng | `SV1-06-student-packet-sim.mp4` | `LearningInterface.tsx` + `NetworkInspector.tsx` (`IMPLEMENTED` 4 lớp đóng gói & handshake/CIDR) |
-| 7 | `student-network-calculation.html` | Bài tập tính toán | `C/R/U` — Nộp | Giải bài subnet, IP, cổng có bảng tính & đáp án giải thích từng bước | SV1 – Nông Tiến Dũng *(SV2 hỗ trợ dữ liệu/đáp án)* | `SV1-07-student-network-calculation.mp4` | `BossBattle.tsx` + `NotesHub.tsx` (`PARTIAL` — có trắc nghiệm & giải thích, chưa có máy tính subnet tương tác riêng) |
-| 8 | `student-protocol-flashcards.html` | Thẻ giao thức | `R` | Flashcard số cổng/giao thức (HTTP 80, HTTPS 443, FTP 21, DNS 53...), đố nhanh | SV1 – Nông Tiến Dũng | `SV1-08-student-protocol-flashcards.mp4` | `PARTIAL` (kiến thức cổng/giao thức tích hợp trong `LearningInterface`, chưa tách màn hình Flashcard riêng) |
+| 4 | `student-dashboard.html` | Bảng điều khiển SV | `R` | Tiến độ học tập, điểm các module tô pô / gói tin / tính toán, nhiệm vụ | SV1 – Nông Tiến Dũng | `SV1-04-student-dashboard.mp4` | `StudentDashboard.jsx` (`IMPLEMENTED`) |
+| 5 | `student-topology-editor.html` | Topology Editor | `C/R/U` — Lưu / Lưu nháp | Vẽ sơ đồ tô pô SVG/Canvas, kéo–thả thiết bị, nối dây, kiểm tra kết nối | SV1 – Nông Tiến Dũng | `SV1-05-student-topology-editor.mp4` | `TopologyEditor.jsx` + `TopologyBoard.jsx` (`IMPLEMENTED` — lưu `localStorage`) |
+| 6 | `student-packet-sim.html` | Packet Flow Simulation | `C/R` | Mô phỏng gói tin di chuyển qua các lớp OSI/TCP/IP, điều khiển tiến/lùi | SV1 – Nông Tiến Dũng | `SV1-06-student-packet-sim.mp4` | `PacketSimulation.jsx` + `LearningInterface.jsx` / `NetworkInspector.jsx` (`IMPLEMENTED`) |
+| 7 | `student-network-calculation.html` | Bài tập tính toán | `C/R/U` — Nộp | Giải bài subnet, IP, cổng có bảng tính & đáp án giải thích từng bước | SV1 – Nông Tiến Dũng *(SV2 hỗ trợ dữ liệu/đáp án)* | `SV1-07-student-network-calculation.mp4` | `NetworkCalculation.jsx` + `subnetCalculator.js` + `BossBattle.jsx` / `NotesHub.jsx` (`IMPLEMENTED` — lưu `localStorage`) |
+| 8 | `student-protocol-flashcards.html` | Thẻ giao thức | `R` | Flashcard số cổng/giao thức (HTTP 80, HTTPS 443, FTP 21, DNS 53...), đố nhanh | SV1 – Nông Tiến Dũng | `SV1-08-student-protocol-flashcards.mp4` | `ProtocolFlashcards.jsx` + `protocolDeck.js` (`IMPLEMENTED`) |
 
 ### 2.3. Vai trò Giảng viên (Lecturer) — 5 màn hình sát môn Mạng máy tính
 
 | # | Tệp đề xuất (`BTL-23`) | Tên màn hình | CRUD / Trạng thái | Chức năng chính | Phụ trách | Video OBS | Ánh xạ SPA hiện tại & Trạng thái |
 |---|---|---|---|---|---|---|---|
-| 9 | `teacher-dashboard.html` | Bảng điều khiển GV | `R` | Tổng quan lớp học, chương, cảnh báo, đề xuất chờ duyệt | SV2 – Nguyễn Phương Đông | `SV2-01-teacher-dashboard.mp4` | `LecturerDashboard.tsx` (`IMPLEMENTED`) |
-| 10 | `teacher-topology-builder.html` | Xây tô pô mẫu | `C/R/U` | Dựng sơ đồ tô pô với thiết bị chuẩn cho học liệu mẫu | SV2 – Nguyễn Phương Đông | `SV2-02-teacher-topology-builder.mp4` | `PLANNED` (hiện quản lý chương/bài học tại `KnowledgeManagement.tsx`) |
-| 11 | `teacher-exercise-build.html` | Xây bài tập | `C/R/U/D` — Vô hiệu hóa | Tạo bài giảng, bài tập chia IP/cổng, ngân hàng đề & cấu hình Boss | SV2 – Nguyễn Phương Đông | `SV2-03-teacher-exercise-build.mp4` | `KnowledgeManagement.tsx` + `SharedProposals.tsx` (`IMPLEMENTED`) |
-| 12 | `teacher-grading.html` | Chấm bài | `R/U` — Đang chờ / Đạt / Chưa đạt | Xem bài nộp sinh viên, chấm điểm, nhận xét luồng gói tin/tô pô | SV2 – Nguyễn Phương Đông | `SV2-04-teacher-grading.mp4` | `ClassroomManagement.tsx` (`PARTIAL` — xem tiến độ SV, chưa có hàng đợi chấm bài tự luận/tô pô) |
-| 13 | `teacher-class-analysis.html` | Phân tích lớp | `R` | Báo cáo năng lực theo chương/tô pô/giao thức, tỷ lệ đúng & câu sai | SV2 – Nguyễn Phương Đông | `SV2-05-teacher-class-analysis.mp4` | `LearningAnalytics.tsx` (`IMPLEMENTED`) |
+| 9 | `teacher-dashboard.html` | Bảng điều khiển GV | `R` | Tổng quan lớp học, chương, cảnh báo, đề xuất chờ duyệt | SV2 – Nguyễn Phương Đông | `SV2-01-teacher-dashboard.mp4` | `LecturerDashboard.jsx` (`IMPLEMENTED`) |
+| 10 | `teacher-topology-builder.html` | Xây tô pô mẫu | `C/R/U` | Dựng sơ đồ tô pô với thiết bị chuẩn cho học liệu mẫu | SV2 – Nguyễn Phương Đông | `SV2-02-teacher-topology-builder.mp4` | `LecturerTopologyBuilder.jsx` + `TopologyBoard.jsx` (`IMPLEMENTED` — lưu `localStorage`) |
+| 11 | `teacher-exercise-build.html` | Xây bài tập | `C/R/U/D` — Vô hiệu hóa | Tạo bài giảng, bài tập chia IP/cổng, ngân hàng đề & cấu hình Boss | SV2 – Nguyễn Phương Đông | `SV2-03-teacher-exercise-build.mp4` | `LecturerExerciseBuild.jsx` + `LecturerKnowledgeManagement.jsx` + `LecturerSharedProposals.jsx` (`IMPLEMENTED`) |
+| 12 | `teacher-grading.html` | Chấm bài | `R/U` — Đang chờ / Đạt / Chưa đạt | Xem bài nộp sinh viên, chấm điểm, nhận xét luồng gói tin/tô pô | SV2 – Nguyễn Phương Đông | `SV2-04-teacher-grading.mp4` | `LecturerGrading.jsx` + `ClassroomManagement.jsx` (`IMPLEMENTED` — chấm bài lưu `localStorage`) |
+| 13 | `teacher-class-analysis.html` | Phân tích lớp | `R` | Báo cáo năng lực theo chương/tô pô/giao thức, tỷ lệ đúng & câu sai | SV2 – Nguyễn Phương Đông | `SV2-05-teacher-class-analysis.mp4` | `LearningAnalytics.jsx` (`IMPLEMENTED`) |
 
 ### 2.4. Vai trò Quản trị viên (Admin) — 3 màn hình
 
 | # | Tệp đề xuất (`BTL-23`) | Tên màn hình | CRUD / Trạng thái | Chức năng chính | Phụ trách | Video OBS | Ánh xạ SPA hiện tại & Trạng thái |
 |---|---|---|---|---|---|---|---|
-| 14 | `admin-dashboard.html` | Bảng điều khiển Admin | `R` | Tổng quan hệ thống NetWiz, người dùng, khóa học, cảnh báo | SV3 – Khuất Quang Huy | `SV3-01-admin-dashboard.mp4` | `AdminDashboard.tsx` (`IMPLEMENTED`) |
-| 15 | `admin-user-management.html` | Quản lý người dùng | `C/R/U/D` — Vô hiệu hóa | Quản lý tài khoản SV/GV, phân quyền & kiểm duyệt nội dung | SV3 – Khuất Quang Huy | `SV3-02-admin-user-management.mp4` | `ContentModeration.tsx` (`PARTIAL` — hiện kiểm duyệt học liệu chỉ đọc, chưa có CRUD user riêng) |
+| 14 | `admin-dashboard.html` | Bảng điều khiển Admin | `R` | Tổng quan hệ thống NetWiz, người dùng, khóa học, cảnh báo | SV3 – Khuất Quang Huy | `SV3-01-admin-dashboard.mp4` | `AdminDashboard.jsx` (`IMPLEMENTED`) |
+| 15 | `admin-user-management.html` | Quản lý người dùng | `C/R/U/D` — Vô hiệu hóa | Quản lý tài khoản SV/GV, phân quyền & kiểm duyệt nội dung | SV3 – Khuất Quang Huy | `SV3-02-admin-user-management.mp4` | `ContentModeration.jsx` (`PARTIAL` — hiện kiểm duyệt học liệu chỉ đọc, chưa có CRUD user riêng) |
 | 16 | `admin-device-config.html` | Cấu hình thiết bị mẫu | `C/R/U` | Cấu hình bộ thiết bị chuẩn (PC, Switch, Router, Hub) & chương trình học | SV3 – Khuất Quang Huy | `SV3-03-admin-device-config.mp4` | `PLANNED` (chưa có màn hình cấu hình thiết bị mạng mẫu) |
 
 ---
 
-## 3. Đối chiếu 17 màn hình `RoutePage` đã triển khai trong SPA (`src/`)
+## 3. Đối chiếu 28 màn hình `RoutePage` đã triển khai trong SPA (`src/`)
 
-Ngoài danh sách 16 màn hình theo mẫu HTML của đề tài `BTL-23`, ứng dụng React SPA tại [`src/app/router/PageRouter.jsx`](../src/app/router/PageRouter.jsx) hiện đang vận hành **17 màn hình** (chi tiết đường dẫn file xem tại [`docs/requirements/screen-inventory.md`](./requirements/screen-inventory.md)):
+Ngoài danh sách 16 màn hình theo mẫu HTML của đề tài `BTL-23`, ứng dụng React SPA tại [`src/app/router/PageRouter.jsx`](../src/app/router/PageRouter.jsx) hiện đang vận hành **28 màn hình** kèm kiểm soát quyền RBAC và đồng bộ hash (chi tiết đường dẫn file xem tại [`docs/requirements/screen-inventory.md`](./requirements/screen-inventory.md)):
 
-- **Guest (6):** `landing`, `discovery`, `course-preview`, `shared-note`, `login`, `register`
-- **Student (4):** `student-dashboard`, `learning`, `boss-battle`, `notes`
-- **Lecturer (5):** `lecturer-dashboard`, `classrooms`, `knowledge`, `proposals`, `analytics`
+- **Guest (8):** `landing`, `discovery`, `course-preview`, `shared-note`, `packet-preview`, `topic-feedback`, `login`, `register`
+- **Student (8):** `student-dashboard`, `learning`, `topology-editor`, `packet-sim`, `network-calc`, `protocol-flashcards`, `boss-battle`, `notes`
+- **Lecturer (8):** `lecturer-dashboard`, `classrooms`, `teacher-grading`, `knowledge`, `teacher-topology-builder`, `teacher-exercise-build`, `proposals`, `analytics`
 - **Admin (2):** `admin-dashboard`, `moderation`
+- **Error (2):** `403` (`ForbiddenPage`), `404` (`NotFoundPage`)
 
 ---
 
@@ -78,7 +79,7 @@ Theo mục 7 của `NetWiz.md`, các màn hình dùng chung cần xem xét bao g
 | `profile.html` | Hồ sơ người dùng & Hero | `PARTIAL` (hiển thị thông tin trong Dashboard / Header) |
 | `settings.html` | Cài đặt giao diện & hệ thống | `PARTIAL` (đã có chuyển Light/Dark + Calm Mode trên Header) |
 | `notifications.html` | Thông báo / Cảnh báo | `PARTIAL` (hiển thị cảnh báo Admin ở `LecturerDashboard`) |
-| `403.html` / `404.html` | Trang không đủ quyền / không tìm thấy | `PARTIAL` (`SharedNoteView` xử lý từ chối truy cập ghi chú `private`) |
+| `403.html` / `404.html` | Trang không đủ quyền / không tìm thấy | `IMPLEMENTED` ([`ForbiddenPage.jsx`](../src/app/router/ForbiddenPage/ForbiddenPage.jsx), [`NotFoundPage.jsx`](../src/app/router/NotFoundPage/NotFoundPage.jsx) kèm RBAC trong `PageRouter.jsx`) |
 
 ---
 

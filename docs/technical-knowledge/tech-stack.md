@@ -11,6 +11,7 @@ Thông tin dưới đây được xác minh trực tiếp từ [`package.json`](
 | **Ngôn ngữ chính** | Pure JavaScript (ES Modules, `.js`/`.jsx`) + JSDoc `@typedef`, HTML5, CSS3 | `"type": "module"` (không dùng TypeScript) | ES2022+ |
 | **UI Framework** | React & React DOM | `react: ^18.3.1`, `react-dom: ^18.3.1` | `18.3.1` |
 | **Icon Library** | Lucide React | `lucide-react: ^0.468.0` | `0.468.0` |
+| **Kéo–thả & Tệp & Motion** | `@dnd-kit/react`, `react-dropzone`, `motion` | `@dnd-kit/react: ^0.5.4`, `react-dropzone: ^20.2.2`, `motion: ^15.0.2` | theo `package-lock.json` |
 | **Styling** | Pure CSS3 + CSS Modules (`*.module.css`, `<PageName>.layout.css`) | Zero Tailwind CSS | 12-color token palette (`tokens.css`) |
 | **Build Tool / Dev Server** | Vite + `@vitejs/plugin-react` | `vite: ^6.0.3`, `@vitejs/plugin-react: ^4.3.4` | `vite ^6.0.3`, plugin `^4.3.4` |
 | **Mock API Server** | JSON Server | `json-server: ^1.0.0-beta.15` (devDependencies) | `1.0.0-beta.15` |
@@ -45,6 +46,6 @@ Thông tin dưới đây được xác minh trực tiếp từ [`package.json`](
 | Hạng mục | Trạng thái | Ghi chú |
 |---|---|---|
 | **Linter / Formatter (ESLint, Prettier)** | `NOT IMPLEMENTED` | Chưa cấu hình script lint/format. |
-| **Testing Framework (Vitest, Jest, Playwright)** | `NOT IMPLEMENTED` | Chưa cài đặt bộ test tự động. |
+| **Testing Framework (Vitest, Jest, Playwright suite)** | `NOT IMPLEMENTED` | Chưa cấu hình test runner/script test trong `package.json`. |
 | **Production Backend, PostgreSQL & Real Auth** | `NOT IMPLEMENTED` | Ngoài phạm vi CSE122 Frontend Prototype hiện tại. |
-| **CI/CD Pipeline** | `NOT IMPLEMENTED` | Chưa có `.github/workflows/`. |
+| **CI/CD Pipeline** | `IMPLEMENTED` | [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml) — tự động build & deploy GitHub Pages khi push vào `main`. |

@@ -22,7 +22,7 @@ Thư mục này lưu trữ tài liệu kỹ thuật phản ánh đúng kiến tr
 
 ## 2. Quy ước đánh dấu trạng thái
 
-- **`CONFIRMED`**: Đã xác minh trực tiếp từ mã nguồn, cấu hình hoặc đặc tả gốc ([`Prompt UI.md`](../prompts/Prompt%20UI.md)).
+- **`CONFIRMED`**: Đã xác minh trực tiếp từ mã nguồn, cấu hình hoặc đặc tả gốc ([`Prompt UI.md`](../Usage/Prompts/Prompt%20UI.md)).
 - **`IMPLEMENTED`**: Đã có mã nguồn chạy thực tế trong repository (`src/`, `db.json`, `Design/Style/`).
 - **`PLANNED`**: Định hướng tương lai, chưa triển khai trong phạm vi CSE122 Prototype hiện tại.
 - **`UNKNOWN`**: Chưa đủ thông tin hoặc chưa có quyết định chốt để kết luận.
