@@ -1,13 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { Archive, BookOpen, Edit3, FolderPlus, HelpCircle, Lock, Plus, Swords, Trash2 } from 'lucide-react';
-import { useApp } from '../../../../src/store/AppContext';
-import { Badge } from '../../../../src/components/ui/Badge/Badge';
-import { Button } from '../../../../src/components/ui/Button/Button';
-import { Input, Select, Textarea } from '../../../../src/components/ui/FormControls/FormControls';
-import { Modal } from '../../../../src/components/ui/Modal/Modal';
-import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../../src/components/ui/Panel/Panel';
-import { Tabs } from '../../../../src/components/ui/Tabs/Tabs';
-import { SortableList } from '../../../../src/components/ui/SortableList/SortableList';
+import { useApp } from '../../../../store/AppContext';
+import { Badge } from '../../../../components/ui/Badge/Badge';
+import { Button } from '../../../../components/ui/Button/Button';
+import { Input, Select, Textarea } from '../../../../components/ui/FormControls/FormControls';
+import { Modal } from '../../../../components/ui/Modal/Modal';
+import { Eyebrow, Panel, PanelContent, PanelHeader, PanelTitle } from '../../../../components/ui/Panel/Panel';
+import { Tabs } from '../../../../components/ui/Tabs/Tabs';
+import { SortableList } from '../../../../components/ui/SortableList/SortableList';
 import './LecturerKnowledgeManagement.layout.css';
 
 export const LecturerKnowledgeManagement = () => {

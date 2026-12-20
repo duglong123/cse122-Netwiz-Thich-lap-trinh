@@ -14,7 +14,7 @@ const ROLE_LABELS = {
 };
 
 export const ForbiddenPage = () => {
-  const { state, currentUser, navigate, setLoginModalOpen, addToast } = useApp();
+  const { state, currentUser, navigate, addToast } = useApp();
   const activeRole = state?.role || 'guest';
   const roleLabel = ROLE_LABELS[activeRole] || activeRole;
 
@@ -27,7 +27,7 @@ export const ForbiddenPage = () => {
   };
 
   const handleOpenLogin = () => {
-    setLoginModalOpen(true);
+    navigate('login');
     addToast({
       type: 'info',
       title: 'Mở đăng nhập / Đổi vai trò',

@@ -30,7 +30,6 @@ export const AcademyShell = ({ children }) => {
     logout,
     switchActiveLecturer,
     resetDemoData,
-    setLoginModalOpen,
   } = useApp();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -251,7 +250,7 @@ export const AcademyShell = ({ children }) => {
             />
 
             {state.role === 'guest' ? (
-              <Button size="sm" className={styles.authBtn} leftIcon={<LogIn className={styles.iconXs} />} onClick={() => setLoginModalOpen(true)}>
+              <Button size="sm" className={styles.authBtn} leftIcon={<LogIn className={styles.iconXs} />} onClick={() => { navigate('login'); setMobileMenuOpen(false); }}>
                 <span className={styles.authLabel}>Đăng nhập</span>
               </Button>
             ) : (

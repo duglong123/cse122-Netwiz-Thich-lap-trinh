@@ -21,7 +21,7 @@ import './PacketPreview.layout.css';
 const GUEST_SCENARIOS = PACKET_SCENARIOS.filter((s) => s.guestPreview);
 
 export const PacketPreview = () => {
-  const { calmMode, navigate, setLoginModalOpen } = useApp();
+  const { calmMode, navigate } = useApp();
   const [scenarioId, setScenarioId] = useState(GUEST_SCENARIOS[0]?.id ?? '');
   const [stepIndex, setStepIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -371,7 +371,7 @@ export const PacketPreview = () => {
               <Button
                 variant="primary"
                 size="sm"
-                onClick={() => setLoginModalOpen(true)}
+                onClick={() => navigate('login')}
                 leftIcon={<LogIn size={15} />}
               >
                 Đăng nhập để lưu tiến độ & thực hành đầy đủ

@@ -36,7 +36,7 @@ erDiagram
 
 | Entity | Mục đích | Các thuộc tính chính & Kiểu dữ liệu | Ràng buộc / Quan hệ | Vị trí sử dụng chính |
 |---|---|---|---|---|
-| **`UserAccount`** | Tài khoản mô phỏng (`student`, `lecturer`, `admin`) | `id: string`, `name: string`, `email: string`, `role: Exclude<Role, 'guest'>`, `title: string`, `code: string` | `Role` gồm `'guest' \| 'student' \| 'lecturer' \| 'admin'`. | `AppContext`, `LoginModal`, `SharedProposals` |
+| **`UserAccount`** | Tài khoản mô phỏng (`student`, `lecturer`, `admin`) | `id: string`, `name: string`, `email: string`, `role: Exclude<Role, 'guest'>`, `title: string`, `code: string` | `Role` gồm `'guest' \| 'student' \| 'lecturer' \| 'admin'`. | `AppContext`, `LoginPage`, `RegisterPage`, `SharedProposals` |
 | **`HeroProfile`** | Hồ sơ nhân vật anh hùng duy nhất của người học | `id`, `name`, `title`, `avatar`, `level`, `xp`, `nextLevelXp`, `hp`, `maxHp`, `attack`, `defense`, `inventoryItemIds: string[]` | Chỉ có 1 Hero (`Aegis-01`); tham chiếu `InventoryItem.id`. | `StudentDashboard`, `BossBattle`, `AppContext` |
 | **`InventoryItem`** | Vật phẩm thưởng từ nhiệm vụ, dùng trong Boss Battle | `id`, `name`, `description`, `rarity: 'common'\|'rare'\|'epic'`, `effectType: 'heal'\|'hint'\|'boost'\|'badge'`, `effectValue: number`, `sourceLabel` | Được nhận qua `completeMission`. | `StudentDashboard`, `BossBattle`, `MissionPanel` |
 | **`Course`** | Khóa học | `id`, `code`, `title`, `subtitle`, `category`, `level: 'Cơ bản'\|'Trung cấp'\|'Nâng cao'`, `isPublic: boolean`, `collaboratorIds: string[]`, `chapters: Chapter[]`, `enrolledCount: number`, `updatedAt` | `collaboratorIds.length > 1` kích hoạt chế độ khóa học dùng chung. | `CourseDiscovery`, `CoursePreview`, `KnowledgeManagement` |

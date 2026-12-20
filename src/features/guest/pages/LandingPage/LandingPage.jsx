@@ -19,7 +19,7 @@ const TICKER_ITEMS = [
 ];
 
 export const LandingPage = () => {
-  const { state, navigate, setLoginModalOpen, loginAs } = useApp();
+  const { state, navigate, loginAs } = useApp();
   const mainCourse = state.courses[0];
   const publicNotes = state.notes.filter((n) => n.visibility === 'public');
 
@@ -41,7 +41,7 @@ export const LandingPage = () => {
               Thực hành mô phỏng gói tin, sơ đồ mạng & OSI trong Network Lab, hoàn thành nhiệm vụ giữa chương và hạ 5 Boss bằng kiến thức thật.
             </p>
             <div className="landing-hero-actions">
-              <Button size="lg" rightIcon={<ArrowRight className="landing-icon-sm" />} onClick={() => setLoginModalOpen(true)}>
+              <Button size="lg" rightIcon={<ArrowRight className="landing-icon-sm" />} onClick={() => navigate('login')}>
                 Bắt đầu nhiệm vụ
               </Button>
               <Button size="lg" variant="secondary" leftIcon={<Compass className="landing-icon-sm" />} onClick={() => navigate('discovery')}>
