@@ -1,19 +1,19 @@
 import React, { useMemo, useState } from "react";
 import { Eye, Plus, Save, Trash2 } from "lucide-react";
-import { Badge } from "../../../../src/components/ui/Badge/Badge";
-import { Button } from "../../../../src/components/ui/Button/Button";
+import { Badge } from "../../../../components/ui/Badge/Badge";
+import { Button } from "../../../../components/ui/Button/Button";
 import {
   Input,
   Select,
   Textarea,
-} from "../../../../src/components/ui/FormControls/FormControls";
+} from "../../../../components/ui/FormControls/FormControls";
 import {
   Eyebrow,
   Panel,
   PanelContent,
   PanelHeader,
   PanelTitle,
-} from "../../../../src/components/ui/Panel/Panel";
+} from "../../../../components/ui/Panel/Panel";
 import "./LecturerExerciseBuild.layout.css";
 const initial = [
   {

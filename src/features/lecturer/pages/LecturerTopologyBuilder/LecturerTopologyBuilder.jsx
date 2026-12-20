@@ -1,23 +1,23 @@
 import React, { useMemo, useState } from "react";
 import { CheckCircle2, Plus, RotateCcw, Save, Trash2 } from "lucide-react";
-import { Badge } from "../../../../src/components/ui/Badge/Badge";
-import { Button } from "../../../../src/components/ui/Button/Button";
+import { Badge } from "../../../../components/ui/Badge/Badge";
+import { Button } from "../../../../components/ui/Button/Button";
 import {
   Input,
   Select,
-} from "../../../../src/components/ui/FormControls/FormControls";
+} from "../../../../components/ui/FormControls/FormControls";
 import {
   Eyebrow,
   Panel,
   PanelContent,
   PanelHeader,
   PanelTitle,
-} from "../../../../src/components/ui/Panel/Panel";
-import { TopologyBoard } from "../../../../src/components/ui/TopologyBoard/TopologyBoard";
+} from "../../../../components/ui/Panel/Panel";
+import { TopologyBoard } from "../../../../components/ui/TopologyBoard/TopologyBoard";
 import {
   DEVICE_CATALOG,
   validateTopology,
-} from "../../../../src/domain/topologyValidator";
+} from "../../../../domain/topologyValidator";
 import "./LecturerTopologyBuilder.layout.css";
 const starter = {
   nodes: [

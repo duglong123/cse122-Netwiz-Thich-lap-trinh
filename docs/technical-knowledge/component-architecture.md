@@ -26,8 +26,7 @@ Các component thuần trình bày, không chứa logic nghiệp vụ đặc th�
 ## 3. Feature Pages & Feature Components (`src/features/`)
 Mỗi vai trò sở hữu thư mục `pages/<Page>/<Page>.{jsx,layout.css}` và `components/<Comp>/<Comp>.{jsx,module.css}` (khi có component riêng):
 - **Guest (`src/features/guest/`):**
-  - `pages/`: `LandingPage`, `CourseDiscovery`, `CoursePreview`, `SharedNoteView`
-  - `components/`: `LoginModal`
+  - `pages/`: `LandingPage`, `CourseDiscovery`, `CoursePreview`, `SharedNoteView`, `LoginPage`, `RegisterPage`
 - **Student (`src/features/student/`):**
   - `pages/`: `StudentDashboard`, `LearningInterface`, `BossBattle`, `NotesHub`
   - `components/`: `MissionPanel` (ghép cặp, sắp xếp, tình huống), `NetworkInspector` (5 mô hình trực quan theo chương + CLI console)

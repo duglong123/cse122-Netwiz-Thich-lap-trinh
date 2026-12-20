@@ -4,21 +4,22 @@ import { AcademyShell } from '../../../src/components/layout/AcademyShell/Academ
 import { ToastContainer } from '../../../src/components/ui/DataFeedback/DataFeedback';
 import { AdminDashboard } from '../../../src/features/admin/pages/AdminDashboard/AdminDashboard';
 import { ContentModeration } from '../../../src/features/admin/pages/ContentModeration/ContentModeration';
-import { LoginModal } from '../../../src/features/guest/components/LoginModal/LoginModal';
 import { CourseDiscovery } from '../../../src/features/guest/pages/CourseDiscovery/CourseDiscovery';
 import { CoursePreview } from '../../../src/features/guest/pages/CoursePreview/CoursePreview';
 import { LandingPage } from '../../../src/features/guest/pages/LandingPage/LandingPage';
+import { LoginPage } from '../../../src/features/guest/pages/LoginPage/LoginPage';
 import { PacketPreview } from '../../../src/features/guest/pages/PacketPreview/PacketPreview';
+import { RegisterPage } from '../../../src/features/guest/pages/RegisterPage/RegisterPage';
 import { SharedNoteView } from '../../../src/features/guest/pages/SharedNoteView/SharedNoteView';
 import { TopicFeedback } from '../../../src/features/guest/pages/TopicFeedback/TopicFeedback';
 import { ClassroomManagement } from '../../../src/features/lecturer/pages/ClassroomManagement/ClassroomManagement';
 import { LearningAnalytics } from '../../../src/features/lecturer/pages/LearningAnalytics/LearningAnalytics';
 import { LecturerDashboard } from '../../../src/features/lecturer/pages/LecturerDashboard/LecturerDashboard';
-import { LecturerTopologyBuilder } from '../draft/LecturerTopologyBuilder/LecturerTopologyBuilder';
-import { LecturerExerciseBuild } from '../draft/LecturerExerciseBuild/LecturerExerciseBuild';
-import { LecturerGrading } from '../draft/LecturerGrading/LecturerGrading';
-import { LecturerKnowledgeManagement } from '../draft/LecturerKnowledgeManagement/LecturerKnowledgeManagement';
-import { LecturerSharedProposals } from '../draft/LecturerSharedProposals/LecturerSharedProposals';
+import { LecturerExerciseBuild } from '../../../src/features/lecturer/pages/LecturerExerciseBuild/LecturerExerciseBuild';
+import { LecturerGrading } from '../../../src/features/lecturer/pages/LecturerGrading/LecturerGrading';
+import { LecturerKnowledgeManagement } from '../../../src/features/lecturer/pages/LecturerKnowledgeManagement/LecturerKnowledgeManagement';
+import { LecturerSharedProposals } from '../../../src/features/lecturer/pages/LecturerSharedProposals/LecturerSharedProposals';
+import { LecturerTopologyBuilder } from '../../../src/features/lecturer/pages/LecturerTopologyBuilder/LecturerTopologyBuilder';
 import { BossBattle } from '../../../src/features/student/pages/BossBattle/BossBattle';
 import { LearningInterface } from '../../../src/features/student/pages/LearningInterface/LearningInterface';
 import { NetworkCalculation } from '../../../src/features/student/pages/NetworkCalculation/NetworkCalculation';
@@ -30,19 +31,17 @@ import { TopologyEditor } from '../../../src/features/student/pages/TopologyEdit
 import { useApp } from '../../../src/store/AppContext';
 import { DraftPage } from '../draft/DraftPage/DraftPage';
 import { ForbiddenPage } from '../draft/ForbiddenPage/ForbiddenPage';
-import { LoginPage } from '../draft/LoginPage/LoginPage';
 import { NotFoundPage } from '../draft/NotFoundPage/NotFoundPage';
-import { RegisterPage } from '../draft/RegisterPage/RegisterPage';
 import styles from './PagePreview.module.css';
 
 // Thêm trang mới vào danh sách này để xem trước tại /Design/page-preview/index.html?page=<id>
 const PAGES = [
   { id: 'draft', label: 'DraftPage (Trang nháp mẫu)', group: 'Nháp', Component: DraftPage },
-  { id: 'login', label: 'LoginPage (Đăng nhập)', group: 'Nháp', Component: LoginPage },
-  { id: 'register', label: 'RegisterPage (Đăng ký)', group: 'Nháp', Component: RegisterPage },
   { id: '403', label: 'ForbiddenPage — 403 (Nháp)', group: 'Nháp', Component: ForbiddenPage },
   { id: '404', label: 'NotFoundPage — 404 (Nháp)', group: 'Nháp', Component: NotFoundPage },
   { id: 'landing', label: 'LandingPage', group: 'Guest', Component: LandingPage },
+  { id: 'login', label: 'LoginPage', group: 'Guest', Component: LoginPage },
+  { id: 'register', label: 'RegisterPage', group: 'Guest', Component: RegisterPage },
   { id: 'discovery', label: 'CourseDiscovery', group: 'Guest', Component: CourseDiscovery },
   { id: 'course-preview', label: 'CoursePreview', group: 'Guest', Component: CoursePreview },
   { id: 'shared-note', label: 'SharedNoteView', group: 'Guest', Component: SharedNoteView },
@@ -58,12 +57,12 @@ const PAGES = [
   { id: 'protocol-flashcards', label: 'ProtocolFlashcards (Mới)', group: 'Student', Component: ProtocolFlashcards },
   { id: 'lecturer-dashboard', label: 'LecturerDashboard', group: 'Lecturer', Component: LecturerDashboard },
   { id: 'classrooms', label: 'ClassroomManagement', group: 'Lecturer', Component: ClassroomManagement },
-  { id: 'knowledge', label: 'KnowledgeManagement · Design drag demo', group: 'Lecturer', Component: LecturerKnowledgeManagement },
-  { id: 'proposals', label: 'SharedProposals · Design review dialog', group: 'Lecturer', Component: LecturerSharedProposals },
+  { id: 'knowledge', label: 'LecturerKnowledgeManagement (Mới · Kéo thả)', group: 'Lecturer', Component: LecturerKnowledgeManagement },
+  { id: 'proposals', label: 'LecturerSharedProposals (Mới · Đối chiếu)', group: 'Lecturer', Component: LecturerSharedProposals },
   { id: 'analytics', label: 'LearningAnalytics', group: 'Lecturer', Component: LearningAnalytics },
-  { id: 'teacher-topology-builder', label: 'Xây tô pô mẫu (Nháp Design)', group: 'Lecturer', Component: LecturerTopologyBuilder },
-  { id: 'teacher-exercise-build', label: 'Xây bài tập (Nháp Design)', group: 'Lecturer', Component: LecturerExerciseBuild },
-  { id: 'teacher-grading', label: 'Chấm bài (Nháp Design)', group: 'Lecturer', Component: LecturerGrading },
+  { id: 'teacher-topology-builder', label: 'LecturerTopologyBuilder (Mới)', group: 'Lecturer', Component: LecturerTopologyBuilder },
+  { id: 'teacher-exercise-build', label: 'LecturerExerciseBuild (Mới)', group: 'Lecturer', Component: LecturerExerciseBuild },
+  { id: 'teacher-grading', label: 'LecturerGrading (Mới)', group: 'Lecturer', Component: LecturerGrading },
   { id: 'admin-dashboard', label: 'AdminDashboard', group: 'Admin', Component: AdminDashboard },
   { id: 'moderation', label: 'ContentModeration', group: 'Admin', Component: ContentModeration },
 ];
@@ -206,7 +205,6 @@ export const PagePreview = () => {
             <ActivePage />
           </main>
         )}
-        <LoginModal />
         <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       </div>
     );
@@ -346,10 +344,7 @@ export const PagePreview = () => {
       </div>
 
       {!isFramed && (
-        <>
-          <LoginModal />
-          <ToastContainer toasts={toasts} onDismiss={dismissToast} />
-        </>
+        <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       )}
     </div>
   );

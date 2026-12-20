@@ -44,7 +44,7 @@ function loadPersistedState() {
   }
 }
 
-const AppContext = createContext(null);
+export const AppContext = createContext(null);
 
 function defaultPageForRole(role) {
   switch (role) {
@@ -80,7 +80,6 @@ export const AppProvider = ({ children }) => {
     return null;
   });
   const [toasts, setToasts] = useState([]);
-  const [loginModalOpen, setLoginModalOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -229,7 +228,6 @@ export const AppProvider = ({ children }) => {
           : state.lecturers[0].id);
 
     setState((prev) => ({ ...prev, role, currentUserId: nextUserId }));
-    setLoginModalOpen(false);
     setPage(defaultPageForRole(role));
     const roleLabel = role === 'student' ? 'Sinh viên' : role === 'lecturer' ? 'Giảng viên' : 'Quản trị viên';
     addToast({ type: 'success', title: `Đăng nhập thành công (${roleLabel})` });
@@ -245,7 +243,6 @@ export const AppProvider = ({ children }) => {
       code: `2252${Math.floor(1000 + Math.random() * 8999)}`,
     };
     setState((prev) => ({ ...prev, role: 'student', currentUserId: newStudent.id, demoStudent: newStudent }));
-    setLoginModalOpen(false);
     setPage('student-dashboard');
     addToast({ type: 'success', title: `Chào mừng ${newStudent.name}!` });
   };
@@ -1016,8 +1013,6 @@ export const AppProvider = ({ children }) => {
         page,
         sharedNoteId,
         toasts,
-        loginModalOpen,
-        setLoginModalOpen,
         currentUser,
         navigate,
         loginAs,

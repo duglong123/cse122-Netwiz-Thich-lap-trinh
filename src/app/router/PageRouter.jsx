@@ -4,6 +4,8 @@ import { LandingPage } from '../../features/guest/pages/LandingPage/LandingPage'
 import { CourseDiscovery } from '../../features/guest/pages/CourseDiscovery/CourseDiscovery';
 import { CoursePreview } from '../../features/guest/pages/CoursePreview/CoursePreview';
 import { SharedNoteView } from '../../features/guest/pages/SharedNoteView/SharedNoteView';
+import { LoginPage } from '../../features/guest/pages/LoginPage/LoginPage';
+import { RegisterPage } from '../../features/guest/pages/RegisterPage/RegisterPage';
 import { StudentDashboard } from '../../features/student/pages/StudentDashboard/StudentDashboard';
 import { LearningInterface } from '../../features/student/pages/LearningInterface/LearningInterface';
 import { BossBattle } from '../../features/student/pages/BossBattle/BossBattle';
@@ -28,6 +30,10 @@ export const PageRouter = () => {
       return <CoursePreview />;
     case 'shared-note':
       return <SharedNoteView />;
+    case 'login':
+      return <LoginPage />;
+    case 'register':
+      return <RegisterPage />;
     case 'student-dashboard':
       return <StudentDashboard />;
     case 'learning':

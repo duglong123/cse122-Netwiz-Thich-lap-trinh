@@ -7,19 +7,19 @@ import {
   X,
   XCircle,
 } from "lucide-react";
-import { useApp } from "../../../../src/store/AppContext";
-import { Badge } from "../../../../src/components/ui/Badge/Badge";
-import { Button } from "../../../../src/components/ui/Button/Button";
-import { EmptyState } from "../../../../src/components/ui/DataFeedback/DataFeedback";
-import { Input } from "../../../../src/components/ui/FormControls/FormControls";
+import { useApp } from "../../../../store/AppContext";
+import { Badge } from "../../../../components/ui/Badge/Badge";
+import { Button } from "../../../../components/ui/Button/Button";
+import { EmptyState } from "../../../../components/ui/DataFeedback/DataFeedback";
+import { Input } from "../../../../components/ui/FormControls/FormControls";
 import {
   Eyebrow,
   Panel,
   PanelContent,
   PanelHeader,
   PanelTitle,
-} from "../../../../src/components/ui/Panel/Panel";
-import { Tabs } from "../../../../src/components/ui/Tabs/Tabs";
+} from "../../../../components/ui/Panel/Panel";
+import { Tabs } from "../../../../components/ui/Tabs/Tabs";
 import "./LecturerSharedProposals.layout.css";
 
 const statusTone = (status) =>

@@ -77,20 +77,146 @@
   top: 84px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   padding: 12px;
   border-radius: 16px;
   background: var(--panel);
   border: 1px solid var(--line);
+  min-width: 0;
 }
 
-.sidebarHeading {
-  padding: 6px 10px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.sidebarSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sidebarGroup {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.groupToggle {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.groupToggle:hover {
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+.groupToggle:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.groupTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.groupCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.groupChevron {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 160ms ease, color 150ms ease;
+}
+
+.groupToggle:hover .groupChevron {
+  color: var(--text);
+}
+
+.groupChevronCollapsed {
+  transform: rotate(-90deg);
+}
+
+.groupBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.groupBody[hidden] {
+  display: none;
+}
+
+.navDivider {
+  width: 100%;
+  height: 1px;
+  margin: 2px 0;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+.sidebarNote {
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.panelHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.featureMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.featureMeta code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .navBtn {
@@ -116,10 +242,20 @@
   background: var(--panel-2);
 }
 
+.navBtn:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
 .navBtnActive {
   color: var(--yellow-on);
   background: var(--yellow);
   border-color: var(--yellow);
+}
+
+.navBtnActive:hover {
+  color: var(--yellow-on);
+  background: var(--yellow);
 }
 
 .main {
@@ -208,8 +344,19 @@
   background: var(--bg);
 }
 
-:global([data-calm="true"]) .deviceFrame {
+:global([data-calm="true"]) .deviceFrame,
+:global([data-calm="true"]) .groupToggle,
+:global([data-calm="true"]) .groupChevron,
+:global([data-calm="true"]) .navBtn {
   transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .groupToggle,
+  .groupChevron,
+  .navBtn {
+    transition: none;
+  }
 }
 
 .stageHeader {
@@ -297,12 +444,32 @@
 
   .sidebar {
     position: static;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .groupBody {
     flex-direction: row;
     flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .groupBody[hidden] {
+    display: none;
+  }
+
+  .navDivider {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .sidebarNote {
+    width: 100%;
   }
 
   .navBtn {
     width: auto;
+    max-width: 100%;
   }
 
   .demoGrid2 {

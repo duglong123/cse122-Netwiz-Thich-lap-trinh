@@ -9,7 +9,7 @@ Tài liệu mô tả các luồng thao tác chính đã được hiện thực t
 2. Mở `CourseDiscovery` (`page = 'discovery'`) → tìm kiếm và lọc khóa học công khai (`isPublic === true`).
 3. Chọn khóa học → xem `CoursePreview` (`page = 'course-preview'`), kiểm tra danh sách chương, mục tiêu và giảng viên phụ trách.
 4. Mở `SharedNoteView` (`#/shared-note/:noteId`) → đọc ghi chú được sinh viên đặt ở chế độ `public` (từ chối nếu ghi chú đang là `private`).
-5. Mở `LoginModal` để đăng nhập mô phỏng vào vai trò Student, Lecturer hoặc Admin.
+5. Chuyển tới `LoginPage` (`page = 'login'`) hoặc `RegisterPage` (`page = 'register'`) để đăng nhập / đăng ký mô phỏng tài khoản Sinh viên (chuyển nhanh 4 vai trò Demo từ menu vai trò trên Header `AcademyShell`).
 
 ## 2. Student Flow (Sinh viên)
 1. Đăng nhập tài khoản demo (`Nguyễn Minh Anh`) → vào `StudentDashboard` (`page = 'student-dashboard'`).

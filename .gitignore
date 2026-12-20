@@ -3,6 +3,7 @@ dist/
 build/
 graphify-out/
 User/
+.playwright-cli/
 .env
 .env.local
 *.log

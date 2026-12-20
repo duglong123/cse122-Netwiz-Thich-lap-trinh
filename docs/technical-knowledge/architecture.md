@@ -16,7 +16,7 @@ Tài liệu này mô tả **kiến trúc thực tế** của dự án **NetWiz**
 
 | Thành phần | Trạng thái | Mô tả thực tế đã xác minh |
 |---|---|---|
-| **App Entry & Router** | `IMPLEMENTED` | `index.html` → `src/app/main.jsx` → `src/app/App.jsx` (`AppProvider` → `AcademyShell` → `PageRouter` 15 `RoutePage` + `LoginModal` + `ToastContainer`). |
+| **App Entry & Router** | `IMPLEMENTED` | `index.html` → `src/app/main.jsx` → `src/app/App.jsx` (`AppProvider` → `AcademyShell` → `PageRouter` 17 `RoutePage` + `ToastContainer`). |
 | **UI & Layout** | `IMPLEMENTED` | `src/components/layout/AcademyShell/` (`AcademyShell.jsx` + `.module.css`) & 9 thư mục primitive trong `src/components/ui/<Name>/` (`<Name>.jsx` + `.module.css`). |
 | **Styling System** | `IMPLEMENTED` | 100% Pure CSS + CSS Modules: `src/styles/{tokens,base,typography,animations,layout,index}.css` (12-color palette, zero Tailwind) + `<PageName>.layout.css`. |
 | **Features (4 vai trò)** | `IMPLEMENTED` | `src/features/{guest,student,lecturer,admin}/{pages,components}/` (`.jsx` + `*.layout.css` / `*.module.css`). |
@@ -37,7 +37,7 @@ flowchart TD
 
     subgraph FRONTEND["IMPLEMENTED: Frontend SPA (src/)"]
         App --> Shell["components/layout/AcademyShell/AcademyShell.jsx"]
-        Shell --> Router["app/router/PageRouter.jsx (15 Views)"]
+        Shell --> Router["app/router/PageRouter.jsx (17 Views)"]
         Router --> Features["features/{guest,student,lecturer,admin}/"]
         UI["components/ui/ (*.jsx + *.module.css)"] -.-> Shell
         UI -.-> Features
