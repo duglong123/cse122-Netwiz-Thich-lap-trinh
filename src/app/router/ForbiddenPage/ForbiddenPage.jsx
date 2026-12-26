@@ -1,9 +1,9 @@
 import React from 'react';
 import { ArrowLeft, Home, KeyRound, Lock, ShieldAlert } from 'lucide-react';
-import { useApp } from '../../../../src/store/AppContext';
-import { Badge } from '../../../../src/components/ui/Badge/Badge';
-import { Button } from '../../../../src/components/ui/Button/Button';
-import { Eyebrow, Panel, PanelContent } from '../../../../src/components/ui/Panel/Panel';
+import { useApp } from '../../../store/AppContext';
+import { Badge } from '../../../components/ui/Badge/Badge';
+import { Button } from '../../../components/ui/Button/Button';
+import { Eyebrow, Panel, PanelContent } from '../../../components/ui/Panel/Panel';
 import './ForbiddenPage.layout.css';
 
 const ROLE_LABELS = {
@@ -14,7 +14,7 @@ const ROLE_LABELS = {
 };
 
 export const ForbiddenPage = () => {
-  const { state, currentUser, navigate, setLoginModalOpen, addToast } = useApp();
+  const { state, currentUser, navigate, addToast } = useApp();
   const activeRole = state?.role || 'guest';
   const roleLabel = ROLE_LABELS[activeRole] || activeRole;
 
@@ -27,7 +27,7 @@ export const ForbiddenPage = () => {
   };
 
   const handleOpenLogin = () => {
-    setLoginModalOpen(true);
+    navigate('login');
     addToast({
       type: 'info',
       title: 'Mở đăng nhập / Đổi vai trò',

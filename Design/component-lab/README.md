@@ -15,7 +15,7 @@ Sau đó mở trình duyệt tại:
 - **Component Lab (React + HMR):** `http://localhost:5173/Design/component-lab/index.html`
 - **Style Showcase (Token & CSS tĩnh):** `http://localhost:5173/User/style-showcase/index.html`
 
-> Lưu ý: Khác với `User/style-showcase/` (trang HTML/CSS tĩnh để soi Design Tokens), `Design/component-lab/` import và render trực tiếp các component React thật từ `src/components/ui/`.
+> Lưu ý: Khác với `User/style-showcase/` (trang HTML/CSS tĩnh để soi Design Tokens), `Design/component-lab/` import và render trực tiếp các component React thật, gom sidebar trái thành **2 nhóm có thể thu gọn** (**Component chung** — `src/components/ui/` gồm 13 primitives, và **Component riêng** — `src/features/*/components/` gồm 2 component của Student) theo thứ tự **mới thêm lên đầu** (mặc định mở `FileDropzone`).
 
 ## 2. Phát triển component mới trong `sandbox/`
 

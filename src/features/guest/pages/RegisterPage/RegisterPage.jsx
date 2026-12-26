@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { UserPlus } from 'lucide-react';
-import { useApp } from '../../../../src/store/AppContext';
-import { Button } from '../../../../src/components/ui/Button/Button';
-import { Input } from '../../../../src/components/ui/FormControls/FormControls';
-import { Eyebrow, Panel, PanelContent } from '../../../../src/components/ui/Panel/Panel';
-import { TextLink } from '../../../../src/components/ui/TextLink/TextLink';
+import { useApp } from '../../../../store/AppContext';
+import { Button } from '../../../../components/ui/Button/Button';
+import { Input } from '../../../../components/ui/FormControls/FormControls';
+import { Eyebrow, Panel, PanelContent } from '../../../../components/ui/Panel/Panel';
+import { TextLink } from '../../../../components/ui/TextLink/TextLink';
 import './RegisterPage.layout.css';
 
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);

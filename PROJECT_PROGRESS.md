@@ -11,8 +11,8 @@
 | **Tên dự án** | NetWiz – Project: Superhero (CSE122 Frontend Prototype) |
 | **Mục tiêu** | Nền tảng hỗ trợ giảng dạy và học tập môn Mạng máy tính cho 4 vai trò (**Guest, Student, Lecturer, Admin**), kết hợp quản lý học liệu, lớp học, đồng thuận khóa học chung và Gamification. |
 | **Giai đoạn hiện tại** | **Phase 3: Pure JavaScript (`.js`/`.jsx` + JSDoc) & Pure CSS / CSS Modules** |
-| **Trạng thái tổng thể** | Đã hoàn tất chuyển đổi toàn bộ mã nguồn sang Pure JavaScript (zero TypeScript) và 100% Pure CSS + CSS Modules (zero Tailwind CSS), tích hợp Mock API (`db.json` + JSON Server + `src/services/api/`) với fallback `localStorage`, và chuẩn hóa tài liệu trong `docs/`. |
-| **Các module chính** | `app/` (`main.jsx`, `App.jsx`, `PageRouter.jsx`), `components/` (`ui/` + `layout/AcademyShell.jsx`), `features/{guest,student,lecturer,admin}/`, `services/api/`, `store/AppContext.jsx`, `styles/`, `types/` (JSDoc), `constants/inspectorData.js`, `db.json`. |
+| **Trạng thái tổng thể** | Đã hoàn tất chuyển đổi Pure JavaScript (zero TypeScript) & 100% Pure CSS + CSS Modules (zero Tailwind CSS); tích hợp đầy đủ **28 route** vào `PageRouter.jsx` (RBAC `403`/`404`, đồng bộ hash routing, thanh điều hướng nhóm trên `AcademyShell`), bổ sung `13` UI primitives, `ComponentLab` (2 nhóm thu gọn, mới nhất lên đầu), `PagePreview`, 4 phòng Lab Student, 5 trang Lecturer mới/nâng cấp, cùng Mock API (`db.json` + JSON Server) và fallback `localStorage`. |
+| **Các module chính** | `app/` (`main.jsx`, `App.jsx`, `router/{PageRouter.jsx, ForbiddenPage/, NotFoundPage/}`), `components/` (`ui/` 13 primitives + `layout/AcademyShell/`), `features/{guest,student,lecturer,admin}/`, `services/api/`, `store/AppContext.jsx`, `styles/`, `types/` (JSDoc), `constants/{inspectorData,packetScenarios,protocolDeck}.js`, `domain/{topologyValidator,subnetCalculator}.js`, `db.json`. |
 
 ---
 
@@ -23,7 +23,7 @@
 | Task ID | Task | Status | Evidence | Last Updated |
 |---|---|---|---|---|
 | `TASK-001` | Khởi tạo repository & placeholder gốc | `COMPLETED` | Commit `eeea5f1` (`2026-11-25`); các placeholder 0B và ảnh trùng từng lưu trữ ở `legacy/` và đã xóa sau khi xác minh không còn phụ thuộc (`2026-12-17`) | `2026-12-17` |
-| `TASK-002` | Đặc tả yêu cầu gốc UI/UX | `COMPLETED` | Commit `81ed09b`, [`docs/prompts/Prompt UI.md`](./docs/prompts/Prompt%20UI.md) (428 dòng) | `2026-12-02` |
+| `TASK-002` | Đặc tả yêu cầu gốc UI/UX | `COMPLETED` | Commit `81ed09b`, [`docs/Usage/Prompts/Prompt UI.md`](./docs/Usage/Prompts/Prompt%20UI.md) (428 dòng) | `2026-12-02` |
 | `TASK-003` | UI/UX Demo V1 (`Dark Command Cobalt`) | `COMPLETED` | Commit `42a390c` (đã lưu trong Git, dọn khỏi `Design/` sau khi chốt V3) | `2026-11-27` |
 | `TASK-004` | UI/UX Demo V2 (`Focus Studio`) | `COMPLETED` | Commit `f6f8a2b` (đã lưu trong Git, dọn khỏi `Design/` sau khi chốt V3) | `2026-11-27` |
 | `TASK-005` | Chốt Style `Cyber Academy` (`UI-final` & [`Design/Style/`](./Design/Style/README.md)) | `COMPLETED` | Commit `ace8726` (`2026-11-27`); mã nguồn đã được nâng cấp thành ứng dụng chính tại gốc | `2026-12-02` |
@@ -33,6 +33,8 @@
 | `TASK-009` | Chuyển đổi toàn bộ dự án sang Pure JS (`.js`/`.jsx` + JSDoc) & Pure CSS + CSS Modules | `COMPLETED` | Gỡ bỏ `typescript`/`tailwindcss`, `vite.config.js` build sạch (`1645 modules`), browser check pass 4 vai trò & 3 viewport | `2026-12-16` |
 | `TASK-010` | Thiết lập Linter & Automated Tests (Unit / E2E) | `NOT_STARTED` | Chưa cài ESLint, Prettier, Vitest hoặc Playwright (`test-plan.md` đã có) | `2026-12-02` |
 | `TASK-011` | Backend Server, PostgreSQL & Production Auth *(Ngoài phạm vi CSE122 hiện tại)* | `NOT_STARTED` | Chưa triển khai theo giới hạn phạm vi prototype | `2026-12-02` |
+| `TASK-012` | Bổ sung UI primitives (`TopologyBoard`, `SortableList`, `TextLink`, `FileDropzone`) & chuẩn hóa `ComponentLab` (2 nhóm thu gọn, mới nhất lên đầu) / `PagePreview` | `COMPLETED` | `src/components/ui/` (13 primitives), `Design/component-lab/`, `Design/page-preview/` | `2026-12-20` |
+| `TASK-013` | Xây dựng & tích hợp đủ 28 route vào `PageRouter.jsx` (RBAC `403`/`404`, hash routing, `LoginPage`/`RegisterPage` thay `LoginModal`, nav nhóm trên `AcademyShell`, 4 Student Labs, 5 trang Lecturer mới) | `COMPLETED` | `npm.cmd run build` (`1692 modules`), audit tĩnh/RBAC/link & kiểm thử Chrome headless (`0` lỗi JS, `37/37` viewport pass) | `2026-12-20` |
 
 ---
 
@@ -109,14 +111,32 @@
 
 ---
 
+## 2026-12-18 – 2026-12-20
+
+### Completed
+- **UI Primitives & Workbenches:** Bổ sung `TopologyBoard`, `SortableList`, `TextLink`, `FileDropzone` (tổng 13 primitives trong `src/components/ui/`). Gom sidebar `ComponentLab` thành 2 nhóm thu gọn (**Component chung** & **Component riêng**), sắp xếp mới nhất lên đầu (`FileDropzone` mặc định) và dọn 2 bản trùng `{show('dropzone')}`/`{show('link')}`.
+- **Guest & Student Pages (`BTL-23`):** Tạo `PacketPreview`, `TopicFeedback` (Guest), `TopologyEditor`, `PacketSimulation`, `NetworkCalculation` (`src/domain/subnetCalculator.js`), `ProtocolFlashcards` (`src/constants/protocolDeck.js`), cùng dữ liệu dùng chung `src/constants/packetScenarios.js`.
+- **Auth Migration:** Chuyển `LoginPage` & `RegisterPage` sang `src/features/guest/pages/`, xóa `LoginModal` và thư mục `src/features/guest/components/`.
+- **Lecturer Integration & Bug Fixes:** Chuyển 5 trang Lecturer (`LecturerTopologyBuilder`, `LecturerExerciseBuild`, `LecturerGrading`, `LecturerKnowledgeManagement`, `LecturerSharedProposals`) vào `src/features/lecturer/pages/`; sửa `onReorder` kéo xuống + bật nút điều hướng dự phòng, thay `window.alert` bằng `Modal` xem trước, bổ sung validation + lưu `localStorage`.
+- **Main App Integration (28 Routes + RBAC + Navigation):** Chuyển `ForbiddenPage` (`403`) và `NotFoundPage` (`404`) vào `src/app/router/`; nối đủ 28 route kèm phân quyền (`PUBLIC` 10, `STUDENT` 8, `LECTURER` 8, `ADMIN` 2) và đồng bộ `window.location.hash` trong `AppContext.jsx`; nhóm lại header `AcademyShell` (tối đa 5 mục cấp 1 desktop, ẩn Boss meter khỏi Lecturer/Admin); thêm lối vào nhanh trên `LandingPage`, `StudentDashboard` (4 Lab) và `LecturerDashboard` (6 workspace).
+- **UI Fixes:** Khắc phục tràn header Lecturer ở `1024px`, chồng icon ở `390px`, hạ `.header` xuống `z-index: 40` để không che backdrop `Modal`, sửa 3 selector CSS chết ở thẻ KPI của `LecturerExerciseBuild`, `LecturerGrading`, `LecturerTopologyBuilder`.
+
+### Verification
+- **Production Build (`npm.cmd run build`):** **PASS** (exit `0`, `1692 modules transformed`, `7.74s`).
+- **Static & Link Audit:** `0` `#hex` ngoài `tokens.css`, `0` `color-mix(`, `0` TS syntax, `0` Tailwind, `0` import chéo feature, `0` `window.alert(`, `28/28` route & `20/20` lệnh `navigate()` hợp lệ; `onReorder` Node check `70/70` pass.
+- **Browser UI QA (Playwright Chrome headless):** Pass 4 vai trò (`Guest`, `Student`, `Lecturer`, `Admin`), `403`/`404`, Dark/Light/Calm, `PagePreview` (`?page=403`, `?page=404`), header fit `8/8` (`1440px`/`1024px`), `37/37` viewport check (`1440px`/`768px`/`390px`) đạt `scrollWidth <= clientWidth`, `0` `pageerror`.
+
+---
+
 ## 5. Open Issues
 
 ### Bugs chưa xử lý
 - **`BUG-004` (High):** `saveLessonOrPropose` mới kích hoạt quy tắc đồng thuận 100% khi sửa `Lesson` `published` đã có; các thao tác sửa cấu trúc/câu hỏi/Boss khác trên khóa học chung vẫn ghi trực tiếp.
 
 ### Technical Debt & Gaps
+- Dữ liệu tạo mới ở các trang mới (`TopicFeedback`, `TopologyEditor`, `PacketSimulation`, `NetworkCalculation`, `ProtocolFlashcards`, `LecturerTopologyBuilder`, `LecturerExerciseBuild`, `LecturerGrading`) hiện lưu tạm trong `localStorage`, chưa đồng bộ lên endpoint tương ứng trong `db.json`.
 - Các nhánh ghi `toggleLessonComplete`, `completeMission`, `recordBossAttemptResult`, `voteProposal` cập nhật `localStorage` ngay lập tức nhưng chưa đẩy đầy đủ lên endpoint `/meta` và `/proposals` của `db.json` (hiện `createNote`, `updateNote`, `deleteNote`, `createClassroom`, `createCourse`, `upsertQuestion`, `deleteQuestion`, `createModerationLog` đã đồng bộ trực tiếp).
-- Chưa có ESLint, Prettier, Vitest/Jest, Playwright hay CI/CD.
+- Chưa có ESLint, Prettier, Vitest/Jest hay bộ test E2E tự động cấu hình trong `package.json`.
 - Chưa chốt 7 **OPEN QUESTION** nghiệp vụ trong [`docs/requirements/business-requirements.md`](./docs/requirements/business-requirements.md).
 
 ---

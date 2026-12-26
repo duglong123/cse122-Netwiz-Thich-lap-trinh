@@ -3,6 +3,7 @@ import {
   AlertCircle,
   Bell,
   BookOpen,
+  ChevronDown,
   Inbox,
   Layers,
   Moon,
@@ -40,14 +41,19 @@ import { FileDropzone, formatFileSize } from '../../../src/components/ui/FileDro
 import { SortableList } from '../../../src/components/ui/SortableList/SortableList';
 import { TextLink } from '../../../src/components/ui/TextLink/TextLink';
 import { TopologyBoard } from '../../../src/components/ui/TopologyBoard/TopologyBoard';
+import { AppContext } from '../../../src/store/AppContext';
+import { createInitialDemoState } from '../../../src/data/mockData';
+import { CHAPTER_THEMES } from '../../../src/constants/inspectorData';
+import { MissionPanel } from '../../../src/features/student/components/MissionPanel/MissionPanel';
+import { NetworkInspector } from '../../../src/features/student/components/NetworkInspector/NetworkInspector';
 import styles from './ComponentLab.module.css';
 
-const SECTIONS = [
+// Newest-added first — prepend new shared UI components at the top.
+const SHARED_SECTIONS = [
   { id: 'dropzone', label: 'FileDropzone', tag: 'NEW' },
+  { id: 'link', label: 'TextLink', tag: 'NEW' },
   { id: 'topology', label: 'TopologyBoard', tag: 'NEW' },
   { id: 'sortable', label: 'SortableList', tag: 'NEW' },
-  { id: 'link', label: 'TextLink', tag: 'NEW' },
-  { id: 'all', label: 'Tất cả UI', tag: '13' },
   { id: 'button', label: 'Button' },
   { id: 'badge', label: 'Badge' },
   { id: 'panel', label: 'Panel & Eyebrow' },
@@ -58,6 +64,35 @@ const SECTIONS = [
   { id: 'modal', label: 'Modal & Confirm' },
   { id: 'feedback', label: 'Table & Feedback' },
 ];
+
+const ALL_SHARED_SECTION = { id: 'all', label: 'Tất cả UI', tag: '13' };
+
+// Newest-added first — prepend new feature components at the top.
+const FEATURE_SECTIONS = [
+  {
+    id: 'feature-network-inspector',
+    label: 'NetworkInspector',
+    tag: 'STUDENT',
+    role: 'Student',
+    roleTone: 'yellow',
+    sourcePath: 'src/features/student/components/NetworkInspector/NetworkInspector.jsx',
+  },
+  {
+    id: 'feature-mission-panel',
+    label: 'MissionPanel',
+    tag: 'STUDENT',
+    role: 'Student',
+    roleTone: 'yellow',
+    sourcePath: 'src/features/student/components/MissionPanel/MissionPanel.jsx',
+  },
+];
+
+const ALL_SECTIONS = [...SHARED_SECTIONS, ALL_SHARED_SECTION, ...FEATURE_SECTIONS];
+
+function getSectionGroup(sectionId) {
+  if (FEATURE_SECTIONS.some((sec) => sec.id === sectionId)) return 'feature';
+  return 'shared';
+}
 
 const INITIAL_TOPOLOGY = {
   nodes: [
@@ -99,8 +134,8 @@ function getSearchParams() {
 
 function readInitialSection() {
   const s = getSearchParams().get('section');
-  if (s && SECTIONS.some((sec) => sec.id === s)) return s;
-  return 'topology';
+  if (s && ALL_SECTIONS.some((sec) => sec.id === s)) return s;
+  return 'dropzone';
 }
 
 function readInitialTheme() {
@@ -113,6 +148,11 @@ export const ComponentLab = () => {
   const [calmMode, setCalmMode] = useState(() => getSearchParams().get('calm') === '1');
   const [viewport, setViewport] = useState('desktop');
   const [activeSection, setActiveSection] = useState(readInitialSection);
+  const [openGroups, setOpenGroups] = useState(() => ({
+    shared: true,
+    feature: true,
+    [getSectionGroup(readInitialSection())]: true,
+  }));
   const [topology, setTopology] = useState(INITIAL_TOPOLOGY);
   const [topoReadOnly, setTopoReadOnly] = useState(false);
 
@@ -174,6 +214,11 @@ export const ComponentLab = () => {
 
   const [tableEmpty, setTableEmpty] = useState(false);
 
+  // Isolated mock state for feature components (no localStorage / API side effects)
+  const [labState, setLabState] = useState(() => createInitialDemoState());
+  const [missionChapterId, setMissionChapterId] = useState('ch-1');
+  const [inspectorChapterId, setInspectorChapterId] = useState('ch-1');
+
   const iframeRef = useRef(null);
   const iframeSrcRef = useRef(
     `./index.html?embed=1&section=${encodeURIComponent(activeSection)}&theme=${theme}&calm=${calmMode ? '1' : '0'}`,
@@ -199,8 +244,10 @@ export const ComponentLab = () => {
       const d = e.data;
       if (!d || d.type !== SYNC_TYPE) return;
 
-      if (typeof d.section === 'string' && SECTIONS.some((sec) => sec.id === d.section)) {
+      if (typeof d.section === 'string' && ALL_SECTIONS.some((sec) => sec.id === d.section)) {
         setActiveSection(d.section);
+        const group = getSectionGroup(d.section);
+        setOpenGroups((prev) => (prev[group] ? prev : { ...prev, [group]: true }));
       }
       if (d.theme === 'light' || d.theme === 'dark') {
         setTheme(d.theme);
@@ -246,6 +293,59 @@ export const ComponentLab = () => {
 
   const show = (id) => activeSection === 'all' || activeSection === id;
 
+  const activeSectionMeta = ALL_SECTIONS.find((s) => s.id === activeSection);
+  const mainChapters = labState.courses[0]?.chapters ?? [];
+  const activeMissionChapter =
+    mainChapters.find((ch) => ch.id === missionChapterId) ?? mainChapters[0];
+
+  const toggleGroup = (groupKey) => {
+    setOpenGroups((prev) => ({ ...prev, [groupKey]: !prev[groupKey] }));
+  };
+
+  const mockAppValue = {
+    state: labState,
+    theme,
+    calmMode,
+    addToast: (toast) => pushToast(toast?.type || 'info', toast?.title || '', toast?.message),
+    loginAs: (role, userId) => {
+      setLabState((prev) => {
+        if (role === 'lecturer') {
+          return { ...prev, role, activeLecturerId: userId ?? prev.lecturers[0]?.id };
+        }
+        return { ...prev, role };
+      });
+      pushToast('success', `Đã đăng nhập giả lập (${role})`, userId ? `ID: ${userId}` : undefined);
+      logEvent(`mockApp -> loginAs('${role}', '${userId ?? ''}')`);
+    },
+    registerDemoStudent: (name, email) => {
+      const cleanName = name.trim();
+      const cleanEmail = email.trim();
+      setLabState((prev) => ({
+        ...prev,
+        role: 'student',
+        demoStudent: { ...prev.demoStudent, name: cleanName, email: cleanEmail },
+      }));
+      pushToast('success', 'Đăng ký tân binh (mock)', `${cleanName} · ${cleanEmail}`);
+      logEvent(`mockApp -> registerDemoStudent('${cleanName}')`);
+    },
+    completeMission: (missionId, rewardItemId, title) => {
+      setLabState((prev) => ({
+        ...prev,
+        completedMissionIds: prev.completedMissionIds.includes(missionId)
+          ? prev.completedMissionIds
+          : [...prev.completedMissionIds, missionId],
+        hero: {
+          ...prev.hero,
+          inventoryItemIds:
+            rewardItemId && !prev.hero.inventoryItemIds.includes(rewardItemId)
+              ? [...prev.hero.inventoryItemIds, rewardItemId]
+              : prev.hero.inventoryItemIds,
+        },
+      }));
+      logEvent(`MissionPanel -> completeMission('${missionId}'${title ? `, '${title}'` : ''})`);
+    },
+  };
+
   const tableColumns = [
     { key: 'chapter', header: 'Chương', render: (r) => <strong>{r.chapter}</strong> },
     { key: 'boss', header: 'Boss', render: (r) => <span className="mono">{r.boss}</span> },
@@ -266,15 +366,109 @@ export const ComponentLab = () => {
       <div className={`${styles.stageFrame} ${isEmbed ? styles.stageEmbed : styles.stageDesktop}`}>
         <div className={styles.stageHeader}>
           <div>
-            <Eyebrow>Live React Workbench</Eyebrow>
+            <Eyebrow>
+              {activeSectionMeta?.role
+                ? `Feature Component · Role: ${activeSectionMeta.role}`
+                : 'Live React Workbench'}
+            </Eyebrow>
             <h1 className={`display-font ${styles.stageTitle}`}>
-              {SECTIONS.find((s) => s.id === activeSection)?.label}
+              {activeSectionMeta?.label}
             </h1>
           </div>
-          <Badge tone="blue" icon={<Layers size={12} />}>
-            {isEmbed ? 'VIEWPORT' : viewport.toUpperCase()}
-          </Badge>
+          <div className={styles.demoRow}>
+            {activeSectionMeta?.role && (
+              <Badge tone={activeSectionMeta.roleTone} icon={<Shield size={12} />}>
+                Component riêng · Role: {activeSectionMeta.role}
+              </Badge>
+            )}
+            <Badge tone="blue" icon={<Layers size={12} />}>
+              {isEmbed ? 'VIEWPORT' : viewport.toUpperCase()}
+            </Badge>
+          </div>
         </div>
+
+            {activeSection === 'feature-mission-panel' && activeMissionChapter && (
+              <Panel accent="var(--yellow)">
+                <PanelHeader className={styles.panelHeaderRow}>
+                  <PanelTitle>MissionPanel</PanelTitle>
+                  <Badge tone="yellow">Role: Student</Badge>
+                </PanelHeader>
+                <PanelContent className={styles.demoStack}>
+                  <div className={styles.featureMeta}>
+                    <span>Component riêng của role <strong>Student</strong></span>
+                    <code className="mono">src/features/student/components/MissionPanel/MissionPanel.jsx</code>
+                    <span>(dùng trong <code className="mono">LearningInterface</code>)</span>
+                  </div>
+                  <div className={styles.demoRow}>
+                    <Select
+                      aria-label="Chọn chương có nhiệm vụ"
+                      value={missionChapterId}
+                      onChange={(e) => {
+                        setMissionChapterId(e.target.value);
+                        logEvent(`MissionPanel chapter -> ${e.target.value}`);
+                      }}
+                    >
+                      {mainChapters.map((ch) => (
+                        <option key={ch.id} value={ch.id}>
+                          Chương {ch.order} ({ch.mission.type}) · {ch.mission.title}
+                        </option>
+                      ))}
+                    </Select>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setLabState((prev) => ({ ...prev, completedMissionIds: [] }));
+                        pushToast('info', 'Đã đặt lại tiến độ nhiệm vụ');
+                        logEvent('MissionPanel -> reset completedMissionIds');
+                      }}
+                    >
+                      Đặt lại tiến độ nhiệm vụ
+                    </Button>
+                  </div>
+                  <MissionPanel
+                    mission={activeMissionChapter.mission}
+                    onGoToBoss={() => {
+                      pushToast('info', 'Chuyển sang Boss Arena', activeMissionChapter.boss.name);
+                      logEvent(`MissionPanel -> onGoToBoss('${activeMissionChapter.boss.name}')`);
+                    }}
+                  />
+                </PanelContent>
+              </Panel>
+            )}
+
+            {activeSection === 'feature-network-inspector' && (
+              <Panel accent="var(--yellow)">
+                <PanelHeader className={styles.panelHeaderRow}>
+                  <PanelTitle>NetworkInspector</PanelTitle>
+                  <Badge tone="yellow">Role: Student</Badge>
+                </PanelHeader>
+                <PanelContent className={styles.demoStack}>
+                  <div className={styles.featureMeta}>
+                    <span>Component riêng của role <strong>Student</strong></span>
+                    <code className="mono">src/features/student/components/NetworkInspector/NetworkInspector.jsx</code>
+                    <span>(dùng trong <code className="mono">LearningInterface</code>)</span>
+                  </div>
+                  <div className={styles.demoRow}>
+                    <Select
+                      aria-label="Chọn mô hình NetworkInspector theo chương"
+                      value={inspectorChapterId}
+                      onChange={(e) => {
+                        setInspectorChapterId(e.target.value);
+                        logEvent(`NetworkInspector chapter -> ${e.target.value}`);
+                      }}
+                    >
+                      {Object.entries(CHAPTER_THEMES).map(([id, themeMeta]) => (
+                        <option key={id} value={id}>
+                          Ch.{themeMeta.number} ({themeMeta.mode}) · {themeMeta.inspectorTitle}
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
+                  <NetworkInspector chapterId={inspectorChapterId} />
+                </PanelContent>
+              </Panel>
+            )}
 
             {show('topology') && (
               <Panel>
@@ -646,234 +840,6 @@ export const ComponentLab = () => {
               </Panel>
             )}
 
-            {show('dropzone') && (() => {
-              const acceptMap =
-                dropAcceptPreset === 'docs'
-                  ? { 'text/*': ['.md', '.txt'], 'application/pdf': ['.pdf'], 'application/json': ['.json'] }
-                  : dropAcceptPreset === 'images'
-                    ? { 'image/*': ['.png', '.jpg', '.jpeg', '.webp'] }
-                    : undefined;
-
-              return (
-                <Panel>
-                  <PanelHeader>
-                    <PanelTitle>FileDropzone (Kéo thả tệp &amp; thư mục — react-dropzone)</PanelTitle>
-                  </PanelHeader>
-                  <PanelContent className={styles.demoStack}>
-                    <div className={styles.controlsGrid}>
-                      <Select
-                        label="Bộ lọc định dạng"
-                        value={dropAcceptPreset}
-                        onChange={(e) => setDropAcceptPreset(e.target.value)}
-                      >
-                        <option value="all">Mọi tệp (All)</option>
-                        <option value="docs">Tài liệu (.pdf, .md, .txt, .json)</option>
-                        <option value="images">Hình ảnh (.png, .jpg, .webp)</option>
-                      </Select>
-                      <Select
-                        label="Giới hạn dung lượng"
-                        value={String(dropMaxSize)}
-                        onChange={(e) => setDropMaxSize(Number(e.target.value))}
-                      >
-                        <option value="0">Không giới hạn</option>
-                        <option value="51200">50 KB (dễ test báo lỗi)</option>
-                        <option value="5242880">5 MB / tệp</option>
-                      </Select>
-                      <Select
-                        label="Giới hạn số tệp"
-                        value={String(dropMaxFiles)}
-                        onChange={(e) => setDropMaxFiles(Number(e.target.value))}
-                      >
-                        <option value="0">Không giới hạn</option>
-                        <option value="3">Tối đa 3 tệp</option>
-                        <option value="10">Tối đa 10 tệp</option>
-                      </Select>
-                      <div className={styles.demoRow}>
-                        <label className={styles.checkLabel}>
-                          <input
-                            type="checkbox"
-                            checked={dropAllowFolders}
-                            onChange={(e) => setDropAllowFolders(e.target.checked)}
-                          />
-                          allowFolders
-                        </label>
-                        <label className={styles.checkLabel}>
-                          <input
-                            type="checkbox"
-                            checked={dropMultiple}
-                            onChange={(e) => setDropMultiple(e.target.checked)}
-                          />
-                          multiple
-                        </label>
-                        <label className={styles.checkLabel}>
-                          <input
-                            type="checkbox"
-                            checked={dropDisabled}
-                            onChange={(e) => setDropDisabled(e.target.checked)}
-                          />
-                          disabled
-                        </label>
-                      </div>
-                    </div>
-
-                    <FileDropzone
-                      label="Tải lên học liệu hoặc thư mục lab"
-                      accept={acceptMap}
-                      allowFolders={dropAllowFolders}
-                      multiple={dropMultiple}
-                      maxSize={dropMaxSize}
-                      maxFiles={dropMaxFiles}
-                      disabled={dropDisabled}
-                      onFilesChange={(next) => {
-                        logEvent(`FileDropzone files changed -> ${next.length} file(s)`);
-                      }}
-                      onUpload={async (items) => {
-                        await new Promise((r) => setTimeout(r, 400));
-                        const totalBytes = items.reduce((sum, it) => sum + (it.size || 0), 0);
-                        const folderCount = new Set(items.map((it) => it.folder).filter(Boolean)).size;
-                        pushToast(
-                          'success',
-                          'Tải lên thành công (Demo)',
-                          `${items.length} tệp${folderCount ? ` từ ${folderCount} thư mục` : ''} (${formatFileSize(totalBytes)}).`,
-                        );
-                        logEvent(`FileDropzone uploaded ${items.length} file(s) (${formatFileSize(totalBytes)})`);
-                      }}
-                    />
-                  </PanelContent>
-                </Panel>
-              );
-            })()}
-
-            {show('link') && (() => {
-              const handleLinkModeChange = (nextMode) => {
-                setLinkMode(nextMode);
-                if (nextMode === 'external') {
-                  setLinkTarget('https://datatracker.ietf.org/doc/html/rfc791');
-                } else if (nextMode === 'spa') {
-                  setLinkTarget('course-preview');
-                } else {
-                  setLinkTarget('#/shared-note/note-01');
-                }
-              };
-
-              const linkProps = {
-                tone: linkTone,
-                underline: linkUnderline,
-                size: linkSize,
-                disabled: linkDisabled,
-                showExternalIcon: linkShowExtIcon,
-                leftIcon: linkLeftIcon ? <BookOpen size={14} /> : undefined,
-                ...(linkMode === 'external'
-                  ? { href: linkTarget, external: true }
-                  : linkMode === 'spa'
-                    ? {
-                        to: linkTarget,
-                        onNavigate: (target) => {
-                          logEvent(`TextLink SPA navigate -> "${target}"`);
-                          pushToast('info', 'SPA Navigation', `Điều hướng tới route "${target}"`);
-                        },
-                      }
-                    : {
-                        href: linkTarget,
-                        onNavigate: (target) => {
-                          logEvent(`TextLink hash navigate -> "${target}"`);
-                          pushToast('info', 'Hash Link', `Mở liên kết "${target}"`);
-                        },
-                      }),
-              };
-
-              return (
-                <Panel>
-                  <PanelHeader>
-                    <PanelTitle>TextLink (Inline, SPA &amp; External Link)</PanelTitle>
-                  </PanelHeader>
-                  <PanelContent className={styles.demoStack}>
-                    <div className={styles.controlsGrid}>
-                      <Select
-                        label="Chế độ đích (Target Mode)"
-                        value={linkMode}
-                        onChange={(e) => handleLinkModeChange(e.target.value)}
-                      >
-                        <option value="external">external (URL ngoài)</option>
-                        <option value="spa">spa (Internal route `to`)</option>
-                        <option value="hash">hash (`href="#/..."`)</option>
-                      </Select>
-                      <Input
-                        label={linkMode === 'spa' ? 'Route `to`' : 'URL `href`'}
-                        value={linkTarget}
-                        onChange={(e) => setLinkTarget(e.target.value)}
-                      />
-                      <Select label="Tone" value={linkTone} onChange={(e) => setLinkTone(e.target.value)}>
-                        <option value="blue">blue</option>
-                        <option value="yellow">yellow</option>
-                        <option value="teal">teal</option>
-                        <option value="muted">muted</option>
-                        <option value="danger">danger</option>
-                        <option value="inherit">inherit</option>
-                      </Select>
-                      <Select label="Underline" value={linkUnderline} onChange={(e) => setLinkUnderline(e.target.value)}>
-                        <option value="hover">hover</option>
-                        <option value="always">always</option>
-                        <option value="none">none</option>
-                      </Select>
-                      <Select label="Size" value={linkSize} onChange={(e) => setLinkSize(e.target.value)}>
-                        <option value="inherit">inherit</option>
-                        <option value="sm">sm</option>
-                        <option value="md">md</option>
-                        <option value="lg">lg</option>
-                      </Select>
-                      <div className={styles.demoRow}>
-                        <label className={styles.checkLabel}>
-                          <input
-                            type="checkbox"
-                            checked={linkDisabled}
-                            onChange={(e) => setLinkDisabled(e.target.checked)}
-                          />
-                          disabled
-                        </label>
-                        <label className={styles.checkLabel}>
-                          <input
-                            type="checkbox"
-                            checked={linkShowExtIcon}
-                            onChange={(e) => setLinkShowExtIcon(e.target.checked)}
-                          />
-                          showExternalIcon
-                        </label>
-                        <label className={styles.checkLabel}>
-                          <input
-                            type="checkbox"
-                            checked={linkLeftIcon}
-                            onChange={(e) => setLinkLeftIcon(e.target.checked)}
-                          />
-                          leftIcon
-                        </label>
-                      </div>
-                    </div>
-
-                    <div className={styles.demoStack}>
-                      <p style={{ margin: 0 }}>
-                        Liên kết nội dung (inline): Để hiểu rõ cấu trúc gói tin IPv4, xem thêm tài liệu{' '}
-                        <TextLink {...linkProps}>
-                          {linkMode === 'external'
-                            ? 'RFC 791 – Internet Protocol'
-                            : linkMode === 'spa'
-                              ? 'Xem trước khóa học'
-                              : 'Ghi chú chia sẻ #01'}
-                        </TextLink>{' '}
-                        trước khi vào đấu trường Boss.
-                      </p>
-
-                      <div className={styles.demoRow}>
-                        <TextLink {...linkProps}>
-                          Standalone TextLink ({linkMode})
-                        </TextLink>
-                      </div>
-                    </div>
-                  </PanelContent>
-                </Panel>
-              );
-            })()}
-
             {show('button') && (
               <Panel>
                 <PanelHeader>
@@ -1042,234 +1008,6 @@ export const ComponentLab = () => {
                 </PanelContent>
               </Panel>
             )}
-
-            {show('dropzone') && (() => {
-              const acceptMap =
-                dropAcceptPreset === 'docs'
-                  ? { 'text/*': ['.md', '.txt'], 'application/pdf': ['.pdf'], 'application/json': ['.json'] }
-                  : dropAcceptPreset === 'images'
-                    ? { 'image/*': ['.png', '.jpg', '.jpeg', '.webp'] }
-                    : undefined;
-
-              return (
-                <Panel>
-                  <PanelHeader>
-                    <PanelTitle>FileDropzone (Kéo thả tệp &amp; thư mục — react-dropzone)</PanelTitle>
-                  </PanelHeader>
-                  <PanelContent className={styles.demoStack}>
-                    <div className={styles.controlsGrid}>
-                      <Select
-                        label="Bộ lọc định dạng"
-                        value={dropAcceptPreset}
-                        onChange={(e) => setDropAcceptPreset(e.target.value)}
-                      >
-                        <option value="all">Mọi tệp (All)</option>
-                        <option value="docs">Tài liệu (.pdf, .md, .txt, .json)</option>
-                        <option value="images">Hình ảnh (.png, .jpg, .webp)</option>
-                      </Select>
-                      <Select
-                        label="Giới hạn dung lượng"
-                        value={String(dropMaxSize)}
-                        onChange={(e) => setDropMaxSize(Number(e.target.value))}
-                      >
-                        <option value="0">Không giới hạn</option>
-                        <option value="51200">50 KB (dễ test báo lỗi)</option>
-                        <option value="5242880">5 MB / tệp</option>
-                      </Select>
-                      <Select
-                        label="Giới hạn số tệp"
-                        value={String(dropMaxFiles)}
-                        onChange={(e) => setDropMaxFiles(Number(e.target.value))}
-                      >
-                        <option value="0">Không giới hạn</option>
-                        <option value="3">Tối đa 3 tệp</option>
-                        <option value="10">Tối đa 10 tệp</option>
-                      </Select>
-                      <div className={styles.demoRow}>
-                        <label className={styles.checkLabel}>
-                          <input
-                            type="checkbox"
-                            checked={dropAllowFolders}
-                            onChange={(e) => setDropAllowFolders(e.target.checked)}
-                          />
-                          allowFolders
-                        </label>
-                        <label className={styles.checkLabel}>
-                          <input
-                            type="checkbox"
-                            checked={dropMultiple}
-                            onChange={(e) => setDropMultiple(e.target.checked)}
-                          />
-                          multiple
-                        </label>
-                        <label className={styles.checkLabel}>
-                          <input
-                            type="checkbox"
-                            checked={dropDisabled}
-                            onChange={(e) => setDropDisabled(e.target.checked)}
-                          />
-                          disabled
-                        </label>
-                      </div>
-                    </div>
-
-                    <FileDropzone
-                      label="Tải lên học liệu hoặc thư mục lab"
-                      accept={acceptMap}
-                      allowFolders={dropAllowFolders}
-                      multiple={dropMultiple}
-                      maxSize={dropMaxSize}
-                      maxFiles={dropMaxFiles}
-                      disabled={dropDisabled}
-                      onFilesChange={(next) => {
-                        logEvent(`FileDropzone files changed -> ${next.length} file(s)`);
-                      }}
-                      onUpload={async (items) => {
-                        await new Promise((r) => setTimeout(r, 400));
-                        const totalBytes = items.reduce((sum, it) => sum + (it.size || 0), 0);
-                        const folderCount = new Set(items.map((it) => it.folder).filter(Boolean)).size;
-                        pushToast(
-                          'success',
-                          'Tải lên thành công (Demo)',
-                          `${items.length} tệp${folderCount ? ` từ ${folderCount} thư mục` : ''} (${formatFileSize(totalBytes)}).`,
-                        );
-                        logEvent(`FileDropzone uploaded ${items.length} file(s) (${formatFileSize(totalBytes)})`);
-                      }}
-                    />
-                  </PanelContent>
-                </Panel>
-              );
-            })()}
-
-            {show('link') && (() => {
-              const handleLinkModeChange = (nextMode) => {
-                setLinkMode(nextMode);
-                if (nextMode === 'external') {
-                  setLinkTarget('https://datatracker.ietf.org/doc/html/rfc791');
-                } else if (nextMode === 'spa') {
-                  setLinkTarget('course-preview');
-                } else {
-                  setLinkTarget('#/shared-note/note-01');
-                }
-              };
-
-              const linkProps = {
-                tone: linkTone,
-                underline: linkUnderline,
-                size: linkSize,
-                disabled: linkDisabled,
-                showExternalIcon: linkShowExtIcon,
-                leftIcon: linkLeftIcon ? <BookOpen size={14} /> : undefined,
-                ...(linkMode === 'external'
-                  ? { href: linkTarget, external: true }
-                  : linkMode === 'spa'
-                    ? {
-                        to: linkTarget,
-                        onNavigate: (target) => {
-                          logEvent(`TextLink SPA navigate -> "${target}"`);
-                          pushToast('info', 'SPA Navigation', `Điều hướng tới route "${target}"`);
-                        },
-                      }
-                    : {
-                        href: linkTarget,
-                        onNavigate: (target) => {
-                          logEvent(`TextLink hash navigate -> "${target}"`);
-                          pushToast('info', 'Hash Link', `Mở liên kết "${target}"`);
-                        },
-                      }),
-              };
-
-              return (
-                <Panel>
-                  <PanelHeader>
-                    <PanelTitle>TextLink (Inline, SPA &amp; External Link)</PanelTitle>
-                  </PanelHeader>
-                  <PanelContent className={styles.demoStack}>
-                    <div className={styles.controlsGrid}>
-                      <Select
-                        label="Chế độ đích (Target Mode)"
-                        value={linkMode}
-                        onChange={(e) => handleLinkModeChange(e.target.value)}
-                      >
-                        <option value="external">external (URL ngoài)</option>
-                        <option value="spa">spa (Internal route `to`)</option>
-                        <option value="hash">hash (`href="#/..."`)</option>
-                      </Select>
-                      <Input
-                        label={linkMode === 'spa' ? 'Route `to`' : 'URL `href`'}
-                        value={linkTarget}
-                        onChange={(e) => setLinkTarget(e.target.value)}
-                      />
-                      <Select label="Tone" value={linkTone} onChange={(e) => setLinkTone(e.target.value)}>
-                        <option value="blue">blue</option>
-                        <option value="yellow">yellow</option>
-                        <option value="teal">teal</option>
-                        <option value="muted">muted</option>
-                        <option value="danger">danger</option>
-                        <option value="inherit">inherit</option>
-                      </Select>
-                      <Select label="Underline" value={linkUnderline} onChange={(e) => setLinkUnderline(e.target.value)}>
-                        <option value="hover">hover</option>
-                        <option value="always">always</option>
-                        <option value="none">none</option>
-                      </Select>
-                      <Select label="Size" value={linkSize} onChange={(e) => setLinkSize(e.target.value)}>
-                        <option value="inherit">inherit</option>
-                        <option value="sm">sm</option>
-                        <option value="md">md</option>
-                        <option value="lg">lg</option>
-                      </Select>
-                      <div className={styles.demoRow}>
-                        <label className={styles.checkLabel}>
-                          <input
-                            type="checkbox"
-                            checked={linkDisabled}
-                            onChange={(e) => setLinkDisabled(e.target.checked)}
-                          />
-                          disabled
-                        </label>
-                        <label className={styles.checkLabel}>
-                          <input
-                            type="checkbox"
-                            checked={linkShowExtIcon}
-                            onChange={(e) => setLinkShowExtIcon(e.target.checked)}
-                          />
-                          showExternalIcon
-                        </label>
-                        <label className={styles.checkLabel}>
-                          <input
-                            type="checkbox"
-                            checked={linkLeftIcon}
-                            onChange={(e) => setLinkLeftIcon(e.target.checked)}
-                          />
-                          leftIcon
-                        </label>
-                      </div>
-                    </div>
-
-                    <div className={styles.demoStack}>
-                      <p style={{ margin: 0 }}>
-                        Liên kết nội dung (inline): Để hiểu rõ cấu trúc gói tin IPv4, xem thêm tài liệu{' '}
-                        <TextLink {...linkProps}>
-                          {linkMode === 'external'
-                            ? 'RFC 791 – Internet Protocol'
-                            : linkMode === 'spa'
-                              ? 'Xem trước khóa học'
-                              : 'Ghi chú chia sẻ #01'}
-                        </TextLink>{' '}
-                        trước khi vào đấu trường Boss.
-                      </p>
-
-                      <div className={styles.demoRow}>
-                        <TextLink {...linkProps}>
-                          Standalone TextLink ({linkMode})
-                        </TextLink>
-                      </div>
-                    </div>
-                  </PanelContent>
-                </Panel>
-              );
-            })()}
 
             {show('progress') && (
               <Panel>
@@ -1518,22 +1256,25 @@ export const ComponentLab = () => {
 
   if (isEmbed) {
     return (
-      <div className={styles.embedRoot}>
-        {stageContent}
-        {dialogsAndToasts}
-      </div>
+      <AppContext.Provider value={mockAppValue}>
+        <div className={styles.embedRoot}>
+          {stageContent}
+          {dialogsAndToasts}
+        </div>
+      </AppContext.Provider>
     );
   }
 
   return (
-    <div className={styles.shell}>
+    <AppContext.Provider value={mockAppValue}>
+      <div className={styles.shell}>
       <header className={styles.toolbar}>
         <div className={styles.toolbarInner}>
           <div className={styles.brand}>
             <span className={`brand-mark-slanted display-font ${styles.brandMark}`}>CL</span>
             <div>
               <div className={`display-font ${styles.brandTitle}`}>NETWIZ // COMPONENT LAB</div>
-              <div className={styles.brandSub}>React + Vite HMR · Test trực tiếp src/components/ui/</div>
+              <div className={styles.brandSub}>React + Vite HMR · UI dùng chung &amp; Feature Components theo Role</div>
             </div>
           </div>
 
@@ -1569,21 +1310,93 @@ export const ComponentLab = () => {
 
       <div className={styles.workspace}>
         <aside className={styles.sidebar} aria-label="Danh sách component">
-          <div className={styles.sidebarHeading}>Components</div>
-          {SECTIONS.map((sec) => {
-            const isActive = activeSection === sec.id;
-            return (
+          <div className={styles.sidebarSection}>
+            <button
+              type="button"
+              className={styles.groupToggle}
+              aria-expanded={openGroups.shared}
+              aria-controls="lab-group-shared"
+              onClick={() => toggleGroup('shared')}
+            >
+              <span className={styles.groupTitle}>
+                <span>Component chung</span>
+                <span className={`mono ${styles.groupCount}`}>{SHARED_SECTIONS.length}</span>
+              </span>
+              <ChevronDown
+                size={14}
+                aria-hidden="true"
+                className={`${styles.groupChevron} ${!openGroups.shared ? styles.groupChevronCollapsed : ''}`}
+              />
+            </button>
+            <div id="lab-group-shared" className={styles.groupBody} hidden={!openGroups.shared}>
+              {SHARED_SECTIONS.map((sec) => {
+                const isActive = activeSection === sec.id;
+                return (
+                  <button
+                    key={sec.id}
+                    type="button"
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`${styles.navBtn} ${isActive ? styles.navBtnActive : ''}`}
+                    onClick={() => setActiveSection(sec.id)}
+                  >
+                    <span>{sec.label}</span>
+                    {sec.tag && <span className="mono">{sec.tag}</span>}
+                  </button>
+                );
+              })}
+              <div className={styles.navDivider} role="separator" />
               <button
-                key={sec.id}
                 type="button"
-                className={`${styles.navBtn} ${isActive ? styles.navBtnActive : ''}`}
-                onClick={() => setActiveSection(sec.id)}
+                aria-current={activeSection === ALL_SHARED_SECTION.id ? 'true' : undefined}
+                className={`${styles.navBtn} ${activeSection === ALL_SHARED_SECTION.id ? styles.navBtnActive : ''}`}
+                onClick={() => setActiveSection(ALL_SHARED_SECTION.id)}
               >
-                <span>{sec.label}</span>
-                {sec.tag && <span className="mono">{sec.tag}</span>}
+                <span>{ALL_SHARED_SECTION.label}</span>
+                <span className="mono">{ALL_SHARED_SECTION.tag}</span>
               </button>
-            );
-          })}
+            </div>
+          </div>
+
+          <div className={`${styles.sidebarSection} ${styles.sidebarGroup}`}>
+            <button
+              type="button"
+              className={styles.groupToggle}
+              aria-expanded={openGroups.feature}
+              aria-controls="lab-group-feature"
+              onClick={() => toggleGroup('feature')}
+            >
+              <span className={styles.groupTitle}>
+                <span>Component riêng</span>
+                <span className={`mono ${styles.groupCount}`}>{FEATURE_SECTIONS.length}</span>
+              </span>
+              <ChevronDown
+                size={14}
+                aria-hidden="true"
+                className={`${styles.groupChevron} ${!openGroups.feature ? styles.groupChevronCollapsed : ''}`}
+              />
+            </button>
+            <div id="lab-group-feature" className={styles.groupBody} hidden={!openGroups.feature}>
+              {FEATURE_SECTIONS.map((sec) => {
+                const isActive = activeSection === sec.id;
+                return (
+                  <button
+                    key={sec.id}
+                    type="button"
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`${styles.navBtn} ${isActive ? styles.navBtnActive : ''}`}
+                    onClick={() => setActiveSection(sec.id)}
+                  >
+                    <span>{sec.label}</span>
+                    <span className="mono">{sec.tag}</span>
+                  </button>
+                );
+              })}
+              <div className={styles.sidebarNote}>
+                Guest, Lecturer &amp; Admin hiện chưa có component con tách riêng trong{' '}
+                <code className="mono">features/*/components/</code>.
+              </div>
+            </div>
+          </div>
         </aside>
 
         <main className={styles.main}>
@@ -1614,6 +1427,7 @@ export const ComponentLab = () => {
       </div>
 
       {!isFramed && dialogsAndToasts}
-    </div>
+      </div>
+    </AppContext.Provider>
   );
 };
