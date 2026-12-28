@@ -11,8 +11,8 @@
 | **Tên dự án** | NetWiz – Project: Superhero (CSE122 Frontend Prototype) |
 | **Mục tiêu** | Nền tảng hỗ trợ giảng dạy và học tập môn Mạng máy tính cho 4 vai trò (**Guest, Student, Lecturer, Admin**), kết hợp quản lý học liệu, lớp học, đồng thuận khóa học chung và Gamification. |
 | **Giai đoạn hiện tại** | **Phase 3: Pure JavaScript (`.js`/`.jsx` + JSDoc) & Pure CSS / CSS Modules** |
-| **Trạng thái tổng thể** | Đã hoàn tất chuyển đổi Pure JavaScript (zero TypeScript) & 100% Pure CSS + CSS Modules (zero Tailwind CSS); tích hợp đầy đủ **28 route** vào `PageRouter.jsx` (RBAC `403`/`404`, đồng bộ hash routing, thanh điều hướng nhóm trên `AcademyShell`), bổ sung `13` UI primitives, `ComponentLab` (2 nhóm thu gọn, mới nhất lên đầu), `PagePreview`, 4 phòng Lab Student, 5 trang Lecturer mới/nâng cấp, cùng Mock API (`db.json` + JSON Server) và fallback `localStorage`. |
-| **Các module chính** | `app/` (`main.jsx`, `App.jsx`, `router/{PageRouter.jsx, ForbiddenPage/, NotFoundPage/}`), `components/` (`ui/` 13 primitives + `layout/AcademyShell/`), `features/{guest,student,lecturer,admin}/`, `services/api/`, `store/AppContext.jsx`, `styles/`, `types/` (JSDoc), `constants/{inspectorData,packetScenarios,protocolDeck}.js`, `domain/{topologyValidator,subnetCalculator}.js`, `db.json`. |
+| **Trạng thái tổng thể** | Đã hoàn tất chuyển đổi Pure JavaScript (zero TypeScript) & 100% Pure CSS + CSS Modules (zero Tailwind CSS); tích hợp đầy đủ **28 route** vào `PageRouter.jsx` (RBAC `403`/`404`, đồng bộ hash routing, thanh điều hướng nhóm trên `AcademyShell`), bổ sung `14` UI primitives, `ComponentLab` (2 nhóm thu gọn, mới nhất lên đầu), `PagePreview`, 4 phòng Lab Student, 5 trang Lecturer mới/nâng cấp, cùng Mock API (`db.json` + JSON Server) và fallback `localStorage`. |
+| **Các module chính** | `app/` (`main.jsx`, `App.jsx`, `router/{PageRouter.jsx, ForbiddenPage/, NotFoundPage/}`), `components/` (`ui/` 14 primitives + `layout/AcademyShell/`), `features/{guest,student,lecturer,admin}/`, `services/api/`, `store/AppContext.jsx`, `styles/`, `types/` (JSDoc), `constants/{inspectorData,packetScenarios,protocolDeck}.js`, `domain/{topologyValidator,subnetCalculator}.js`, `db.json`. |
 
 ---
 
@@ -125,6 +125,23 @@
 - **Production Build (`npm.cmd run build`):** **PASS** (exit `0`, `1692 modules transformed`, `7.74s`).
 - **Static & Link Audit:** `0` `#hex` ngoài `tokens.css`, `0` `color-mix(`, `0` TS syntax, `0` Tailwind, `0` import chéo feature, `0` `window.alert(`, `28/28` route & `20/20` lệnh `navigate()` hợp lệ; `onReorder` Node check `70/70` pass.
 - **Browser UI QA (Playwright Chrome headless):** Pass 4 vai trò (`Guest`, `Student`, `Lecturer`, `Admin`), `403`/`404`, Dark/Light/Calm, `PagePreview` (`?page=403`, `?page=404`), header fit `8/8` (`1440px`/`1024px`), `37/37` viewport check (`1440px`/`768px`/`390px`) đạt `scrollWidth <= clientWidth`, `0` `pageerror`.
+
+---
+
+## 2026-12-28
+
+### Completed
+- **Thêm UI primitive `ImageFigure` & `ImageTextLayout`:** Tạo [`src/components/ui/ImageFigure/ImageFigure.jsx`](./src/components/ui/ImageFigure/ImageFigure.jsx) và `ImageFigure.module.css` (tổng `14` UI primitives trong `src/components/ui/`), hỗ trợ:
+  - Hiển thị ảnh độc lập (`ImageFigure`): `label`, `caption`, `aspectRatio`, `fit`, `align`, `maxWidth`, `framed`, `zoomable` (Lightbox qua `createPortal` kèm focus trap/`Escape`), skeleton tải ảnh, trạng thái rỗng, fallback lỗi kèm nút **Thử tải lại** và kiểm tra URL an toàn `getSafeImageSrc`.
+  - Bố cục chữ & ảnh kiểu sách giáo khoa / Word (`ImageTextLayout`): chế độ `split` (2 cột CSS Grid hoặc xếp chồng `top`/`bottom`) và `wrap` (chảy chữ bao quanh ảnh kiểu MS Word Square Wrap qua `float`), tự co giãn 1 cột bằng `@container` và `@media`.
+- **Nối vào Component Lab để cô lập & review:** Thêm mục `ImageFigure` (`NEW`, mặc định mở) ở đầu `SHARED_SECTIONS` trong `Design/component-lab/ComponentLab/ComponentLab.jsx`, cập nhật `Tất cả UI` thành `14` (chưa nối vào các màn hình `src/features/`).
+- **Đồng bộ tài liệu & graphify:** Cập nhật `README.md`, `Design/component-lab/README.md`, `docs/technical-knowledge/component-architecture.md`, `PROJECT_PROGRESS.md`, và chạy `graphify update .` (`739 nodes, 2151 edges, 52 communities`).
+
+### Verification
+- **Static audit:** `0` `#hex`, `0` `color-mix(`, `0` `rgb()/rgba()`, `0` import `store/` hoặc `services/` trong `ImageFigure.{jsx,module.css}` và `ComponentLab.jsx`.
+- **Helper self-check (Node):** `getSafeImageSrc` pass `15/15` test cases (URL hợp lệ, `blob:`, `data:image/`, và chặn `javascript:`, `vbscript:`, `data:text/html`, obfuscation).
+- **Production build (`npm.cmd run build`):** **PASS** (`1692 modules transformed`, built in `11.37s`).
+- **Browser UI QA (`playwright-cli`):** **PASS** (`0` JS/page errors; `split` right/left/top, `wrap` right/left chảy chữ tràn dưới ảnh `lastPRectW: 826 === textRectW: 826`, Lightbox mở/đóng `Escape` & trả focus, error/empty fallback, Dark/Light & Calm Mode, Tablet `768px` `scrollW=768` 2 cột, Mobile `390px` `scrollW=390` 1 cột). *(Lưu ý: `chrome_devtools` MCP không sẵn nên xác minh bằng `playwright-cli` headless.)*
 
 ---
 
