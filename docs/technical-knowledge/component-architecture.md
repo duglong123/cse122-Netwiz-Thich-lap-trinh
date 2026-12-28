@@ -15,6 +15,7 @@ Các component thuần trình bày, không chứa logic nghiệp vụ đặc th�
 - [`Dropdown.jsx`](../../src/components/ui/Dropdown/Dropdown.jsx): Menu thả xuống đóng khi click ngoài.
 - [`FileDropzone.jsx`](../../src/components/ui/FileDropzone/FileDropzone.jsx): Vùng kéo thả tệp và thư mục (`react-dropzone`), hỗ trợ chọn thư mục (`webkitdirectory`), kiểm tra định dạng/dung lượng/số lượng và danh sách tệp tải lên.
 - [`FormControls.jsx`](../../src/components/ui/FormControls/FormControls.jsx): `Input`, `Textarea`, `Select` hỗ trợ `label`, `error`, `hint`.
+- [`ImageFigure.jsx`](../../src/components/ui/ImageFigure/ImageFigure.jsx): `ImageFigure` (hiển thị ảnh độc lập kèm `label`, `caption`, skeleton tải ảnh, fallback lỗi có nút thử tải lại, trạng thái rỗng, kiểm tra `getSafeImageSrc`, phóng to Lightbox qua portal) và `ImageTextLayout` (bố cục chữ & ảnh kiểu sách giáo khoa `split` hoặc chảy chữ bao quanh ảnh kiểu Word `wrap`, tự co giãn 1 cột bằng `@container` và `@media`).
 - [`Modal.jsx`](../../src/components/ui/Modal/Modal.jsx): `Modal` (hỗ trợ `Escape`) và `ConfirmDialog`.
 - [`Panel.jsx`](../../src/components/ui/Panel/Panel.jsx): `Panel`, `PanelHeader`, `PanelTitle`, `PanelContent`, `Eyebrow`.
 - [`ProgressBar.jsx`](../../src/components/ui/ProgressBar/ProgressBar.jsx): `ProgressBar`, `BossHealthBar` (5 phân đoạn vát chéo), `HeroHealthBar`.

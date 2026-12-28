@@ -85,7 +85,7 @@ NetWiz/
 │   ├── app/                               # Entry (`main.jsx`, `App.jsx`, `router/{PageRouter.jsx, ForbiddenPage/, NotFoundPage/}`)
 │   ├── components/
 │   │   ├── layout/AcademyShell/           # Khung ứng dụng chính (`AcademyShell.jsx` + `AcademyShell.module.css`)
-│   │   └── ui/<Component>/                # 13 UI primitives (`Badge`, `Button`, `DataFeedback`, `Dropdown`, `FileDropzone`, `FormControls`, `Modal`, `Panel`, `ProgressBar`, `SortableList`, `Tabs`, `TextLink`, `TopologyBoard`)
+│   │   └── ui/<Component>/                # 14 UI primitives (`Badge`, `Button`, `DataFeedback`, `Dropdown`, `FileDropzone`, `FormControls`, `ImageFigure`, `Modal`, `Panel`, `ProgressBar`, `SortableList`, `Tabs`, `TextLink`, `TopologyBoard`)
 │   ├── constants/                         # `inspectorData.js`, `packetScenarios.js`, `protocolDeck.js`
 │   ├── domain/                            # `topologyValidator.js`, `subnetCalculator.js`
 │   ├── features/                          # `guest/`, `student/`, `lecturer/`, `admin/` (`pages/<Page>/<Page>.{jsx,layout.css}` & `components/<Comp>/<Comp>.{jsx,module.css}`)
