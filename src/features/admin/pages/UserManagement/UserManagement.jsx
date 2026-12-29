@@ -17,8 +17,8 @@ export function UserManagement() {
   const [studentCode, setStudentCode] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
-  const [disablingUserId, setDisablingUserId] = useState(null);
-  const [disableError, setDisableError] = useState('');
+  const [updatingStatusUserId, setUpdatingStatusUserId] = useState(null);
+  const [statusError, setStatusError] = useState('');
   function openAddStudent() {
     setEditingStudent(null);
     setStudentName('');
@@ -102,21 +102,20 @@ if (emailAlreadyUsed) {
     setIsSaving(false);
   }
 }
-async function disableStudent(user) {
-  if (user.role !== 'student' || user.disabled || disablingUserId !== null) {
-    return;
-  }
+async function changeStudentStatus(user, disabled) {
+  if (user.role !== 'student' || updatingStatusUserId !== null) return;
 
+  const action = disabled ? 'vô hiệu hóa' : 'kích hoạt lại';
   const confirmed = window.confirm(
-    `Bạn có muốn vô hiệu hóa tài khoản của ${user.name}?`,
+    `Bạn có muốn ${action} tài khoản của ${user.name}?`,
   );
   if (!confirmed) return;
 
-  setDisableError('');
-  setDisablingUserId(user.id);
+  setStatusError('');
+  setUpdatingStatusUserId(user.id);
 
   try {
-    const updatedUser = await userService.disableUser(user.id);
+    const updatedUser = await userService.setUserDisabled(user.id, disabled);
 
     setUsers((previousUsers) =>
       previousUsers.map((account) =>
@@ -124,9 +123,9 @@ async function disableStudent(user) {
       )
     );
   } catch {
-    setDisableError('Không thể vô hiệu hóa tài khoản. Vui lòng thử lại.');
+    setStatusError(`Không thể ${action} tài khoản. Vui lòng thử lại.`);
   } finally {
-    setDisablingUserId(null);
+    setUpdatingStatusUserId(null);
   }
 }
   useEffect(() => {
@@ -185,7 +184,7 @@ const filteredUsers = users.filter((user) => {
       </select>
       {isLoading && <p role="status">Đang tải tài khoản…</p>}
       {error && <p role="alert">{error}</p>}
-      {disableError && <p role="alert">{disableError}</p>}
+      {statusError && <p role="alert">{statusError}</p>}
 
       {!isLoading && !error && (
         users.length === 0 ? (
@@ -214,24 +213,27 @@ const filteredUsers = users.filter((user) => {
                   <td>{user.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động'}</td>
                   <td>
                     {user.role === 'student' && (
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => openEditStudent(user)}
-                      >
-                        Sửa
-                      </Button>
-                    )}
-                    {user.role === 'student' && !user.disabled && (
+                      <>
                         <Button
-                          variant="danger"
+                          variant="secondary"
                           size="sm"
-                          disabled={disablingUserId !== null}
-                          onClick={() => disableStudent(user)}
+                          disabled={updatingStatusUserId !== null}
+                          onClick={() => openEditStudent(user)}
                         >
-                          {disablingUserId === user.id ? 'Đang xử lý…' : 'Vô hiệu hóa'}
+                          Sửa
                         </Button>
-                        )}
+                        <Button
+                          variant={user.disabled ? 'success' : 'danger'}
+                          size="sm"
+                          disabled={updatingStatusUserId !== null}
+                          onClick={() => changeStudentStatus(user, !user.disabled)}
+                        >
+                          {updatingStatusUserId === user.id
+                            ? 'Đang xử lý…'
+                            : user.disabled ? 'Kích hoạt lại' : 'Vô hiệu hóa'}
+                        </Button>
+                      </>
+                    )}
                   </td>
                 </tr>
               ))}
