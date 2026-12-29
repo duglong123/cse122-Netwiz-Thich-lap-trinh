@@ -123,3 +123,10 @@ NetWiz/
 - [`PROJECT_PROGRESS.md`](./PROJECT_PROGRESS.md) — Tiến trình hiện tại, lịch sử thay đổi và các vấn đề đang mở.
 - [`Design/component-lab/README.md`](./Design/component-lab/README.md) — Hướng dẫn sử dụng Component Lab (`Design/component-lab/`) để test và phát triển component mới.
 - [`Design/page-preview/README.md`](./Design/page-preview/README.md) — Hướng dẫn sử dụng Page Preview (`Design/page-preview/`) để xem trước và phát triển page cô lập.
+
+---
+
+## 8. Contributors
+
+- [Nguyễn Phương Đông (@DongNP-27)](https://github.com/DongNP-27) — Lecturer, Mock API và Review Pull Request.
+- [Khuất Quang Huy (@khuat-huy)](https://github.com/khuat-huy) — Admin, tích hợp hệ thống và QA.
