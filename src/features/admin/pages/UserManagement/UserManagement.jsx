@@ -11,18 +11,28 @@ export function UserManagement() {
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
   const [isAddStudentOpen, setIsAddStudentOpen] = useState(false);
+  const [editingStudent, setEditingStudent] = useState(null);
   const [studentName, setStudentName] = useState('');
   const [studentEmail, setStudentEmail] = useState('');
   const [studentCode, setStudentCode] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
   function openAddStudent() {
+    setEditingStudent(null);
     setStudentName('');
     setStudentEmail('');
     setStudentCode('');
     setSaveError('');
     setIsAddStudentOpen(true);
   }
+  function openEditStudent(student) {
+    setEditingStudent(student);
+    setStudentName(student.name);
+    setStudentEmail(student.email);
+    setStudentCode(student.code);
+    setSaveError('');
+    setIsAddStudentOpen(true);
+}
   async function saveStudent(event) {
   event.preventDefault();
   if (isSaving) return;
@@ -43,14 +53,33 @@ export function UserManagement() {
     return;
   }
 
-  if (users.some((user) => user.email.trim().toLowerCase() === email)) {
-    setSaveError('Email này đã được sử dụng.');
-    return;
-  }
+  const emailAlreadyUsed = users.some((user) =>
+  user.id !== editingStudent?.id &&
+  user.email.trim().toLowerCase() === email
+);
+
+if (emailAlreadyUsed) {
+  setSaveError('Email này đã được sử dụng.');
+  return;
+}
 
   setIsSaving(true);
 
   try {
+     if (editingStudent) {
+    const updatedUser = await userService.updateUser(editingStudent.id, {
+      ...editingStudent,
+      name,
+      email,
+      code,
+    });
+
+    setUsers((previousUsers) =>
+      previousUsers.map((user) =>
+        user.id === updatedUser.id ? updatedUser : user
+      )
+    );
+  } else {
     const createdUser = await userService.createUser({
       name,
       email,
@@ -60,9 +89,11 @@ export function UserManagement() {
     });
 
     setUsers((previousUsers) => [...previousUsers, createdUser]);
-    setSearch('');
-    setRoleFilter('all');
-    setIsAddStudentOpen(false);
+  }
+
+  setSearch('');
+  setRoleFilter('all');
+  setIsAddStudentOpen(false);
   } catch {
     setSaveError('Không thể lưu tài khoản. Vui lòng thử lại.');
   } finally {
@@ -139,6 +170,7 @@ const filteredUsers = users.filter((user) => {
                 <th scope="col">Email</th>
                 <th scope="col">Vai trò</th>
                 <th scope="col">Mã</th>
+                <th scope="col">Thao tác</th>
               </tr>
             </thead>
             <tbody>
@@ -148,6 +180,17 @@ const filteredUsers = users.filter((user) => {
                   <td>{user.email}</td>
                   <td>{user.role}</td>
                   <td>{user.code}</td>
+                  <td>
+                    {user.role === 'student' && (
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => openEditStudent(user)}
+                      >
+                        Sửa
+                      </Button>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -159,7 +202,7 @@ const filteredUsers = users.filter((user) => {
   onClose={() => {
     if (!isSaving) setIsAddStudentOpen(false);
   }}
-  title="Thêm sinh viên"
+  title={editingStudent ? 'Sửa thông tin sinh viên' : 'Thêm sinh viên'}
   footer={
     <>
       <Button
