@@ -14,12 +14,61 @@ export function UserManagement() {
   const [studentName, setStudentName] = useState('');
   const [studentEmail, setStudentEmail] = useState('');
   const [studentCode, setStudentCode] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
   function openAddStudent() {
     setStudentName('');
     setStudentEmail('');
     setStudentCode('');
+    setSaveError('');
     setIsAddStudentOpen(true);
   }
+  async function saveStudent(event) {
+  event.preventDefault();
+  if (isSaving) return;
+
+  const name = studentName.trim();
+  const email = studentEmail.trim().toLowerCase();
+  const code = studentCode.trim();
+
+  setSaveError('');
+
+  if (!name || !email || !code) {
+    setSaveError('Vui lòng nhập họ tên, email và mã sinh viên.');
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setSaveError('Email chưa đúng định dạng.');
+    return;
+  }
+
+  if (users.some((user) => user.email.trim().toLowerCase() === email)) {
+    setSaveError('Email này đã được sử dụng.');
+    return;
+  }
+
+  setIsSaving(true);
+
+  try {
+    const createdUser = await userService.createUser({
+      name,
+      email,
+      code,
+      role: 'student',
+      title: 'Sinh viên',
+    });
+
+    setUsers((previousUsers) => [...previousUsers, createdUser]);
+    setSearch('');
+    setRoleFilter('all');
+    setIsAddStudentOpen(false);
+  } catch {
+    setSaveError('Không thể lưu tài khoản. Vui lòng thử lại.');
+  } finally {
+    setIsSaving(false);
+  }
+}
   useEffect(() => {
     let ignore = false;
 
@@ -106,32 +155,54 @@ const filteredUsers = users.filter((user) => {
         )
       )}
       <Modal
-        open={isAddStudentOpen}
-        onClose={() => setIsAddStudentOpen(false)}
-        title="Thêm sinh viên"
-        footer={
-          <Button variant="ghost" onClick={() => setIsAddStudentOpen(false)}>
-              Hủy
-          </Button>
-      }
-  >
-      <Input
-        label="Họ tên"
-        value={studentName}
-        onChange={(event) => setStudentName(event.target.value)}
-      />
-      <Input
-        label="Email"
-        type="email"
-        value={studentEmail}
-        onChange={(event) => setStudentEmail(event.target.value)}
-      />
-      <Input
-        label="Mã sinh viên"
-        value={studentCode}
-        onChange={(event) => setStudentCode(event.target.value)}
-      />
-    </Modal>
+  open={isAddStudentOpen}
+  onClose={() => {
+    if (!isSaving) setIsAddStudentOpen(false);
+  }}
+  title="Thêm sinh viên"
+  footer={
+    <>
+      <Button
+        variant="ghost"
+        disabled={isSaving}
+        onClick={() => setIsAddStudentOpen(false)}
+      >
+        Hủy
+      </Button>
+      <Button
+        type="submit"
+        form="add-student-form"
+        disabled={isSaving}
+      >
+        {isSaving ? 'Đang lưu…' : 'Lưu'}
+      </Button>
+    </>
+  }
+>
+  <form id="add-student-form" onSubmit={saveStudent} noValidate>
+    <Input
+      label="Họ tên"
+      value={studentName}
+      onChange={(event) => setStudentName(event.target.value)}
+      disabled={isSaving}
+    />
+    <Input
+      label="Email"
+      type="email"
+      value={studentEmail}
+      onChange={(event) => setStudentEmail(event.target.value)}
+      disabled={isSaving}
+    />
+    <Input
+      label="Mã sinh viên"
+      value={studentCode}
+      onChange={(event) => setStudentCode(event.target.value)}
+      disabled={isSaving}
+    />
+
+    {saveError && <p role="alert">{saveError}</p>}
+  </form>
+</Modal>
     </section>
   );
 }
