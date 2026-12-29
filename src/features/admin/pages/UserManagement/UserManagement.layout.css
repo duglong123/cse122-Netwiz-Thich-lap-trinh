@@ -1,0 +1,25 @@
+.user-management-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.user-management-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.user-management-table th,
+.user-management-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid currentColor;
+}
+
+.user-management-table th:last-child,
+.user-management-table td:last-child {
+  white-space: nowrap;
+}
+
+.user-management-table td:last-child button + button {
+  margin-inline-start: 0.5rem;
+}

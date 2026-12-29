@@ -3,6 +3,7 @@ import { Input } from '../../../../components/ui/FormControls/FormControls';
 import { Modal } from '../../../../components/ui/Modal/Modal';
 import { useEffect, useState } from 'react';
 import { userService } from '../../../../services/api/userService';
+import './UserManagement.layout.css';
 
 export function UserManagement() {
   const [users, setUsers] = useState([]);
@@ -206,53 +207,55 @@ const filteredUsers = users.filter((user) => {
         ) : filteredUsers.length === 0 ? (
             <p>Không tìm thấy tài khoản phù hợp.</p>
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Họ tên</th>
-                <th scope="col">Email</th>
-                <th scope="col">Vai trò</th>
-                <th scope="col">Mã</th>
-                <th scope="col">Trạng thái</th>
-                <th scope="col">Thao tác</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredUsers.map((user) => (
-                <tr key={user.id}>
-                  <td>{user.name}</td>
-                  <td>{user.email}</td>
-                  <td>{user.role}</td>
-                  <td>{user.code}</td>
-                  <td>{user.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động'}</td>
-                  <td>
-                    {user.role === 'student' && (
-                      <>
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          disabled={updatingStatusUserId !== null}
-                          onClick={() => openEditStudent(user)}
-                        >
-                          Sửa
-                        </Button>
-                        <Button
-                          variant={user.disabled ? 'success' : 'danger'}
-                          size="sm"
-                          disabled={updatingStatusUserId !== null}
-                          onClick={() => changeStudentStatus(user, !user.disabled)}
-                        >
-                          {updatingStatusUserId === user.id
-                            ? 'Đang xử lý…'
-                            : user.disabled ? 'Kích hoạt lại' : 'Vô hiệu hóa'}
-                        </Button>
-                      </>
-                    )}
-                  </td>
+          <div className="user-management-table-wrap">
+            <table className="user-management-table">
+              <thead>
+                <tr>
+                  <th scope="col">Họ tên</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Vai trò</th>
+                  <th scope="col">Mã</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Thao tác</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {filteredUsers.map((user) => (
+                  <tr key={user.id}>
+                    <td>{user.name}</td>
+                    <td>{user.email}</td>
+                    <td>{user.role}</td>
+                    <td>{user.code}</td>
+                    <td>{user.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động'}</td>
+                    <td>
+                      {user.role === 'student' && (
+                        <>
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            disabled={updatingStatusUserId !== null}
+                            onClick={() => openEditStudent(user)}
+                          >
+                            Sửa
+                          </Button>
+                          <Button
+                            variant={user.disabled ? 'success' : 'danger'}
+                            size="sm"
+                            disabled={updatingStatusUserId !== null}
+                            onClick={() => changeStudentStatus(user, !user.disabled)}
+                          >
+                            {updatingStatusUserId === user.id
+                              ? 'Đang xử lý…'
+                              : user.disabled ? 'Kích hoạt lại' : 'Vô hiệu hóa'}
+                          </Button>
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )
       )}
       <Modal
