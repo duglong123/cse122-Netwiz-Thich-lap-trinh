@@ -5,7 +5,7 @@ export function UserManagement() {
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
-
+  const [search, setSearch] = useState('');
   useEffect(() => {
     let ignore = false;
 
@@ -26,17 +26,33 @@ export function UserManagement() {
       ignore = true;
     };
   }, []);
+const keyword = search.trim().toLowerCase();
 
+const filteredUsers = users.filter((user) => {
+  const name = user.name.toLowerCase();
+  const email = user.email.toLowerCase();
+
+  return name.includes(keyword) || email.includes(keyword);
+});
   return (
     <section>
       <h1>Quản lý người dùng</h1>
-
+      <label htmlFor="user-search">Tìm tài khoản</label>
+      <input
+        id="user-search"
+        type="search"
+        placeholder="Nhập họ tên hoặc email"
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+      />
       {isLoading && <p role="status">Đang tải tài khoản…</p>}
       {error && <p role="alert">{error}</p>}
 
       {!isLoading && !error && (
         users.length === 0 ? (
           <p>Chưa có tài khoản nào.</p>
+        ) : filteredUsers.length === 0 ? (
+            <p>Không tìm thấy tài khoản phù hợp.</p>
         ) : (
           <table>
             <thead>
@@ -48,7 +64,7 @@ export function UserManagement() {
               </tr>
             </thead>
             <tbody>
-              {users.map((user) => (
+              {filteredUsers.map((user) => (
                 <tr key={user.id}>
                   <td>{user.name}</td>
                   <td>{user.email}</td>
