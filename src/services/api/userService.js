@@ -18,6 +18,8 @@ export const userService = {
   createUser: (user) => apiClient.post(API_ENDPOINTS.users, user),
   updateUser: (userId, user) =>
     apiClient.put(`${API_ENDPOINTS.users}/${userId}`, user),
+  disableUser: (userId) =>
+    apiClient.patch(`${API_ENDPOINTS.users}/${userId}`, { disabled: true }),
 
   getHero: () => apiClient.get(API_ENDPOINTS.hero),
   updateHero: (hero) => apiClient.put(API_ENDPOINTS.hero, hero),
