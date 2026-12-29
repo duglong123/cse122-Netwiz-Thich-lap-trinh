@@ -15,6 +15,7 @@ import { API_ENDPOINTS } from './apiConfig';
 
 export const userService = {
   getUsers: () => apiClient.get(API_ENDPOINTS.users),
+  createUser: (user) => apiClient.post(API_ENDPOINTS.users, user),
   updateUser: (userId, user) =>
     apiClient.put(`${API_ENDPOINTS.users}/${userId}`, user),
 
