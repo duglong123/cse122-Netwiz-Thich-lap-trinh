@@ -10,6 +10,7 @@ export function UserManagement() {
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
+  const [statusFilter, setStatusFilter] = useState('all');
   const [isAddStudentOpen, setIsAddStudentOpen] = useState(false);
   const [editingStudent, setEditingStudent] = useState(null);
   const [studentName, setStudentName] = useState('');
@@ -157,7 +158,10 @@ const filteredUsers = users.filter((user) => {
   const matchesSearch = name.includes(keyword) || email.includes(keyword);
   const matchesRole = roleFilter === 'all' || user.role === roleFilter;
 
-  return matchesSearch && matchesRole;
+  const userStatus = user.disabled ? 'disabled' : 'active';
+  const matchesStatus = statusFilter === 'all' || userStatus === statusFilter;
+
+  return matchesSearch && matchesRole && matchesStatus;
 });
   return (
     <section>
@@ -181,6 +185,16 @@ const filteredUsers = users.filter((user) => {
         <option value="student">Sinh viên</option>
         <option value="lecturer">Giảng viên</option>
         <option value="admin">Quản trị viên</option>
+      </select>
+      <label htmlFor="user-status-filter">Trạng thái</label>
+      <select
+        id="user-status-filter"
+        value={statusFilter}
+        onChange={(event) => setStatusFilter(event.target.value)}
+      >
+        <option value="all">Mọi trạng thái</option>
+        <option value="active">Đang hoạt động</option>
+        <option value="disabled">Đã vô hiệu hóa</option>
       </select>
       {isLoading && <p role="status">Đang tải tài khoản…</p>}
       {error && <p role="alert">{error}</p>}
