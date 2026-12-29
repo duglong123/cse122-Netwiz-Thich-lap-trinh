@@ -17,6 +17,8 @@ export function UserManagement() {
   const [studentCode, setStudentCode] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
+  const [disablingUserId, setDisablingUserId] = useState(null);
+  const [disableError, setDisableError] = useState('');
   function openAddStudent() {
     setEditingStudent(null);
     setStudentName('');
@@ -100,6 +102,33 @@ if (emailAlreadyUsed) {
     setIsSaving(false);
   }
 }
+async function disableStudent(user) {
+  if (user.role !== 'student' || user.disabled || disablingUserId !== null) {
+    return;
+  }
+
+  const confirmed = window.confirm(
+    `Bạn có muốn vô hiệu hóa tài khoản của ${user.name}?`,
+  );
+  if (!confirmed) return;
+
+  setDisableError('');
+  setDisablingUserId(user.id);
+
+  try {
+    const updatedUser = await userService.disableUser(user.id);
+
+    setUsers((previousUsers) =>
+      previousUsers.map((account) =>
+        account.id === updatedUser.id ? updatedUser : account
+      )
+    );
+  } catch {
+    setDisableError('Không thể vô hiệu hóa tài khoản. Vui lòng thử lại.');
+  } finally {
+    setDisablingUserId(null);
+  }
+}
   useEffect(() => {
     let ignore = false;
 
@@ -156,6 +185,7 @@ const filteredUsers = users.filter((user) => {
       </select>
       {isLoading && <p role="status">Đang tải tài khoản…</p>}
       {error && <p role="alert">{error}</p>}
+      {disableError && <p role="alert">{disableError}</p>}
 
       {!isLoading && !error && (
         users.length === 0 ? (
@@ -170,6 +200,7 @@ const filteredUsers = users.filter((user) => {
                 <th scope="col">Email</th>
                 <th scope="col">Vai trò</th>
                 <th scope="col">Mã</th>
+                <th scope="col">Trạng thái</th>
                 <th scope="col">Thao tác</th>
               </tr>
             </thead>
@@ -180,6 +211,7 @@ const filteredUsers = users.filter((user) => {
                   <td>{user.email}</td>
                   <td>{user.role}</td>
                   <td>{user.code}</td>
+                  <td>{user.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động'}</td>
                   <td>
                     {user.role === 'student' && (
                       <Button
@@ -190,6 +222,16 @@ const filteredUsers = users.filter((user) => {
                         Sửa
                       </Button>
                     )}
+                    {user.role === 'student' && !user.disabled && (
+                        <Button
+                          variant="danger"
+                          size="sm"
+                          disabled={disablingUserId !== null}
+                          onClick={() => disableStudent(user)}
+                        >
+                          {disablingUserId === user.id ? 'Đang xử lý…' : 'Vô hiệu hóa'}
+                        </Button>
+                        )}
                   </td>
                 </tr>
               ))}
