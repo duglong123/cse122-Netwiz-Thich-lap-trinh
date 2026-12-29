@@ -1,3 +1,6 @@
+import { Button } from '../../../../components/ui/Button/Button';
+import { Input } from '../../../../components/ui/FormControls/FormControls';
+import { Modal } from '../../../../components/ui/Modal/Modal';
 import { useEffect, useState } from 'react';
 import { userService } from '../../../../services/api/userService';
 
@@ -7,6 +10,16 @@ export function UserManagement() {
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
+  const [isAddStudentOpen, setIsAddStudentOpen] = useState(false);
+  const [studentName, setStudentName] = useState('');
+  const [studentEmail, setStudentEmail] = useState('');
+  const [studentCode, setStudentCode] = useState('');
+  function openAddStudent() {
+    setStudentName('');
+    setStudentEmail('');
+    setStudentCode('');
+    setIsAddStudentOpen(true);
+  }
   useEffect(() => {
     let ignore = false;
 
@@ -42,6 +55,7 @@ const filteredUsers = users.filter((user) => {
     <section>
       <h1>Quản lý người dùng</h1>
       <label htmlFor="user-search">Tìm tài khoản</label>
+      <Button onClick={openAddStudent}>Thêm sinh viên</Button>
       <input
         id="user-search"
         type="search"
@@ -91,6 +105,33 @@ const filteredUsers = users.filter((user) => {
           </table>
         )
       )}
+      <Modal
+        open={isAddStudentOpen}
+        onClose={() => setIsAddStudentOpen(false)}
+        title="Thêm sinh viên"
+        footer={
+          <Button variant="ghost" onClick={() => setIsAddStudentOpen(false)}>
+              Hủy
+          </Button>
+      }
+  >
+      <Input
+        label="Họ tên"
+        value={studentName}
+        onChange={(event) => setStudentName(event.target.value)}
+      />
+      <Input
+        label="Email"
+        type="email"
+        value={studentEmail}
+        onChange={(event) => setStudentEmail(event.target.value)}
+      />
+      <Input
+        label="Mã sinh viên"
+        value={studentCode}
+        onChange={(event) => setStudentCode(event.target.value)}
+      />
+    </Modal>
     </section>
   );
 }
