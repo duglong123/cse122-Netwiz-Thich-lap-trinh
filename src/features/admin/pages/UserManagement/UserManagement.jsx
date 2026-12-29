@@ -6,6 +6,7 @@ export function UserManagement() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
+  const [roleFilter, setRoleFilter] = useState('all');
   useEffect(() => {
     let ignore = false;
 
@@ -32,7 +33,10 @@ const filteredUsers = users.filter((user) => {
   const name = user.name.toLowerCase();
   const email = user.email.toLowerCase();
 
-  return name.includes(keyword) || email.includes(keyword);
+  const matchesSearch = name.includes(keyword) || email.includes(keyword);
+  const matchesRole = roleFilter === 'all' || user.role === roleFilter;
+
+  return matchesSearch && matchesRole;
 });
   return (
     <section>
@@ -45,6 +49,17 @@ const filteredUsers = users.filter((user) => {
         value={search}
         onChange={(event) => setSearch(event.target.value)}
       />
+      <label htmlFor="user-role-filter">Vai trò</label>
+      <select
+        id="user-role-filter"
+        value={roleFilter}
+        onChange={(event) => setRoleFilter(event.target.value)}
+      >
+        <option value="all">Mọi vai trò</option>
+        <option value="student">Sinh viên</option>
+        <option value="lecturer">Giảng viên</option>
+        <option value="admin">Quản trị viên</option>
+      </select>
       {isLoading && <p role="status">Đang tải tài khoản…</p>}
       {error && <p role="alert">{error}</p>}
 
