@@ -13,7 +13,7 @@ export function UserManagement() {
   const [roleFilter, setRoleFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
   const [isAddStudentOpen, setIsAddStudentOpen] = useState(false);
-  const [editingStudent, setEditingStudent] = useState(null);
+  const [editingUser, setEditingUser] = useState(null);
   const [studentName, setStudentName] = useState('');
   const [studentEmail, setStudentEmail] = useState('');
   const [studentCode, setStudentCode] = useState('');
@@ -22,18 +22,18 @@ export function UserManagement() {
   const [updatingStatusUserId, setUpdatingStatusUserId] = useState(null);
   const [statusError, setStatusError] = useState('');
   function openAddStudent() {
-    setEditingStudent(null);
+    setEditingUser(null);
     setStudentName('');
     setStudentEmail('');
     setStudentCode('');
     setSaveError('');
     setIsAddStudentOpen(true);
   }
-  function openEditStudent(student) {
-    setEditingStudent(student);
-    setStudentName(student.name);
-    setStudentEmail(student.email);
-    setStudentCode(student.code);
+  function openEditUser(user) {
+    setEditingUser(user);
+    setStudentName(user.name);
+    setStudentEmail(user.email);
+    setStudentCode(user.code);
     setSaveError('');
     setIsAddStudentOpen(true);
 }
@@ -48,7 +48,7 @@ export function UserManagement() {
   setSaveError('');
 
   if (!name || !email || !code) {
-    setSaveError('Vui lòng nhập họ tên, email và mã sinh viên.');
+    setSaveError('Vui lòng nhập họ tên, email và mã tài khoản.');
     return;
   }
 
@@ -58,7 +58,7 @@ export function UserManagement() {
   }
 
   const emailAlreadyUsed = users.some((user) =>
-  user.id !== editingStudent?.id &&
+  user.id !== editingUser?.id &&
   user.email.trim().toLowerCase() === email
 );
 
@@ -70,9 +70,9 @@ if (emailAlreadyUsed) {
   setIsSaving(true);
 
   try {
-     if (editingStudent) {
-    const updatedUser = await userService.updateUser(editingStudent.id, {
-      ...editingStudent,
+     if (editingUser) {
+    const updatedUser = await userService.updateUser(editingUser.id, {
+      ...editingUser,
       name,
       email,
       code,
@@ -228,27 +228,27 @@ const filteredUsers = users.filter((user) => {
                     <td>{user.code}</td>
                     <td>{user.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động'}</td>
                     <td>
+                      {(user.role === 'student' || user.role === 'lecturer') && (
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          disabled={updatingStatusUserId !== null}
+                          onClick={() => openEditUser(user)}
+                        >
+                          Sửa
+                        </Button>
+                      )}
                       {user.role === 'student' && (
-                        <>
-                          <Button
-                            variant="secondary"
-                            size="sm"
-                            disabled={updatingStatusUserId !== null}
-                            onClick={() => openEditStudent(user)}
-                          >
-                            Sửa
-                          </Button>
-                          <Button
-                            variant={user.disabled ? 'success' : 'danger'}
-                            size="sm"
-                            disabled={updatingStatusUserId !== null}
-                            onClick={() => changeStudentStatus(user, !user.disabled)}
-                          >
-                            {updatingStatusUserId === user.id
-                              ? 'Đang xử lý…'
-                              : user.disabled ? 'Kích hoạt lại' : 'Vô hiệu hóa'}
-                          </Button>
-                        </>
+                        <Button
+                          variant={user.disabled ? 'success' : 'danger'}
+                          size="sm"
+                          disabled={updatingStatusUserId !== null}
+                          onClick={() => changeStudentStatus(user, !user.disabled)}
+                        >
+                          {updatingStatusUserId === user.id
+                            ? 'Đang xử lý…'
+                            : user.disabled ? 'Kích hoạt lại' : 'Vô hiệu hóa'}
+                        </Button>
                       )}
                     </td>
                   </tr>
@@ -263,7 +263,13 @@ const filteredUsers = users.filter((user) => {
   onClose={() => {
     if (!isSaving) setIsAddStudentOpen(false);
   }}
-  title={editingStudent ? 'Sửa thông tin sinh viên' : 'Thêm sinh viên'}
+  title={
+    editingUser?.role === 'lecturer'
+      ? 'Sửa thông tin giảng viên'
+      : editingUser
+        ? 'Sửa thông tin sinh viên'
+        : 'Thêm sinh viên'
+  }
   footer={
     <>
       <Button
@@ -298,7 +304,7 @@ const filteredUsers = users.filter((user) => {
       disabled={isSaving}
     />
     <Input
-      label="Mã sinh viên"
+      label={editingUser?.role === 'lecturer' ? 'Mã giảng viên' : 'Mã sinh viên'}
       value={studentCode}
       onChange={(event) => setStudentCode(event.target.value)}
       disabled={isSaving}
