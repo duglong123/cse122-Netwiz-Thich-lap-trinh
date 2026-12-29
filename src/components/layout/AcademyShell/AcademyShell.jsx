@@ -150,6 +150,7 @@ export const AcademyShell = ({ children }) => {
     admin: [
       { id: 'admin-dashboard', label: 'Giám sát' },
       { id: 'moderation', label: 'Kiểm duyệt', badge: flaggedCount || undefined },
+      { id: 'admin-user-management', label: 'Người dùng' },
       { id: 'discovery', label: 'Khóa học', matchIds: ['discovery', 'course-preview'] },
     ],
   };
