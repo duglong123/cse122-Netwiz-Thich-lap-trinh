@@ -129,6 +129,7 @@ export function UserManagement() {
           title: roleChanged ? title : editingUser.title,
         });
 
+        syncDemoAccountStatus(updatedUser);
         setUsers((previousUsers) =>
           previousUsers.map((user) =>
             user.id === updatedUser.id ? updatedUser : user
@@ -136,6 +137,7 @@ export function UserManagement() {
         );
       } else {
         const createdUser = await userService.createUser({ name, email, code, role, title });
+        syncDemoAccountStatus(createdUser);
         setUsers((previousUsers) => [...previousUsers, createdUser]);
       }
 

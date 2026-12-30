@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { userService } from '../../../../services/api/userService';
 import { LogIn } from 'lucide-react';
 import { useApp } from '../../../../store/AppContext';
 import { Button } from '../../../../components/ui/Button/Button';
@@ -11,13 +12,13 @@ const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const isPhone = (v) => /^[0-9+\-\s]{9,15}$/.test(v);
 
 export const LoginPage = () => {
-  const { state, navigate, loginAs, addToast } = useApp();
+  const { navigate, loginAs, addToast } = useApp();
   const [account, setAccount] = useState('');
   const [password, setPassword] = useState('');
   const [accountError, setAccountError] = useState('');
   const [passwordError, setPasswordError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     let hasError = false;
     const acc = account.trim();
@@ -44,8 +45,19 @@ export const LoginPage = () => {
 
     if (hasError) return;
 
-    // Chưa có backend xác thực thật (PLANNED) — đăng nhập Demo bằng tài khoản Sinh viên.
-    loginAs('student', state.demoStudent.id);
+    try {
+      const users = await userService.getUsers();
+      const selected = users.find((user) => isEmail(acc)
+        ? user.email?.toLowerCase() === acc.toLowerCase()
+        : user.phone === acc);
+      if (!selected || selected.disabled) {
+        setAccountError(selected ? 'Tài khoản đã bị vô hiệu hóa.' : 'Không tìm thấy tài khoản demo.');
+        return;
+      }
+      loginAs(selected.role, selected.id, users);
+    } catch {
+      setAccountError('Không thể tải tài khoản. Vui lòng thử lại.');
+    }
   };
 
   return (
@@ -56,7 +68,7 @@ export const LoginPage = () => {
             <Eyebrow>NetWiz Academy // Đăng nhập</Eyebrow>
             <h1 className="display-font login-page__title">Đăng nhập</h1>
             <p className="login-page__desc">
-              Nhập email hoặc số điện thoại và mật khẩu để vào Học viện NetWiz.
+              Demo dùng tài khoản trong Mock API. Mật khẩu chỉ kiểm tra độ dài, tối thiểu 6 ký tự.
             </p>
           </header>
 
