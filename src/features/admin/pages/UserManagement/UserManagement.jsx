@@ -9,6 +9,7 @@ export function UserManagement() {
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -151,7 +152,13 @@ async function changeStudentStatus(user, disabled) {
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [loadAttempt]);
+
+  function retryLoadUsers() {
+    setError('');
+    setIsLoading(true);
+    setLoadAttempt((attempt) => attempt + 1);
+  }
 const keyword = search.trim().toLowerCase();
 
 const filteredUsers = users.filter((user) => {
@@ -209,7 +216,14 @@ const filteredUsers = users.filter((user) => {
         </Select>
       </div>
       {isLoading && <p role="status">Đang tải tài khoản…</p>}
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <div>
+          <p role="alert">{error}</p>
+          <Button variant="secondary" onClick={retryLoadUsers}>
+            Thử lại
+          </Button>
+        </div>
+      )}
       {statusError && <p role="alert">{statusError}</p>}
 
       {!isLoading && !error && (
