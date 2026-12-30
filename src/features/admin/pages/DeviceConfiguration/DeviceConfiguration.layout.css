@@ -3,3 +3,24 @@
   min-width: 0;
   gap: var(--space-4);
 }
+
+.device-configuration-header,
+.device-configuration-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.device-configuration-header {
+  justify-content: space-between;
+}
+
+.device-configuration-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.device-configuration-form-actions {
+  justify-content: flex-end;
+}
