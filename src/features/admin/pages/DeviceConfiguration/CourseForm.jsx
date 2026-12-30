@@ -6,7 +6,7 @@ import { Input, Select } from '../../../../components/ui/FormControls/FormContro
 import { courseService } from '../../../../services/api/courseService';
 
 export function CourseForm({ course, onClose }) {
-  const { state, createCatalogCourse } = useApp();
+  const { state, createCatalogCourse, editCatalogCourse } = useApp();
   const lecturers = state.lecturers.filter((user) => !user.disabled);
   const [draft, setDraft] = useState({
     code: course.code ?? '',
@@ -40,7 +40,11 @@ export function CourseForm({ course, onClose }) {
         return;
       }
       const details = { code, title, subtitle: draft.subtitle.trim(), level: draft.level };
-      await createCatalogCourse({ ...details, category: 'Mạng máy tính', isPublic: false }, lecturer);
+      if (course.id) {
+        await editCatalogCourse(course.id, details);
+      } else {
+        await createCatalogCourse({ ...details, category: 'Mạng máy tính', isPublic: false }, lecturer);
+      }
       onClose();
     } catch {
       setError('Không thể lưu khóa học. Kiểm tra Mock API rồi thử lại.');
@@ -50,7 +54,7 @@ export function CourseForm({ course, onClose }) {
   }
 
   return (
-    <Modal open title="Tạo khóa học" onClose={() => !saving && onClose()}>
+    <Modal open title={course.id ? 'Sửa khóa học' : 'Tạo khóa học'} onClose={() => !saving && onClose()}>
       <form className="device-configuration-form" onSubmit={save}>
         <Input label="Mã khóa học" required autoFocus {...field('code')} />
         <Input label="Tên khóa học" required {...field('title')} />
@@ -58,14 +62,14 @@ export function CourseForm({ course, onClose }) {
         <Select label="Cấp độ" {...field('level')}>
           {['Cơ bản', 'Trung cấp', 'Nâng cao'].map((level) => <option key={level}>{level}</option>)}
         </Select>
-        <Select label="Giảng viên phụ trách" value={lecturer} onChange={(event) => setLecturer(event.target.value)} disabled={saving} required>
+        {!course.id && <Select label="Giảng viên phụ trách" value={lecturer} onChange={(event) => setLecturer(event.target.value)} disabled={saving} required>
           {lecturers.map((user) => <option key={user.id} value={user.id}>{user.name}</option>)}
-        </Select>
-        {!lecturers.length && <p role="alert">Cần một giảng viên đang hoạt động để tạo khóa học.</p>}
+        </Select>}
+        {!course.id && !lecturers.length && <p role="alert">Cần một giảng viên đang hoạt động để tạo khóa học.</p>}
         {error && <p role="alert">{error}</p>}
         <div className="device-configuration-form-actions">
           <Button variant="ghost" disabled={saving} onClick={onClose}>Hủy</Button>
-          <Button type="submit" disabled={saving || !lecturer}>Lưu</Button>
+          <Button type="submit" disabled={saving || (!course.id && !lecturer)}>Lưu</Button>
         </div>
       </form>
     </Modal>

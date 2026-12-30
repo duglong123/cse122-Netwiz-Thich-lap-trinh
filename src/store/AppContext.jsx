@@ -634,6 +634,16 @@ export const AppProvider = ({ children }) => {
     return newCourse;
   };
 
+  const editCatalogCourse = async (id, details) => {
+    if (state.role !== 'admin') throw new Error('Admin required');
+    const changes = { ...details, updatedAt: nowFormatted() };
+    await courseService.patchCourse(id, changes);
+    setState((prev) => ({
+      ...prev,
+      courses: prev.courses.map((course) => course.id === id ? { ...course, ...changes } : course),
+    }));
+  };
+
   const createCatalogCourse = async (input, lecturerId) => {
     if (state.role !== 'admin') throw new Error('Admin required');
     const saved = await courseService.createCourse(buildCourse(input, lecturerId));
@@ -1058,6 +1068,7 @@ export const AppProvider = ({ children }) => {
         enrollStudentToClass,
         createCourse,
         createCatalogCourse,
+        editCatalogCourse,
         addChapter,
         saveLessonOrPropose,
         reorderLesson,
