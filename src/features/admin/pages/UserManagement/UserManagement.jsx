@@ -14,6 +14,7 @@ export function UserManagement() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [isAddStudentOpen, setIsAddStudentOpen] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
+  const [newUserRole, setNewUserRole] = useState('student');
   const [studentName, setStudentName] = useState('');
   const [studentEmail, setStudentEmail] = useState('');
   const [studentCode, setStudentCode] = useState('');
@@ -21,8 +22,9 @@ export function UserManagement() {
   const [saveError, setSaveError] = useState('');
   const [updatingStatusUserId, setUpdatingStatusUserId] = useState(null);
   const [statusError, setStatusError] = useState('');
-  function openAddStudent() {
+  function openAddUser(role) {
     setEditingUser(null);
+    setNewUserRole(role);
     setStudentName('');
     setStudentEmail('');
     setStudentCode('');
@@ -88,8 +90,8 @@ if (emailAlreadyUsed) {
       name,
       email,
       code,
-      role: 'student',
-      title: 'Sinh viên',
+      role: newUserRole,
+      title: newUserRole === 'lecturer' ? 'Giảng viên' : 'Sinh viên',
     });
 
     setUsers((previousUsers) => [...previousUsers, createdUser]);
@@ -164,11 +166,18 @@ const filteredUsers = users.filter((user) => {
 
   return matchesSearch && matchesRole && matchesStatus;
 });
+
+  const formRole = editingUser?.role ?? newUserRole;
+  const roleLabel = formRole === 'lecturer' ? 'giảng viên' : 'sinh viên';
+
   return (
     <section>
       <h1>Quản lý người dùng</h1>
+      <Button onClick={() => openAddUser('student')}>Thêm sinh viên</Button>
+      <Button variant="secondary" onClick={() => openAddUser('lecturer')}>
+        Thêm giảng viên
+      </Button>
       <label htmlFor="user-search">Tìm tài khoản</label>
-      <Button onClick={openAddStudent}>Thêm sinh viên</Button>
       <input
         id="user-search"
         type="search"
@@ -263,13 +272,7 @@ const filteredUsers = users.filter((user) => {
   onClose={() => {
     if (!isSaving) setIsAddStudentOpen(false);
   }}
-  title={
-    editingUser?.role === 'lecturer'
-      ? 'Sửa thông tin giảng viên'
-      : editingUser
-        ? 'Sửa thông tin sinh viên'
-        : 'Thêm sinh viên'
-  }
+  title={editingUser ? `Sửa thông tin ${roleLabel}` : `Thêm ${roleLabel}`}
   footer={
     <>
       <Button
@@ -304,7 +307,7 @@ const filteredUsers = users.filter((user) => {
       disabled={isSaving}
     />
     <Input
-      label={editingUser?.role === 'lecturer' ? 'Mã giảng viên' : 'Mã sinh viên'}
+      label={`Mã ${roleLabel}`}
       value={studentCode}
       onChange={(event) => setStudentCode(event.target.value)}
       disabled={isSaving}
