@@ -19,7 +19,7 @@ import {
 import { DEVICE_CATALOG, validateTopology } from '../../../domain/topologyValidator';
 import { Badge } from '../Badge/Badge';
 import { Button } from '../Button/Button';
-import { Input } from '../FormControls/FormControls';
+import { Input, Select } from '../FormControls/FormControls';
 import styles from './TopologyBoard.module.css';
 
 const NODE_W = 120;
@@ -72,6 +72,7 @@ export const TopologyBoard = ({
   onValidate,
   onReset,
   readOnly = false,
+  deviceTemplates = [],
   className = '',
 }) => {
   const nodes = value?.nodes ?? [];
@@ -289,7 +290,7 @@ export const TopologyBoard = ({
     };
   }, [deleteLink, deleteNode, fitView, readOnly, selectedLinkId, selectedNodeId, zoomAtPoint]);
 
-  const handleAddDevice = (type) => {
+  const handleAddDevice = (type, template) => {
     if (readOnly) return;
     const spec = DEVICE_CATALOG[type] || DEVICE_CATALOG.PC;
     const countOfType = nodes.filter((n) => n.type === type).length + 1;
@@ -306,10 +307,10 @@ export const TopologyBoard = ({
     const newNode = {
       id: `node-${Date.now()}-${Math.random().toString(16).slice(2, 6)}`,
       type,
-      label: `${prefix}-${countOfType}`,
+      label: template?.name ?? `${prefix}-${countOfType}`,
       x,
       y,
-      ip: nextIp,
+      ip: template ? template.ip ?? '' : nextIp,
     };
 
     const nextNodes = [...nodes, newNode];
@@ -502,6 +503,22 @@ export const TopologyBoard = ({
           </div>
         ) : (
           <Badge tone="muted">Chế độ chỉ xem (ReadOnly)</Badge>
+        )}
+
+        {!readOnly && deviceTemplates.length > 0 && (
+          <Select
+            label="Thêm từ thiết bị mẫu"
+            value=""
+            onChange={(event) => {
+              const template = deviceTemplates.find(({ id }) => id === event.target.value);
+              if (template) handleAddDevice(template.type, template);
+            }}
+          >
+            <option value="">Chọn mẫu thiết bị</option>
+            {deviceTemplates.map((template) => (
+              <option key={template.id} value={template.id}>{template.name} · {template.type}</option>
+            ))}
+          </Select>
         )}
 
         <div className={styles.toolGroup}>

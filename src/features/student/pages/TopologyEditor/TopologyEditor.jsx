@@ -15,7 +15,8 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { useApp } from '../../../../store/AppContext';
-import { validateTopology } from '../../../../domain/topologyValidator';
+import { deviceService } from '../../../../services/api/deviceService';
+import { DEVICE_CATALOG, validateTopology } from '../../../../domain/topologyValidator';
 import { Badge } from '../../../../components/ui/Badge/Badge';
 import { Button } from '../../../../components/ui/Button/Button';
 import { Eyebrow } from '../../../../components/ui/Panel/Panel';
@@ -172,6 +173,7 @@ export const TopologyEditor = () => {
   const [status, setStatus] = useState('draft');
   const [topology, setTopology] = useState(() => cloneTopology(STARTER_TEMPLATES[0].topology));
   const [dirty, setDirty] = useState(false);
+  const [deviceTemplates, setDeviceTemplates] = useState([]);
 
   const [focusMode, setFocusMode] = useState(false);
   const [drawerTab, setDrawerTab] = useState('templates');
@@ -181,6 +183,24 @@ export const TopologyEditor = () => {
   useEffect(() => {
     writeSavedTopologies(savedList);
   }, [savedList]);
+
+  useEffect(() => {
+    let active = true;
+    deviceService.getDevices()
+      .then((templates) => {
+        if (active && Array.isArray(templates)) {
+          setDeviceTemplates(templates.filter((template) =>
+            template && typeof template.id === 'string' &&
+            typeof template.name === 'string' && template.name.trim() &&
+            Object.hasOwn(DEVICE_CATALOG, template.type)
+          ));
+        }
+      })
+      .catch(() => {
+        // The built-in toolbar remains available when the Mock API is offline.
+      });
+    return () => { active = false; };
+  }, []);
 
   const validation = useMemo(() => validateTopology(topology), [topology]);
   const errorCount = useMemo(
@@ -411,6 +431,7 @@ export const TopologyEditor = () => {
         <div className="ste-canvas-col">
           <TopologyBoard
             value={topology}
+            deviceTemplates={deviceTemplates}
             onChange={handleTopologyChange}
             onValidate={handleBoardValidate}
             onReset={handleResetBoard}
