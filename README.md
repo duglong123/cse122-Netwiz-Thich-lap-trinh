@@ -21,13 +21,13 @@ NetWiz giúp sinh viên tiếp cận kiến thức Mạng máy tính qua bài gi
 | **Guest** | Khám phá nền tảng, tìm kiếm/lọc khóa học công khai, xem mô phỏng gói tin mẫu (`PacketPreview`), góp ý chủ đề (`TopicFeedback`), đọc ghi chú công khai và đăng nhập/đăng ký (`LoginPage` / `RegisterPage`). |
 | **Student** | Học kiến thức theo chương, thực hành 4 phòng Lab (`TopologyEditor`, `PacketSimulation`, `NetworkCalculation`, `ProtocolFlashcards`), làm nhiệm vụ nhận vật phẩm cho 1 Hero (`Aegis-01`), đánh Boss, ôn câu sai và quản lý ghi chú. |
 | **Lecturer** | Quản lý lớp học, chấm bài (`LecturerGrading`), biên soạn `Course → Chapter → Lesson` có kéo thả (`LecturerKnowledgeManagement`), dựng tô pô mẫu (`LecturerTopologyBuilder`), xây bài tập (`LecturerExerciseBuild`), biểu quyết đồng thuận kèm đối chiếu (`LecturerSharedProposals`) và xem thống kê. |
-| **Admin** | Giám sát hệ thống, xem nội dung chỉ đọc, gửi cảnh báo/nhắc nhở và khóa/mở khóa học liệu kèm lý do & lịch sử. |
+| **Admin** | [Quản lý tài khoản, phân quyền SV/GV, thiết bị mẫu và chương trình học](docs/admin-integration-acceptance.md), giám sát hệ thống, xem nội dung chỉ đọc, gửi cảnh báo/nhắc nhở và khóa/mở khóa học liệu kèm lý do & lịch sử. |
 
 ---
 
 ## 4. Tính năng cốt lõi & Quy tắc nghiệp vụ
 
-- **28 màn hình tương tác** (`8` Guest, `8` Student, `8` Lecturer, `2` Admin và `2` trang lỗi hệ thống `403`/`404` kèm kiểm soát quyền RBAC & đồng bộ hash routing), đồng bộ REST Mock API qua `src/services/api/` với fallback `localStorage`.
+- **30 màn hình tương tác** (`8` Guest, `8` Student, `8` Lecturer, `4` Admin và `2` trang lỗi hệ thống `403`/`404` kèm kiểm soát quyền RBAC & đồng bộ hash routing), đồng bộ REST Mock API qua `src/services/api/` với fallback `localStorage`.
 - **Đồng thuận 100% khóa học chung:** Chỉnh sửa bài học `published` trên khóa nhiều giảng viên tạo `ChangeProposal`, chỉ công bố khi tất cả giảng viên đồng ý.
 - **Ranh giới Admin & Quyền riêng tư:** Admin chỉ đọc kiến thức, không tự sửa nội dung; ghi chú sinh viên mặc định `private`, ẩn hoàn toàn khỏi Giảng viên/Admin.
 - **Game & Tái đấu Boss:** 1 Hero duy nhất (`Aegis-01`); đánh Boss lại giữ câu sai kèm giải thích và hoán đổi câu đã đúng sang câu mới cùng `knowledgeObjective`.

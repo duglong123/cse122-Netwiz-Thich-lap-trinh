@@ -49,19 +49,19 @@ Bảng dưới đây đối chiếu chuẩn màn hình theo `NetWiz.md` với ph
 | # | Tệp đề xuất (`BTL-23`) | Tên màn hình | CRUD / Trạng thái | Chức năng chính | Phụ trách | Video OBS | Ánh xạ SPA hiện tại & Trạng thái |
 |---|---|---|---|---|---|---|---|
 | 14 | `admin-dashboard.html` | Bảng điều khiển Admin | `R` | Tổng quan hệ thống NetWiz, người dùng, khóa học, cảnh báo | SV3 – Khuất Quang Huy | `SV3-01-admin-dashboard.mp4` | `AdminDashboard.jsx` (`IMPLEMENTED`) |
-| 15 | `admin-user-management.html` | Quản lý người dùng | `C/R/U/D` — Vô hiệu hóa | Quản lý tài khoản SV/GV, phân quyền & kiểm duyệt nội dung | SV3 – Khuất Quang Huy | `SV3-02-admin-user-management.mp4` | `ContentModeration.jsx` (`PARTIAL` — hiện kiểm duyệt học liệu chỉ đọc, chưa có CRUD user riêng) |
-| 16 | `admin-device-config.html` | Cấu hình thiết bị mẫu | `C/R/U` | Cấu hình bộ thiết bị chuẩn (PC, Switch, Router, Hub) & chương trình học | SV3 – Khuất Quang Huy | `SV3-03-admin-device-config.mp4` | `DeviceConfiguration.jsx` (`PARTIAL` — đã xem, thêm và sửa mẫu qua Mock API; cấu hình chương trình học chờ tích hợp) |
+| 15 | `admin-user-management.html` | Quản lý người dùng | `C/R/U/D` — Vô hiệu hóa | Quản lý tài khoản SV/GV, phân quyền | SV3 – Khuất Quang Huy | `SV3-02-admin-user-management.mp4` | `UserManagement.jsx` (#/admin-user-management, IMPLEMENTED) |
+| 16 | `admin-device-config.html` | Cấu hình thiết bị mẫu | `C/R/U` | Cấu hình bộ thiết bị chuẩn (PC, Switch, Router, Hub) & chương trình học | SV3 – Khuất Quang Huy | `SV3-03-admin-device-config.mp4` | `DeviceConfiguration.jsx` (#/admin-device-config, IMPLEMENTED) |
 
 ---
 
-## 3. Đối chiếu 28 màn hình `RoutePage` đã triển khai trong SPA (`src/`)
+## 3. Đối chiếu 30 màn hình `RoutePage` đã triển khai trong SPA (`src/`)
 
-Ngoài danh sách 16 màn hình theo mẫu HTML của đề tài `BTL-23`, ứng dụng React SPA tại [`src/app/router/PageRouter.jsx`](../src/app/router/PageRouter.jsx) hiện đang vận hành **28 màn hình** kèm kiểm soát quyền RBAC và đồng bộ hash (chi tiết đường dẫn file xem tại [`docs/requirements/screen-inventory.md`](./requirements/screen-inventory.md)):
+Ngoài danh sách 16 màn hình theo mẫu HTML của đề tài `BTL-23`, ứng dụng React SPA tại [`src/app/router/PageRouter.jsx`](../src/app/router/PageRouter.jsx) hiện đang vận hành **30 màn hình** kèm kiểm soát quyền RBAC và đồng bộ hash (chi tiết đường dẫn file xem tại [`docs/requirements/screen-inventory.md`](./requirements/screen-inventory.md)):
 
 - **Guest (8):** `landing`, `discovery`, `course-preview`, `shared-note`, `packet-preview`, `topic-feedback`, `login`, `register`
 - **Student (8):** `student-dashboard`, `learning`, `topology-editor`, `packet-sim`, `network-calc`, `protocol-flashcards`, `boss-battle`, `notes`
 - **Lecturer (8):** `lecturer-dashboard`, `classrooms`, `teacher-grading`, `knowledge`, `teacher-topology-builder`, `teacher-exercise-build`, `proposals`, `analytics`
-- **Admin (2):** `admin-dashboard`, `moderation`
+- **Admin (4):** `admin-dashboard`, `moderation`, `admin-user-management`, `admin-device-config`
 - **Error (2):** `403` (`ForbiddenPage`), `404` (`NotFoundPage`)
 
 ---
