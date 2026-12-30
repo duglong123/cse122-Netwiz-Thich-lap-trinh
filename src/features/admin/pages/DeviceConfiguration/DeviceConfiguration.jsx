@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useApp } from '../../../../store/AppContext';
 import { Button } from '../../../../components/ui/Button/Button';
 import { Modal } from '../../../../components/ui/Modal/Modal';
 import { Input, Select } from '../../../../components/ui/FormControls/FormControls';
@@ -15,7 +16,15 @@ const columns = [
   { key: 'ip', header: 'IPv4 mặc định', render: (device) => device.ip || '—' },
 ];
 
+const curriculumColumns = [
+  { key: 'code', header: 'Mã khóa học', render: (course) => course.code },
+  { key: 'title', header: 'Tên khóa học', render: (course) => course.title },
+  { key: 'level', header: 'Cấp độ', render: (course) => course.level || '—' },
+  { key: 'chapters', header: 'Số chương', render: (course) => course.chapters?.length ?? 0 },
+];
+
 export function DeviceConfiguration() {
+  const { state: { courses } } = useApp();
   const [devices, setDevices] = useState([]);
   const [typeFilter, setTypeFilter] = useState('');
   const [search, setSearch] = useState('');
@@ -179,6 +188,15 @@ export function DeviceConfiguration() {
           emptyState={<EmptyState title={devices.length ? 'Không tìm thấy thiết bị phù hợp' : 'Chưa có thiết bị mẫu'} />}
         />
       )}
+      <section className="device-configuration-curriculum" aria-labelledby="device-curriculum-heading">
+        <h2 id="device-curriculum-heading">Danh mục chương trình học</h2>
+        <DataTable
+          columns={curriculumColumns}
+          data={courses}
+          keyExtractor={(course) => course.id}
+          emptyState={<EmptyState title="Chưa có khóa học trong danh mục" />}
+        />
+      </section>
       <Modal
         open={isFormOpen}
         title={draft?.id ? 'Sửa thiết bị' : 'Thêm thiết bị'}

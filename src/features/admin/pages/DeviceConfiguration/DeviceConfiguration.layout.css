@@ -41,3 +41,9 @@
 .device-configuration-form-actions {
   justify-content: flex-end;
 }
+
+.device-configuration-curriculum {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-3);
+}
