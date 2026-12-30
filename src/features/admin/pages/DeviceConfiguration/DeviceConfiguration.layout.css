@@ -1,7 +1,24 @@
 .device-configuration {
   display: grid;
   min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
+}
+
+.device-configuration-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .device-configuration-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .device-configuration-header > button {
+    width: 100%;
+  }
 }
 
 .device-configuration-header,
