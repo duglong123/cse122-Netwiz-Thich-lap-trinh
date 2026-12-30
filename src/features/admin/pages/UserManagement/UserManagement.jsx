@@ -1,5 +1,5 @@
 import { Button } from '../../../../components/ui/Button/Button';
-import { Input } from '../../../../components/ui/FormControls/FormControls';
+import { Input, Select } from '../../../../components/ui/FormControls/FormControls';
 import { Modal } from '../../../../components/ui/Modal/Modal';
 import { useEffect, useState } from 'react';
 import { userService } from '../../../../services/api/userService';
@@ -177,35 +177,37 @@ const filteredUsers = users.filter((user) => {
       <Button variant="secondary" onClick={() => openAddUser('lecturer')}>
         Thêm giảng viên
       </Button>
-      <label htmlFor="user-search">Tìm tài khoản</label>
-      <input
-        id="user-search"
-        type="search"
-        placeholder="Nhập họ tên hoặc email"
-        value={search}
-        onChange={(event) => setSearch(event.target.value)}
-      />
-      <label htmlFor="user-role-filter">Vai trò</label>
-      <select
-        id="user-role-filter"
-        value={roleFilter}
-        onChange={(event) => setRoleFilter(event.target.value)}
-      >
-        <option value="all">Mọi vai trò</option>
-        <option value="student">Sinh viên</option>
-        <option value="lecturer">Giảng viên</option>
-        <option value="admin">Quản trị viên</option>
-      </select>
-      <label htmlFor="user-status-filter">Trạng thái</label>
-      <select
-        id="user-status-filter"
-        value={statusFilter}
-        onChange={(event) => setStatusFilter(event.target.value)}
-      >
-        <option value="all">Mọi trạng thái</option>
-        <option value="active">Đang hoạt động</option>
-        <option value="disabled">Đã vô hiệu hóa</option>
-      </select>
+      <div className="user-management-filters">
+        <Input
+          id="user-search"
+          label="Tìm tài khoản"
+          type="search"
+          placeholder="Nhập họ tên hoặc email"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
+        <Select
+          id="user-role-filter"
+          label="Vai trò"
+          value={roleFilter}
+          onChange={(event) => setRoleFilter(event.target.value)}
+        >
+          <option value="all">Mọi vai trò</option>
+          <option value="student">Sinh viên</option>
+          <option value="lecturer">Giảng viên</option>
+          <option value="admin">Quản trị viên</option>
+        </Select>
+        <Select
+          id="user-status-filter"
+          label="Trạng thái"
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value)}
+        >
+          <option value="all">Mọi trạng thái</option>
+          <option value="active">Đang hoạt động</option>
+          <option value="disabled">Đã vô hiệu hóa</option>
+        </Select>
+      </div>
       {isLoading && <p role="status">Đang tải tài khoản…</p>}
       {error && <p role="alert">{error}</p>}
       {statusError && <p role="alert">{statusError}</p>}
