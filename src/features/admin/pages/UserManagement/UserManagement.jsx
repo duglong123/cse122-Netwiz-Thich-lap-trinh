@@ -5,6 +5,10 @@ import { useEffect, useState } from 'react';
 import { userService } from '../../../../services/api/userService';
 import './UserManagement.layout.css';
 
+function canManageAccount(user) {
+  return user.role === 'student' || user.role === 'lecturer';
+}
+
 export function UserManagement() {
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -107,8 +111,8 @@ if (emailAlreadyUsed) {
     setIsSaving(false);
   }
 }
-async function changeStudentStatus(user, disabled) {
-  if (user.role !== 'student' || updatingStatusUserId !== null) return;
+async function changeAccountStatus(user, disabled) {
+  if (!canManageAccount(user) || updatingStatusUserId !== null) return;
 
   const action = disabled ? 'vô hiệu hóa' : 'kích hoạt lại';
   const confirmed = window.confirm(
@@ -253,7 +257,7 @@ const filteredUsers = users.filter((user) => {
                     <td>{user.code}</td>
                     <td>{user.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động'}</td>
                     <td>
-                      {(user.role === 'student' || user.role === 'lecturer') && (
+                      {canManageAccount(user) && (
                         <Button
                           variant="secondary"
                           size="sm"
@@ -263,12 +267,12 @@ const filteredUsers = users.filter((user) => {
                           Sửa
                         </Button>
                       )}
-                      {user.role === 'student' && (
+                      {canManageAccount(user) && (
                         <Button
                           variant={user.disabled ? 'success' : 'danger'}
                           size="sm"
                           disabled={updatingStatusUserId !== null}
-                          onClick={() => changeStudentStatus(user, !user.disabled)}
+                          onClick={() => changeAccountStatus(user, !user.disabled)}
                         >
                           {updatingStatusUserId === user.id
                             ? 'Đang xử lý…'
