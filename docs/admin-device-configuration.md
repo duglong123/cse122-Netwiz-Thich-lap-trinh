@@ -25,6 +25,8 @@ IPv4 mặc định [                  ]
 [Hủy] [Lưu]
 ```
 
+Mở [bản xem trước tương tác](http://localhost:5173/Design/page-preview/index.html?page=admin-device-config) khi Vite và Mock API đang chạy, rồi chọn vai Admin.
+
 ## Luồng nghiệm thu
 
 1. Admin mở danh mục, đối chiếu tên, loại và IPv4 với Mock API. Danh mục có thông báo khi tải, rỗng hoặc lỗi.

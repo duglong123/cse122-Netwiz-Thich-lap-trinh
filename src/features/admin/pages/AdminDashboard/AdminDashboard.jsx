@@ -47,6 +47,9 @@ export const AdminDashboard = () => {
           <Button variant="secondary" leftIcon={<Users className="admin-icon-sm" />} onClick={() => navigate('admin-user-management')}>
             Quản lý người dùng
           </Button>
+          <Button variant="secondary" onClick={() => navigate('admin-device-config')}>
+            Thiết bị mẫu
+          </Button>
         </div>
       </div>
 
