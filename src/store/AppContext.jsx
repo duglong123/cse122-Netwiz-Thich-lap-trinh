@@ -239,17 +239,35 @@ export const AppProvider = ({ children }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const canUseDemoAccount = (account) => {
+    if (account && !account.disabled) return true;
+    addToast({
+      type: 'warning',
+      title: account ? 'Tài khoản đã bị vô hiệu hóa' : 'Không tìm thấy tài khoản demo',
+    });
+    return false;
+  };
+
+  const syncDemoAccountStatus = ({ id, disabled }) => {
+    const updateStatus = (account) => account?.id === id ? { ...account, disabled } : account;
+    setState((prev) => ({
+      ...prev,
+      demoStudent: updateStatus(prev.demoStudent),
+      lecturers: prev.lecturers.map(updateStatus),
+    }));
+  };
+
   const loginAs = (role, userId) => {
-    const nextUserId =
-      userId ??
-      (role === 'student'
-        ? state.demoStudent.id
-        : role === 'admin'
-          ? state.demoAdmin.id
-          : state.lecturers[0].id);
+    const accounts = role === 'student'
+      ? [state.demoStudent]
+      : role === 'admin'
+        ? [state.demoAdmin]
+        : state.lecturers;
+    const account = userId == null ? accounts[0] : accounts.find((item) => item?.id === userId);
+    if (!canUseDemoAccount(account)) return;
 
     const targetPage = defaultPageForRole(role);
-    setState((prev) => ({ ...prev, role, currentUserId: nextUserId }));
+    setState((prev) => ({ ...prev, role, currentUserId: account.id }));
     setPage(targetPage);
     syncHash(`#/${targetPage}`);
     const roleLabel = role === 'student' ? 'Sinh viên' : role === 'lecturer' ? 'Giảng viên' : 'Quản trị viên';
@@ -257,6 +275,8 @@ export const AppProvider = ({ children }) => {
   };
 
   const registerDemoStudent = (name, email) => {
+    if (!canUseDemoAccount(state.demoStudent)) return;
+
     const newStudent = {
       id: 'stu-01',
       name: name.trim() || 'Học viên Mới',
@@ -280,7 +300,7 @@ export const AppProvider = ({ children }) => {
 
   const switchActiveLecturer = (lecturerId) => {
     const found = state.lecturers.find((l) => l.id === lecturerId);
-    if (!found) return;
+    if (!canUseDemoAccount(found)) return;
     setState((prev) => ({ ...prev, role: 'lecturer', currentUserId: lecturerId }));
     addToast({ type: 'info', title: `Đang thao tác với tư cách ${found.name}` });
   };
@@ -1042,6 +1062,7 @@ export const AppProvider = ({ children }) => {
         currentUser,
         navigate,
         loginAs,
+        syncDemoAccountStatus,
         registerDemoStudent,
         logout,
         switchActiveLecturer,
