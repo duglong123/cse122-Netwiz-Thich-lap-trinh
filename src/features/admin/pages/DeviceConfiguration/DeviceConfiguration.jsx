@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Button } from '../../../../components/ui/Button/Button';
+import { Modal } from '../../../../components/ui/Modal/Modal';
 import { Input, Select } from '../../../../components/ui/FormControls/FormControls';
 import { DEVICE_CATALOG } from '../../../../domain/topologyValidator';
 import { DataTable, EmptyState, LoadingState } from '../../../../components/ui/DataFeedback/DataFeedback';
@@ -19,6 +21,42 @@ export function DeviceConfiguration() {
   const [search, setSearch] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
+  const [draft, setDraft] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
+
+  function openCreateForm() {
+    setSaveError('');
+    setDraft({ name: '', type: 'PC', ip: '' });
+  }
+
+  function closeForm() {
+    if (!isSaving) setDraft(null);
+  }
+
+  function changeDraft(field, value) {
+    setDraft((current) => ({ ...current, [field]: value }));
+  }
+
+  async function saveDevice(event) {
+    event.preventDefault();
+    if (!draft || isSaving) return;
+
+    const payload = { name: draft.name.trim(), type: draft.type, ip: draft.ip.trim() || null };
+    setSaveError('');
+    setIsSaving(true);
+    try {
+      const saved = await deviceService.createDevice(payload);
+      setDevices((current) => [...current, saved]);
+      setSearch('');
+      setTypeFilter('');
+      setDraft(null);
+    } catch {
+      setSaveError('Không thể lưu mẫu thiết bị.');
+    } finally {
+      setIsSaving(false);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -45,7 +83,10 @@ export function DeviceConfiguration() {
 
   return (
     <section className="device-configuration">
-      <h1 className="display-font">Cấu hình thiết bị mẫu</h1>
+      <div className="device-configuration-header">
+        <h1 className="display-font">Cấu hình thiết bị mẫu</h1>
+        <Button onClick={openCreateForm}>Thêm thiết bị</Button>
+      </div>
       <div className="device-configuration-filters">
         <Input label="Tìm tên mẫu" type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
         <Select label="Loại thiết bị" value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)}>
@@ -63,6 +104,26 @@ export function DeviceConfiguration() {
           emptyState={<EmptyState title={devices.length ? 'Không tìm thấy thiết bị phù hợp' : 'Chưa có thiết bị mẫu'} />}
         />
       )}
+      <Modal
+        open={Boolean(draft)}
+        title="Thêm thiết bị"
+        onClose={closeForm}
+      >
+        {draft && (
+          <form className="device-configuration-form" onSubmit={saveDevice}>
+            <Input label="Tên mẫu" value={draft.name} onChange={(event) => changeDraft('name', event.target.value)} disabled={isSaving} required />
+            <Select label="Loại mẫu" value={draft.type} onChange={(event) => changeDraft('type', event.target.value)} disabled={isSaving}>
+              {deviceTypes.map((type) => <option key={type} value={type}>{type}</option>)}
+            </Select>
+            <Input label="IPv4 mặc định" value={draft.ip} onChange={(event) => changeDraft('ip', event.target.value)} disabled={isSaving} />
+            {saveError && <p role="alert">{saveError}</p>}
+            <div className="device-configuration-form-actions">
+              <Button variant="ghost" onClick={closeForm} disabled={isSaving}>Hủy</Button>
+              <Button type="submit" loading={isSaving}>Lưu</Button>
+            </div>
+          </form>
+        )}
+      </Modal>
     </section>
   );
 }
