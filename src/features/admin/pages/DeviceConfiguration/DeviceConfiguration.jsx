@@ -211,7 +211,13 @@ export function DeviceConfiguration() {
         <div><Button onClick={() => setCourseDraft({})}>Tạo khóa học</Button></div>
         {courseDraft && <CourseForm course={courseDraft} onClose={() => setCourseDraft(null)} />}
         <DataTable
-          columns={curriculumColumns}
+          columns={[...curriculumColumns, {
+            key: 'actions',
+            header: 'Thao tác',
+            render: (course) => (
+              <Button size="sm" variant="secondary" onClick={() => setCourseDraft(course)}>Sửa khóa học</Button>
+            ),
+          }]}
           data={courses}
           keyExtractor={(course) => course.id}
           emptyState={<EmptyState title="Chưa có khóa học trong danh mục" />}

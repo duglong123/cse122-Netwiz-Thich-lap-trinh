@@ -4,6 +4,7 @@ import { API_ENDPOINTS } from './apiConfig';
 export const courseService = {
   getCourses: () => apiClient.get(API_ENDPOINTS.courses),
   createCourse: (course) => apiClient.post(API_ENDPOINTS.courses, course),
+  patchCourse: (id, details) => apiClient.patch(API_ENDPOINTS.courses + '/' + encodeURIComponent(id), details),
   updateCourse: (courseId, course) =>
     apiClient.put(`${API_ENDPOINTS.courses}/${courseId}`, course),
 
