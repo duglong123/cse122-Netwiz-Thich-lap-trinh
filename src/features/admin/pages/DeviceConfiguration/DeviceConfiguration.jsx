@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../../../components/ui/Button/Button';
 import { Modal } from '../../../../components/ui/Modal/Modal';
 import { Input, Select } from '../../../../components/ui/FormControls/FormControls';
@@ -25,14 +25,51 @@ export function DeviceConfiguration() {
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
   const [saveFailed, setSaveFailed] = useState(false);
+  const formRef = useRef(null);
+  const triggerRef = useRef(null);
+  const isFormOpen = Boolean(draft);
 
-  function openCreateForm() {
+  useEffect(() => {
+    if (!isFormOpen) return;
+
+    const dialog = formRef.current?.closest('[role="dialog"]');
+    if (!dialog) return;
+    const trigger = triggerRef.current;
+    formRef.current.querySelector('input')?.focus();
+
+    function keepFocusInDialog(event) {
+      if (event.key !== 'Tab') return;
+
+      const focusable = [...dialog.querySelectorAll('button, input, select')]
+        .filter((control) => !control.disabled);
+      const first = focusable[0];
+      const last = focusable.at(-1);
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+
+    dialog.addEventListener('keydown', keepFocusInDialog);
+    return () => {
+      dialog.removeEventListener('keydown', keepFocusInDialog);
+      trigger?.focus();
+    };
+  }, [isFormOpen]);
+
+  function openCreateForm(event) {
+    triggerRef.current = event.currentTarget;
     setSaveError('');
     setSaveFailed(false);
     setDraft({ name: '', type: 'PC', ip: '' });
   }
 
-  function openEditForm(device) {
+  function openEditForm(device, event) {
+    triggerRef.current = event.currentTarget;
     setSaveError('');
     setSaveFailed(false);
     setDraft({ ...device, ip: device.ip ?? '' });
@@ -131,7 +168,7 @@ export function DeviceConfiguration() {
               key: 'actions',
               header: 'Thao tác',
               render: (device) => (
-                <Button size="sm" variant="secondary" onClick={() => openEditForm(device)}>
+                <Button size="sm" variant="secondary" onClick={(event) => openEditForm(device, event)}>
                   Sửa
                 </Button>
               ),
@@ -143,12 +180,12 @@ export function DeviceConfiguration() {
         />
       )}
       <Modal
-        open={Boolean(draft)}
+        open={isFormOpen}
         title={draft?.id ? 'Sửa thiết bị' : 'Thêm thiết bị'}
         onClose={closeForm}
       >
         {draft && (
-          <form className="device-configuration-form" onSubmit={saveDevice} noValidate>
+          <form ref={formRef} className="device-configuration-form" onSubmit={saveDevice} noValidate>
             <Input label="Tên mẫu" value={draft.name} onChange={(event) => changeDraft('name', event.target.value)} disabled={isSaving} required />
             <Select label="Loại mẫu" value={draft.type} onChange={(event) => changeDraft('type', event.target.value)} disabled={isSaving}>
               {deviceTypes.map((type) => <option key={type} value={type}>{type}</option>)}
