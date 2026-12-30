@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '../../../../components/ui/Button/Button';
 import { Modal } from '../../../../components/ui/Modal/Modal';
 import { Input, Select } from '../../../../components/ui/FormControls/FormControls';
-import { DEVICE_CATALOG } from '../../../../domain/topologyValidator';
+import { DEVICE_CATALOG, isValidIpv4 } from '../../../../domain/topologyValidator';
 import { DataTable, EmptyState, LoadingState } from '../../../../components/ui/DataFeedback/DataFeedback';
 import { deviceService } from '../../../../services/api/deviceService';
 import './DeviceConfiguration.layout.css';
@@ -44,6 +44,18 @@ export function DeviceConfiguration() {
 
     const payload = { name: draft.name.trim(), type: draft.type, ip: draft.ip.trim() || null };
     setSaveError('');
+    if (!payload.name) {
+      setSaveError('Nhập tên mẫu thiết bị.');
+      return;
+    }
+    if (!deviceTypes.includes(payload.type)) {
+      setSaveError('Chọn loại thiết bị hợp lệ.');
+      return;
+    }
+    if (payload.ip && !isValidIpv4(payload.ip)) {
+      setSaveError('Nhập địa chỉ IPv4 hợp lệ, ví dụ 192.168.1.10.');
+      return;
+    }
     setIsSaving(true);
     try {
       const saved = await deviceService.createDevice(payload);
@@ -110,7 +122,7 @@ export function DeviceConfiguration() {
         onClose={closeForm}
       >
         {draft && (
-          <form className="device-configuration-form" onSubmit={saveDevice}>
+          <form className="device-configuration-form" onSubmit={saveDevice} noValidate>
             <Input label="Tên mẫu" value={draft.name} onChange={(event) => changeDraft('name', event.target.value)} disabled={isSaving} required />
             <Select label="Loại mẫu" value={draft.type} onChange={(event) => changeDraft('type', event.target.value)} disabled={isSaving}>
               {deviceTypes.map((type) => <option key={type} value={type}>{type}</option>)}
