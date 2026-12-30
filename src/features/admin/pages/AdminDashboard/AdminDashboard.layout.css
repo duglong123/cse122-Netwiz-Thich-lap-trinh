@@ -11,6 +11,12 @@
   gap: var(--space-4);
 }
 
+.admin-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
 @media (min-width: 640px) {
   .admin-header {
     flex-direction: row;

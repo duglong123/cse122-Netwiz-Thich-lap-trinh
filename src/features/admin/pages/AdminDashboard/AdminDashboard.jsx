@@ -40,7 +40,14 @@ export const AdminDashboard = () => {
           <Eyebrow color="var(--blue-fg)">Admin Governance</Eyebrow>
           <h1 className="display-font admin-title">Quản trị & Giám sát</h1>
         </div>
-        <Button leftIcon={<ShieldAlert className="admin-icon-sm" />} onClick={() => navigate('moderation')}>Trung tâm kiểm duyệt</Button>
+        <div className="admin-header-actions">
+          <Button leftIcon={<ShieldAlert className="admin-icon-sm" />} onClick={() => navigate('moderation')}>
+            Trung tâm kiểm duyệt
+          </Button>
+          <Button variant="secondary" leftIcon={<Users className="admin-icon-sm" />} onClick={() => navigate('admin-user-management')}>
+            Quản lý người dùng
+          </Button>
+        </div>
       </div>
 
       <div className="admin-policy-banner">
