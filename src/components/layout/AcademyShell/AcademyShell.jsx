@@ -36,6 +36,7 @@ export const AcademyShell = ({ children }) => {
   const [resetOpen, setResetOpen] = useState(false);
   const [displayOpen, setDisplayOpen] = useState(false);
   const displayRef = useRef(null);
+  const mobileMenuButtonRef = useRef(null);
 
   useEffect(() => {
     if (!displayOpen) return;
@@ -365,8 +366,11 @@ export const AcademyShell = ({ children }) => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
+              ref={mobileMenuButtonRef}
               className={styles.mobileMenuBtn}
-              aria-label="Mở menu"
+              aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls={mobileMenuOpen ? 'academy-mobile-nav' : undefined}
             >
               {mobileMenuOpen ? <X className={styles.iconMd} /> : <Menu className={styles.iconMd} />}
             </button>
@@ -375,7 +379,16 @@ export const AcademyShell = ({ children }) => {
 
         {/* Mobile Nav */}
         {mobileMenuOpen && (
-          <nav className={styles.mobileNav} aria-label="Điều hướng di động">
+          <nav
+            id="academy-mobile-nav"
+            className={styles.mobileNav}
+            aria-label="Điều hướng di động"
+            onKeyDown={(event) => {
+              if (event.key !== 'Escape') return;
+              setMobileMenuOpen(false);
+              mobileMenuButtonRef.current?.focus();
+            }}
+          >
             {activeNav.map((item) => {
               if (item.children) {
                 return (
