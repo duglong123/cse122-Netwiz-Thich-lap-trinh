@@ -4,6 +4,7 @@ import { Modal } from '../../../../components/ui/Modal/Modal';
 import { useEffect, useState } from 'react';
 import { courseService } from '../../../../services/api/courseService';
 import { userService } from '../../../../services/api/userService';
+import { useApp } from '../../../../store/AppContext';
 import './UserManagement.layout.css';
 
 function canManageAccount(user) {
@@ -31,6 +32,7 @@ async function getRoleChangeBlockReason(user) {
 }
 
 export function UserManagement() {
+  const { syncDemoAccountStatus } = useApp();
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
@@ -161,6 +163,7 @@ async function changeAccountStatus(user, disabled) {
 
   try {
     const updatedUser = await userService.setUserDisabled(user.id, disabled);
+    syncDemoAccountStatus(updatedUser);
 
     setUsers((previousUsers) =>
       previousUsers.map((account) =>
