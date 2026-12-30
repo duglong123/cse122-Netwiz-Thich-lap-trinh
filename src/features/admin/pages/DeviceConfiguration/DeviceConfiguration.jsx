@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Select } from '../../../../components/ui/FormControls/FormControls';
+import { Input, Select } from '../../../../components/ui/FormControls/FormControls';
 import { DEVICE_CATALOG } from '../../../../domain/topologyValidator';
 import { DataTable, EmptyState, LoadingState } from '../../../../components/ui/DataFeedback/DataFeedback';
 import { deviceService } from '../../../../services/api/deviceService';
@@ -16,6 +16,7 @@ const columns = [
 export function DeviceConfiguration() {
   const [devices, setDevices] = useState([]);
   const [typeFilter, setTypeFilter] = useState('');
+  const [search, setSearch] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
 
@@ -36,12 +37,17 @@ export function DeviceConfiguration() {
     };
   }, []);
 
-  const visibleDevices = devices.filter((device) => !typeFilter || device.type === typeFilter);
+  const query = search.trim().toLocaleLowerCase('vi');
+  const visibleDevices = devices.filter((device) =>
+    (!typeFilter || device.type === typeFilter) &&
+    device.name.toLocaleLowerCase('vi').includes(query)
+  );
 
   return (
     <section className="device-configuration">
       <h1 className="display-font">Cấu hình thiết bị mẫu</h1>
       <div className="device-configuration-filters">
+        <Input label="Tìm tên mẫu" type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
         <Select label="Loại thiết bị" value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)}>
           <option value="">Tất cả loại</option>
           {deviceTypes.map((type) => <option key={type} value={type}>{type}</option>)}
