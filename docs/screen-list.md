@@ -50,7 +50,7 @@ Bảng dưới đây đối chiếu chuẩn màn hình theo `NetWiz.md` với ph
 |---|---|---|---|---|---|---|---|
 | 14 | `admin-dashboard.html` | Bảng điều khiển Admin | `R` | Tổng quan hệ thống NetWiz, người dùng, khóa học, cảnh báo | SV3 – Khuất Quang Huy | `SV3-01-admin-dashboard.mp4` | `AdminDashboard.jsx` (`IMPLEMENTED`) |
 | 15 | `admin-user-management.html` | Quản lý người dùng | `C/R/U/D` — Vô hiệu hóa | Quản lý tài khoản SV/GV, phân quyền & kiểm duyệt nội dung | SV3 – Khuất Quang Huy | `SV3-02-admin-user-management.mp4` | `ContentModeration.jsx` (`PARTIAL` — hiện kiểm duyệt học liệu chỉ đọc, chưa có CRUD user riêng) |
-| 16 | `admin-device-config.html` | Cấu hình thiết bị mẫu | `C/R/U` | Cấu hình bộ thiết bị chuẩn (PC, Switch, Router, Hub) & chương trình học | SV3 – Khuất Quang Huy | `SV3-03-admin-device-config.mp4` | `PLANNED` (chưa có màn hình cấu hình thiết bị mạng mẫu) |
+| 16 | `admin-device-config.html` | Cấu hình thiết bị mẫu | `C/R/U` | Cấu hình bộ thiết bị chuẩn (PC, Switch, Router, Hub) & chương trình học | SV3 – Khuất Quang Huy | `SV3-03-admin-device-config.mp4` | `DeviceConfiguration.jsx` (`PARTIAL` — đã xem, thêm và sửa mẫu qua Mock API; cấu hình chương trình học chờ tích hợp) |
 
 ---
 
