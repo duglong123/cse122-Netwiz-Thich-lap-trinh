@@ -24,14 +24,17 @@ export function DeviceConfiguration() {
   const [draft, setDraft] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
+  const [saveFailed, setSaveFailed] = useState(false);
 
   function openCreateForm() {
     setSaveError('');
+    setSaveFailed(false);
     setDraft({ name: '', type: 'PC', ip: '' });
   }
 
   function openEditForm(device) {
     setSaveError('');
+    setSaveFailed(false);
     setDraft({ ...device, ip: device.ip ?? '' });
   }
 
@@ -49,6 +52,7 @@ export function DeviceConfiguration() {
 
     const payload = { name: draft.name.trim(), type: draft.type, ip: draft.ip.trim() || null };
     setSaveError('');
+    setSaveFailed(false);
     if (!payload.name) {
       setSaveError('Nhập tên mẫu thiết bị.');
       return;
@@ -74,7 +78,8 @@ export function DeviceConfiguration() {
       setTypeFilter('');
       setDraft(null);
     } catch {
-      setSaveError('Không thể lưu mẫu thiết bị.');
+      setSaveFailed(true);
+      setSaveError('Không thể lưu mẫu thiết bị. Dữ liệu bạn nhập vẫn còn.');
     } finally {
       setIsSaving(false);
     }
@@ -152,7 +157,7 @@ export function DeviceConfiguration() {
             {saveError && <p role="alert">{saveError}</p>}
             <div className="device-configuration-form-actions">
               <Button variant="ghost" onClick={closeForm} disabled={isSaving}>Hủy</Button>
-              <Button type="submit" loading={isSaving}>Lưu</Button>
+              <Button type="submit" loading={isSaving}>{saveFailed ? 'Thử lưu lại' : 'Lưu'}</Button>
             </div>
           </form>
         )}
