@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { CourseForm } from './CourseForm';
 import { useApp } from '../../../../store/AppContext';
 import { Button } from '../../../../components/ui/Button/Button';
 import { Modal } from '../../../../components/ui/Modal/Modal';
@@ -25,6 +26,7 @@ const curriculumColumns = [
 
 export function DeviceConfiguration() {
   const { state: { courses } } = useApp();
+  const [courseDraft, setCourseDraft] = useState(null);
   const [devices, setDevices] = useState([]);
   const [typeFilter, setTypeFilter] = useState('');
   const [search, setSearch] = useState('');
@@ -206,6 +208,8 @@ export function DeviceConfiguration() {
       )}
       <section className="device-configuration-curriculum" aria-labelledby="device-curriculum-heading">
         <h2 id="device-curriculum-heading">Danh mục chương trình học</h2>
+        <div><Button onClick={() => setCourseDraft({})}>Tạo khóa học</Button></div>
+        {courseDraft && <CourseForm course={courseDraft} onClose={() => setCourseDraft(null)} />}
         <DataTable
           columns={curriculumColumns}
           data={courses}

@@ -590,13 +590,13 @@ export const AppProvider = ({ children }) => {
     return true;
   };
 
-  const createCourse = (input) => {
+  const buildCourse = (input, lecturerId) => {
     const newCourseId = `course-${Date.now()}`;
     const chId = `ch-${Date.now()}`;
     const newCourse = {
       id: newCourseId,
       ...input,
-      collaboratorIds: [currentUser?.id ?? state.lecturers[0].id],
+      collaboratorIds: [lecturerId],
       enrolledCount: 0,
       updatedAt: nowFormatted(),
       chapters: [
@@ -631,6 +631,19 @@ export const AppProvider = ({ children }) => {
         },
       ],
     };
+    return newCourse;
+  };
+
+  const createCatalogCourse = async (input, lecturerId) => {
+    if (state.role !== 'admin') throw new Error('Admin required');
+    const saved = await courseService.createCourse(buildCourse(input, lecturerId));
+    setState((prev) => ({ ...prev, courses: [...prev.courses, saved] }));
+  };
+
+  const createCourse = (input) => {
+    const newCourse = buildCourse(input, currentUser?.id ?? state.lecturers[0].id);
+    const newCourseId = newCourse.id;
+    const chId = newCourse.chapters[0].id;
     setState((prev) => ({ ...prev, courses: [newCourse, ...prev.courses], activeCourseId: newCourseId, activeChapterId: chId }));
     persistRemote(() => courseService.createCourse(newCourse));
     addToast({ type: 'success', title: `Đã tạo khóa học ${input.title}` });
@@ -1044,6 +1057,7 @@ export const AppProvider = ({ children }) => {
         updateClassroom,
         enrollStudentToClass,
         createCourse,
+        createCatalogCourse,
         addChapter,
         saveLessonOrPropose,
         reorderLesson,
