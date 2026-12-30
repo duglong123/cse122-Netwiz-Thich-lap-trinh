@@ -45,3 +45,52 @@ test('student account survives create, edit, disable and reactivate across reloa
     assert.equal((await findAccount()).disabled, false);
   });
 });
+
+test('lecturer lifecycle and role changes apply to the same account', async () => {
+  await withNetwiz(async ({ page, go }) => {
+    await go();
+    await chooseRole(page, 'guest', 'admin');
+    await go('admin-user-management');
+    const dialog = page.getByRole('dialog');
+    const click = (name, root = page) => root.getByRole('button', { name, exact: true }).click();
+    const save = () => click('Lưu', dialog);
+    await click('Sửa', tableRow(page, 'quan.nm@netwiz.edu.vn'));
+    await dialog.getByLabel('Vai trò').selectOption('student');
+    await save();
+    await dialog.getByText(/chưa thể đổi vai trò/).waitFor();
+    await click('Hủy', dialog);
+
+    const email = 'role.qa@example.test';
+    const row = tableRow(page, email);
+    await click('Thêm giảng viên');
+    await dialog.getByLabel('Họ tên').fill('GV thử');
+    await dialog.getByLabel('Email').fill(email);
+    await dialog.getByLabel('Mã giảng viên').fill('GV-QA');
+    await save();
+    await click('Sửa', row);
+    await dialog.getByLabel('Họ tên').fill('GV đổi vai');
+    await save();
+    await row.getByText('GV đổi vai').waitFor();
+    page.on('dialog', (confirmation) => confirmation.accept());
+    await click('Vô hiệu hóa', row);
+    await row.getByText('Đã vô hiệu hóa').waitFor();
+    await page.reload();
+    await click('Kích hoạt lại', row);
+    await row.getByText('Đang hoạt động').waitFor();
+    for (const role of ['student', 'lecturer']) {
+      await click('Sửa', row);
+      await dialog.getByLabel('Vai trò').selectOption(role);
+      await save();
+      await row.getByText(role, { exact: true }).waitFor();
+      await page.reload();
+      await row.getByText(role, { exact: true }).waitFor();
+      await click('Admin');
+      await page.getByText((role === 'student' ? 'Student' : 'Lecturer') + ' – GV đổi vai', { exact: true }).click();
+      await page.waitForURL((url) => url.hash === '#/' + role + '-dashboard');
+      await go(role === 'student' ? 'lecturer-dashboard' : 'student-dashboard');
+      await page.getByText(/HTTP 403/).first().waitFor();
+      await chooseRole(page, role, 'admin');
+      await go('admin-user-management');
+    }
+  });
+});
