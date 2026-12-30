@@ -2,11 +2,32 @@ import { Button } from '../../../../components/ui/Button/Button';
 import { Input, Select } from '../../../../components/ui/FormControls/FormControls';
 import { Modal } from '../../../../components/ui/Modal/Modal';
 import { useEffect, useState } from 'react';
+import { courseService } from '../../../../services/api/courseService';
 import { userService } from '../../../../services/api/userService';
 import './UserManagement.layout.css';
 
 function canManageAccount(user) {
   return user.role === 'student' || user.role === 'lecturer';
+}
+
+async function getRoleChangeBlockReason(user) {
+  const classrooms = await userService.getClassrooms();
+
+  if (user.role === 'student') {
+    const enrolled = classrooms.some((classroom) =>
+      classroom.students.some((student) => student.id === user.id)
+    );
+    return enrolled ? 'Sinh viên đang thuộc lớp nên chưa thể đổi vai trò.' : '';
+  }
+
+  if (classrooms.some((classroom) => classroom.lecturerId === user.id)) {
+    return 'Giảng viên đang phụ trách lớp nên chưa thể đổi vai trò.';
+  }
+
+  const courses = await courseService.getCourses();
+  return courses.some((course) => course.collaboratorIds.includes(user.id))
+    ? 'Giảng viên đang cộng tác khóa học nên chưa thể đổi vai trò.'
+    : '';
 }
 
 export function UserManagement() {
@@ -19,6 +40,7 @@ export function UserManagement() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [isAddStudentOpen, setIsAddStudentOpen] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
+  const [editedRole, setEditedRole] = useState('student');
   const [newUserRole, setNewUserRole] = useState('student');
   const [studentName, setStudentName] = useState('');
   const [studentEmail, setStudentEmail] = useState('');
@@ -38,79 +60,93 @@ export function UserManagement() {
   }
   function openEditUser(user) {
     setEditingUser(user);
+    setEditedRole(user.role);
     setStudentName(user.name);
     setStudentEmail(user.email);
     setStudentCode(user.code);
     setSaveError('');
     setIsAddStudentOpen(true);
-}
-  async function saveStudent(event) {
-  event.preventDefault();
-  if (isSaving) return;
-
-  const name = studentName.trim();
-  const email = studentEmail.trim().toLowerCase();
-  const code = studentCode.trim();
-
-  setSaveError('');
-
-  if (!name || !email || !code) {
-    setSaveError('Vui lòng nhập họ tên, email và mã tài khoản.');
-    return;
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    setSaveError('Email chưa đúng định dạng.');
-    return;
-  }
+  async function saveAccount(event) {
+    event.preventDefault();
+    if (isSaving) return;
 
-  const emailAlreadyUsed = users.some((user) =>
-  user.id !== editingUser?.id &&
-  user.email.trim().toLowerCase() === email
-);
+    const name = studentName.trim();
+    const email = studentEmail.trim().toLowerCase();
+    const code = studentCode.trim();
+    const role = editingUser ? editedRole : newUserRole;
 
-if (emailAlreadyUsed) {
-  setSaveError('Email này đã được sử dụng.');
-  return;
-}
+    setSaveError('');
 
-  setIsSaving(true);
+    if (!name || !email || !code) {
+      setSaveError('Vui lòng nhập họ tên, email và mã tài khoản.');
+      return;
+    }
 
-  try {
-     if (editingUser) {
-    const updatedUser = await userService.updateUser(editingUser.id, {
-      ...editingUser,
-      name,
-      email,
-      code,
-    });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setSaveError('Email chưa đúng định dạng.');
+      return;
+    }
 
-    setUsers((previousUsers) =>
-      previousUsers.map((user) =>
-        user.id === updatedUser.id ? updatedUser : user
-      )
+    const emailAlreadyUsed = users.some((user) =>
+      user.id !== editingUser?.id &&
+      user.email.trim().toLowerCase() === email
     );
-  } else {
-    const createdUser = await userService.createUser({
-      name,
-      email,
-      code,
-      role: newUserRole,
-      title: newUserRole === 'lecturer' ? 'Giảng viên' : 'Sinh viên',
-    });
+    if (emailAlreadyUsed) {
+      setSaveError('Email này đã được sử dụng.');
+      return;
+    }
 
-    setUsers((previousUsers) => [...previousUsers, createdUser]);
+    if (!canManageAccount({ role }) || (editingUser && !canManageAccount(editingUser))) {
+      setSaveError('Chỉ có thể quản lý tài khoản Sinh viên và Giảng viên.');
+      return;
+    }
+
+    setIsSaving(true);
+
+    try {
+      const title = role === 'lecturer' ? 'Giảng viên' : 'Sinh viên';
+
+      if (editingUser) {
+        const roleChanged = editingUser.role !== role;
+        if (roleChanged) {
+          const blockReason = await getRoleChangeBlockReason(editingUser);
+          if (blockReason) {
+            setSaveError(blockReason);
+            return;
+          }
+        }
+
+        const updatedUser = await userService.updateUser(editingUser.id, {
+          ...editingUser,
+          name,
+          email,
+          code,
+          role,
+          title: roleChanged ? title : editingUser.title,
+        });
+
+        setUsers((previousUsers) =>
+          previousUsers.map((user) =>
+            user.id === updatedUser.id ? updatedUser : user
+          )
+        );
+      } else {
+        const createdUser = await userService.createUser({ name, email, code, role, title });
+        setUsers((previousUsers) => [...previousUsers, createdUser]);
+      }
+
+      setSearch('');
+      setRoleFilter('all');
+      setIsAddStudentOpen(false);
+    } catch {
+      setSaveError('Không thể lưu tài khoản. Vui lòng thử lại.');
+    } finally {
+      setIsSaving(false);
+    }
   }
 
-  setSearch('');
-  setRoleFilter('all');
-  setIsAddStudentOpen(false);
-  } catch {
-    setSaveError('Không thể lưu tài khoản. Vui lòng thử lại.');
-  } finally {
-    setIsSaving(false);
-  }
-}
 async function changeAccountStatus(user, disabled) {
   if (!canManageAccount(user) || updatingStatusUserId !== null) return;
 
@@ -178,7 +214,7 @@ const filteredUsers = users.filter((user) => {
   return matchesSearch && matchesRole && matchesStatus;
 });
 
-  const formRole = editingUser?.role ?? newUserRole;
+  const formRole = editingUser ? editedRole : newUserRole;
   const roleLabel = formRole === 'lecturer' ? 'giảng viên' : 'sinh viên';
 
   return (
@@ -312,7 +348,7 @@ const filteredUsers = users.filter((user) => {
     </>
   }
 >
-  <form id="add-student-form" onSubmit={saveStudent} noValidate>
+  <form id="add-student-form" onSubmit={saveAccount} noValidate>
     <Input
       label="Họ tên"
       value={studentName}
@@ -332,6 +368,18 @@ const filteredUsers = users.filter((user) => {
       onChange={(event) => setStudentCode(event.target.value)}
       disabled={isSaving}
     />
+
+    {editingUser && (
+      <Select
+        label="Vai trò"
+        value={editedRole}
+        onChange={(event) => setEditedRole(event.target.value)}
+        disabled={isSaving}
+      >
+        <option value="student">Sinh viên</option>
+        <option value="lecturer">Giảng viên</option>
+      </Select>
+    )}
 
     {saveError && <p role="alert">{saveError}</p>}
   </form>
