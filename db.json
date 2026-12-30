@@ -1,4 +1,10 @@
 {
+  "devices": [
+    { "id": "device-pc-01", "name": "PC-01", "type": "PC", "ip": "192.168.1.10" },
+    { "id": "device-switch-01", "name": "SW-01", "type": "Switch", "ip": null },
+    { "id": "device-router-01", "name": "R-01", "type": "Router", "ip": "192.168.1.1" },
+    { "id": "device-hub-01", "name": "HUB-01", "type": "Hub", "ip": null }
+  ],
   "users": [
     {
       "id": "stu-01",
