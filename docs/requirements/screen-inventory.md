@@ -1,8 +1,8 @@
 # Danh mục Màn hình (Screen Inventory)
 
-## 1. Toàn bộ 28 màn hình đã tích hợp trong SPA (`PageRouter`)
+## 1. Toàn bộ 30 màn hình đã tích hợp trong SPA (`PageRouter`)
 
-Toàn bộ **28 màn hình** (`RoutePage`) được định tuyến và kiểm soát quyền truy cập tại [`src/app/router/PageRouter.jsx`](../../src/app/router/PageRouter.jsx) *(bao gồm 8 Guest, 8 Student, 8 Lecturer, 2 Admin và 2 trang lỗi hệ thống 403/404)*:
+Toàn bộ **30 màn hình** (`RoutePage`) được định tuyến và kiểm soát quyền truy cập tại [`src/app/router/PageRouter.jsx`](../../src/app/router/PageRouter.jsx) *(bao gồm 8 Guest, 8 Student, 8 Lecturer, 4 Admin và 2 trang lỗi hệ thống 403/404)*:
 
 | Nhóm vai trò | Route ID | Tên màn hình | File triển khai |
 |---|---|---|---|
@@ -32,6 +32,8 @@ Toàn bộ **28 màn hình** (`RoutePage`) được định tuyến và kiểm s
 | **Lecturer** | `analytics` | Thống kê học tập (ẩn ghi chú riêng tư SV) | [`src/features/lecturer/pages/LearningAnalytics/LearningAnalytics.jsx`](../../src/features/lecturer/pages/LearningAnalytics/LearningAnalytics.jsx) |
 | **Admin** | `admin-dashboard` | Tổng quan giám sát hệ thống | [`src/features/admin/pages/AdminDashboard/AdminDashboard.jsx`](../../src/features/admin/pages/AdminDashboard/AdminDashboard.jsx) |
 | **Admin** | `moderation` | Kiểm duyệt nội dung chỉ đọc & Nhật ký xử lý | [`src/features/admin/pages/ContentModeration/ContentModeration.jsx`](../../src/features/admin/pages/ContentModeration/ContentModeration.jsx) |
+| **Admin** | `admin-user-management` | Tài khoản và phân quyền | [UserManagement.jsx](../../src/features/admin/pages/UserManagement/UserManagement.jsx) |
+| **Admin** | `admin-device-config` | Thiết bị và chương trình | [DeviceConfiguration.jsx](../../src/features/admin/pages/DeviceConfiguration/DeviceConfiguration.jsx) |
 | **Error** | `403` | Không có quyền truy cập (403 Forbidden) | [`src/app/router/ForbiddenPage/ForbiddenPage.jsx`](../../src/app/router/ForbiddenPage/ForbiddenPage.jsx) |
 | **Error** | `404` | Không tìm thấy trang (404 Not Found) | [`src/app/router/NotFoundPage/NotFoundPage.jsx`](../../src/app/router/NotFoundPage/NotFoundPage.jsx) |
 

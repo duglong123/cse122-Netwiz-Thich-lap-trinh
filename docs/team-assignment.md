@@ -46,9 +46,9 @@
 
 | # | Màn hình (`BTL-23`) | Module SPA tương ứng (`src/`) | CRUD | Nội dung & Trách nhiệm chính | Nhánh Git gợi ý | Video OBS |
 |---|---|---|---|---|---|---|
-| 1 | `admin-dashboard.html` | `AdminDashboard.jsx` | `R` | Giám sát tổng quan người dùng, khóa học, lớp học, cảnh báo & nhật ký | `feature/sv3-admin-dashboard` | `SV3-01-admin-dashboard.mp4` |
-| 2 | `admin-user-management.html` | `ContentModeration.jsx` (+ CRUD user) | `C/R/U/D` | Quản lý tài khoản SV/GV, phân quyền, kiểm duyệt chỉ đọc & khóa/mở khóa học liệu | `feature/sv3-admin-users` | `SV3-02-admin-user-management.mp4` |
-| 3 | `admin-device-config.html` | *(Planned)* | `C/R/U` | Cấu hình bộ thiết bị chuẩn (PC, Switch, Router, Hub) & danh mục chương trình | `feature/sv3-device-config` | `SV3-03-admin-device-config.mp4` |
+| 1 | `admin-dashboard.html` | `AdminDashboard.jsx` | `R` | Giám sát tổng quan người dùng, khóa học, lớp học, cảnh báo & nhật ký | `feature/sv3-admin` | `SV3-01-admin-dashboard.mp4` |
+| 2 | `admin-user-management.html` | `UserManagement.jsx` | `C/R/U/D` | Quản lý tài khoản SV/GV, phân quyền | `feature/sv3-admin` | `SV3-02-admin-user-management.mp4` |
+| 3 | `admin-device-config.html` | `DeviceConfiguration.jsx` | `C/R/U` | Cấu hình bộ thiết bị chuẩn (PC, Switch, Router, Hub) & danh mục chương trình | `feature/sv3-admin` | `SV3-03-admin-device-config.mp4` |
 | 4 | Tích hợp & Điều hướng | `App.jsx`, `PageRouter.jsx`, `ForbiddenPage.jsx`, `NotFoundPage.jsx`, `AcademyShell.jsx`, `ui/*` | — | Hợp nhất layout, điều hướng nhóm 4 vai trò, RBAC `403`/`404`, Light/Dark + Calm Mode & QA | `feature/sv3-integration-qa` | *(Tích hợp cùng các video Admin)* |
 
 ---
