@@ -30,6 +30,11 @@ export function DeviceConfiguration() {
     setDraft({ name: '', type: 'PC', ip: '' });
   }
 
+  function openEditForm(device) {
+    setSaveError('');
+    setDraft({ ...device, ip: device.ip ?? '' });
+  }
+
   function closeForm() {
     if (!isSaving) setDraft(null);
   }
@@ -58,8 +63,13 @@ export function DeviceConfiguration() {
     }
     setIsSaving(true);
     try {
-      const saved = await deviceService.createDevice(payload);
-      setDevices((current) => [...current, saved]);
+      if (draft.id) {
+        const saved = await deviceService.updateDevice(draft.id, payload);
+        setDevices((current) => current.map((device) => device.id === saved.id ? saved : device));
+      } else {
+        const saved = await deviceService.createDevice(payload);
+        setDevices((current) => [...current, saved]);
+      }
       setSearch('');
       setTypeFilter('');
       setDraft(null);
@@ -110,7 +120,18 @@ export function DeviceConfiguration() {
       {loadError && <p role="alert">{loadError}</p>}
       {!isLoading && !loadError && (
         <DataTable
-          columns={columns}
+          columns={[
+            ...columns,
+            {
+              key: 'actions',
+              header: 'Thao tác',
+              render: (device) => (
+                <Button size="sm" variant="secondary" onClick={() => openEditForm(device)}>
+                  Sửa
+                </Button>
+              ),
+            },
+          ]}
           data={visibleDevices}
           keyExtractor={(device) => device.id}
           emptyState={<EmptyState title={devices.length ? 'Không tìm thấy thiết bị phù hợp' : 'Chưa có thiết bị mẫu'} />}
@@ -118,7 +139,7 @@ export function DeviceConfiguration() {
       )}
       <Modal
         open={Boolean(draft)}
-        title="Thêm thiết bị"
+        title={draft?.id ? 'Sửa thiết bị' : 'Thêm thiết bị'}
         onClose={closeForm}
       >
         {draft && (
