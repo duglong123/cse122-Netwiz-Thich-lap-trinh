@@ -30,6 +30,7 @@ export function DeviceConfiguration() {
   const [search, setSearch] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [draft, setDraft] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
@@ -131,14 +132,24 @@ export function DeviceConfiguration() {
     }
   }
 
+  function retryLoad() {
+    setLoadError('');
+    setIsLoading(true);
+    setLoadAttempt((attempt) => attempt + 1);
+  }
+
   useEffect(() => {
     let active = true;
     deviceService.getDevices()
       .then((records) => {
+        if (!Array.isArray(records)) throw new Error('Invalid device list');
         if (active) setDevices(records);
       })
-      .catch(() => {
-        if (active) setLoadError('Không thể tải danh mục thiết bị.');
+      .catch((error) => {
+        if (!active) return;
+        setLoadError(error.status === 404
+          ? 'Mock API chưa có danh mục /devices. Kiểm tra tệp dữ liệu Mock API đang dùng.'
+          : 'Không thể tải danh mục thiết bị. Kiểm tra Mock API rồi thử lại.');
       })
       .finally(() => {
         if (active) setIsLoading(false);
@@ -146,7 +157,7 @@ export function DeviceConfiguration() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [loadAttempt]);
 
   const query = search.trim().toLocaleLowerCase('vi');
   const visibleDevices = devices.filter((device) =>
@@ -158,7 +169,7 @@ export function DeviceConfiguration() {
     <section className="device-configuration">
       <div className="device-configuration-header">
         <h1 className="display-font">Cấu hình thiết bị mẫu</h1>
-        <Button onClick={openCreateForm}>Thêm thiết bị</Button>
+        <Button onClick={openCreateForm} disabled={isLoading || Boolean(loadError)}>Thêm thiết bị</Button>
       </div>
       <div className="device-configuration-filters">
         <Input label="Tìm tên mẫu" type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
@@ -168,7 +179,12 @@ export function DeviceConfiguration() {
         </Select>
       </div>
       {isLoading && <div role="status"><LoadingState label="Đang tải thiết bị…" /></div>}
-      {loadError && <p role="alert">{loadError}</p>}
+      {loadError && (
+        <div className="device-configuration-load-error">
+          <p role="alert">{loadError}</p>
+          <Button variant="outline" onClick={retryLoad}>Thử lại</Button>
+        </div>
+      )}
       {!isLoading && !loadError && (
         <DataTable
           columns={[
