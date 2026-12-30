@@ -184,7 +184,16 @@ export const AppProvider = ({ children }) => {
     setApiError(null);
     try {
       const remote = await fetchBootstrapData();
-      setState((prev) => ({ ...remote, role: prev.role, currentUserId: prev.currentUserId }));
+      setState((prev) => {
+        const account = remote.demoAccounts.find((user) => user.id === prev.currentUserId);
+        const signedIn = prev.role !== 'guest' && account && !account.disabled;
+        return {
+          ...remote,
+          role: signedIn ? account.role : 'guest',
+          currentUserId: signedIn ? account.id : null,
+          demoStudent: signedIn && account.role === 'student' ? account : remote.demoStudent,
+        };
+      });
       setApiStatus('connected');
     } catch (err) {
       setApiStatus('offline');
@@ -249,26 +258,32 @@ export const AppProvider = ({ children }) => {
     return false;
   };
 
-  const syncDemoAccountStatus = ({ id, disabled }) => {
-    const updateStatus = (account) => account?.id === id ? { ...account, disabled } : account;
-    setState((prev) => ({
-      ...prev,
-      demoStudent: updateStatus(prev.demoStudent),
-      lecturers: prev.lecturers.map(updateStatus),
-    }));
+  const syncDemoAccountStatus = (account) => {
+    setState((prev) => {
+      const accounts = prev.demoAccounts ?? [prev.demoStudent, ...prev.lecturers, prev.demoAdmin];
+      const demoAccounts = accounts.some((item) => item.id === account.id)
+        ? accounts.map((item) => item.id === account.id ? account : item)
+        : [...accounts, account];
+      return {
+        ...prev,
+        demoAccounts,
+        lecturers: demoAccounts.filter((item) => item.role === 'lecturer'),
+        demoStudent: demoAccounts.find((item) => item.role === 'student') ?? prev.demoStudent,
+      };
+    });
   };
 
-  const loginAs = (role, userId) => {
-    const accounts = role === 'student'
-      ? [state.demoStudent]
-      : role === 'admin'
-        ? [state.demoAdmin]
-        : state.lecturers;
-    const account = userId == null ? accounts[0] : accounts.find((item) => item?.id === userId);
+  const loginAs = (requestedRole, userId, latestAccounts) => {
+    const accounts = latestAccounts ?? state.demoAccounts ?? [state.demoStudent, ...state.lecturers, state.demoAdmin];
+    const account = accounts.find((item) => item.role === requestedRole && (userId == null || item.id === userId));
     if (!canUseDemoAccount(account)) return;
-
+    const role = account.role;
     const targetPage = defaultPageForRole(role);
-    setState((prev) => ({ ...prev, role, currentUserId: account.id }));
+    setState((prev) => ({
+      ...prev, role, currentUserId: account.id, demoAccounts: accounts,
+      lecturers: accounts.filter((item) => item.role === 'lecturer'),
+      demoStudent: role === 'student' ? account : prev.demoStudent,
+    }));
     setPage(targetPage);
     syncHash(`#/${targetPage}`);
     const roleLabel = role === 'student' ? 'Sinh viên' : role === 'lecturer' ? 'Giảng viên' : 'Quản trị viên';

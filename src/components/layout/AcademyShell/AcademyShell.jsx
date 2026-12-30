@@ -345,9 +345,12 @@ export const AcademyShell = ({ children }) => {
                 }
                 items={[
                   { id: 'g', label: 'Guest – Khách', description: 'Landing, Khóa học, Ghi chú công khai', onClick: () => logout() },
-                  { id: 's', label: 'Student – Nguyễn Minh Anh', description: 'Hero Aegis-01, Inspector, Boss Arena', onClick: () => loginAs('student', state.demoStudent.id) },
-                  { id: 'l', label: 'Lecturer – TS. Nguyễn Minh Quân', description: 'Lớp học, Kiến thức, Đồng thuận 100%', onClick: () => loginAs('lecturer', state.lecturers[0].id) },
-                  { id: 'a', label: 'Admin – Phạm Quốc Bảo', description: 'Kiểm duyệt chỉ đọc, Cảnh báo & Khóa', onClick: () => loginAs('admin', state.demoAdmin.id) },
+                  ...(state.demoAccounts ?? [state.demoStudent, ...state.lecturers, state.demoAdmin]).map((user) => ({
+                    id: user.id,
+                    label: (user.role === 'student' ? 'Student' : user.role === 'lecturer' ? 'Lecturer' : 'Admin') + ' – ' + user.name,
+                    description: user.disabled ? 'Đã vô hiệu hóa' : user.email,
+                    onClick: () => loginAs(user.role, user.id),
+                  })),
                   { id: 'r', label: 'Đặt lại dữ liệu UI Final', description: 'Khôi phục LocalStorage về mặc định', icon: <RotateCcw className={styles.iconXs} />, onClick: () => setResetOpen(true) },
                 ]}
               />

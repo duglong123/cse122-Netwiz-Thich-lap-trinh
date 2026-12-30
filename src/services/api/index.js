@@ -83,6 +83,7 @@ export async function fetchBootstrapData() {
     proposals,
     moderationLogs: [...savedLogs.reverse(), ...seedLogs],
     studentHistory,
+    demoAccounts: users,
     lecturers,
     demoStudent,
     demoAdmin,
