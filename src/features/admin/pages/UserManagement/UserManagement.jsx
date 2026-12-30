@@ -223,10 +223,12 @@ const filteredUsers = users.filter((user) => {
   return (
     <section>
       <h1>Quản lý người dùng</h1>
-      <Button onClick={() => openAddUser('student')}>Thêm sinh viên</Button>
-      <Button variant="secondary" onClick={() => openAddUser('lecturer')}>
-        Thêm giảng viên
-      </Button>
+      <div className="user-management-add-actions">
+        <Button onClick={() => openAddUser('student')}>Thêm sinh viên</Button>
+        <Button variant="secondary" onClick={() => openAddUser('lecturer')}>
+          Thêm giảng viên
+        </Button>
+      </div>
       <div className="user-management-filters">
         <Input
           id="user-search"
