@@ -207,8 +207,10 @@ export function DeviceConfiguration() {
         />
       )}
       <section className="device-configuration-curriculum" aria-labelledby="device-curriculum-heading">
-        <h2 id="device-curriculum-heading">Danh mục chương trình học</h2>
-        <div><Button onClick={() => setCourseDraft({})}>Tạo khóa học</Button></div>
+        <div className="device-configuration-header">
+          <h2 id="device-curriculum-heading">Danh mục chương trình học</h2>
+          <Button onClick={() => setCourseDraft({})}>Tạo khóa học</Button>
+        </div>
         {courseDraft && <CourseForm course={courseDraft} onClose={() => setCourseDraft(null)} />}
         <DataTable
           columns={[...curriculumColumns, {
