@@ -46,6 +46,24 @@ export async function fetchBootstrapData() {
   const lecturers = users.filter((u) => u.role === 'lecturer');
   const demoAdmin = users.find((u) => u.role === 'admin') ?? users[users.length - 1];
 
+  // New entries are appended by JSON Server. Seed entries already use display order.
+  const savedLogs = moderationLogs.filter((entry) => entry.moderation);
+  const seedLogs = moderationLogs.filter((entry) => !entry.moderation);
+  const lessonKey = (courseId, chapterId, lessonId) => JSON.stringify([courseId, chapterId, lessonId]);
+  const latestModeration = new Map(savedLogs.map((entry) => [
+    lessonKey(entry.courseId, entry.chapterId, entry.lessonId), entry.moderation,
+  ]));
+  const coursesWithModeration = courses.map((course) => ({
+    ...course,
+    chapters: course.chapters.map((chapter) => ({
+      ...chapter,
+      lessons: chapter.lessons.map((lesson) => {
+        const moderation = latestModeration.get(lessonKey(course.id, chapter.id, lesson.id));
+        return moderation ? { ...lesson, moderation } : lesson;
+      }),
+    })),
+  }));
+
   return {
     role: meta.role,
     currentUserId: meta.currentUserId,
@@ -53,7 +71,7 @@ export async function fetchBootstrapData() {
     activeChapterId: meta.activeChapterId,
     activeLessonId: meta.activeLessonId,
     hero,
-    courses,
+    courses: coursesWithModeration,
     questions,
     inventoryCatalog,
     completedLessonIds: meta.completedLessonIds,
@@ -63,7 +81,7 @@ export async function fetchBootstrapData() {
     notes,
     classrooms,
     proposals,
-    moderationLogs,
+    moderationLogs: [...savedLogs.reverse(), ...seedLogs],
     studentHistory,
     lecturers,
     demoStudent,

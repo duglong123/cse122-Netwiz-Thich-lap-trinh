@@ -69,6 +69,7 @@
  * @property {string} reason
  * @property {string} actorName
  * @property {string} timestamp
+ * @property {import('./course.js').LessonModeration} [moderation] Trạng thái bài học sau thao tác.
  *
  * @typedef {Object} PersistedDemoState
  * @property {Role} role

@@ -85,6 +85,7 @@ export const AppProvider = ({ children }) => {
   const [apiError, setApiError] = useState(null);
   const stateRef = useRef(state);
   stateRef.current = state;
+  const moderationWrites = useRef(Promise.resolve());
   const apiConnectedRef = useRef(false);
   apiConnectedRef.current = apiStatus === 'connected';
   const [theme, setTheme] = useState(() => loadInitialTheme());
@@ -183,7 +184,7 @@ export const AppProvider = ({ children }) => {
     setApiError(null);
     try {
       const remote = await fetchBootstrapData();
-      setState(remote);
+      setState((prev) => ({ ...remote, role: prev.role, currentUserId: prev.currentUserId }));
       setApiStatus('connected');
     } catch (err) {
       setApiStatus('offline');
@@ -936,114 +937,62 @@ export const AppProvider = ({ children }) => {
     addToast(outcomeToast);
   };
 
-  const sendModerationWarning = ({ courseId, chapterId, lessonId, type, reason }) => {
-    const actorName = `${state.demoAdmin.name} (Admin)`;
-    const timestamp = nowFormatted();
-    let targetLabel = lessonId;
+  const moderateLesson = ({courseId, chapterId, lessonId, action, reason}) => {
+    const current = stateRef.current;
+    if (current.role !== 'admin' || !reason.trim()) return;
+    const course = current.courses.find((item) => item.id === courseId);
+    const chapter = course?.chapters.find((item) => item.id === chapterId);
+    const lesson = chapter?.lessons.find((item) => item.id === lessonId);
+    if (!lesson) return;
 
-    setState((prev) => {
-      const nextCourses = prev.courses.map((c) =>
-        c.id !== courseId
-          ? c
-          : {
-              ...c,
-              chapters: c.chapters.map((ch) =>
-                ch.id !== chapterId
-                  ? ch
-                  : {
-                      ...ch,
-                      lessons: ch.lessons.map((l) => {
-                        if (l.id !== lessonId) return l;
-                        targetLabel = `${c.title} › Chương ${ch.order} › ${l.title}`;
-                        return {
-                          ...l,
-                          moderation: {
-                            ...l.moderation,
-                            status: l.moderation.status === 'locked' ? 'locked' : 'warned',
-                            warnings: [{ id: `warn-${Date.now()}`, type, message: reason, actorName, createdAt: timestamp }, ...l.moderation.warnings],
-                          },
-                        };
-                      }),
-                    },
-              ),
-            },
-      );
-      const logEntry = { id: `mod-log-${Date.now()}`, action: type, targetLabel, courseId, chapterId, lessonId, reason, actorName, timestamp };
-      persistRemote(() => governanceService.createModerationLog(logEntry));
-      return { ...prev, courses: nextCourses, moderationLogs: [logEntry, ...prev.moderationLogs] };
+    const id = 'mod-log-' + crypto.randomUUID();
+    const actorName = current.demoAdmin.name + ' (Admin)';
+    const timestamp = nowFormatted();
+    const moderation = { ...lesson.moderation };
+    if (action === 'lock') {
+      Object.assign(moderation, { status: 'locked', reason, lockedBy: actorName, lockedAt: timestamp });
+    } else if (action === 'unlock') {
+      Object.assign(moderation, { status: 'normal', reason: undefined, lockedBy: undefined, lockedAt: undefined });
+    } else {
+      if (moderation.status !== 'locked') moderation.status = 'warned';
+      moderation.warnings = [
+        { id, type: action, message: reason, actorName, createdAt: timestamp },
+        ...moderation.warnings,
+      ];
+    }
+
+    const logEntry = {
+      id, action, courseId, chapterId, lessonId, reason, actorName, timestamp, moderation,
+      targetLabel: [course.title, 'Chương ' + chapter.order, lesson.title].join(' › '),
+    };
+    setState((prev) => ({
+      ...prev,
+      courses: prev.courses.map((item) => item.id === courseId ? {
+        ...item,
+        chapters: item.chapters.map((entry) => entry.id === chapterId ? {
+          ...entry,
+          lessons: entry.lessons.map((target) => target.id === lessonId ? { ...target, moderation } : target),
+        } : entry),
+      } : item),
+      moderationLogs: [logEntry, ...prev.moderationLogs],
+    }));
+    persistRemote(() => {
+      const write = moderationWrites.current.then(() => governanceService.createModerationLog(logEntry));
+      moderationWrites.current = write.catch(() => {});
+      return write;
     });
-    addToast({ type: 'warning', title: type === 'warning' ? 'Đã gửi cảnh báo cho giảng viên' : 'Đã gửi nhắc nhở rà soát' });
+    const titles = {
+      warning: 'Đã gửi cảnh báo cho giảng viên',
+      reminder: 'Đã gửi nhắc nhở rà soát',
+      lock: 'Đã khóa phần kiến thức',
+      unlock: 'Đã mở khóa nội dung kiến thức',
+    };
+    addToast({ type: action === 'unlock' ? 'success' : 'warning', title: titles[action] });
   };
 
-  const lockLessonContent = ({ courseId, chapterId, lessonId, reason }) => {
-    const actorName = `${state.demoAdmin.name} (Admin)`;
-    const timestamp = nowFormatted();
-    let targetLabel = lessonId;
-
-    setState((prev) => {
-      const nextCourses = prev.courses.map((c) =>
-        c.id !== courseId
-          ? c
-          : {
-              ...c,
-              chapters: c.chapters.map((ch) =>
-                ch.id !== chapterId
-                  ? ch
-                  : {
-                      ...ch,
-                      lessons: ch.lessons.map((l) => {
-                        if (l.id !== lessonId) return l;
-                        targetLabel = `${c.title} › Chương ${ch.order} › ${l.title}`;
-                        return {
-                          ...l,
-                          moderation: { ...l.moderation, status: 'locked', reason, lockedBy: actorName, lockedAt: timestamp },
-                        };
-                      }),
-                    },
-              ),
-            },
-      );
-      const logEntry = { id: `mod-log-${Date.now()}`, action: 'lock', targetLabel, courseId, chapterId, lessonId, reason, actorName, timestamp };
-      persistRemote(() => governanceService.createModerationLog(logEntry));
-      return { ...prev, courses: nextCourses, moderationLogs: [logEntry, ...prev.moderationLogs] };
-    });
-    addToast({ type: 'error', title: 'Đã khóa phần kiến thức', message: 'Dữ liệu & lịch sử phiên bản được giữ nguyên.' });
-  };
-
-  const unlockLessonContent = ({ courseId, chapterId, lessonId, reason }) => {
-    const actorName = `${state.demoAdmin.name} (Admin)`;
-    const timestamp = nowFormatted();
-    let targetLabel = lessonId;
-
-    setState((prev) => {
-      const nextCourses = prev.courses.map((c) =>
-        c.id !== courseId
-          ? c
-          : {
-              ...c,
-              chapters: c.chapters.map((ch) =>
-                ch.id !== chapterId
-                  ? ch
-                  : {
-                      ...ch,
-                      lessons: ch.lessons.map((l) => {
-                        if (l.id !== lessonId) return l;
-                        targetLabel = `${c.title} › Chương ${ch.order} › ${l.title}`;
-                        return {
-                          ...l,
-                          moderation: { ...l.moderation, status: 'normal', reason: undefined, lockedBy: undefined, lockedAt: undefined },
-                        };
-                      }),
-                    },
-              ),
-            },
-      );
-      const logEntry = { id: `mod-log-${Date.now()}`, action: 'unlock', targetLabel, courseId, chapterId, lessonId, reason, actorName, timestamp };
-      persistRemote(() => governanceService.createModerationLog(logEntry));
-      return { ...prev, courses: nextCourses, moderationLogs: [logEntry, ...prev.moderationLogs] };
-    });
-    addToast({ type: 'success', title: 'Đã mở khóa nội dung kiến thức' });
-  };
+  const sendModerationWarning = ({ type, ...target }) => moderateLesson({ ...target, action: type });
+  const lockLessonContent = (target) => moderateLesson({ ...target, action: 'lock' });
+  const unlockLessonContent = (target) => moderateLesson({ ...target, action: 'unlock' });
 
   return (
     <AppContext.Provider
