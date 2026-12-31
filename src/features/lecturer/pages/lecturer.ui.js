@@ -21,8 +21,12 @@ export function select(options, value, attrs = {}) {
   return input;
 }
 
-export const field = (label, input) =>
-  h('label', { className: 'nw-field' }, [h('span', { className: 'nw-label' }, label), input]);
+let fieldSequence = 0;
+export function field(label, control) {
+  const id = 'lecturer-field-label-' + ++fieldSequence;
+  control.setAttribute('aria-labelledby', id);
+  return h('label', { className: 'nw-field' }, [h('span', { className: 'nw-label', id }, label), control]);
+}
 
 export const input = (name, value = '', attrs = {}) =>
   h('input', { className: 'nw-input', name, value, ...attrs });
