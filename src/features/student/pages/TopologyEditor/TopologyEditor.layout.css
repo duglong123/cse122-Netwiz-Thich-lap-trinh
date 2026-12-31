@@ -1,0 +1,308 @@
+/* ==========================================================================
+   Student TopologyEditor — Calm Split-Pane Workspace Layout
+   ========================================================================== */
+
+.ste-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.ste-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  min-width: 0;
+}
+
+.ste-topbar-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.ste-title-wrap {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 360px;
+}
+
+.ste-title-input {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.ste-title-input:focus {
+  outline: 2px solid var(--blue-border);
+  outline-offset: 1px;
+  border-color: var(--blue);
+  background: var(--surface);
+}
+
+.ste-dirty-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.ste-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Split workspace */
+.ste-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .ste-workspace:not(.ste-workspace--focus) {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+.ste-canvas-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ste-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.ste-summary-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.875rem;
+  color: var(--text-body);
+}
+
+.ste-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ste-metric-value {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Right Drawer */
+.ste-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  min-width: 0;
+}
+
+.ste-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ste-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ste-drawer-intro {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.ste-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ste-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--reading-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+  transition: border-color 140ms ease;
+}
+
+.ste-item-card--active {
+  border-color: var(--blue-border);
+  background: var(--blue-soft);
+}
+
+.ste-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ste-item-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.ste-item-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  max-width: 68ch;
+}
+
+.ste-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.ste-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+}
+
+/* Filter chips */
+.ste-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ste-filter-chip {
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.ste-filter-chip--active {
+  color: var(--blue-fg);
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+}
+
+/* Diagnostics */
+.ste-diag-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--reading-bg);
+  min-width: 0;
+}
+
+.ste-diag-card--error {
+  border-color: var(--red-border);
+  background: var(--red-soft);
+}
+
+.ste-diag-card--warning {
+  border-color: var(--yellow-border);
+  background: var(--yellow-soft);
+}
+
+.ste-diag-card--ok {
+  border-color: var(--green-border);
+  background: var(--green-soft);
+}
+
+.ste-diag-msg {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.ste-diag-tip {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+/* Calm & reduced-motion compliance */
+[data-calm="true"] .ste-title-input,
+[data-calm="true"] .ste-item-card,
+[data-calm="true"] .ste-filter-chip {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ste-title-input,
+  .ste-item-card,
+  .ste-filter-chip {
+    transition: none;
+  }
+}

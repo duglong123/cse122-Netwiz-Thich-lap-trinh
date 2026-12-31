@@ -1,0 +1,312 @@
+/* ==========================================================================
+   Guest TopicFeedback — Calm 2-Column Topic Suggestion & Community Board
+   ========================================================================== */
+
+.gtf-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.gtf-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  min-width: 0;
+}
+
+.gtf-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.gtf-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  max-width: 68ch;
+}
+
+/* 2-column layout */
+.gtf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .gtf-layout {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  }
+}
+
+.gtf-form-col {
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .gtf-form-col {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+
+.gtf-reading-panel {
+  background: var(--reading-bg);
+}
+
+.gtf-form-intro {
+  margin: 0 0 var(--space-4) 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+.gtf-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.gtf-form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 520px) {
+  .gtf-form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gtf-success-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  margin-bottom: var(--space-4);
+}
+
+.gtf-success-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  min-width: 0;
+}
+
+.gtf-success-icon {
+  color: var(--green-fg);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.gtf-success-close {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  line-height: 1;
+}
+
+.gtf-success-close:hover {
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+/* Right Column: Community Board */
+.gtf-list-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.gtf-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  min-width: 0;
+}
+
+.gtf-filter-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .gtf-filter-controls {
+    grid-template-columns: minmax(0, 1fr) 220px;
+  }
+}
+
+.gtf-status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gtf-pill {
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.gtf-pill--active {
+  color: var(--blue-fg);
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+}
+
+.gtf-count-line {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.gtf-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.gtf-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--reading-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  min-width: 0;
+  transition: border-color 140ms ease;
+}
+
+.gtf-card:hover {
+  border-color: var(--line-strong);
+}
+
+.gtf-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.gtf-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gtf-card-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.gtf-card-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  max-width: 68ch;
+  word-break: break-word;
+}
+
+.gtf-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.gtf-card-author {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.gtf-upvote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-body);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.gtf-upvote-btn:hover {
+  border-color: var(--blue-border);
+  color: var(--blue-fg);
+}
+
+.gtf-upvote-btn--voted {
+  color: var(--blue-fg);
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+}
+
+/* Calm & reduced-motion compliance */
+[data-calm="true"] .gtf-pill,
+[data-calm="true"] .gtf-card,
+[data-calm="true"] .gtf-upvote-btn {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gtf-pill,
+  .gtf-card,
+  .gtf-upvote-btn {
+    transition: none;
+  }
+}

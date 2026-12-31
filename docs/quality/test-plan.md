@@ -2,16 +2,16 @@
 
 ## 1. Phạm vi Kiểm thử Hiện tại (`CSE122 Frontend Prototype`)
 
-Do dự án hiện ở giai đoạn **Frontend Prototype + Mock API (JSON Server)** và **chưa cài đặt** test runner (Vitest/Jest/Playwright), quy trình kiểm chứng tập trung vào 4 lớp:
+Do dự án hiện ở giai đoạn **Frontend Prototype + Mock API (JSON Server)**, thuần JavaScript (không còn bước `typecheck`) và **chưa cấu hình** test suite tự động trong `package.json`, quy trình kiểm chứng tập trung vào 4 lớp:
 
-1. **Static Type Safety (`npm.cmd run typecheck`):** Chạy `tsc --noEmit` với `strict: true`, `noUnusedLocals: true`, `noUnusedParameters: true`.
-2. **Production Bundle (`npm.cmd run build`):** Chạy `tsc && vite build`, đảm bảo đóng gói không lỗi module/CSS/asset.
+1. **Audit tĩnh & ranh giới CSS/JS:** Rà `0` mã `#hex` ngoài `tokens.css`, `0` `color-mix(`, `0` cú pháp TS, `0` Tailwind, `0` import chéo feature, và kiểm tra toàn bộ `navigate()` / liên kết markdown.
+2. **Production Bundle (`npm.cmd run build`):** Chạy `vite build`, đảm bảo đóng gói không lỗi module/CSS/asset.
 3. **Mock API CRUD (`json-server`):** Khởi động `npm.cmd run mock-api` trên cổng `3000` và kiểm tra trực tiếp `GET`, `POST`, `PUT`/`PATCH`, `DELETE` với `db.json` (và dọn sạch bản ghi test sau khi chạy).
-4. **Hồi quy thủ công 4 vai trò & Static Assets:** Xác minh điều hướng 15 màn hình, tải ảnh từ `public/images/`, bật/tắt Sáng/Tối và Dịu mắt (`Calm Mode`), và kiểm tra luồng offline fallback khi không bật JSON Server.
+4. **Hồi quy 4 vai trò, `ComponentLab` & `PagePreview`:** Xác minh điều hướng **28 màn hình** (kèm RBAC `403`/`404` và hash routing), 4 Lab Student, 5 workspace Lecturer, Sáng/Tối + Dịu mắt (`Calm Mode`), responsive (`1440px`/`1024px`/`768px`/`390px`) và offline fallback khi không bật JSON Server (thủ công hoặc Playwright CLI).
 
 ---
 
 ## 2. Hạn chế đã ghi nhận (`UNKNOWN` / Chưa tự động hóa)
-- Chưa có unit test tự động cho `buildBattleDeck`, `voteProposal` hay `apiClient`.
-- Chưa có kiểm thử trình duyệt headless/E2E (Playwright) hay kiểm tra pixel trên Chrome DevTools khi remote debugging chưa được kích hoạt.
+- Chưa có unit test tự động trong `package.json` cho `buildBattleDeck`, `voteProposal`, `subnetCalculator` hay `apiClient`.
+- Chưa có GitHub Actions workflow chạy lint/E2E tự động (mới có workflow build & deploy GitHub Pages).
 - Quy trình kiểm tra chi tiết từng mục xem tại [`testing-checklist.md`](./testing-checklist.md).

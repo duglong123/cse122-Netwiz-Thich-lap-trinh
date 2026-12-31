@@ -1,0 +1,150 @@
+.err403-wrap {
+  width: 100%;
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  box-sizing: border-box;
+}
+
+.err403-card {
+  width: 100%;
+  max-width: 620px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.err403-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+
+.err403-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.err403-icon-box {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background: var(--red-soft);
+  color: var(--red-fg);
+  border: 1px solid var(--red-border);
+}
+
+.err403-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.err403-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.err403-title {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 32px);
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.err403-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+.err403-role-highlight {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.err403-diag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.err403-diag-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.err403-diag-label {
+  color: var(--muted);
+}
+
+.err403-diag-val {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.err403-diag-sep {
+  color: var(--line-strong);
+}
+
+.err403-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-1);
+}
+
+@media (max-width: 480px) {
+  .err403-wrap {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .err403-body {
+    padding: var(--space-4);
+  }
+
+  .err403-diag-sep {
+    display: none;
+  }
+
+  .err403-actions > button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+[data-calm="true"] .err403-card,
+[data-calm="true"] .err403-icon-box {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .err403-card,
+  .err403-icon-box {
+    animation: none;
+    transition: none;
+  }
+}

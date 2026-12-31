@@ -1,6 +1,6 @@
 # Quy tắc Nghiệp vụ (Business Rules)
 
-Tài liệu này là nguồn tham chiếu chính về quy tắc nghiệp vụ của dự án **NetWiz**, tổng hợp từ đặc tả gốc [`docs/prompts/Prompt UI.md`](../prompts/Prompt%20UI.md) và đối chiếu trực tiếp với mã nguồn thực tế trong `src/`.
+Tài liệu này là nguồn tham chiếu chính về quy tắc nghiệp vụ của dự án **NetWiz**, tổng hợp từ đặc tả gốc [`docs/Usage/Prompts/Prompt UI.md`](../Usage/Prompts/Prompt%20UI.md) và đối chiếu trực tiếp với mã nguồn thực tế trong `src/`.
 
 ---
 
@@ -12,7 +12,7 @@ Hệ thống phân định 4 vai trò (`Role = 'guest' | 'student' | 'lecturer' 
 - **Lecturer:** Quản lý lớp học, biên soạn kiến thức/câu hỏi/Boss, biểu quyết khóa học chung và xem thống kê học tập của sinh viên.
 - **Admin:** Giám sát hoạt động, gửi cảnh báo/nhắc nhở và khóa/mở khóa nội dung kiến thức.
 
-> **Lưu ý hiện trạng:** Phân quyền hiện tại mới thực thi ở tầng giao diện điều hướng Frontend (`AppContext.tsx`). Chưa có cơ chế xác thực và phân quyền phía Backend (`PLANNED`).
+> **Lưu ý hiện trạng:** Phân quyền RBAC đã được thực thi ở tầng giao diện & định tuyến Frontend (`PageRouter.jsx` + `AppContext.jsx`, trả về `ForbiddenPage` `403` khi sai vai trò và `NotFoundPage` `404` khi sai route). Chưa có cơ chế xác thực và phân quyền phía Backend (`PLANNED`).
 
 ---
 
@@ -68,7 +68,7 @@ Hệ thống phân định 4 vai trò (`Role = 'guest' | 'student' | 'lecturer' 
 - **BR-GAM-02 (`IMPLEMENTED`):** Mỗi chương có một `InteractiveMission` (`match` ghép cặp, `order` sắp xếp, `scenario` tình huống); hoàn thành nhiệm vụ sẽ nhận vật phẩm thưởng (`rewardItemId`) vào Inventory và cộng XP.
 - **BR-GAM-03 (`IMPLEMENTED`):** Mỗi chương có một `Boss` riêng (hình ảnh, tên, `maxHp`, `attackPower`, `trait`). Trả lời đúng gây sát thương cho Boss; trả lời sai Boss phản công trừ HP Hero và ghi nhận vào `wrongAnswers` kèm lời giải thích (`explanation`).
 - **BR-GAM-04 (`IMPLEMENTED`):** Khi HP của Hero về `0`, trận đấu kết thúc ở trạng thái thất bại (`defeat`) và hướng dẫn người học quay lại ôn tập bài học / danh sách câu sai trước khi tái đấu.
-- **BR-GAM-05 (`IMPLEMENTED`):** Cơ chế bộ câu hỏi khi đánh lại (`buildBattleDeck` trong `BossBattle.tsx`):
+- **BR-GAM-05 (`IMPLEMENTED`):** Cơ chế bộ câu hỏi khi đánh lại (`buildBattleDeck` trong `BossBattle.jsx`):
   1. Giữ lại các câu hỏi đã trả lời sai của chương (`wrongQuestionIds`).
   2. Đối với các câu đã trả lời đúng (`passedQuestionIds`), tìm câu hỏi **mới** khác `id` trong ngân hàng đề của chương có **cùng `knowledgeObjective`** để thay thế.
   3. Bù thêm câu chưa làm (hoặc lặp lại nếu ngân hàng đề chương chưa đủ số câu mục tiêu) để đủ bộ câu hỏi trận đấu.

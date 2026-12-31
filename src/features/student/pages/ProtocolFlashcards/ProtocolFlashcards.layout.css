@@ -1,0 +1,457 @@
+/* ==========================================================================
+   ProtocolFlashcards — Anki-Inspired Ultra-Calm Active Recall & Micro-Quiz
+   Prefix: spf-
+   ========================================================================== */
+
+.spf-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.spf-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.spf-header-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 68ch;
+}
+
+.spf-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.spf-subtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.spf-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3);
+  min-width: 220px;
+}
+
+@media (max-width: 640px) {
+  .spf-header-right {
+    width: 100%;
+    align-items: stretch;
+  }
+}
+
+.spf-progress-wrap {
+  width: 100%;
+  min-width: 220px;
+}
+
+/* --- Filter Row --- */
+.spf-filters-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.spf-filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.spf-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.spf-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+  color: var(--text-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.spf-pill:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.spf-pill--active {
+  background: var(--yellow-soft);
+  border-color: var(--yellow-border);
+  color: var(--yellow-fg);
+}
+
+/* --- Centered Single Flashcard Stage --- */
+.spf-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.spf-card-shell {
+  width: 100%;
+  max-width: 680px;
+  min-width: 0;
+}
+
+.spf-card {
+  width: 100%;
+  min-height: 320px;
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--reading-bg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  cursor: pointer;
+  text-align: left;
+  transition: opacity 0.18s ease, border-color 0.18s ease;
+}
+
+.spf-card:hover {
+  border-color: var(--line-strong);
+}
+
+.spf-card:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.spf-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.spf-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.spf-card-index {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.spf-card-front-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+}
+
+.spf-card-hero {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.spf-card-prompt {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-body);
+  max-width: 52ch;
+}
+
+.spf-card-back-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: spfFadeSwap 0.18s ease-out;
+}
+
+@keyframes spfFadeSwap {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.spf-back-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.spf-back-protocol {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.spf-back-port {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--blue-fg);
+}
+
+.spf-back-desc {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.spf-back-detail {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+.spf-back-callouts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .spf-back-callouts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.spf-callout {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.spf-callout-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--yellow-fg);
+}
+
+.spf-callout-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.spf-card-footer-hint {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* --- Bottom Ergonomic Action Bar --- */
+.spf-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 680px;
+}
+
+.spf-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.spf-kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text);
+  margin-right: 4px;
+}
+
+/* --- Tab 2: Quick Quiz --- */
+.spf-quiz-shell {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.spf-quiz-card {
+  width: 100%;
+  max-width: 680px;
+  background: var(--reading-bg);
+  min-width: 0;
+}
+
+.spf-quiz-question {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.spf-quiz-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .spf-quiz-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.spf-quiz-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.spf-quiz-option:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+
+.spf-quiz-option:disabled {
+  cursor: default;
+}
+
+.spf-quiz-option--correct {
+  border-color: var(--green-border);
+  background: var(--green-soft);
+  color: var(--green-fg);
+}
+
+.spf-quiz-option--wrong {
+  border-color: var(--red-border);
+  background: var(--red-soft);
+  color: var(--red-fg);
+}
+
+.spf-quiz-explain {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.spf-quiz-explain-text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.spf-quiz-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.spf-quiz-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+}
+
+/* --- Calm & Reduced Motion Compliance --- */
+[data-calm="true"] .spf-pill,
+[data-calm="true"] .spf-card,
+[data-calm="true"] .spf-quiz-option {
+  transition: none;
+}
+
+[data-calm="true"] .spf-card-back-body {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spf-pill,
+  .spf-card,
+  .spf-quiz-option {
+    transition: none;
+  }
+
+  .spf-card-back-body {
+    animation: none;
+  }
+}

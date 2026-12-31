@@ -1,5 +1,5 @@
-import { apiClient } from './apiClient';
-import { API_ENDPOINTS } from './apiConfig';
+import { apiClient } from './apiClient.js';
+import { API_ENDPOINTS } from './apiConfig.js';
 
 export const noteService = {
   getNotes: () => apiClient.get(API_ENDPOINTS.notes),

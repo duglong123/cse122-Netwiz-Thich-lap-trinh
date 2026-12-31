@@ -44,7 +44,27 @@ function loadPersistedState() {
   }
 }
 
-const AppContext = createContext(null);
+export const AppContext = createContext(null);
+
+function parseHashRoute(hash) {
+  if (!hash) return null;
+  const cleaned = hash.replace(/^#\/?/, '').replace(/\/+$/, '');
+  if (!cleaned) return null;
+  if (cleaned.startsWith('shared-note/')) {
+    const noteId = cleaned.slice('shared-note/'.length);
+    return noteId ? { page: 'shared-note', noteId } : { page: 'shared-note' };
+  }
+  return { page: cleaned };
+}
+
+function syncHash(hashPath) {
+  if (typeof window === 'undefined') return;
+  if (window.location.pathname.includes('/Design/page-preview')) return;
+  const target = hashPath.startsWith('#') ? hashPath : `#/${hashPath.replace(/^\/+/, '')}`;
+  if (window.location.hash !== target) {
+    window.location.hash = target;
+  }
+}
 
 function defaultPageForRole(role) {
   switch (role) {
@@ -70,17 +90,15 @@ export const AppProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => loadInitialTheme());
   const [calmMode, setCalmMode] = useState(() => loadInitialCalm());
   const [page, setPage] = useState(() => {
-    const hash = window.location.hash.replace(/^#\/?/, '');
-    if (hash.startsWith('shared-note/')) return 'shared-note';
+    const parsed = parseHashRoute(window.location.hash);
+    if (parsed) return parsed.page;
     return defaultPageForRole(loadPersistedState().role);
   });
   const [sharedNoteId, setSharedNoteId] = useState(() => {
-    const hash = window.location.hash.replace(/^#\/?/, '');
-    if (hash.startsWith('shared-note/')) return hash.slice('shared-note/'.length);
-    return null;
+    const parsed = parseHashRoute(window.location.hash);
+    return parsed?.noteId ?? null;
   });
   const [toasts, setToasts] = useState([]);
-  const [loginModalOpen, setLoginModalOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -138,10 +156,12 @@ export const AppProvider = ({ children }) => {
 
   useEffect(() => {
     const onHashChange = () => {
-      const hash = window.location.hash.replace(/^#\/?/, '');
-      if (hash.startsWith('shared-note/')) {
-        setSharedNoteId(hash.slice('shared-note/'.length));
-        setPage('shared-note');
+      const parsed = parseHashRoute(window.location.hash);
+      if (parsed) {
+        if (parsed.noteId) setSharedNoteId(parsed.noteId);
+        setPage(parsed.page);
+      } else {
+        setPage(defaultPageForRole(stateRef.current.role));
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -211,9 +231,9 @@ export const AppProvider = ({ children }) => {
     }
     if (nextPage === 'shared-note' && opts?.noteId) {
       setSharedNoteId(opts.noteId);
-      window.location.hash = `#/shared-note/${opts.noteId}`;
-    } else if (window.location.hash.startsWith('#/shared-note/')) {
-      window.history.replaceState(null, '', `#/${nextPage}`);
+      syncHash(`#/shared-note/${opts.noteId}`);
+    } else {
+      syncHash(`#/${nextPage}`);
     }
     setPage(nextPage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -228,9 +248,10 @@ export const AppProvider = ({ children }) => {
           ? state.demoAdmin.id
           : state.lecturers[0].id);
 
+    const targetPage = defaultPageForRole(role);
     setState((prev) => ({ ...prev, role, currentUserId: nextUserId }));
-    setLoginModalOpen(false);
-    setPage(defaultPageForRole(role));
+    setPage(targetPage);
+    syncHash(`#/${targetPage}`);
     const roleLabel = role === 'student' ? 'Sinh viên' : role === 'lecturer' ? 'Giảng viên' : 'Quản trị viên';
     addToast({ type: 'success', title: `Đăng nhập thành công (${roleLabel})` });
   };
@@ -245,14 +266,15 @@ export const AppProvider = ({ children }) => {
       code: `2252${Math.floor(1000 + Math.random() * 8999)}`,
     };
     setState((prev) => ({ ...prev, role: 'student', currentUserId: newStudent.id, demoStudent: newStudent }));
-    setLoginModalOpen(false);
     setPage('student-dashboard');
+    syncHash('#/student-dashboard');
     addToast({ type: 'success', title: `Chào mừng ${newStudent.name}!` });
   };
 
   const logout = () => {
     setState((prev) => ({ ...prev, role: 'guest' }));
     setPage('landing');
+    syncHash('#/landing');
     addToast({ type: 'info', title: 'Đã chuyển về chế độ Khách (Guest)' });
   };
 
@@ -268,6 +290,7 @@ export const AppProvider = ({ children }) => {
     setState(fresh);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
     setPage('landing');
+    syncHash('#/landing');
     addToast({ type: 'info', title: 'Đã khôi phục dữ liệu Demo V3 về mặc định' });
   };
 
@@ -1016,8 +1039,6 @@ export const AppProvider = ({ children }) => {
         page,
         sharedNoteId,
         toasts,
-        loginModalOpen,
-        setLoginModalOpen,
         currentUser,
         navigate,
         loginAs,
