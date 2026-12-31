@@ -1,7 +1,7 @@
 import { h } from '../../../../utils/dom.js';
 import { button } from '../../../../components/ui/widget.ui.js';
 import { createTabs } from '../../../../components/ui/Tabs/Tabs.ui.js';
-import { createModal } from '../../../../components/ui/Modal/Modal.ui.js';
+import { createModal, createConfirmDialog } from '../../../../components/ui/Modal/Modal.ui.js';
 
 const labels = { all: 'Tất cả', normal: 'Bình thường', flagged: 'Cảnh báo', locked: 'Đã khóa' };
 const items = Object.entries(labels).map(([id, label]) => ({ id, label }));
@@ -19,6 +19,28 @@ export function mountUI(root, actions) {
 
   let modal;
   const close = () => modal?.destroy();
+  function confirm(row, action, title) {
+    const input = h('textarea', { rows: 3, required: action !== 'unlock' });
+    const error = h('p', { role: 'alert' });
+    modal = createConfirmDialog(root, {
+      isOpen: true, title, confirmLabel: 'Xác nhận',
+      content: h('div', { className: 'review-confirm' }, [
+        h('strong', {}, row.title),
+        h('label', {}, [action === 'unlock' ? 'Lý do (tùy chọn)' : 'Lý do (bắt buộc)', input]),
+        error,
+      ]),
+    }, {
+      onClose: close,
+      onConfirm() {
+        const message = actions.moderate(row, action, input.value);
+        if (!message) return close();
+        error.textContent = message;
+        input.focus();
+      },
+    });
+    input.focus();
+  }
+
   function read(row) {
     modal = createModal(root, {
       isOpen: true, title: row.title,
@@ -37,6 +59,10 @@ export function mountUI(root, actions) {
         h('p', {}, [labels[row.status], row.reason && ' · ' + row.reason]),
         h('div', { className: 'review-actions' }, [
           button('Xem chi tiết', () => read(row)),
+          row.status === 'normal' && button('Cảnh báo', () => confirm(row, 'warning', 'Cảnh báo')),
+          row.status !== 'locked' && button('Khóa', () => confirm(row, 'lock', 'Khóa học liệu'),
+            'btn nw-btn-danger nw-btn-sm'),
+          row.status !== 'normal' && button('Khôi phục', () => confirm(row, 'unlock', 'Khôi phục')),
         ]),
       ])));
       if (!rows.length) list.append(h('p', { role: 'status' }, 'Không tìm thấy học liệu phù hợp.'));
