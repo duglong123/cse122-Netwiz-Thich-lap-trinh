@@ -1,8 +1,9 @@
-export function buildBattleDeck(allQuestions, chapterId, passedIds, wrongIds, isFinalBoss) {
-  const chapterQuestions = (allQuestions || []).filter((q) => q.chapterId === chapterId);
-  const targetSize = isFinalBoss
-    ? Math.min(6, chapterQuestions.length)
-    : Math.min(5, chapterQuestions.length);
+export function buildBattleDeck(allQuestions, chapterId, passedIds, wrongIds, isFinalBoss, questionCount) {
+  const chapterQuestions = (allQuestions || []).filter(
+    (q) => q.chapterId === chapterId && (q.status == null || q.status === 'active'),
+  );
+  const configured = Number.isSafeInteger(questionCount) && questionCount > 0;
+  const targetSize = Math.min(configured ? questionCount : isFinalBoss ? 6 : 5, chapterQuestions.length);
   const deck = [];
   const usedIds = new Set();
 
@@ -46,7 +47,7 @@ export function buildBattleDeck(allQuestions, chapterId, passedIds, wrongIds, is
     }
   }
 
-  return deck;
+  return configured ? deck.slice(0, targetSize) : deck;
 }
 
 export function createBossBattleLogic({ store, query = {}, navigateTo }) {
@@ -97,13 +98,14 @@ export function createBossBattleLogic({ store, query = {}, navigateTo }) {
   }
 
   function rebuildDeck() {
-    const { state, chapter, isFinalBoss, progress } = getContext();
+    const { state, chapter, boss, isFinalBoss, progress } = getContext();
     deck = buildBattleDeck(
       state.questions,
       chapter?.id,
       progress.passedQuestionIds,
       progress.wrongQuestionIds,
       isFinalBoss,
+      boss?.questionCount,
     );
   }
 
