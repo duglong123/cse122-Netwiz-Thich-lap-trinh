@@ -158,3 +158,28 @@
 }
 
 .nw-badge-purple{color:var(--purple);border:1px solid currentColor}
+.nw-panel {
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-panel);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.nw-panel-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.nw-panel-title {
+
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.nw-panel-content {
+  padding: 24px;
+}
+
+.nw-eyebrow{color:var(--yellow-fg);font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:.75rem}
