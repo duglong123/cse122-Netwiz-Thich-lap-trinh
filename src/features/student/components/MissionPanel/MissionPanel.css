@@ -1,0 +1,319 @@
+.nw-mission-content {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.nw-mission-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.nw-mission-header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.nw-mission-badges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nw-mission-badge-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.nw-mission-title {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.nw-mission-description {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.nw-mission-reward-pill {
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-lg);
+  background: var(--yellow-soft);
+  border: 1px solid var(--yellow-border);
+  font-size: 0.75rem;
+  color: var(--yellow-fg);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nw-mission-reward-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.nw-mission-match-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.nw-mission-stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.nw-mission-stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.nw-mission-match-left-btn {
+  width: 100%;
+  padding: 0.875rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.nw-mission-match-left-btn-selected {
+  border-color: var(--yellow);
+  background: var(--yellow-soft);
+}
+
+.nw-mission-match-left-btn-matched {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.nw-mission-match-left-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.nw-mission-match-left-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.nw-mission-match-right-btn {
+  width: 100%;
+  padding: 0.875rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+  color: var(--muted);
+  text-align: left;
+  font-size: 0.875rem;
+  cursor: not-allowed;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.nw-mission-match-right-btn-active {
+  border-color: var(--yellow-border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.nw-mission-match-right-btn-active:hover {
+  background: var(--panel-2);
+}
+
+.nw-mission-order-row {
+  padding: 0.875rem;
+  border-radius: var(--radius-lg);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.nw-mission-order-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.nw-mission-order-index {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--yellow-soft);
+  border: 1px solid var(--yellow-border);
+  color: var(--yellow-fg);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nw-mission-order-text-wrap {
+  min-width: 0;
+}
+
+.nw-mission-order-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.nw-mission-order-detail {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.nw-mission-order-actions {
+  display: flex;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.nw-mission-scenario-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.nw-mission-scenario-prompt {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.nw-mission-scenario-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.nw-mission-scenario-option {
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+.nw-mission-scenario-option-selected {
+  background: var(--yellow);
+  color: var(--yellow-on);
+  border-color: var(--yellow);
+}
+
+.nw-mission-feedback {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+}
+
+.nw-mission-feedback-ok {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green-fg);
+}
+
+.nw-mission-feedback-err {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+  color: var(--red-fg);
+}
+
+.nw-mission-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.nw-mission-footer-actions {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.nw-mission-icon-sm {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.nw-mission-modal-body {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.nw-mission-modal-icon-wrap {
+  width: 3rem;
+  height: 3rem;
+
+  border-radius: var(--radius-lg);
+  background: var(--yellow-soft);
+  color: var(--yellow-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nw-mission-modal-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.nw-mission-modal-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.nw-mission-modal-desc {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .nw-mission-content {
+    padding: var(--space-8);
+  }
+}
+
+@media (min-width: 768px) {
+  .nw-mission-match-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
