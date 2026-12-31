@@ -27,7 +27,7 @@ export function createLogic({ store }) {
       accuracy: average(students.map((item) => item.accuracyRate ?? 0)),
       meanScore: graded.length ? average(graded.map((item) => 100 * Number(item.score) / (item.maxScore ?? 30))) : null,
       chapters: (course?.chapters ?? []).map((chapter) => ({
-        title: chapter.title, color: chapter.color,
+        title: chapter.title, color: 'var(--ch-' + chapter.order + ', var(--green))',
         completion: average(students.map((item) => item.completedChapters >= chapter.order ? 100 : 0)),
         boss: average(students.map((item) => item.bossesDefeated >= chapter.order ? 100 : 0)),
       })),
