@@ -1,0 +1,115 @@
+.nw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+
+.nw-btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+
+
+.nw-btn-secondary {
+  color: var(--text);
+  background: var(--panel-2);
+  border: 2px solid var(--line-strong);
+}
+
+.nw-btn-secondary:hover:not(:disabled) {
+  border-color: var(--yellow-fg);
+  color: var(--yellow-fg);
+  transform: translateY(-2px);
+}
+
+.nw-btn-outline {
+  color: var(--yellow-fg);
+  background: transparent;
+  border: 1px solid var(--yellow-border);
+}
+
+.nw-btn-outline:hover:not(:disabled) {
+  background: var(--yellow-soft);
+}
+
+.nw-btn-ghost {
+  color: var(--text-body);
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.nw-btn-ghost:hover:not(:disabled) {
+  color: var(--yellow-fg);
+  background: var(--yellow-soft);
+}
+
+.nw-btn-danger {
+  color: var(--red-on);
+  background: var(--red);
+  border: 2px solid var(--red);
+  box-shadow: 4px 4px 0 var(--red-shadow);
+}
+
+.nw-btn-danger:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+}
+
+.nw-btn-success {
+  color: var(--green-on);
+  background: var(--green);
+  border: 2px solid var(--green);
+  box-shadow: 4px 4px 0 var(--green-shadow);
+}
+
+.nw-btn-success:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+}
+
+
+.nw-btn-sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 11px;
+  gap: 6px;
+  border-radius: 8px;
+}
+
+.nw-btn-md {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 12px;
+  gap: 8px;
+  border-radius: 8px;
+}
+
+.nw-btn-lg {
+  min-height: 50px;
+  padding: 0 24px;
+  font-size: 13px;
+  gap: 10px;
+  border-radius: 8px;
+}
+
+.nw-btn-spinner {
+  width: 16px;
+  height: 16px;
+  animation: btnSpin 1s linear infinite;
+}
+
+@keyframes btnSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.nw-btn {gap:8px;border-radius:8px}
+.nw-btn-primary{background:var(--yellow);color:var(--yellow-on);border:2px solid var(--yellow)}
+.nw-btn-primary:hover{box-shadow:3px 3px var(--shadow);transform:translateY(-1px)}
+.nw-btn.is-loading{cursor:wait;opacity:.65}
