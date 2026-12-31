@@ -1,0 +1,136 @@
+.err404-wrap {
+  width: 100%;
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  box-sizing: border-box;
+}
+
+.err404-card {
+  width: 100%;
+  max-width: 620px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.err404-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+
+.err404-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.err404-icon-box {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background: var(--blue-soft);
+  color: var(--blue-fg);
+  border: 1px solid var(--blue-border);
+}
+
+.err404-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.err404-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.err404-title {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 32px);
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.err404-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+.err404-diag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  min-width: 0;
+}
+
+.err404-diag-tag {
+  color: var(--blue-fg);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.err404-diag-route {
+  color: var(--text);
+  background: transparent;
+  padding: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.err404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-1);
+}
+
+@media (max-width: 480px) {
+  .err404-wrap {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .err404-body {
+    padding: var(--space-4);
+  }
+
+  .err404-actions > button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+[data-calm="true"] .err404-card,
+[data-calm="true"] .err404-icon-box {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .err404-card,
+  .err404-icon-box {
+    animation: none;
+    transition: none;
+  }
+}
