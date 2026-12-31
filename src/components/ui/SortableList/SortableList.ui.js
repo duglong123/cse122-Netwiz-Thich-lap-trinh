@@ -1,6 +1,6 @@
 import { button, box, adapter } from '../widget.ui.js';
 export function createSortableList(root, initial, events = {}) {
-  let dragFromIndex, lockedShift, armed;
+  let dragFromIndex, lockedShift, armed, swap;
   function release() {
     if (armed) armed.draggable = false;
     armed = null;
@@ -11,6 +11,23 @@ export function createSortableList(root, initial, events = {}) {
     root
       .querySelectorAll('.is-drop-target,.is-swap-target')
       .forEach((el) => el.classList.remove('is-drop-target', 'is-swap-target'));
+  }
+  function swapTarget(event) {
+    const row = root.ownerDocument.elementFromPoint(event.clientX, event.clientY)
+      ?.closest('[data-sortable-index]');
+    return row && root.contains(row) ? row : null;
+  }
+  function moveSwap(event) {
+    if (swap?.pointerId !== event.pointerId) return;
+    const target = swapTarget(event);
+    if (target === swap.target) return;
+    swap.target?.classList.remove('is-swap-target');
+    swap.target = target;
+    target?.classList.add('is-swap-target');
+  }
+  function cancelSwap() {
+    swap?.target?.classList.remove('is-swap-target');
+    swap = null;
   }
   document.addEventListener('pointerup', release);
   document.addEventListener('pointercancel', release);
@@ -25,13 +42,30 @@ export function createSortableList(root, initial, events = {}) {
         const handle = button('⠿', null, 'sortable-handle', {
           disabled: p.disabled,
           'aria-label': 'Kéo để di chuyển',
-          onPointerdown: () => {
-            if (!p.disabled) {
+          onPointerdown: (event) => {
+            if (p.disabled || event.button !== 0) return;
+            if (event.shiftKey) {
+              // Chromium reserves Shift+drag for text selection on draggable elements.
+              event.preventDefault();
+              swap = { pointerId: event.pointerId, fromIndex: i, target: null };
+              event.currentTarget.setPointerCapture(event.pointerId);
+            } else {
               release();
               armed = row;
               row.draggable = true;
             }
           },
+          onPointermove: moveSwap,
+          onPointerup: (event) => {
+            if (swap?.pointerId !== event.pointerId) return;
+            const from = swap.fromIndex;
+            const target = swapTarget(event);
+            cancelSwap();
+            if (target && Number(target.dataset.sortableIndex) !== from) {
+              move(from, Number(target.dataset.sortableIndex), true);
+            }
+          },
+          onLostpointercapture: cancelSwap,
         });
         const row = box(
           'sortable-item',
@@ -51,6 +85,7 @@ export function createSortableList(root, initial, events = {}) {
               ),
           ],
           {
+            dataset: { sortableIndex: i },
             onDragstart: (e) => {
               if (armed !== row || p.disabled) {
                 e.preventDefault();
@@ -88,6 +123,7 @@ export function createSortableList(root, initial, events = {}) {
     },
     () => {
       clear();
+      cancelSwap();
       document.removeEventListener('pointerup', release);
       document.removeEventListener('pointercancel', release);
     },
