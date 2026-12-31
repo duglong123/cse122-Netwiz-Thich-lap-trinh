@@ -73,3 +73,10 @@ export function createModal(containerEl, initial, events = {}) {
   update(initial);
   return { update, destroy };
 }
+
+export function createConfirmDialog(root, initial, events = {}) {
+  const modal = createModal(root, {}, events);
+  const update = (p) => modal.update({ confirmLabel: 'Xác nhận', ...p });
+  update(initial);
+  return { update, destroy: modal.destroy };
+}
