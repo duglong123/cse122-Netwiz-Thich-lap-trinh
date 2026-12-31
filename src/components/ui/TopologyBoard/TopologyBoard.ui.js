@@ -7,7 +7,7 @@ export function createTopologyBoard(root, initial, events = {}) {
     space = false,
     drag,
     source,
-    pointer;
+    preview;
   const world = box('topo-world');
   const viewport = box('topo-viewport', world, { tabindex: 0, 'aria-label': 'Bảng sơ đồ mạng' });
   const toolbar = box('topo-toolbar');
@@ -39,7 +39,7 @@ export function createTopologyBoard(root, initial, events = {}) {
           () => {
             tool = id;
             source = null;
-            pointer = null;
+            preview = null;
             renderTools();
             draw();
           },
@@ -77,7 +77,7 @@ export function createTopologyBoard(root, initial, events = {}) {
     else if (tool === 'connect' && nodeId != null) {
       const fromId = source;
       source = fromId == null ? nodeId : null;
-      pointer = null;
+      preview = null;
       draw();
       if (fromId != null) events.onRequestConnect?.({ fromId, toId: nodeId });
     } else events.onSelectEntity?.(entity);
@@ -108,8 +108,12 @@ export function createTopologyBoard(root, initial, events = {}) {
         line(mid(a), mid(b), 'link-hit', { onClick: () => select(null, l.id) }),
       ];
     });
-    if (byId.has(source) && pointer)
-      wires.push(line(mid(byId.get(source)), pointer, 'link-line-preview'));
+    preview = null;
+    if (byId.has(source)) {
+      const start = mid(byId.get(source));
+      preview = line(start, start, 'link-line-preview');
+      wires.push(preview);
+    }
     clearAndMount(world, [
       svgEl('svg', { className: 'nw-topo-svg-layer' }, wires),
       nodes.map((n) =>
@@ -158,9 +162,10 @@ export function createTopologyBoard(root, initial, events = {}) {
   };
   viewport.onpointermove = (e) => {
     if (!drag) {
-      if (source != null) {
-        pointer = point(e);
-        draw();
+      if (preview) {
+        const { x, y } = point(e);
+        preview.setAttribute('x2', x);
+        preview.setAttribute('y2', y);
       }
       return;
     }
