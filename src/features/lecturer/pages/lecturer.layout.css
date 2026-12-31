@@ -1,0 +1,24 @@
+.lecturer-stack, .lecturer-page {
+  display: grid;
+  gap: var(--space-4, 1rem);
+  min-width: 0;
+}
+
+.lecturer-page { padding-block: 1rem 2rem; }
+.lecturer-page h1 { margin: 0; }
+.lecturer-page p { margin-block: 0; }
+.lecturer-page .nw-panel { min-width: 0; }
+.lecturer-page pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font: inherit; }
+.lecturer-row { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; }
+.lecturer-row .nw-field { flex: 1 1 12rem; }
+.lecturer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+.lecturer-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; align-items: start; }
+.lecturer-table { overflow-x: auto; }
+.lecturer-table table { width: 100%; border-collapse: collapse; }
+.lecturer-table :is(th, td) { text-align: left; padding: .625rem; border-bottom: 1px solid var(--border); }
+.lecturer-stat { font: 700 2rem/1 var(--font-display, sans-serif); }
+.lecturer-page .nw-topo-viewport { min-height: 320px; }
+
+@media (max-width: 720px) {
+  .lecturer-split { grid-template-columns: minmax(0, 1fr); }
+}
