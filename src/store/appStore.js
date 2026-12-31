@@ -287,6 +287,21 @@ export class AppStore extends EventTarget {
       };
 
       const wrongIdsThisRun = wrongEntries.map((w) => w.questionId);
+      const questionAttempts = { ...prev.questionAttempts };
+      for (const [questionId, isWrong] of [
+        ...passedIds.map((id) => [id, false]),
+        ...wrongIdsThisRun.map((id) => [id, true]),
+      ]) {
+        const studentId = prev.currentUserId;
+        const courseId = prev.activeCourseId;
+        const key = JSON.stringify([studentId, courseId, questionId]);
+        const record = questionAttempts[key];
+        questionAttempts[key] = {
+          studentId, courseId, questionId, chapterId,
+          attempts: (record?.attempts ?? 0) + 1,
+          wrong: (record?.wrong ?? 0) + Number(isWrong),
+        };
+      }
       const mergedPassed = Array.from(new Set([...prevProg.passedQuestionIds, ...passedIds])).filter(
         (id) => !wrongIdsThisRun.includes(id),
       );
@@ -351,6 +366,7 @@ export class AppStore extends EventTarget {
           },
         },
         wrongAnswers: updatedWrongAnswers,
+        questionAttempts,
         hero: {
           ...prev.hero,
           level: leveledUp ? prev.hero.level + 1 : prev.hero.level,
