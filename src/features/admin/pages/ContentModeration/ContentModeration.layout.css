@@ -208,3 +208,11 @@
   width: 0.875rem;
   height: 0.875rem;
 }
+.review-search, .review-list { display: grid; gap: 1rem; margin: 1.5rem 0; }
+.review-search input, .review-list article { background: var(--surface); color: inherit; padding: 1rem; border: 1px solid var(--line); border-radius: 1rem; min-width: 0; overflow-wrap: anywhere; }
+.review-search input { font: inherit; width: 100%; }
+.review-list h2 { font-size: 1.15rem; margin: .5rem 0; }
+.review-actions, .review-search + div .nw-tabs-tabs { display: flex; flex-wrap: wrap; gap: .75rem; }
+.review-actions { margin-top: 1rem; }
+.review-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+

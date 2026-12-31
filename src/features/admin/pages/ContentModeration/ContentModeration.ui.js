@@ -1,0 +1,46 @@
+import { h } from '../../../../utils/dom.js';
+import { button } from '../../../../components/ui/widget.ui.js';
+import { createTabs } from '../../../../components/ui/Tabs/Tabs.ui.js';
+import { createModal } from '../../../../components/ui/Modal/Modal.ui.js';
+
+const labels = { all: 'Tất cả', normal: 'Bình thường', flagged: 'Cảnh báo', locked: 'Đã khóa' };
+const items = Object.entries(labels).map(([id, label]) => ({ id, label }));
+
+export function mountUI(root, actions) {
+  const bar = h('div');
+  const tabs = createTabs(bar, { items, activeId: 'all' }, { onTabSelect: actions.filter });
+  const list = h('div', { className: 'review-list' });
+  const search = h('input', {
+    type: 'search', placeholder: 'Tìm theo tên bài hoặc chương',
+    onInput: e => actions.search(e.target.value),
+  });
+  root.replaceChildren(h('h1', {}, 'Kiểm duyệt nội dung'),
+    h('label', { className: 'review-search' }, ['Tìm học liệu', search]), bar, list);
+
+  let modal;
+  const close = () => modal?.destroy();
+  function read(row) {
+    modal = createModal(root, {
+      isOpen: true, title: row.title,
+      content: h('article', { className: 'review-body' }, [
+        h('strong', {}, row.summary), h('p', {}, row.content),
+      ]),
+    }, { onClose: close });
+  }
+
+  return {
+    update({ filter, rows }) {
+      tabs.update({ items, activeId: filter });
+      list.replaceChildren(...rows.map(row => h('article', {}, [
+        h('small', {}, row.context),
+        h('h2', {}, row.title),
+        h('p', {}, [labels[row.status], row.reason && ' · ' + row.reason]),
+        h('div', { className: 'review-actions' }, [
+          button('Xem chi tiết', () => read(row)),
+        ]),
+      ])));
+      if (!rows.length) list.append(h('p', { role: 'status' }, 'Không tìm thấy học liệu phù hợp.'));
+    },
+    destroy() { close(); tabs.destroy(); },
+  };
+}
