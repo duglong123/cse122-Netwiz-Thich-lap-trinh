@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi" data-root="../..">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="" />
+    <title>403 · Bạn chưa có quyền truy cập | NetWiz</title>
+    <script>
+      try {
+        const root = document.documentElement;
+        const theme = localStorage.getItem('netwiz_v3_theme');
+        root.dataset.theme = theme === 'light' ? 'light' : 'dark';
+        root.dataset.calm = String(localStorage.getItem('netwiz_v3_calm_mode') === 'true');
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="../../src/styles/index.css" />
+    <link
+      rel="stylesheet"
+      href="../../src/features/shared/pages/ForbiddenPage/ForbiddenPage.layout.css"
+    />
+  </head>
+  <body class="nw-shell-shell">
+    <header id="shell-header" class="nw-shell-header"></header>
+    <main id="page-root" class="err403-wrap"></main>
+    <footer id="shell-footer" class="nw-shell-footer"></footer>
+    <div id="toast-root"></div>
+    <script
+      type="module"
+      src="../../src/features/shared/pages/ForbiddenPage/ForbiddenPage.entry.js"
+    ></script>
+  </body>
+</html>

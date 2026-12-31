@@ -1,14 +1,14 @@
-import { courseService } from './courseService';
-import { governanceService } from './governanceService';
-import { noteService } from './noteService';
-import { userService } from './userService';
+import { courseService } from './courseService.js';
+import { governanceService } from './governanceService.js';
+import { noteService } from './noteService.js';
+import { userService } from './userService.js';
 
-export { apiClient, ApiError } from './apiClient';
-export { API_BASE_URL, API_ENDPOINTS, API_TIMEOUT_MS } from './apiConfig';
-export { courseService } from './courseService';
-export { userService } from './userService';
-export { noteService } from './noteService';
-export { governanceService } from './governanceService';
+export { apiClient, ApiError } from './apiClient.js';
+export { API_BASE_URL, API_ENDPOINTS, API_TIMEOUT_MS } from './apiConfig.js';
+export { courseService } from './courseService.js';
+export { userService } from './userService.js';
+export { noteService } from './noteService.js';
+export { governanceService } from './governanceService.js';
 
 /**
  * @returns {Promise<import('../../types/governance.js').PersistedDemoState>}

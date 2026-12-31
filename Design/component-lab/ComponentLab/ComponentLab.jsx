@@ -38,6 +38,7 @@ import {
 } from '../../../src/components/ui/ProgressBar/ProgressBar';
 import { Tabs } from '../../../src/components/ui/Tabs/Tabs';
 import { FileDropzone, formatFileSize } from '../../../src/components/ui/FileDropzone/FileDropzone';
+import { ImageFigure, ImageTextLayout } from '../../../src/components/ui/ImageFigure/ImageFigure';
 import { SortableList } from '../../../src/components/ui/SortableList/SortableList';
 import { TextLink } from '../../../src/components/ui/TextLink/TextLink';
 import { TopologyBoard } from '../../../src/components/ui/TopologyBoard/TopologyBoard';
@@ -50,6 +51,7 @@ import styles from './ComponentLab.module.css';
 
 // Newest-added first — prepend new shared UI components at the top.
 const SHARED_SECTIONS = [
+  { id: 'image-figure', label: 'ImageFigure', tag: 'NEW' },
   { id: 'dropzone', label: 'FileDropzone', tag: 'NEW' },
   { id: 'link', label: 'TextLink', tag: 'NEW' },
   { id: 'topology', label: 'TopologyBoard', tag: 'NEW' },
@@ -65,7 +67,7 @@ const SHARED_SECTIONS = [
   { id: 'feedback', label: 'Table & Feedback' },
 ];
 
-const ALL_SHARED_SECTION = { id: 'all', label: 'Tất cả UI', tag: '13' };
+const ALL_SHARED_SECTION = { id: 'all', label: 'Tất cả UI', tag: '14' };
 
 // Newest-added first — prepend new feature components at the top.
 const FEATURE_SECTIONS = [
@@ -135,7 +137,7 @@ function getSearchParams() {
 function readInitialSection() {
   const s = getSearchParams().get('section');
   if (s && ALL_SECTIONS.some((sec) => sec.id === s)) return s;
-  return 'dropzone';
+  return 'image-figure';
 }
 
 function readInitialTheme() {
@@ -179,6 +181,23 @@ export const ComponentLab = () => {
   const [dropAllowFolders, setDropAllowFolders] = useState(true);
   const [dropMultiple, setDropMultiple] = useState(true);
   const [dropDisabled, setDropDisabled] = useState(false);
+
+  const [itlLayout, setItlLayout] = useState('split');
+  const [itlPosition, setItlPosition] = useState('right');
+  const [itlMediaSize, setItlMediaSize] = useState('md');
+  const [itlVAlign, setItlVAlign] = useState('start');
+  const [itlGap, setItlGap] = useState('md');
+  const [itlSurface, setItlSurface] = useState(true);
+  const [itlFramed, setItlFramed] = useState(true);
+  const [itlZoomable, setItlZoomable] = useState(true);
+
+  const [imgSrcPreset, setImgSrcPreset] = useState('/images/hero-sentinel.jpg');
+  const [imgAspect, setImgAspect] = useState('16/9');
+  const [imgFit, setImgFit] = useState('cover');
+  const [imgAlign, setImgAlign] = useState('center');
+  const [imgMaxWidth, setImgMaxWidth] = useState('420');
+  const [imgFramed, setImgFramed] = useState(true);
+  const [imgZoomable, setImgZoomable] = useState(true);
 
   const [events, setEvents] = useState([]);
   const [toasts, setToasts] = useState([]);
@@ -468,6 +487,179 @@ export const ComponentLab = () => {
                   <NetworkInspector chapterId={inspectorChapterId} />
                 </PanelContent>
               </Panel>
+            )}
+
+            {show('image-figure') && (
+              <>
+                <Panel>
+                  <PanelHeader>
+                    <PanelTitle>ImageTextLayout (Bố cục Chữ &amp; Ảnh kiểu Sách giáo khoa / Word)</PanelTitle>
+                  </PanelHeader>
+                  <PanelContent className={styles.demoStack}>
+                    <div className={styles.controlsGrid}>
+                      <Select label="Kiểu bố cục (layout)" value={itlLayout} onChange={(e) => setItlLayout(e.target.value)}>
+                        <option value="split">split (2 cột song song)</option>
+                        <option value="wrap">wrap (Chữ bao quanh ảnh như Word)</option>
+                      </Select>
+                      <Select label="Vị trí ảnh (mediaPosition)" value={itlPosition} onChange={(e) => setItlPosition(e.target.value)}>
+                        <option value="right">right (Ảnh bên phải)</option>
+                        <option value="left">left (Ảnh bên trái)</option>
+                        <option value="top">top (Ảnh phía trên)</option>
+                        <option value="bottom">bottom (Ảnh phía dưới)</option>
+                      </Select>
+                      <Select label="Cỡ ảnh (mediaSize)" value={itlMediaSize} onChange={(e) => setItlMediaSize(e.target.value)}>
+                        <option value="sm">sm (32%)</option>
+                        <option value="md">md (42%)</option>
+                        <option value="lg">lg (50%)</option>
+                      </Select>
+                      <Select
+                        label="Căn dọc (verticalAlign)"
+                        value={itlVAlign}
+                        disabled={itlLayout === 'wrap' || itlPosition === 'top' || itlPosition === 'bottom'}
+                        onChange={(e) => setItlVAlign(e.target.value)}
+                      >
+                        <option value="start">start (Căn đỉnh)</option>
+                        <option value="center">center (Căn giữa)</option>
+                      </Select>
+                      <Select label="Khoảng cách (gap)" value={itlGap} onChange={(e) => setItlGap(e.target.value)}>
+                        <option value="sm">sm (14px)</option>
+                        <option value="md">md (20px)</option>
+                        <option value="lg">lg (28px)</option>
+                      </Select>
+                      <div className={styles.demoRow}>
+                        <label className={styles.checkLabel}>
+                          <input type="checkbox" checked={itlSurface} onChange={(e) => setItlSurface(e.target.checked)} />
+                          surface
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input type="checkbox" checked={itlFramed} onChange={(e) => setItlFramed(e.target.checked)} />
+                          framed
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input type="checkbox" checked={itlZoomable} onChange={(e) => setItlZoomable(e.target.checked)} />
+                          zoomable
+                        </label>
+                      </div>
+                    </div>
+
+                    <ImageTextLayout
+                      layout={itlLayout}
+                      mediaPosition={itlPosition}
+                      mediaSize={itlMediaSize}
+                      verticalAlign={itlVAlign}
+                      gap={itlGap}
+                      surface={itlSurface}
+                      media={
+                        <ImageFigure
+                          src="/images/boss-3.jpg"
+                          alt="Minh họa nút phòng thủ trung tâm của mô hình OSI 7 tầng"
+                          label="Hình 3.1"
+                          caption="Cấu trúc phân tầng OSI và luồng đóng gói dữ liệu từ tầng Ứng dụng xuống Vật lý."
+                          aspectRatio="4/3"
+                          framed={itlFramed}
+                          zoomable={itlZoomable}
+                          onLoad={() => logEvent('ImageFigure (layout) loaded: /images/boss-3.jpg')}
+                          onError={() => logEvent('ImageFigure (layout) error: /images/boss-3.jpg')}
+                        />
+                      }
+                    >
+                      <h4 style={{ margin: 0, color: 'var(--text)', fontSize: 16, fontWeight: 800 }}>
+                        Cơ chế đóng gói dữ liệu (Encapsulation) trong mô hình OSI
+                      </h4>
+                      <p>
+                        Khi một gói tin rời khỏi ứng dụng người dùng, dữ liệu đi lần lượt từ tầng trên xuống tầng dưới
+                        theo mô hình 7 tầng OSI. Tại mỗi tầng, hệ thống gắn thêm phần tiêu đề (<em>header</em>) chứa
+                        thông tin điều khiển như số cổng TCP (<code className="mono">Port 443</code>), địa chỉ IP logic
+                        (<code className="mono">192.168.1.10</code>) và địa chỉ vật lý MAC.
+                      </p>
+                      <p>
+                        Ở chế độ <strong>wrap</strong> (giống <em>Square Text Wrap</em> trong Microsoft Word), văn bản
+                        sẽ chảy song song bên cạnh hình minh họa rồi tự động tràn sang toàn bộ chiều rộng ngay bên dưới
+                        khi vượt qua chiều cao của khung ảnh. Khi chuyển sang chế độ <strong>split</strong>, chữ và ảnh
+                        giữ thành hai cột tách biệt giống trang sách giáo khoa hiện đại.
+                      </p>
+                      <p>
+                        Đọc thêm đặc tả gốc tại{' '}
+                        <TextLink href="https://datatracker.ietf.org/doc/html/rfc791" external>
+                          RFC 791 – Internet Protocol
+                        </TextLink>{' '}
+                        hoặc nhấn trực tiếp vào hình minh họa bên cạnh để mở chế độ xem phóng to (Lightbox).
+                      </p>
+                    </ImageTextLayout>
+                  </PanelContent>
+                </Panel>
+
+                <Panel>
+                  <PanelHeader>
+                    <PanelTitle>ImageFigure (Hoạt động độc lập / Standalone)</PanelTitle>
+                  </PanelHeader>
+                  <PanelContent className={styles.demoStack}>
+                    <div className={styles.controlsGrid}>
+                      <Select label="Ảnh mẫu (src)" value={imgSrcPreset} onChange={(e) => setImgSrcPreset(e.target.value)}>
+                        <option value="/images/hero-sentinel.jpg">Hero Sentinel (/images/hero-sentinel.jpg)</option>
+                        <option value="/images/boss-1.jpg">Boss Ch.1 (/images/boss-1.jpg)</option>
+                        <option value="/images/boss-5.jpg">Boss Ch.5 (/images/boss-5.jpg)</option>
+                        <option value="/images/not-found-demo.jpg">Lỗi tải ảnh (404 demo)</option>
+                        <option value="">Rỗng (empty state)</option>
+                      </Select>
+                      <Select label="Tỷ lệ khung (aspectRatio)" value={imgAspect} onChange={(e) => setImgAspect(e.target.value)}>
+                        <option value="auto">auto (Tự nhiên)</option>
+                        <option value="16/9">16/9</option>
+                        <option value="4/3">4/3</option>
+                        <option value="3/2">3/2</option>
+                        <option value="1/1">1/1</option>
+                      </Select>
+                      <Select label="Kiểu co giãn (fit)" value={imgFit} onChange={(e) => setImgFit(e.target.value)}>
+                        <option value="cover">cover (Phủ đầy khung)</option>
+                        <option value="contain">contain (Giữ trọn nội dung)</option>
+                      </Select>
+                      <Select label="Căn lề (align)" value={imgAlign} onChange={(e) => setImgAlign(e.target.value)}>
+                        <option value="left">left</option>
+                        <option value="center">center</option>
+                        <option value="right">right</option>
+                      </Select>
+                      <Select label="Chiều rộng tối đa (maxWidth)" value={imgMaxWidth} onChange={(e) => setImgMaxWidth(e.target.value)}>
+                        <option value="100%">100% (Toàn khung)</option>
+                        <option value="420">420px</option>
+                        <option value="280">280px</option>
+                      </Select>
+                      <div className={styles.demoRow}>
+                        <label className={styles.checkLabel}>
+                          <input type="checkbox" checked={imgFramed} onChange={(e) => setImgFramed(e.target.checked)} />
+                          framed
+                        </label>
+                        <label className={styles.checkLabel}>
+                          <input type="checkbox" checked={imgZoomable} onChange={(e) => setImgZoomable(e.target.checked)} />
+                          zoomable
+                        </label>
+                      </div>
+                    </div>
+
+                    <ImageFigure
+                      src={imgSrcPreset}
+                      alt={
+                        imgSrcPreset === '/images/not-found-demo.jpg'
+                          ? 'Sơ đồ mẫu bị lỗi đường dẫn để kiểm tra fallback'
+                          : 'Hình minh họa độc lập trong thư viện NetWiz'
+                      }
+                      label="Hình 1.1"
+                      caption={
+                        imgSrcPreset
+                          ? `Đường dẫn: ${imgSrcPreset} — hỗ trợ phóng to Lightbox, bàn phím Escape và tự co giãn responsive.`
+                          : 'Chưa truyền src hợp lệ — component hiển thị trạng thái rỗng an toàn.'
+                      }
+                      aspectRatio={imgAspect}
+                      fit={imgFit}
+                      align={imgAlign}
+                      maxWidth={imgMaxWidth === '100%' ? '100%' : Number(imgMaxWidth)}
+                      framed={imgFramed}
+                      zoomable={imgZoomable}
+                      onLoad={() => logEvent(`ImageFigure (standalone) loaded: ${imgSrcPreset}`)}
+                      onError={() => logEvent(`ImageFigure (standalone) error: ${imgSrcPreset}`)}
+                    />
+                  </PanelContent>
+                </Panel>
+              </>
             )}
 
             {show('topology') && (

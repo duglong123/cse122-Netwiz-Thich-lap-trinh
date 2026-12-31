@@ -1,34 +1,42 @@
 <!doctype html>
-<html lang="vi" data-theme="dark" data-calm="false">
+<html lang="vi" data-root="." data-theme="dark" data-calm="false">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111824" />
     <title>NetWiz // Superhero Academy</title>
+    <script>
+      (function () {
+        try {
+          var hash = window.location.hash || '';
+          var m = hash.match(/^#\/shared-note\/([^/?#]+)/);
+          if (m) {
+            window.location.replace('./pages/guest/shared-note.html?noteId=' + encodeURIComponent(decodeURIComponent(m[1])));
+            return;
+          }
+          var root = document.documentElement;
+          var t = localStorage.getItem('netwiz_v3_theme');
+          root.dataset.theme = t === 'light' ? 'light' : 'dark';
+          root.dataset.calm = String(localStorage.getItem('netwiz_v3_calm_mode') === 'true');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', t === 'light' ? '#f2efe9' : '#111824');
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('netwiz_v3_theme');
-          if (t === 'light' || t === 'dark') {
-            document.documentElement.setAttribute('data-theme', t);
-            var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', t === 'light' ? '#f2efe9' : '#111824');
-          }
-          if (localStorage.getItem('netwiz_v3_calm_mode') === 'true') {
-            document.documentElement.setAttribute('data-calm', 'true');
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <link rel="stylesheet" href="./src/styles/index.css" />
+    <link rel="stylesheet" href="./src/features/guest/pages/LandingPage/LandingPage.layout.css" />
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/app/main.jsx"></script>
+  <body class="nw-shell-shell">
+    <header id="shell-header" class="nw-shell-header"></header>
+    <main id="page-root" class="container nw-shell-main"></main>
+    <footer id="shell-footer" class="nw-shell-footer"></footer>
+    <div id="toast-root"></div>
+    <script type="module" src="./src/features/guest/pages/LandingPage/LandingPage.entry.js"></script>
   </body>
 </html>

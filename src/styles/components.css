@@ -1,0 +1,433 @@
+@import '../components/layout/AcademyShell/AcademyShell.css';
+@import '../components/ui/TopologyBoard/TopologyBoard.css';
+@import '../features/student/components/NetworkInspector/NetworkInspector.css';
+@import '../features/student/components/MissionPanel/MissionPanel.css';
+@import '../components/ui/FileDropzone/FileDropzone.css';
+@import '../components/ui/SortableList/SortableList.css';
+@import '../components/ui/ImageFigure/ImageFigure.css';
+@import '../components/ui/Modal/Modal.css';
+@import '../components/ui/Dropdown/Dropdown.css';
+@import '../components/ui/Tabs/Tabs.css';
+@import '../components/ui/DataFeedback/DataFeedback.css';
+.nw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+
+.nw-btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+
+
+.nw-btn-secondary {
+  color: var(--text);
+  background: var(--panel-2);
+  border: 2px solid var(--line-strong);
+}
+
+.nw-btn-secondary:hover:not(:disabled) {
+  border-color: var(--yellow-fg);
+  color: var(--yellow-fg);
+  transform: translateY(-2px);
+}
+
+.nw-btn-outline {
+  color: var(--yellow-fg);
+  background: transparent;
+  border: 1px solid var(--yellow-border);
+}
+
+.nw-btn-outline:hover:not(:disabled) {
+  background: var(--yellow-soft);
+}
+
+.nw-btn-ghost {
+  color: var(--text-body);
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.nw-btn-ghost:hover:not(:disabled) {
+  color: var(--yellow-fg);
+  background: var(--yellow-soft);
+}
+
+.nw-btn-danger {
+  color: var(--red-on);
+  background: var(--red);
+  border: 2px solid var(--red);
+  box-shadow: 4px 4px 0 var(--red-shadow);
+}
+
+.nw-btn-danger:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+}
+
+.nw-btn-success {
+  color: var(--green-on);
+  background: var(--green);
+  border: 2px solid var(--green);
+  box-shadow: 4px 4px 0 var(--green-shadow);
+}
+
+.nw-btn-success:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+}
+
+
+.nw-btn-sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 11px;
+  gap: 6px;
+  border-radius: 8px;
+}
+
+.nw-btn-md {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 12px;
+  gap: 8px;
+  border-radius: 8px;
+}
+
+.nw-btn-lg {
+  min-height: 50px;
+  padding: 0 24px;
+  font-size: 13px;
+  gap: 10px;
+  border-radius: 8px;
+}
+
+.nw-btn-spinner {
+  width: 16px;
+  height: 16px;
+  animation: btnSpin 1s linear infinite;
+}
+
+@keyframes btnSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.nw-btn {gap:8px;border-radius:8px}
+.nw-btn-primary{background:var(--yellow);color:var(--yellow-on);border:2px solid var(--yellow)}
+.nw-btn-primary:hover{box-shadow:3px 3px var(--shadow);transform:translateY(-1px)}
+.nw-btn.is-loading{cursor:wait;opacity:.65}
+.nw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.nw-badge-yellow {
+  background: var(--yellow-soft);
+  color: var(--yellow-fg);
+  border-color: var(--yellow-border);
+}
+
+.nw-badge-blue {
+  background: var(--blue-soft);
+  color: var(--blue-fg);
+  border-color: var(--blue-border);
+}
+
+.nw-badge-green {
+  background: var(--green-soft);
+  color: var(--green-fg);
+  border-color: var(--green-border);
+}
+
+.nw-badge-red {
+  background: var(--red-soft);
+  color: var(--red-fg);
+  border-color: var(--red-border);
+}
+
+.nw-badge-muted {
+  background: var(--panel-2);
+  color: var(--text-body);
+  border-color: var(--line);
+}
+
+.nw-badge-purple{color:var(--purple);border:1px solid currentColor}
+.nw-panel {
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-panel);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.nw-panel-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.nw-panel-title {
+
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.nw-panel-content {
+  padding: 24px;
+}
+
+.nw-eyebrow{color:var(--yellow-fg);font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:.75rem}
+.nw-progress {
+  width: 100%;
+}
+
+.nw-progress-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+
+}
+
+.nw-progress-label-value {
+  color: var(--text);
+}
+
+.nw-progress-track {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--track);
+}
+
+.nw-progress-track-sm {
+  height: 6px;
+}
+
+.nw-progress-track-md {
+  height: 10px;
+}
+
+.nw-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 400ms ease;
+}
+
+.nw-progress-boss-label-row {
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--stage-ink-faint);
+}
+
+.nw-progress-boss-value {
+  color: var(--stage-red-fg);
+}
+
+.nw-progress-track{height:8px}
+.nw-progress-fill{width:var(--progress-pct,0%);background:var(--yellow)}
+.nw-hero-hp{background:var(--green)}
+.nw-boss-hp{background:var(--red)}
+.nw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nw-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+:is(.nw-input,.nw-select,.nw-textarea) {
+  width: 100%;
+  border-radius: 8px;
+  background: var(--reading-bg);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--text);
+  transition: border-color 150ms ease;
+}
+
+:is(.nw-input,.nw-select,.nw-textarea)::placeholder {
+  color: var(--placeholder);
+}
+
+:is(.nw-input,.nw-select,.nw-textarea):hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+
+:is(.nw-input,.nw-select,.nw-textarea):disabled {
+  opacity: 0.5;
+}
+
+.is-invalid {
+  border-color: var(--red);
+}
+
+.is-invalid:hover:not(:disabled) {
+  border-color: var(--red);
+}
+
+.nw-input {
+  height: 40px;
+  padding: 0 14px;
+}
+
+.nw-textarea {
+  padding: 14px;
+  line-height: 1.625;
+}
+
+.nw-select {
+  height: 40px;
+  padding: 0 12px;
+}
+
+.nw-field-error {
+  display: block;
+  font-size: 12px;
+  color: var(--red-fg);
+}
+
+.nw-hint {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.nw-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+
+  cursor: pointer;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 150ms ease, text-decoration-color 150ms ease, opacity 150ms ease;
+}
+
+.nw-link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+
+.nw-link-tone-blue {
+  color: var(--blue);
+}
+
+.nw-link-tone-yellow {
+  color: var(--yellow);
+}
+
+.nw-link-tone-teal {
+  color: var(--teal);
+}
+
+.nw-link-tone-muted {
+  color: var(--muted);
+}
+
+.nw-link-tone-muted:hover:not(.nw-link-disabled):not(:disabled) {
+  color: var(--text);
+}
+
+.nw-link-tone-danger {
+  color: var(--red);
+}
+
+.nw-link-tone-inherit {
+  color: inherit;
+}
+
+
+.nw-link-underline-hover {
+  text-decoration: none;
+}
+
+.nw-link-underline-hover:hover:not(.nw-link-disabled):not(:disabled) {
+  text-decoration: underline;
+}
+
+.nw-link-underline-always {
+  text-decoration: underline;
+}
+
+.nw-link-underline-none {
+  text-decoration: none;
+}
+
+
+.nw-link-size-inherit {
+  font-size: inherit;
+}
+
+.nw-link-size-sm {
+  font-size: 12px;
+}
+
+.nw-link-size-md {
+  font-size: 14px;
+}
+
+.nw-link-size-lg {
+  font-size: 16px;
+}
+
+
+.nw-link-disabled,
+.nw-link:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nw-link-external {
+  align-self: center;
+  flex-shrink: 0;
+}
+
+[data-calm="true"] .nw-link {
+  transition: none;
+}
+
+.nw-link{color:var(--blue)}
+.nw-link-external{display:inline-flex;gap:.4em}
