@@ -10,20 +10,26 @@ export function createLogic({ store }) {
     const studentIds = new Set(students.map(({ id }) => id));
     const graded = submissions(state).filter((item) =>
       item.classroomId === room?.id && item.status !== 'pending' && Number.isFinite(item.score) && item.maxScore > 0);
-    const counts = new Map();
+    const topics = new Map();
+    function getTopic(record) {
+      const topic = state.questions.find(({ id }) => id === record.questionId)?.knowledgeObjective ?? record.chapterId;
+      if (!topics.has(topic)) topics.set(topic, { topic, attempts: 0, wrong: 0, recordedErrors: 0 });
+      return topics.get(topic);
+    }
+    for (const record of Object.values(state.questionAttempts ?? {})) {
+      if (record.courseId !== course?.id || !studentIds.has(record.studentId)) continue;
+      const topic = getTopic(record);
+      topic.attempts += record.attempts;
+      topic.wrong += record.wrong;
+    }
     for (const record of state.wrongAnswers) {
       const studentId = record.studentId ?? state.demoStudent?.id;
       if (record.courseId !== course?.id || (record.classroomId && record.classroomId !== room?.id) || !studentIds.has(studentId)) continue;
-      const question = state.questions.find(({ id }) => id === record.questionId);
-      const topic = question?.knowledgeObjective ?? record.chapterId;
-      counts.set(topic, (counts.get(topic) ?? 0) + (record.attempts ?? 1));
-    }
-    for (const student of students) {
-      for (const topic of student.difficultTopics ?? []) counts.set(topic, (counts.get(topic) ?? 0) + 1);
+      getTopic(record).recordedErrors += record.attempts ?? 1;
     }
     return {
       classes, room, size: students.length,
-      hasData: Boolean(graded.length || counts.size || students.some((student) =>
+      hasData: Boolean(graded.length || topics.size || students.some((student) =>
         student.progressPercent || student.completedChapterIds?.length || student.completedChapters ||
         student.defeatedBossChapterIds?.length || student.bossesDefeated || student.accuracyRate)),
       averageScore: graded.length
@@ -37,7 +43,9 @@ export function createLogic({ store }) {
         boss: percent(students.filter((student) =>
           student.defeatedBossChapterIds?.includes(chapter.id) ?? student.bossesDefeated >= chapter.order).length, students.length),
       })),
-      topics: [...counts].sort((a, b) => b[1] - a[1]),
+      topics: [...topics.values()].filter((item) => item.wrong || item.recordedErrors)
+        .map((item) => ({ ...item, rate: item.attempts ? percent(item.wrong, item.attempts) : null }))
+        .sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1) || b.recordedErrors - a.recordedErrors),
     };
   }, (refresh) => ({
     select(id) {
