@@ -650,6 +650,7 @@ export class AppStore extends EventTarget {
         summary: proposalSummary?.trim() || `Đề xuất cập nhật nội dung "${title}"`,
         beforeContent: existingLesson.content,
         afterContent: content,
+        lessonChanges: { title, durationMinutes, summary, keyTakeaways },
         createdAt: nowFormatted(),
         status: 'pending',
         votes: {
@@ -855,6 +856,14 @@ export class AppStore extends EventTarget {
 
   voteProposal(proposalId, decision, comment) {
     const voterId = this.currentUser?.id ?? this.state.lecturers[0].id;
+    const target = this.state.proposals.find((proposal) => proposal.id === proposalId);
+    const collaborators = this.state.courses.find((course) => course.id === target?.courseId)?.collaboratorIds;
+    if (
+      this.state.role !== 'lecturer' || target?.status !== 'pending' ||
+      !collaborators?.includes(voterId) || target.votes?.[voterId] ||
+      !['approved', 'rejected'].includes(decision) ||
+      (decision === 'rejected' && !comment?.trim())
+    ) return;
     let outcomeToast = { type: 'info', title: 'Đã ghi nhận biểu quyết' };
 
     this.updateState((prev) => {
@@ -893,6 +902,7 @@ export class AppStore extends EventTarget {
                           l.id === proposal.lessonId
                             ? {
                                 ...l,
+                                ...(proposal.lessonChanges ?? {}),
                                 content: proposal.afterContent,
                                 version: l.version + 1,
                                 versionHistory: [
