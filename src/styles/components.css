@@ -113,3 +113,48 @@
 .nw-btn-primary{background:var(--yellow);color:var(--yellow-on);border:2px solid var(--yellow)}
 .nw-btn-primary:hover{box-shadow:3px 3px var(--shadow);transform:translateY(-1px)}
 .nw-btn.is-loading{cursor:wait;opacity:.65}
+.nw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.nw-badge-yellow {
+  background: var(--yellow-soft);
+  color: var(--yellow-fg);
+  border-color: var(--yellow-border);
+}
+
+.nw-badge-blue {
+  background: var(--blue-soft);
+  color: var(--blue-fg);
+  border-color: var(--blue-border);
+}
+
+.nw-badge-green {
+  background: var(--green-soft);
+  color: var(--green-fg);
+  border-color: var(--green-border);
+}
+
+.nw-badge-red {
+  background: var(--red-soft);
+  color: var(--red-fg);
+  border-color: var(--red-border);
+}
+
+.nw-badge-muted {
+  background: var(--panel-2);
+  color: var(--text-body);
+  border-color: var(--line);
+}
+
+.nw-badge-purple{color:var(--purple);border:1px solid currentColor}
