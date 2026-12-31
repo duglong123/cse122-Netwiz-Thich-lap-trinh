@@ -1,3 +1,4 @@
+@import '../components/layout/AcademyShell/AcademyShell.css';
 @import '../components/ui/TopologyBoard/TopologyBoard.css';
 @import '../features/student/components/NetworkInspector/NetworkInspector.css';
 @import '../features/student/components/MissionPanel/MissionPanel.css';
