@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi" data-root="../.." data-theme="dark" data-calm="false">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111824" />
+    <title>Ngân hàng đề | NetWiz</title>
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var t = localStorage.getItem('netwiz_v3_theme');
+          root.dataset.theme = t === 'light' ? 'light' : 'dark';
+          root.dataset.calm = String(localStorage.getItem('netwiz_v3_calm_mode') === 'true');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', t === 'light' ? '#f2efe9' : '#111824');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../src/styles/index.css" />
+    <link rel="stylesheet" href="../../src/features/lecturer/pages/LecturerExerciseBuild/LecturerExerciseBuild.layout.css" />
+  </head>
+  <body class="nw-shell-shell">
+    <header id="shell-header" class="nw-shell-header"></header>
+    <main id="page-root" class="container nw-shell-main"></main>
+    <footer id="shell-footer" class="nw-shell-footer"></footer>
+    <div id="toast-root"></div>
+    <script type="module" src="../../src/features/lecturer/pages/LecturerExerciseBuild/LecturerExerciseBuild.entry.js"></script>
+  </body>
+</html>
