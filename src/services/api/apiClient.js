@@ -1,4 +1,4 @@
-import { API_BASE_URL, API_TIMEOUT_MS } from './apiConfig';
+import { API_BASE_URL, API_TIMEOUT_MS } from './apiConfig.js';
 
 export class ApiError extends Error {
   /**
@@ -22,7 +22,7 @@ export class ApiError extends Error {
  */
 async function request(endpoint, init = {}) {
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+  const timeoutId = globalThis.setTimeout(() => controller.abort(), API_TIMEOUT_MS);
 
   const headers = new Headers(init.headers);
   if (init.body && !headers.has('Content-Type')) {
@@ -69,7 +69,7 @@ async function request(endpoint, init = {}) {
       endpoint,
     );
   } finally {
-    window.clearTimeout(timeoutId);
+    globalThis.clearTimeout(timeoutId);
   }
 }
 
