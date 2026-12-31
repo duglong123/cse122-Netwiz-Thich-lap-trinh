@@ -19,8 +19,12 @@ export function mountUI(root, actions) {
         progress(chapter.boss, 'Vượt Boss ' + chapter.title),
       ]))),
       panel('Chủ đề cần ôn tập', vm.topics.length ? h('table', { className: 'nw-table' }, [
-        h('thead', {}, h('tr', {}, [h('th', {}, 'Chủ đề'), h('th', {}, 'Số lượt ghi nhận')])),
-        h('tbody', {}, vm.topics.map(([topic, count]) => h('tr', {}, [h('td', {}, topic), h('td', {}, String(count))]))),
+        h('thead', {}, h('tr', {}, [h('th', {}, 'Chủ đề'), h('th', {}, 'Tỷ lệ sai'), h('th', {}, 'Số lần sai ghi nhận')])),
+        h('tbody', {}, vm.topics.map(({ topic, rate, recordedErrors }) => h('tr', {}, [
+          h('td', {}, topic),
+          h('td', {}, rate === null ? 'Thiếu số lượt làm' : rate + '%'),
+          h('td', {}, String(recordedErrors)),
+        ]))),
       ]) : empty('Chưa ghi nhận chủ đề hay sai.')),
     ] : empty('Lớp chưa có dữ liệu làm bài.'),
   ]));
