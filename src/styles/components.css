@@ -183,3 +183,63 @@
 }
 
 .nw-eyebrow{color:var(--yellow-fg);font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:.75rem}
+.nw-progress {
+  width: 100%;
+}
+
+.nw-progress-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+
+}
+
+.nw-progress-label-value {
+  color: var(--text);
+}
+
+.nw-progress-track {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--track);
+}
+
+.nw-progress-track-sm {
+  height: 6px;
+}
+
+.nw-progress-track-md {
+  height: 10px;
+}
+
+.nw-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 400ms ease;
+}
+
+.nw-progress-boss-label-row {
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--stage-ink-faint);
+}
+
+.nw-progress-boss-value {
+  color: var(--stage-red-fg);
+}
+
+.nw-progress-track{height:8px}
+.nw-progress-fill{width:var(--progress-pct,0%);background:var(--yellow)}
+.nw-hero-hp{background:var(--green)}
+.nw-boss-hp{background:var(--red)}
