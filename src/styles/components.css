@@ -314,3 +314,109 @@
   font-size: 12px;
   color: var(--muted);
 }
+.nw-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+
+  cursor: pointer;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 150ms ease, text-decoration-color 150ms ease, opacity 150ms ease;
+}
+
+.nw-link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+
+.nw-link-tone-blue {
+  color: var(--blue);
+}
+
+.nw-link-tone-yellow {
+  color: var(--yellow);
+}
+
+.nw-link-tone-teal {
+  color: var(--teal);
+}
+
+.nw-link-tone-muted {
+  color: var(--muted);
+}
+
+.nw-link-tone-muted:hover:not(.nw-link-disabled):not(:disabled) {
+  color: var(--text);
+}
+
+.nw-link-tone-danger {
+  color: var(--red);
+}
+
+.nw-link-tone-inherit {
+  color: inherit;
+}
+
+
+.nw-link-underline-hover {
+  text-decoration: none;
+}
+
+.nw-link-underline-hover:hover:not(.nw-link-disabled):not(:disabled) {
+  text-decoration: underline;
+}
+
+.nw-link-underline-always {
+  text-decoration: underline;
+}
+
+.nw-link-underline-none {
+  text-decoration: none;
+}
+
+
+.nw-link-size-inherit {
+  font-size: inherit;
+}
+
+.nw-link-size-sm {
+  font-size: 12px;
+}
+
+.nw-link-size-md {
+  font-size: 14px;
+}
+
+.nw-link-size-lg {
+  font-size: 16px;
+}
+
+
+.nw-link-disabled,
+.nw-link:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nw-link-external {
+  align-self: center;
+  flex-shrink: 0;
+}
+
+[data-calm="true"] .nw-link {
+  transition: none;
+}
+
+.nw-link{color:var(--blue)}
+.nw-link-external{display:inline-flex;gap:.4em}
