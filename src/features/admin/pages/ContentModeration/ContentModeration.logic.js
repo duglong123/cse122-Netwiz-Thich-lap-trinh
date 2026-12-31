@@ -1,3 +1,58 @@
+import { governanceService } from '../../../../services/api/governanceService.js';
+import { nowFormatted } from '../../../../utils/date.js';
+
+// Keep the moderation snapshot on the log for fetchBootstrapData to replay.
+export function moderate(store, row, action, input) {
+  if (store.state.role !== 'admin') return 'Cần quyền quản trị.';
+  const { courseId, chapterId, lessonId } = row;
+  const course = store.state.courses.find(c => c.id === courseId);
+  const chapter = course?.chapters.find(c => c.id === chapterId);
+  const lesson = chapter?.lessons.find(l => l.id === lessonId);
+  const previous = lesson?.moderation ?? {};
+  const status = previous.status === 'warned' ? 'flagged' : previous.status ?? 'normal';
+  const allowed = { normal: ['warning', 'lock'], flagged: ['lock', 'unlock'], locked: ['unlock'] };
+  if (!lesson || status !== row.status || !allowed[status]?.includes(action))
+    return 'Trạng thái đã thay đổi. Hãy đóng hộp thoại và chọn lại.';
+  const reason = input.trim() || (action === 'unlock' ? 'Khôi phục học liệu' : '');
+  if (!reason) return 'Vui lòng nhập lý do kiểm duyệt.';
+  const timestamp = nowFormatted();
+  const actorName = store.state.demoAdmin.name;
+  const moderation = {
+    ...previous, updatedAt: timestamp, reason,
+    status: { warning: 'warned', lock: 'locked', unlock: 'normal' }[action],
+  };
+  if (action === 'warning') {
+    moderation.warnings = [{
+      id: crypto.randomUUID(), message: reason, createdAt: timestamp, type: action, actorName,
+    }, ...(previous.warnings ?? [])];
+  }
+  if (action === 'lock') Object.assign(moderation, { lockedAt: timestamp, lockedBy: actorName });
+  if (action === 'unlock') {
+    delete moderation.lockedAt;
+    delete moderation.lockedBy;
+    delete moderation.reason;
+  }
+  const entry = {
+    id: crypto.randomUUID(), courseId, chapterId, lessonId, actorName, timestamp, action, reason,
+    targetLabel: course.title + ' › Chương ' + chapter.order + ' › ' + lesson.title, moderation,
+  };
+  store.updateState(state => ({
+    ...state,
+    courses: state.courses.map(c => c !== course ? c : {
+      ...c, chapters: c.chapters.map(ch => ch !== chapter ? ch : {
+        ...ch, lessons: ch.lessons.map(l => l === lesson ? { ...l, moderation } : l),
+      }),
+    }),
+    moderationLogs: [entry, ...state.moderationLogs],
+  }));
+  if (store.apiStatus === 'connected') {
+    void store.persistRemote(() => governanceService.createModerationLog(entry));
+  } else {
+    store.addToast({ type: 'warning', title: 'Đã lưu trên trình duyệt, chưa đồng bộ API.' });
+  }
+  return '';
+}
+
 export function selectLessons({ courses }, filter = 'all', query = '') {
   const term = query.trim().toLocaleLowerCase('vi');
   const rows = [];
@@ -27,6 +82,7 @@ export function createLogic({ store }) {
   const refresh = () => render({ filter, rows: selectLessons(store.state, filter, query) });
   return {
     actions: {
+      moderate: (row, action, reason) => moderate(store, row, action, reason),
       search(value) { query = value; refresh(); },
       filter(value) { filter = value; refresh(); },
     },
