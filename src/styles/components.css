@@ -1,3 +1,4 @@
+@import '../features/student/components/NetworkInspector/NetworkInspector.css';
 @import '../features/student/components/MissionPanel/MissionPanel.css';
 @import '../components/ui/FileDropzone/FileDropzone.css';
 @import '../components/ui/SortableList/SortableList.css';
