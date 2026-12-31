@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { withNetwiz } from './admin-mpa-server.mjs';
+import { createInitialDemoState } from '../../src/data/mockData.js';
+import { dashboard } from '../../src/features/admin/pages/AdminDashboard/AdminDashboard.logic.js';
+import { selectLessons } from '../../src/features/admin/pages/ContentModeration/ContentModeration.logic.js';
+
+test('Admin projections never read notes or expose nested private fields', () => {
+  const state = createInitialDemoState();
+  Object.defineProperty(state, 'notes', { get() { throw Error('private'); } });
+  state.courses[0].chapters[0].lessons[0].notes = [{ private: true, text: 'SECRET' }];
+  const rows = selectLessons(state);
+  assert.doesNotMatch(JSON.stringify([rows, dashboard(state)]), /SECRET/);
+  assert.equal(selectLessons(state, 'all', 'CHƯƠNG 4').length, 2);
+  assert.equal(selectLessons(state, 'normal', rows[0].title).length, 1);
+});
+
+test('Admin MPA guards, metrics, filters, decisions and reload', () =>
+  withNetwiz(async ({ page, appUrl, apiUrl }) => {
+    const key = 'netwiz_superhero_demo_v3_state';
+    const admin = appUrl + '/pages/admin/';
+    await page.route('https://fonts.**', route => route.abort());
+    await page.goto(appUrl);
+    const state = createInitialDemoState();
+    state.notes = [{ visibility: 'private', content: 'SECRET' }];
+    for (const role of ['guest', 'student', 'lecturer', 'admin']) {
+      await page.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify(data)),
+        [key, { ...state, role }]);
+      if (role === 'admin') break;
+      for (const path of ['dashboard', 'moderation']) {
+        await page.goto(admin + path + '.html');
+        await page.waitForURL('**/403.html?from=*');
+      }
+    }
+    const click = name => page.getByRole('button', { name, exact: true }).click();
+    await page.goto(admin + 'dashboard.html');
+    await page.waitForSelector('dd');
+    assert.deepEqual(await page.locator('dd').allTextContents(), ['1','3','1','3','7','13','1','0']);
+    await click('Kiểm duyệt nội dung');
+    await page.waitForURL(admin + 'moderation.html');
+    const search = page.getByRole('searchbox');
+    await search.fill('ZZZ-no-match');
+    await page.getByText('Không tìm thấy học liệu phù hợp.').waitFor();
+    await search.fill('Chương 1');
+    await page.getByRole('tab', { name: 'Bình thường' }).click();
+    const first = page.locator('.review-list article').first();
+    const original = await first.locator('h2').innerText();
+    await first.getByText('Xem chi tiết').click();
+    const dialog = page.getByRole('dialog');
+    await dialog.waitFor();
+    assert.equal(await dialog.locator('input,textarea,[contenteditable]').count(), 0);
+    assert.doesNotMatch(await page.locator('body').innerText(), /SECRET/);
+    await page.keyboard.press('Escape');
+    for (const [name, status] of [['Cảnh báo','warned'], ['Khóa','locked'], ['Khôi phục','normal']]) {
+      await page.waitForFunction(async () => (await import('/src/store/appStore.js')).appStore.apiStatus === 'connected');
+      await first.getByRole('button', { name, exact: true }).click();
+      if (status !== 'normal') {
+        await dialog.locator('textarea').fill('  ');
+        await click('Xác nhận');
+        await dialog.getByRole('alert').getByText('Vui lòng nhập lý do kiểm duyệt.').waitFor();
+        await dialog.locator('textarea').fill('Kiểm tra ' + name);
+      }
+      const saved = page.waitForResponse(r => r.url() === apiUrl + '/moderationLogs' && r.request().method() === 'POST');
+      await click('Xác nhận');
+      assert.equal((await (await saved).json()).moderation.status, status);
+      await page.reload();
+      await first.waitFor();
+      assert.equal(await first.locator('h2').innerText(), original);
+      const lesson = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).courses[0].chapters[0].lessons[0], key);
+      assert.equal(lesson.moderation.status, status);
+      assert.equal(lesson.content, state.courses[0].chapters[0].lessons[0].content);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const path of ['moderation','dashboard']) {
+      await page.goto(admin + path + '.html');
+      await page.waitForSelector('#page-root h1');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    assert.match(await page.locator('.admin-events li').first().innerText(), /Khôi phục/);
+  }));
