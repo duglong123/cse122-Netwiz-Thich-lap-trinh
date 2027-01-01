@@ -8,7 +8,9 @@ export function matchesDevice(device, { type, query = '' }) {
   if (![device.name, device.ip].some(text => (text || '').toLowerCase().includes(term))) return false;
   return !type || device.type === type;
 }
-export const matchesCourse = () => true;
+export function matchesCourse(course, { query = '' }) {
+  return [course.code, course.title].some(text => text.toLowerCase().includes(query.trim().toLowerCase()));
+}
 
 export function createLogic() {
   const courses = createCatalog(courseService.getCourses, matchesCourse);

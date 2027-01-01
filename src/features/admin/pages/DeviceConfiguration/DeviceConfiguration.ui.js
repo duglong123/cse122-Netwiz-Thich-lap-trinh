@@ -11,6 +11,7 @@ export function mountUI(root, { devices: actions, courses }) {
   root.replaceChildren(top, bottom);
   const curriculum = mountCatalog(bottom, courses, {
     title: 'Danh mục chương trình học', heading: 'h2',
+    filters: [searchField(courses, 'Tìm tên hoặc mã khóa học')],
     columns: ['Mã khóa học', 'Tên khóa học', 'Cấp độ', 'Số chương'],
     cells: course => [course.code, course.title, course.level, course.chapters.length],
     failure: 'Không thể tải chương trình học.',
