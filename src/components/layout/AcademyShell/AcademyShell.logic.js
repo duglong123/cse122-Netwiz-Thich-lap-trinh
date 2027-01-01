@@ -22,7 +22,7 @@ export const NAV_BY_ROLE = {
     'proposals',
     'analytics',
   ],
-  admin: ['admin-dashboard', 'moderation', 'admin-user-management'],
+  admin: ['admin-dashboard', 'moderation', 'admin-device-config', 'admin-user-management'],
 };
 const labels = {
   landing: 'Học viện',
