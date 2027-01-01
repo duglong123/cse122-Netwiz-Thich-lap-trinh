@@ -41,3 +41,12 @@
 
 .catalog-pager:not([hidden]) { margin-top: 1rem; }
 .catalog-pager .catalog-actions { justify-content: center; align-items: center; }
+
+@media (max-width: 540px), (max-height: 540px) {
+  .nw-modal-dialog:has(.catalog-form) { max-height: calc(100dvh - 2rem); }
+  .nw-modal-dialog:has(.catalog-form) :is(.nw-modal-header, .nw-modal-body) { padding: .85rem; }
+  .catalog-form { gap: .7rem; min-width: 0; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+  .catalog-form :is(input, select) { font-size: 1rem; min-height: 44px; }
+  .catalog-form .catalog-actions button { flex: 1; min-height: 44px; }
+  .catalog-form [role=alert]:empty { display: none; }
+}
