@@ -90,3 +90,14 @@ for (const change of [{ disabled: true }, { role: 'lecturer' }]) {
     assert.equal(store.state.role, 'guest');
   });
 }
+
+test('Returning to a tab rechecks the active account', async t => {
+  const { store, db } = session(t);
+  await store.syncFromApi();
+  store.loginAs('student');
+  await store.refreshSession();
+  assert.equal(store.state.role, 'student');
+  db.users = db.users.map(u => ({ ...u, disabled: true }));
+  await store.refreshSession();
+  assert.equal(store.state.role, 'guest');
+});

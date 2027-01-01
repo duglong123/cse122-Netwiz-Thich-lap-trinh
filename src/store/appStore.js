@@ -152,8 +152,15 @@ export class AppStore extends EventTarget {
             const { title, code, subtitle, level, updatedAt } = fresh;
             return { ...local, title, code, subtitle, level, updatedAt };
           });
+          const accounts = remote.demoAccounts;
+          const active = accounts.find(user => user.id === prev.currentUserId);
+          const managed = prev.role !== 'guest' && !prev.localRegistration;
+          const revoked = managed && (!active || active.disabled || active.role !== prev.role);
           return {
-            ...prev, demoAccounts: remote.demoAccounts,
+            ...prev, demoAccounts: accounts,
+            ...(revoked ? { role: 'guest', currentUserId: null } : {}),
+            lecturers: accounts.filter(user => user.role === 'lecturer'),
+            ...(managed && !revoked && prev.role === 'student' ? { demoStudent: active } : {}),
             courses: [...courses, ...incoming.values()],
           };
         });
@@ -164,6 +171,19 @@ export class AppStore extends EventTarget {
       this.apiError = error.message;
     }
     this.emitChange('api');
+  }
+
+  async refreshSession() {
+    const { role, currentUserId, localRegistration } = this.state;
+    if (role === 'guest' || localRegistration || this.apiStatus !== 'connected') return;
+    try {
+      const users = await userService.getUsers();
+      if (this.state.currentUserId !== currentUserId || this.state.role !== role || this.state.localRegistration) return;
+      const account = users.find(user => user.id === currentUserId);
+      if (!account || account.disabled || account.role !== role) this.logout();
+    } catch {
+      // A network failure alone is not a revocation.
+    }
   }
 
   async persistRemote(task) {
@@ -210,7 +230,7 @@ export class AppStore extends EventTarget {
       return false;
     }
     this.updateState(prev => ({
-      ...prev, role, currentUserId: nextUserId,
+      ...prev, role, currentUserId: nextUserId, localRegistration: false,
       ...(account && role === 'student' ? { demoStudent: account } : {}),
       ...(account && role === 'lecturer'
         ? { lecturers: prev.demoAccounts.filter(user => user.role === 'lecturer') } : {}),
@@ -233,7 +253,7 @@ export class AppStore extends EventTarget {
     this.updateState((prev) => ({
       ...prev,
       role: 'student',
-      currentUserId: newStudent.id,
+      currentUserId: newStudent.id, localRegistration: true,
       demoStudent: newStudent,
     }));
 
@@ -250,7 +270,7 @@ export class AppStore extends EventTarget {
     const found = this.state.lecturers.find((l) => l.id === lecturerId);
     const account = this.state.demoAccounts?.find(user => user.id === lecturerId);
     if (!found || account?.disabled || (this.state.demoAccounts && account?.role !== "lecturer")) return false;
-    this.updateState((prev) => ({ ...prev, role: 'lecturer', currentUserId: lecturerId }));
+    this.updateState((prev) => ({ ...prev, role: 'lecturer', currentUserId: lecturerId, localRegistration: false }));
     this.addToast({ type: 'info', title: `Đang thao tác với tư cách ${found.name}` });
   }
 
