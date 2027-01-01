@@ -181,11 +181,20 @@ export class AppStore extends EventTarget {
           : this.state.lecturers[0].id);
 
     const account = this.state.demoAccounts?.find(user => user.id === nextUserId);
+    if (this.state.demoAccounts && account?.role !== role) {
+      this.addToast({ type: 'warning', title: 'Tài khoản không thuộc vai trò đã chọn.' });
+      return false;
+    }
     if (account?.disabled) {
       this.addToast({ type: 'warning', title: 'Tài khoản đã bị vô hiệu hóa.' });
       return false;
     }
-    this.updateState((prev) => ({ ...prev, role, currentUserId: nextUserId }));
+    this.updateState(prev => ({
+      ...prev, role, currentUserId: nextUserId,
+      ...(account && role === 'student' ? { demoStudent: account } : {}),
+      ...(account && role === 'lecturer'
+        ? { lecturers: prev.demoAccounts.filter(user => user.role === 'lecturer') } : {}),
+    }));
 
     const roleLabel =
       role === 'student' ? 'Sinh viên' : role === 'lecturer' ? 'Giảng viên' : 'Quản trị viên';
@@ -220,7 +229,7 @@ export class AppStore extends EventTarget {
   switchActiveLecturer(lecturerId) {
     const found = this.state.lecturers.find((l) => l.id === lecturerId);
     const account = this.state.demoAccounts?.find(user => user.id === lecturerId);
-    if (!found || account?.disabled) return false;
+    if (!found || account?.disabled || (this.state.demoAccounts && account?.role !== "lecturer")) return false;
     this.updateState((prev) => ({ ...prev, role: 'lecturer', currentUserId: lecturerId }));
     this.addToast({ type: 'info', title: `Đang thao tác với tư cách ${found.name}` });
   }

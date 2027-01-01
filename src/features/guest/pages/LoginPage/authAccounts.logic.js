@@ -61,6 +61,9 @@ export function isSeedAccount(state, account) {
 export function findSeedUser(state, account) {
   const key = normalizeAccount(account);
   if (!key) return null;
+  if (state.demoAccounts) {
+    return state.demoAccounts.find(user => normalizeAccount(user.email) === key) ?? null;
+  }
   if (normalizeAccount(state.demoStudent?.email) === key) return state.demoStudent;
   if (normalizeAccount(state.demoAdmin?.email) === key) return state.demoAdmin;
   return (state.lecturers || []).find((l) => normalizeAccount(l.email) === key) || null;
