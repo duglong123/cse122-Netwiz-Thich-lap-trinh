@@ -1,10 +1,11 @@
-import { mountCatalog, searchField } from '../catalog.ui.js';
+import { mountCatalog, searchField, selectField } from '../catalog.ui.js';
 import { roles } from './UserManagement.logic.js';
 
 export function mountUI(root, actions) {
   return mountCatalog(root, actions, {
     title: 'Quản lý người dùng',
-    filters: [searchField(actions, 'Tìm họ tên, email hoặc mã')],
+    filters: [searchField(actions, 'Tìm họ tên, email hoặc mã'),
+      selectField(actions, 'role', 'Vai trò', roles)],
     columns: ['Họ tên', 'Email', 'Vai trò', 'Mã', 'Trạng thái'],
     cells: user => [user.name, user.email, roles[user.role], user.code,
       user.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động'],

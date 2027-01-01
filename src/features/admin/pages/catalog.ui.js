@@ -7,6 +7,12 @@ export function searchField(actions, label) {
   })]);
 }
 
+export function selectField(actions, key, label, choices) {
+  return h('label', {}, [label, h('select', {
+    onChange: e => actions.filter(key, e.target.value),
+  }, Object.entries({ '': 'Tất cả', ...choices }).map(([value, text]) => h('option', { value }, text)))]);
+}
+
 export function mountCatalog(root, actions, { title, columns, cells, filters = [], buttons = [] }) {
   const body = h('div');
   const controls = h('div', { className: 'catalog-filters' }, filters);

@@ -4,7 +4,8 @@ import { createCatalog } from '../catalog.logic.js';
 export const roles = { student: 'Sinh viên', lecturer: 'Giảng viên', admin: 'Quản trị viên' };
 const normalize = value => String(value ?? '').trim().toLowerCase()
   .normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').replace(/\s+/g, ' ');
-export function matches(user, { query }) {
+export function matches(user, { query, role }) {
+  if (role && user.role !== role) return false;
   return [user.name, user.email, user.code].some(value => normalize(value).includes(normalize(query)));
 }
 export function createLogic() {
