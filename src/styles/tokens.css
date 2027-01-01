@@ -165,8 +165,8 @@
 }
 
 /* --------------------------------------------------------------------------
-   5. TRIPLET RGB — dữ liệu chương (src/constants/inspectorData.js) và
-      BossBattle nạp chúng vào rgba(). Đây là 6 accent viết lại dạng số,
+   5. TRIPLET RGB — dữ liệu chương (src/constants/inspectorData.js) dùng khi
+      cần các kênh số RGB. Đây là 6 accent viết lại dạng số,
       không phải màu mới.
    -------------------------------------------------------------------------- */
 :root,
