@@ -2,7 +2,9 @@ import { deviceService } from '../../../../services/api/deviceService.js';
 import { createCatalog } from '../catalog.logic.js';
 
 export const types = { PC: 'PC', Switch: 'Switch', Router: 'Router', Hub: 'Hub' };
-export function matchesDevice(device, { type }) {
+export function matchesDevice(device, { type, query = '' }) {
+  const term = query.trim().toLowerCase();
+  if (![device.name, device.ip].some(text => (text || '').toLowerCase().includes(term))) return false;
   return !type || device.type === type;
 }
 export function createLogic() {

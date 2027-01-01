@@ -1,12 +1,13 @@
 import { types } from './DeviceConfiguration.logic.js';
-import { mountCatalog, selectField } from '../catalog.ui.js';
+import { mountCatalog, selectField, searchField } from '../catalog.ui.js';
 
 export function mountUI(root, actions) {
   return mountCatalog(root, actions, {
     title: 'Cấu hình thiết bị mẫu',
     empty: 'Chưa có thiết bị mẫu. Hãy thêm thiết bị đầu tiên.',
     failure: 'Không tải được danh mục thiết bị. Kiểm tra Mock API /devices rồi thử lại.',
-    filters: [selectField(actions, 'type', 'Loại thiết bị', types)],
+    filters: [searchField(actions, 'Tìm tên hoặc IPv4'),
+      selectField(actions, 'type', 'Loại thiết bị', types)],
     columns: ['Tên mẫu', 'Loại', 'IPv4 mặc định'],
     cells: device => [device.name, device.type, device.ip || '—'],
   });
