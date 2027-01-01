@@ -56,8 +56,14 @@ export async function saveUser(data, actions, role, id) {
   if (error) return error;
   if (id) {
     const current = (await userService.getUsers()).find(user => user.id === id);
-    if (!current || current.role !== role || current.disabled) return 'Tài khoản đã thay đổi. Vui lòng tải lại.';
-    await userService.updateUser(id, { ...current, name: data.name, email: data.email, code: data.code });
+    if (!current || !manageable(current) || current.disabled) return 'Tài khoản đã thay đổi. Vui lòng tải lại.';
+    let title = current.title;
+    if (current.role !== role) {
+      const reason = await checkRole(current);
+      if (reason) return reason;
+      title = role === 'student' ? 'Sinh viên' : 'Giảng viên';
+    }
+    await userService.updateUser(id, { ...current, name: data.name, email: data.email, code: data.code, role, title });
   } else await userService.createUser({ ...data, role, title: role === 'student' ? 'Sinh viên' : 'Giảng viên', disabled: false });
   await actions.load();
 }
