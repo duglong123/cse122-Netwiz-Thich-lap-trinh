@@ -22,6 +22,11 @@ export async function saveCourse(data, actions, id) {
     code: data.code.toUpperCase(), title: data.title, subtitle: data.subtitle,
     level: data.level, updatedAt: new Date().toISOString(),
   };
+  if (id) {
+    await courseService.patchCourse(id, metadata);
+    await actions.load();
+    return;
+  }
   if (!(await lecturers()).some(row => row.id === data.lecturer)) return 'Giảng viên không còn hợp lệ.';
   await courseService.createCourse({
     ...metadata, collaboratorIds: [data.lecturer], category: 'Mạng máy tính',
