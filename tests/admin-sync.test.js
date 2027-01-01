@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { teachingCourses } from '../src/features/lecturer/lecturerData.logic.js';
+import { roleRestriction } from '../src/features/admin/pages/UserManagement/UserForm.logic.js';
 import test from 'node:test';
 import { AppStore } from '../src/store/appStore.js';
 import { dashboard } from '../src/features/admin/pages/AdminDashboard/AdminDashboard.logic.js';
@@ -49,4 +50,15 @@ test('Lecturer sees assigned course and edited metadata without losing local les
   assert.equal(assigned().title, 'Revised');
   assert.equal(assigned().chapters[0].id, 'local');
   assert.ok(!teachingCourses({ ...store.state, currentUserId: 'other' }).includes(assigned()));
+});
+
+test('Only active students and lecturers without dependencies may change role', () => {
+  for (const role of ['student', 'lecturer', 'admin', 'guest']) {
+    for (const disabled of [false, true]) {
+      const user = { id: 'qa', role, disabled };
+      assert.equal(!roleRestriction(user, [], []), !disabled && ['student', 'lecturer'].includes(role));
+      assert.ok(roleRestriction(user, [], [{ collaboratorIds: ['qa'] }]));
+      assert.ok(roleRestriction(user, [{ lecturerId: 'qa', students: [user] }], []));
+    }
+  }
 });
