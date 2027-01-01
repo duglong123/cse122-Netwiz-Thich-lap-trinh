@@ -19,3 +19,10 @@ export async function checkUser(data, id) {
   if (duplicate('code')) return 'Mã tài khoản đã được sử dụng.';
   return '';
 }
+
+export async function saveUser(data, actions) {
+  const error = await checkUser(data);
+  if (error) return error;
+  await userService.createUser({ ...data, role: 'student', title: 'Sinh viên', disabled: false });
+  await actions.load();
+}

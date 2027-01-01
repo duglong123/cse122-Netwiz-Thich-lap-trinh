@@ -1,10 +1,10 @@
 import { openEditor } from '../editor.ui.js';
 
-import { checkUser } from './UserForm.logic.js';
+import { saveUser } from './UserForm.logic.js';
 
 export function openUserForm(actions) {
   openEditor({
-    submit: checkUser, confirm: 'Kiểm tra',
+    submit: data => saveUser(data, actions),
     title: 'Thêm sinh viên',
     fields: [
       { name: 'name', label: 'Họ tên' },
