@@ -16,8 +16,8 @@ export function matchesCourse(course, { query = '', level }) {
 }
 
 export function createLogic() {
-  const courses = createCatalog(courseService.getCourses, matchesCourse);
-  const catalog = createCatalog(deviceService.getDevices, matchesDevice);
+  const courses = createCatalog(courseService.getCourses, matchesCourse, 10);
+  const catalog = createCatalog(deviceService.getDevices, matchesDevice, 10);
   return {
     actions: { devices: catalog.actions, courses: courses.actions },
     subscribe(render) {

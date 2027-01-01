@@ -1,13 +1,13 @@
-export function createCatalog(fetchRows, matches, pageSize = Infinity) {
+export function createCatalog(fetchRows, matches, pageSize = 10) {
   let items = [], filters = {}, notify, request = 0, error = '', loading = false;
   let page = 1;
   function refresh() {
     const results = items.filter(row => matches(row, filters));
     const pages = Math.max(1, Math.ceil(results.length / pageSize));
     page = Math.max(1, Math.min(page, pages));
-    const start = page === 1 ? 0 : (page - 1) * pageSize;
+    const start = (page - 1) * pageSize;
     notify?.({
-      rows: results.slice(start, start + pageSize), total: items.length, matched: results.length,
+      rows: results.slice(start, start + pageSize), total: items.length, matched: results.length, results,
       page, pages, loading, error,
     });
   }

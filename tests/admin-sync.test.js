@@ -121,3 +121,18 @@ test('Paging clamps the last page and resets on filter changes', async () => {
   assert.equal(vm.pages, 2);
   stop();
 });
+
+test('Device and course pages are independent and summaries use every match', async () => {
+  const make = () => createCatalog(async () => Array.from({ length: 31 }, (_, i) => i), () => true);
+  const devices = make(), courses = make();
+  let left, right;
+  const stopA = devices.subscribe(vm => { left = vm; });
+  const stopB = courses.subscribe(vm => { right = vm; });
+  await Promise.all([devices.actions.load(), courses.actions.load()]);
+  devices.actions.move(1);
+  assert.equal(left.rows[0], 10);
+  assert.equal(left.results.length, 31);
+  assert.equal(right.page, 1);
+  stopA();
+  stopB();
+});

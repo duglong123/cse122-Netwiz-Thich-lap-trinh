@@ -33,14 +33,14 @@ export function mountCatalog(root, actions, { title, heading = 'h1', columns, ce
     ]), controls, summary, body, pager,
   );
   return {
-    update({ rows, total, matched, page, pages, loading, error }) {
+    update({ rows, results, total, matched, page, pages, loading, error }) {
       pager.hidden = !!(loading || error || pages <= 1);
       position.textContent = 'Trang ' + page + ' / ' + pages;
       back.disabled = page === 1;
       next.disabled = page === pages;
       if (back.disabled && document.activeElement === back) next.focus();
       if (next.disabled && document.activeElement === next) back.focus();
-      summary.textContent = error || loading ? '' : matched + ' / ' + total + ' kết quả' + (summarize && rows.length ? ' · ' + summarize(rows) : '');
+      summary.textContent = error || loading ? '' : matched + ' / ' + total + ' kết quả' + (summarize && rows.length ? ' · ' + summarize(results) : '');
       if (loading) return body.replaceChildren(h('p', { role: 'status' }, 'Đang tải…'));
       if (error) return body.replaceChildren(h('p', { role: 'alert' }, failure || error), button('Thử lại', actions.load));
       if (!rows.length) return body.replaceChildren(h('p', { role: 'status' }, total ? 'Không tìm thấy kết quả phù hợp.' : empty));
