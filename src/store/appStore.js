@@ -180,6 +180,11 @@ export class AppStore extends EventTarget {
           ? this.state.demoAdmin.id
           : this.state.lecturers[0].id);
 
+    const account = this.state.demoAccounts?.find(user => user.id === nextUserId);
+    if (account?.disabled) {
+      this.addToast({ type: 'warning', title: 'Tài khoản đã bị vô hiệu hóa.' });
+      return false;
+    }
     this.updateState((prev) => ({ ...prev, role, currentUserId: nextUserId }));
 
     const roleLabel =
@@ -214,7 +219,8 @@ export class AppStore extends EventTarget {
 
   switchActiveLecturer(lecturerId) {
     const found = this.state.lecturers.find((l) => l.id === lecturerId);
-    if (!found) return;
+    const account = this.state.demoAccounts?.find(user => user.id === lecturerId);
+    if (!found || account?.disabled) return false;
     this.updateState((prev) => ({ ...prev, role: 'lecturer', currentUserId: lecturerId }));
     this.addToast({ type: 'info', title: `Đang thao tác với tư cách ${found.name}` });
   }

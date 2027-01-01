@@ -107,7 +107,7 @@ export function createLandingPageLogic({ store, navigateTo }) {
         navigateTo('shared-note', noteId ? { noteId } : {});
       },
       enterAsRole(role, userId) {
-        store.loginAs(role, userId);
+        if (store.loginAs(role, userId) === false) return false;
         navigateTo(defaultRouteForRole(role));
       },
       openChapterAsStudent(chapterId) {
@@ -116,7 +116,7 @@ export function createLandingPageLogic({ store, navigateTo }) {
         const chapter = course?.chapters?.find((c) => c.id === chapterId) || course?.chapters?.[0];
         const lessonId = chapter?.lessons?.[0]?.id;
         if (state.role !== 'student') {
-          store.loginAs('student', state.demoStudent?.id);
+          if (store.loginAs('student', state.demoStudent?.id) === false) return false;
         }
         store.setActiveSelection({
           courseId: course?.id,

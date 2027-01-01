@@ -123,7 +123,7 @@ export function createCoursePreviewLogic({ store, query = {}, navigateTo }) {
       },
       tryAsStudent() {
         const course = getCurrentCourse();
-        store.loginAs('student', store.state.demoStudent?.id);
+        if (store.loginAs('student', store.state.demoStudent?.id) === false) return false;
         if (!course) return navigateTo('student-dashboard');
         const firstCh = course.chapters?.[0];
         const firstLes = firstCh?.lessons?.[0];
