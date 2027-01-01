@@ -20,9 +20,10 @@ export async function checkUser(data, id) {
   return '';
 }
 
-export async function saveUser(data, actions) {
+export async function saveUser(data, actions, role) {
+  if (!['student', 'lecturer'].includes(role)) return 'Vai trò không hợp lệ.';
   const error = await checkUser(data);
   if (error) return error;
-  await userService.createUser({ ...data, role: 'student', title: 'Sinh viên', disabled: false });
+  await userService.createUser({ ...data, role, title: role === 'student' ? 'Sinh viên' : 'Giảng viên', disabled: false });
   await actions.load();
 }
