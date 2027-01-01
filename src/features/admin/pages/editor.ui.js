@@ -4,13 +4,15 @@ import { button } from '../../../components/ui/widget.ui.js';
 
 export function openEditor({ title, fields, submit, confirm = 'Lưu', description }) {
   const error = h('p', { role: 'alert', tabindex: -1 });
-  const controls = fields.map(({ name, label, options, value = '', type = 'text' }) => {
+  const controls = fields.map(({ name, label, options, hint, value = '', type = 'text' }) => {
     const control = options
       ? h('select', { name }, Object.entries(options).map(([key, text]) =>
           h('option', { value: key }, text)))
       : h('input', { name, type });
     control.value = value ?? '';
-    return h('label', {}, [label, control]);
+    const hintId = 'editor-hint-' + name;
+    if (hint) control.setAttribute('aria-describedby', hintId);
+    return h('label', {}, [label, control, hint && h('small', { id: hintId }, hint)]);
   });
   let busy = false;
   const close = () => { if (!busy) modal.destroy(); };
