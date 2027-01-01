@@ -1,4 +1,4 @@
-import { checkCourse, lecturers } from './CourseForm.logic.js';
+import { checkCourse, lecturers, saveCourse } from './CourseForm.logic.js';
 import { openEditor } from '../editor.ui.js';
 import { levelOptions } from './DeviceConfiguration.logic.js';
 
@@ -16,7 +16,8 @@ export async function openCourseForm(actions, course = {}) {
   }
   openEditor({
     title: course.id ? 'Sửa khóa học' : 'Tạo khóa học',
-    submit: data => checkCourse(data, course.id), confirm: 'Kiểm tra',
+    submit: data => course.id ? checkCourse(data, course.id) : saveCourse(data, actions),
+    confirm: course.id ? 'Kiểm tra' : 'Lưu',
     fields: [
       { name: 'code', label: 'Mã khóa học', value: course.code },
       { name: 'title', label: 'Tên khóa học', value: course.title },

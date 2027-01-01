@@ -14,3 +14,18 @@ export async function checkCourse(data, id) {
 export async function lecturers() {
   return (await userService.getUsers()).filter(user => user.role === 'lecturer' && !user.disabled);
 }
+
+export async function saveCourse(data, actions, id) {
+  const error = await checkCourse(data, id);
+  if (error) return error;
+  const metadata = {
+    code: data.code.toUpperCase(), title: data.title, subtitle: data.subtitle,
+    level: data.level, updatedAt: new Date().toISOString(),
+  };
+  if (!(await lecturers()).some(row => row.id === data.lecturer)) return 'Giảng viên không còn hợp lệ.';
+  await courseService.createCourse({
+    ...metadata, collaboratorIds: [data.lecturer], category: 'Mạng máy tính',
+    isPublic: false, enrolledCount: 0, chapters: [],
+  });
+  await actions.load();
+}
