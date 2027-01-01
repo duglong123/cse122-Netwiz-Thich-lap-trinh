@@ -170,7 +170,7 @@
 
 .sp-open-diff:hover {
   border-color: var(--blue);
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.14);
+  box-shadow: var(--shadow-panel);
   transform: translateY(-1px);
 }
 
@@ -228,7 +228,7 @@
   border-left: 5px solid var(--blue);
   border-radius: 13px;
   background: linear-gradient(105deg, var(--blue-soft), var(--panel) 78%);
-  box-shadow: 0 5px 16px rgba(37, 99, 235, 0.1);
+  box-shadow: var(--shadow-panel);
   color: var(--text);
   text-align: left;
   cursor: pointer;
@@ -240,7 +240,7 @@
 .sp-open-diff:hover,
 .sp-open-diff:focus-visible {
   transform: translateY(-3px);
-  box-shadow: 0 13px 28px rgba(37, 99, 235, 0.2);
+  box-shadow: var(--shadow-panel);
 }
 
 .sp-open-diff-icon {
@@ -295,7 +295,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: var(--backdrop, rgba(8, 12, 20, 0.78));
+  background: var(--backdrop);
   backdrop-filter: blur(5px);
 }
 
@@ -308,7 +308,7 @@
   border: 1px solid var(--line-strong);
   border-radius: 18px;
   background: var(--panel);
-  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-panel);
 }
 
 .sp-diff-dialog-head {
@@ -389,7 +389,7 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--panel);
-  box-shadow: 0 5px 13px rgba(0, 0, 0, 0.16);
+  box-shadow: var(--shadow-panel);
   color: var(--text);
   font: inherit;
   text-align: left;
