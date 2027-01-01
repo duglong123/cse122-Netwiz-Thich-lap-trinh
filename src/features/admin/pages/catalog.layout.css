@@ -6,3 +6,11 @@
 .catalog-table { width: 100%; border-collapse: collapse; text-align: left; background: var(--surface); }
 .catalog-table :is(th, td) { padding: 1rem; border-bottom: 1px solid var(--line); }
 .catalog-table tr:last-child td { border: 0; }
+
+.catalog-filters { margin-bottom: 1.25rem; }
+.catalog-filters label, .catalog-form label { display: grid; gap: .45rem; flex: 1; min-width: 0; }
+.catalog-filters label:first-child { flex: 2; }
+.catalog-filters :is(input, select), .catalog-form :is(input, select) {
+  width: 100%; min-width: 0; font: inherit; color: inherit; padding: .75rem;
+  border: 1px solid var(--line); background: var(--surface); border-radius: .6rem;
+}

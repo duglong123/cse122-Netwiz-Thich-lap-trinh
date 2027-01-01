@@ -1,6 +1,12 @@
 import { h } from '../../../utils/dom.js';
 import { button } from '../../../components/ui/widget.ui.js';
 
+export function searchField(actions, label) {
+  return h('label', {}, [label, h('input', {
+    type: 'search', placeholder: label, onInput: e => actions.filter('query', e.target.value),
+  })]);
+}
+
 export function mountCatalog(root, actions, { title, columns, cells, filters = [], buttons = [] }) {
   const body = h('div');
   const controls = h('div', { className: 'catalog-filters' }, filters);
