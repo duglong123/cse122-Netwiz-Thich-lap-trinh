@@ -4,7 +4,7 @@
 
 **NetWiz (Project: Superhero)** là nền tảng hỗ trợ giảng dạy và học tập môn **Mạng máy tính (Computer Networking)** cho bài tập lớn **CSE122**, kết hợp quản lý học liệu theo chương, lớp học, cộng tác giảng viên và các hoạt động học tập được **game hóa**.
 
-> **Trạng thái hiện tại:** Ứng dụng chạy theo kiến trúc **Multi-Page Application (MPA) 28 trang** bằng **100% HTML5, CSS3 và Vanilla JavaScript (ES Modules)** — **không còn React, JSX, CSS Modules hay runtime dependencies**. Dự án kết nối **Mock API (JSON Server + `db.json`)** và tự động fallback về `localStorage` khi chạy offline/tĩnh (GitHub Pages). Chưa triển khai Backend Server thật, PostgreSQL hay Production Auth. Xem chi tiết tại [`PROJECT_PROGRESS.md`](./PROJECT_PROGRESS.md).
+> **Trạng thái hiện tại:** Ứng dụng chạy theo kiến trúc **Multi-Page Application (MPA) 30 trang** bằng **100% HTML5, CSS3 và Vanilla JavaScript (ES Modules)** — **không còn React, JSX, CSS Modules hay runtime dependencies**. Dự án kết nối **Mock API (JSON Server + `db.json`)** và tự động fallback về `localStorage` khi chạy offline/tĩnh (GitHub Pages). Chưa triển khai Backend Server thật, PostgreSQL hay Production Auth. Xem chi tiết tại [`PROJECT_PROGRESS.md`](./PROJECT_PROGRESS.md).
 
 ---
 
@@ -21,13 +21,13 @@ NetWiz giúp sinh viên tiếp cận kiến thức Mạng máy tính qua bài gi
 | **Guest** | Khám phá nền tảng, tìm kiếm/lọc khóa học công khai, xem mô phỏng gói tin mẫu (`packet-preview.html`), góp ý chủ đề (`topic-feedback.html`), đọc ghi chú công khai (`shared-note.html`) và đăng nhập/đăng ký (`login.html` / `register.html`). |
 | **Student** | Học kiến thức theo chương (`learning.html`), thực hành 4 phòng Lab (`topology-editor.html`, `packet-sim.html`, `network-calc.html`, `protocol-flashcards.html`), làm nhiệm vụ cho Hero `Aegis-01`, đấu Boss (`boss-battle.html`), ôn câu sai và quản lý ghi chú (`notes.html`). |
 | **Lecturer** | Quản lý lớp học (`classrooms.html`), chấm bài (`grading.html`), biên soạn `Course → Chapter → Lesson` có kéo–thả (`knowledge.html`), dựng tô pô mẫu (`topology-builder.html`), xây bài tập (`exercise-build.html`), biểu quyết đồng thuận (`proposals.html`) và phân tích lớp (`analytics.html`). |
-| **Admin** | Giám sát tổng quan hệ thống (`pages/admin/dashboard.html`) và kiểm duyệt nội dung chỉ đọc (`pages/admin/moderation.html`): xem chi tiết học liệu (không tự sửa nội dung của Giảng viên, không truy cập ghi chú riêng tư của Sinh viên), gửi cảnh báo, khóa/khôi phục kèm lý do & nhật ký kiểm duyệt. |
+| **Admin** | [Quản lý tài khoản, mẫu thiết bị và thông tin khóa học](docs/quality/admin-mpa.md). Giám sát tổng quan hệ thống (`pages/admin/dashboard.html`) và kiểm duyệt nội dung chỉ đọc (`pages/admin/moderation.html`): xem chi tiết học liệu (không tự sửa nội dung của Giảng viên, không truy cập ghi chú riêng tư của Sinh viên), gửi cảnh báo, khóa/khôi phục kèm lý do & nhật ký kiểm duyệt. |
 
 ---
 
 ## 4. Tính năng cốt lõi & Quy tắc nghiệp vụ
 
-- **28 trang HTML MPA** (`index.html` + 27 trang trong `pages/{shared,guest,student,lecturer,admin}/`) với bảo vệ phân quyền RBAC (`src/mpa/guard.logic.js`) và tham số query string (`src/mpa/routes.js`), không dùng `HashRouter`.
+- **30 trang HTML MPA** (`index.html` + 29 trang trong `pages/{shared,guest,student,lecturer,admin}/`) với bảo vệ phân quyền RBAC (`src/mpa/guard.logic.js`) và tham số query string (`src/mpa/routes.js`), không dùng `HashRouter`.
 - **Kiến trúc tách biệt `UI !== Logic`:** Mọi trang tách 3 file `<Page>.logic.js` (thuần logic, chạy được trên Node.js), `<Page>.ui.js` (chỉ render DOM & bắt sự kiện) và `<Page>.entry.js` (nối qua `bootPage`).
 - **3 nhóm component chuẩn hóa:** 6 CSS primitive phẳng `.nw-*` (`src/styles/components.css`), nhóm khung/phản hồi dùng chung (`AcademyShell`, `ToastContainer`, `DataFeedback`, `icons.ui.js`) và 9 widget tương tác theo mẫu factory `create<Widget>(el, props, events)` (`update`/`destroy`).
 - **Đồng thuận 100% khóa học chung:** Chỉnh sửa bài học `published` trên khóa nhiều giảng viên tạo `ChangeProposal`, chỉ công bố khi tất cả giảng viên đồng ý.
@@ -61,7 +61,7 @@ npm.cmd run dev
 
 *(Nếu chỉ chạy `npm.cmd run dev` hoặc `npm.cmd run preview`, ứng dụng tự chuyển sang chế độ `API: Offline (Local)` dùng `localStorage` + `src/data/mockData.js`.)*
 
-Build production (28 file HTML MPA trong `dist/`) & xem thử tĩnh:
+Build production (30 file HTML MPA trong `dist/`) & xem thử tĩnh:
 
 ```powershell
 npm.cmd run build
@@ -88,12 +88,12 @@ NetWiz/
 ├── db.json                                # Cơ sở dữ liệu Mock API tập trung (JSON Server)
 ├── .env.example, .gitignore
 ├── public/images/                         # Ảnh Hero & 5 Boss phục vụ tĩnh
-├── pages/                                 # 27 trang HTML MPA theo vai trò
+├── pages/                                 # 29 trang HTML MPA theo vai trò
 │   ├── shared/                            # 403.html, 404.html
 │   ├── guest/                             # discovery, course-preview, packet-preview, shared-note, topic-feedback, login, register
 │   ├── student/                           # dashboard, learning, topology-editor, packet-sim, network-calc, protocol-flashcards, boss-battle, notes
 │   ├── lecturer/                          # dashboard, classrooms, grading, knowledge, topology-builder, exercise-build, proposals, analytics
-│   └── admin/                             # dashboard, moderation
+│   └── admin/                             # dashboard, moderation, user-management, device-config
 ├── src/
 │   ├── mpa/                               # routes.js, guard.logic.js, bootPage.js, links.js, themeSync.ui.js
 │   ├── components/
@@ -122,7 +122,7 @@ NetWiz/
 - [`docs/README.md`](./docs/README.md) — Chỉ mục hệ thống tài liệu.
 - [`docs/architecture.md`](./docs/architecture.md) — Kiến trúc MPA thuần HTML/CSS/Vanilla JS hiện tại.
 - [`docs/project-structure.md`](./docs/project-structure.md) — Cấu trúc thư mục & quy ước phụ thuộc.
-- [`docs/screen-list.md`](./docs/screen-list.md) — Bảng kiểm kê 28 trang MPA.
+- [`docs/screen-list.md`](./docs/screen-list.md) — Bảng kiểm kê 30 trang MPA.
 - [`PROJECT_PROGRESS.md`](./PROJECT_PROGRESS.md) — Tiến trình hiện tại, lịch sử thay đổi và các vấn đề đang mở.
 
 ---

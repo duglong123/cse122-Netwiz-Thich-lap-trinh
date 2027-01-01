@@ -1,19 +1,19 @@
 # Kiến trúc Dự án NetWiz (MPA Architecture)
 
-> **Trạng thái:** `CURRENT / IMPLEMENTED` — Tài liệu này phản ánh kiến trúc **Multi-Page Application (MPA) 28 trang** bằng **100% HTML5, CSS3 và Vanilla JavaScript (ES Modules)** đang chạy sau khi hoàn tất chuyển đổi Phần 1–7 và gỡ bỏ hoàn toàn React/JSX/CSS Modules.
+> **Trạng thái:** `CURRENT / IMPLEMENTED` — Tài liệu này phản ánh kiến trúc **Multi-Page Application (MPA) 30 trang** bằng **100% HTML5, CSS3 và Vanilla JavaScript (ES Modules)** đang chạy sau khi hoàn tất chuyển đổi Phần 1–7 và gỡ bỏ hoàn toàn React/JSX/CSS Modules.
 
 ---
 
 ## 1. Mục đích
 
-- Đơn giản, không phụ thuộc runtime framework (`dependencies` trống trong `package.json`), tải nhanh và build độc lập 28 trang HTML tĩnh cho GitHub Pages.
+- Đơn giản, không phụ thuộc runtime framework (`dependencies` trống trong `package.json`), tải nhanh và build độc lập 30 trang HTML tĩnh cho GitHub Pages.
 - Tách bạch rõ tầng giao diện, tầng nghiệp vụ thuần và tầng dữ liệu để dễ kiểm thử trên Node.js thuần và dễ bảo trì theo từng vai trò.
 
 ---
 
 ## 2. Stack & Ngôn ngữ
 
-- **HTML5** (28 entry file: `index.html` + 27 file trong `pages/`).
+- **HTML5** (30 entry file: `index.html` + 29 file trong `pages/`).
 - **CSS3 thuần** (hệ 12 màu phẳng trong `src/styles/tokens.css`, không Tailwind CSS, không CSS Modules, không `rgba()`/`color-mix()`, không `#hex` cứng ngoài `tokens.css`).
 - **Vanilla JavaScript (ES2022+ ES Modules + JSDoc `@typedef`)** — 0 React, 0 JSX, 0 Lucide React, 0 `@dnd-kit`, 0 `react-dropzone`, 0 `motion`.
 - **Build & Mock API:** `vite: ^6.0.3` (cấu hình `base: './'`, quét tự động `index.html` + `pages/**/*.html`) và `json-server: ^1.0.0-beta.15`.
@@ -39,7 +39,7 @@
 
 ## 4. Routing & Điều hướng MPA (`src/mpa/`)
 
-- `routes.js`: định nghĩa duy nhất **28 route** (`id`, `path`, `access`, `title`, `query`).
+- `routes.js`: định nghĩa duy nhất **30 route** (`id`, `path`, `access`, `title`, `query`).
 - `guard.logic.js`: đánh giá phân quyền RBAC thuần (`public`, `student`, `lecturer`, `admin`) và quyết định chuyển hướng `403` / `404`.
 - `links.js`: sinh URL tương đối chính xác từ trang gốc (`index.html`) và trang sâu 2 cấp (`pages/<role>/*.html`) kèm query string (`?courseId=...`, `?noteId=...`, `?chapterId=...`, `?lessonId=...`, `?from=...`).
 - `bootPage.js`: đọc `data-root`, kiểm tra RBAC trước khi mount, đồng bộ theme/calm mode (`themeSync.ui.js`), gắn `AcademyShell` & `ToastContainer`, và nối 1 chiều `logic` → `ui`.

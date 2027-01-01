@@ -1,6 +1,6 @@
 # Tổ chức Thư mục & Mã nguồn NetWiz (Project Structure)
 
-> **Trạng thái:** `CURRENT / IMPLEMENTED` — Phản ánh cấu trúc thực tế của kiến trúc **MPA 28 trang** thuần HTML5, CSS3 và Vanilla JavaScript (ES Modules) sau Phần 7. Đi kèm với [`docs/architecture.md`](./architecture.md).
+> **Trạng thái:** `CURRENT / IMPLEMENTED` — Phản ánh cấu trúc thực tế của kiến trúc **MPA 30 trang** thuần HTML5, CSS3 và Vanilla JavaScript (ES Modules) sau Phần 7. Đi kèm với [`docs/architecture.md`](./architecture.md).
 
 ---
 
@@ -14,12 +14,12 @@ NetWiz/
 ├── vite.config.js                         # base: './', rollupOptions.input quét index.html + pages/**/*.html
 ├── public/
 │   └── images/                            # Ảnh tĩnh Hero & 5 Boss
-├── pages/                                 # 27 file HTML MPA còn lại
+├── pages/                                 # 29 file HTML MPA còn lại
 │   ├── shared/                            # 403.html, 404.html
 │   ├── guest/                             # discovery, course-preview, packet-preview, shared-note, topic-feedback, login, register
 │   ├── student/                           # dashboard, learning, topology-editor, packet-sim, network-calc, protocol-flashcards, boss-battle, notes
 │   ├── lecturer/                          # dashboard, classrooms, grading, knowledge, topology-builder, exercise-build, proposals, analytics
-│   └── admin/                             # dashboard, moderation
+│   └── admin/                             # dashboard, moderation, user-management, device-config
 ├── src/
 │   ├── mpa/                               # routes.js, guard.logic.js, bootPage.js, links.js, themeSync.ui.js
 │   ├── styles/
@@ -45,7 +45,7 @@ NetWiz/
 │       ├── guest/pages/                   # 8 trang Guest
 │       ├── student/                       # pages/ (8 trang Student) + components/{MissionPanel,NetworkInspector}/
 │       ├── lecturer/pages/                # 8 trang Lecturer + lecturerWidgets.ui.js
-│       └── admin/pages/                   # AdminDashboard/, ContentModeration/
+│       └── admin/pages/                   # AdminDashboard/, ContentModeration/, UserManagement/, DeviceConfiguration/
 └── tests/
     ├── core.test.js                       # Unit test routes, guard, store, domain thuần
     ├── guest-student.logic.test.js        # Unit test logic 16 trang Guest & Student
