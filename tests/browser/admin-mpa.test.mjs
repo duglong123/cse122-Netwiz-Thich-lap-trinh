@@ -33,9 +33,18 @@ test('Admin MPA guards, metrics, filters, decisions and reload', () =>
       }
     }
     const click = name => page.getByRole('button', { name, exact: true }).click();
+    const users = await (await fetch(apiUrl + '/users')).json();
+    const student = users.find(user => user.role === 'student');
+    const response = await fetch(apiUrl + '/users/' + student.id, {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ disabled: true }),
+    });
+    assert.ok(response.ok);
     await page.goto(admin + 'dashboard.html');
+    await page.locator('.admin-metrics div').filter({ hasText: 'Đã vô hiệu hóa' })
+      .locator('dd').filter({ hasText: /^1$/ }).waitFor();
     await page.waitForSelector('dd');
-    assert.deepEqual(await page.locator('dd').allTextContents(), ['1','3','1','3','7','13','1','0']);
+    assert.deepEqual(await page.locator('dd').allTextContents(), [String(users.length),'1','1','3','1','3','7','13','1','0']);
     await click('Kiểm duyệt nội dung');
     await page.waitForURL(admin + 'moderation.html');
     const search = page.getByRole('searchbox');
