@@ -17,12 +17,12 @@ export function openEditor({ title, fields, submit, confirm = 'Lưu', descriptio
   const save = h('button', { type: 'submit', className: 'nw-btn nw-btn-primary nw-btn-md' }, confirm);
   const content = h('form', { className: 'catalog-form', novalidate: true }, [
     description, controls, error, h('div', { className: 'catalog-actions' }, [
-      button('Hủy', close), save,
+      button(submit ? 'Hủy' : 'Đóng chi tiết', close), submit && save,
     ]),
   ]);
   content.addEventListener('submit', async event => {
     event.preventDefault();
-    if (busy) return;
+    if (busy || !submit) return;
     const data = Object.fromEntries([...new FormData(content)].map(([key, value]) => [key, value.trim()]));
     busy = save.disabled = true;
     save.textContent = 'Đang xử lý…';

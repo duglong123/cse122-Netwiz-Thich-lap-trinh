@@ -5,12 +5,27 @@ import { roles } from './UserManagement.logic.js';
 
 import { h } from '../../../../utils/dom.js';
 import { openEditor } from '../editor.ui.js';
-import { manageable, toggleAccount } from './UserForm.logic.js';
+import { manageable, toggleAccount, checkRole } from './UserForm.logic.js';
 
 function accountActions(user, actions) {
-  if (!manageable(user)) return 'Được bảo vệ';
+  const details = button('Chi tiết', () => {
+    const note = h('p', { role: 'status' }, 'Đang kiểm tra liên kết…');
+    openEditor({
+      title: 'Chi tiết tài khoản', fields: [],
+      description: h('div', {}, [
+        h('strong', {}, user.name), h('p', {}, user.email), h('p', {}, user.code),
+        h('p', {}, user.title || roles[user.role]), note,
+      ]),
+    });
+    if (!manageable(user) || user.disabled) note.textContent = 'Không thể đổi vai trò của tài khoản này.';
+    else checkRole(user).then(reason => {
+      note.textContent = reason || 'Có thể đổi vai trò.';
+    }).catch(() => { note.textContent = 'Chưa xác minh được liên kết.'; });
+  });
+  if (!manageable(user)) return details;
   const title = user.disabled ? 'Kích hoạt lại' : 'Vô hiệu hóa';
   return h('div', { className: 'catalog-actions' }, [
+    details,
     !user.disabled && button('Sửa', () => openUserForm(actions, user.role, user)),
     button(title, () => openEditor({
       title, description: title + ' tài khoản ' + user.name + ' (' + user.email + ')?',
