@@ -233,3 +233,36 @@ test('Bounded rendering at 100, 500 and 1000 rows per catalog', () =>
       }
     }
   }));
+
+test('Admin creates a course, lecturer sees it and student cannot access management', () =>
+  withNetwiz(async ({ page, appUrl, apiUrl }) => {
+    await setup(page, appUrl);
+    await page.setViewportSize({ width: 390, height: 680 });
+    await page.goto(appUrl + devices);
+    await button(page,'Tạo khóa học').click();
+    assert.equal(await dialog(page).evaluate(el => el.scrollWidth <= el.clientWidth), true);
+    await page.getByLabel('Mã khóa học', { exact: true }).fill('AZ-39');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.name), 'title');
+    await field(page,'title').fill('Lớp mạng thử nghiệm');
+    const lecturer = await field(page,'lecturer').inputValue();
+    await save(page);
+    const total = (await json(apiUrl, 'courses')).length;
+    await page.goto(appUrl + '/pages/admin/dashboard.html');
+    await page.locator('dt').filter({ hasText: /^Khóa học$/ }).locator('..').locator('dd')
+      .filter({ hasText: new RegExp('^' + total + '$') }).waitFor();
+    async function switchRole(role, id) {
+      await page.evaluate(([k, role, currentUserId]) => {
+        const state = JSON.parse(localStorage.getItem(k));
+        localStorage.setItem(k, JSON.stringify({ ...state, role, currentUserId }));
+      }, [key, role, id]);
+    }
+    await switchRole('lecturer', lecturer);
+    await page.goto(appUrl + '/pages/lecturer/classrooms.html');
+    await button(page,'Tạo lớp').click();
+    assert.ok((await page.locator('select[name="courseId"] option').allTextContents())
+      .includes('Lớp mạng thử nghiệm'));
+    await switchRole('student', createInitialDemoState().demoStudent.id);
+    await page.goto(appUrl + devices);
+    await page.waitForURL('**/403.html?from=*');
+  }));

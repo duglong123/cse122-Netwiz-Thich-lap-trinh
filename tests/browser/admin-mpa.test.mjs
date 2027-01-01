@@ -25,7 +25,7 @@ test('Admin MPA guards, metrics, filters, decisions and reload', () =>
     state.notes = [{ visibility: 'private', content: 'SECRET' }];
     for (const role of ['guest', 'student', 'lecturer', 'admin']) {
       await page.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify(data)),
-        [key, { ...state, role }]);
+        [key, { ...state, role, currentUserId: role === 'admin' ? state.demoAdmin.id : state.currentUserId }]);
       if (role === 'admin') break;
       for (const path of ['dashboard', 'moderation']) {
         await page.goto(admin + path + '.html');
