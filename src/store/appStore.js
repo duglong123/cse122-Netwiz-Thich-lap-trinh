@@ -139,6 +139,9 @@ export class AppStore extends EventTarget {
       // Only seed a fresh session. MPA reloads must preserve local edits.
       if (initial === this.state && !globalThis.localStorage?.getItem(STORAGE_KEY)) {
         this.updateState({ ...remote, role: initial.role, currentUserId: initial.currentUserId });
+      } else if (Array.isArray(remote.demoAccounts)) {
+        // Preserve local course work when refreshing the account directory.
+        this.updateState(prev => ({ ...prev, demoAccounts: remote.demoAccounts }));
       }
       this.apiStatus = 'connected';
     } catch (error) {

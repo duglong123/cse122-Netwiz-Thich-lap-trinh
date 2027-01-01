@@ -8,6 +8,8 @@ export function dashboard(state) {
   const total = (...statuses) => lessons.filter(l => statuses.includes(l.moderation?.status)).length;
   return {
     metrics: [
+      ['Tổng tài khoản', accounts.length],
+      ['Đã vô hiệu hóa', accounts.filter(user => user.disabled).length],
       ['Sinh viên', count('student')], ['Giảng viên', count('lecturer')],
       ['Quản trị viên', count('admin')], ['Khóa học', state.courses.length],
       ['Chương', chapters.length], ['Bài học', lessons.length],
