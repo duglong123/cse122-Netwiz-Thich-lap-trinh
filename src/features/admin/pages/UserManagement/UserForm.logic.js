@@ -6,9 +6,9 @@ export function manageable(user) {
 
 export async function toggleAccount(user, actions) {
   const current = (await userService.getUsers()).find(row => row.id === user.id);
-  if (!manageable(current) || current.role !== user.role || current.disabled)
+  if (!manageable(current) || current.role !== user.role || !!current.disabled !== !!user.disabled)
     return 'Tài khoản đã thay đổi hoặc được bảo vệ.';
-  await userService.setUserDisabled(current.id, true);
+  await userService.setUserDisabled(current.id, !current.disabled);
   await actions.load();
 }
 

@@ -9,13 +9,13 @@ import { manageable, toggleAccount } from './UserForm.logic.js';
 
 function accountActions(user, actions) {
   if (!manageable(user)) return 'Được bảo vệ';
-  const title = 'Vô hiệu hóa';
+  const title = user.disabled ? 'Kích hoạt lại' : 'Vô hiệu hóa';
   return h('div', { className: 'catalog-actions' }, [
     !user.disabled && button('Sửa', () => openUserForm(actions, user.role, user)),
-    !user.disabled && button(title, () => openEditor({
+    button(title, () => openEditor({
       title, description: title + ' tài khoản ' + user.name + ' (' + user.email + ')?',
       fields: [], confirm: 'Xác nhận', submit: () => toggleAccount(user, actions),
-    }), 'btn nw-btn-danger nw-btn-sm'),
+    }), user.disabled ? 'btn nw-btn-primary nw-btn-sm' : 'btn nw-btn-danger nw-btn-sm'),
   ]);
 }
 
