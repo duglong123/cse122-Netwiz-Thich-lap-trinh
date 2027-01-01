@@ -17,3 +17,11 @@ export async function checkDevice(data, id) {
     return 'Tên mẫu đã tồn tại.';
   return '';
 }
+
+export async function saveDevice(data, actions) {
+  const error = await checkDevice(data);
+  if (error) return error;
+  const payload = { name: data.name, type: data.type, ip: data.ip || null };
+  await deviceService.createDevice(payload);
+  await actions.load();
+}
