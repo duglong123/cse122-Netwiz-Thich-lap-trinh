@@ -1,5 +1,23 @@
 import { userService } from '../../../../services/api/userService.js';
 
+import { courseService } from '../../../../services/api/courseService.js';
+
+export function roleRestriction(user, classrooms, courses) {
+  if (!manageable(user) || user.disabled) return 'Tài khoản được bảo vệ hoặc đã bị vô hiệu hóa.';
+  if (user.role === 'student' && classrooms.some(room => room.students.some(s => s.id === user.id)))
+    return 'Sinh viên đang tham gia lớp học.';
+  if (classrooms.some(room => room.lecturerId === user.id))
+    return 'Giảng viên đang phụ trách lớp học.';
+  if (courses.some(course => course.collaboratorIds.includes(user.id)))
+    return 'Tài khoản đang phụ trách khóa học.';
+  return '';
+}
+
+export async function checkRole(user) {
+  const [rooms, courses] = await Promise.all([userService.getClassrooms(), courseService.getCourses()]);
+  return roleRestriction(user, rooms, courses);
+}
+
 export function manageable(user) {
   return ['student', 'lecturer'].includes(user?.role);
 }
