@@ -1,9 +1,11 @@
+import { isValidIpv4 } from '../../../../domain/topologyValidator.js';
 import { types } from './DeviceConfiguration.logic.js';
 import { deviceService } from '../../../../services/api/deviceService.js';
 
-export function validateDevice({ name, type }) {
+export function validateDevice({ name, type, ip }) {
   if (!name.trim()) return 'Vui lòng nhập tên mẫu.';
   if (!Object.hasOwn(types, type)) return 'Loại thiết bị không hợp lệ.';
+  if (ip && !isValidIpv4(ip)) return 'IPv4 không hợp lệ. Ví dụ 192.168.1.10.';
   return '';
 }
 
