@@ -62,3 +62,16 @@ test('Only active students and lecturers without dependencies may change role', 
     }
   }
 });
+
+test('Quick role selection handles unavailable accounts without bypassing explicit IDs', t => {
+  const { store, db } = session(t);
+  const [first, second] = store.state.lecturers;
+  store.state.lecturers = [];
+  assert.equal(store.loginAs('lecturer'), false);
+  store.state.demoAccounts = db.users.map(u => ({ ...u, disabled: u.role === 'lecturer' }));
+  assert.equal(store.loginAs('lecturer'), false);
+  store.state.demoAccounts.find(u => u.id === second.id).disabled = false;
+  assert.equal(store.loginAs('lecturer', first.id), false);
+  store.loginAs('lecturer');
+  assert.equal(store.currentUser.id, second.id);
+});

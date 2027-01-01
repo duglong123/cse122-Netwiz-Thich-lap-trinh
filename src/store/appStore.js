@@ -187,13 +187,18 @@ export class AppStore extends EventTarget {
   }
 
   loginAs(role, userId) {
+    const preferred = this.state.demoAccounts?.find(user => user.role === role && !user.disabled);
     const nextUserId =
-      userId ??
+      userId ?? preferred?.id ??
       (role === 'student'
-        ? this.state.demoStudent.id
+        ? this.state.demoStudent?.id
         : role === 'admin'
-          ? this.state.demoAdmin.id
-          : this.state.lecturers[0].id);
+          ? this.state.demoAdmin?.id
+          : this.state.lecturers[0]?.id);
+    if (!nextUserId || (!userId && this.state.demoAccounts && !preferred)) {
+      this.addToast({ type: 'warning', title: 'Không có tài khoản đang hoạt động cho vai trò này.' });
+      return false;
+    }
 
     const account = this.state.demoAccounts?.find(user => user.id === nextUserId);
     if (this.state.demoAccounts && account?.role !== role) {
