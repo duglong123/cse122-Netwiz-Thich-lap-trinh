@@ -40,3 +40,42 @@ test('Both admin URLs reject other roles and allow admin', () =>
       }
     }
   }));
+
+test('Create accounts, reject duplicates and keep identity through edits', () =>
+  withNetwiz(async ({ page, appUrl, apiUrl }) => {
+    await setup(page, appUrl);
+    await page.goto(appUrl + accounts);
+    for (const [role, title] of [['student','sinh viên'],['lecturer','giảng viên']]) {
+      const email = role + '@demo.edu';
+      const code = role + '-99';
+      await button(page, 'Thêm ' + title).click();
+      const submit = button(dialog(page), 'Lưu');
+      for (const [name, value, error] of [
+        ['name', '   ', 'nhập họ tên'],
+        ['name', 'Đỗ Mỹ Hạnh', 'nhập email'],
+        ['email', email, 'nhập mã'],
+        ['code', code, null],
+        ['email', 'a@', 'không hợp lệ'],
+        ['email', 'ADMIN.QA@netwiz.edu.vn', 'đã được sử dụng'],
+        ['email', email, null],
+        ['code', 'ADM-001', 'đã được sử dụng'],
+      ]) {
+        await field(page, name).fill(value);
+        if (error) {
+          await submit.click();
+          await dialog(page).getByText(error, { exact: false }).waitFor();
+        }
+      }
+      await field(page,'code').fill(code);
+      await save(page);
+      const first = (await json(apiUrl, 'users')).find(u => u.email === email);
+      assert.equal(first.role, role);
+      await page.reload();
+      await button(row(page,email),'Sửa').click();
+      await field(page,'name').fill('Tên mới');
+      await save(page);
+      await page.reload();
+      await row(page,email).getByText('Tên mới').waitFor();
+      assert.equal((await json(apiUrl,'users')).find(u => u.email === email).id, first.id);
+    }
+  }));
