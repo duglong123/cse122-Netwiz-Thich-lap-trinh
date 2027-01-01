@@ -3,8 +3,19 @@ import { openDeviceForm } from './DeviceForm.ui.js';
 import { types } from './DeviceConfiguration.logic.js';
 import { mountCatalog, selectField, searchField } from '../catalog.ui.js';
 
-export function mountUI(root, actions) {
-  return mountCatalog(root, actions, {
+import { h } from '../../../../utils/dom.js';
+
+export function mountUI(root, { devices: actions, courses }) {
+  const top = h('section');
+  const bottom = h('section', { className: 'course-catalog' });
+  root.replaceChildren(top, bottom);
+  const curriculum = mountCatalog(bottom, courses, {
+    title: 'Danh mục chương trình học', heading: 'h2',
+    columns: ['Mã khóa học', 'Tên khóa học', 'Cấp độ', 'Số chương'],
+    cells: course => [course.code, course.title, course.level, course.chapters.length],
+    failure: 'Không thể tải chương trình học.',
+  });
+  const devices = mountCatalog(top, actions, {
     title: 'Cấu hình thiết bị mẫu',
     buttons: [button('Thêm thiết bị', () => openDeviceForm(actions), 'btn nw-btn-primary nw-btn-md')],
     empty: 'Chưa có thiết bị mẫu. Hãy thêm thiết bị đầu tiên.',
@@ -17,4 +28,10 @@ export function mountUI(root, actions) {
     cells: device => [device.name, device.type, device.ip || '—',
       button('Sửa', () => openDeviceForm(actions, device))],
   });
+  return {
+    update(vm) {
+      if (vm.devices) devices.update(vm.devices);
+      if (vm.courses) curriculum.update(vm.courses);
+    },
+  };
 }

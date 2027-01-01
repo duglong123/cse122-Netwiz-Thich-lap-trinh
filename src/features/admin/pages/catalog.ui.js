@@ -13,7 +13,7 @@ export function selectField(actions, key, label, choices) {
   }, Object.entries({ '': 'Tất cả', ...choices }).map(([value, text]) => h('option', { value }, text)))]);
 }
 
-export function mountCatalog(root, actions, { title, columns, cells, filters = [], buttons = [], empty = 'Chưa có dữ liệu.', failure, summarize }) {
+export function mountCatalog(root, actions, { title, heading = 'h1', columns, cells, filters = [], buttons = [], empty = 'Chưa có dữ liệu.', failure, summarize }) {
   const body = h('div');
   const controls = h('div', { className: 'catalog-filters' }, filters);
   const summary = h('p', { className: 'catalog-summary', role: 'status' });
@@ -23,7 +23,7 @@ export function mountCatalog(root, actions, { title, columns, cells, filters = [
   }));
   root.replaceChildren(
     h('div', { className: 'catalog-heading' }, [
-      h('h1', {}, title), h('div', { className: 'catalog-actions' }, buttons),
+      h(heading, {}, title), h('div', { className: 'catalog-actions' }, buttons),
     ]), controls, summary, body,
   );
   return {

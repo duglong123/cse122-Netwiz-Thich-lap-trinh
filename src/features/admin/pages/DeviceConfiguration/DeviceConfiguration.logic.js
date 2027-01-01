@@ -1,4 +1,5 @@
 import { deviceService } from '../../../../services/api/deviceService.js';
+import { courseService } from '../../../../services/api/courseService.js';
 import { createCatalog } from '../catalog.logic.js';
 
 export const types = { PC: 'PC', Switch: 'Switch', Router: 'Router', Hub: 'Hub' };
@@ -7,16 +8,20 @@ export function matchesDevice(device, { type, query = '' }) {
   if (![device.name, device.ip].some(text => (text || '').toLowerCase().includes(term))) return false;
   return !type || device.type === type;
 }
+export const matchesCourse = () => true;
+
 export function createLogic() {
+  const courses = createCatalog(courseService.getCourses, matchesCourse);
   const catalog = createCatalog(deviceService.getDevices, matchesDevice);
   return {
-    ...catalog,
+    actions: { devices: catalog.actions, courses: courses.actions },
     subscribe(render) {
       let failed = false;
       const retry = () => { if (failed) catalog.actions.load(); };
       window.addEventListener('online', retry);
-      const stop = catalog.subscribe(vm => { failed = !!vm.error; render(vm); });
-      return () => { window.removeEventListener('online', retry); stop(); };
+      const stop = catalog.subscribe(vm => { failed = !!vm.error; render({ devices: vm }); });
+      const stopCourses = courses.subscribe(vm => render({ courses: vm }));
+      return () => { window.removeEventListener('online', retry); stop(); stopCourses(); };
     },
   };
 }
