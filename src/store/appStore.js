@@ -142,10 +142,19 @@ export class AppStore extends EventTarget {
       } else if (Array.isArray(remote.demoAccounts)) {
         // Preserve local course work when refreshing the account directory.
         this.updateState(prev => {
-          const known = new Set(prev.courses.map(course => course.id));
+          const incoming = new Map(remote.courses.map(course => [course.id, course]));
+          const courses = prev.courses.map(local => {
+            const fresh = incoming.get(local.id);
+            incoming.delete(local.id);
+            if (!fresh?.updatedAt || !(Date.parse(fresh.updatedAt) > (Date.parse(local.updatedAt) || 0)))
+              return local;
+            // Only metadata editable by Admin. Local chapters and membership stay intact.
+            const { title, code, subtitle, level, updatedAt } = fresh;
+            return { ...local, title, code, subtitle, level, updatedAt };
+          });
           return {
             ...prev, demoAccounts: remote.demoAccounts,
-            courses: [...prev.courses, ...remote.courses.filter(course => !known.has(course.id))],
+            courses: [...courses, ...incoming.values()],
           };
         });
       }
