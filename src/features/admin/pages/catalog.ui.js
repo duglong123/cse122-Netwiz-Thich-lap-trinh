@@ -11,7 +11,9 @@ export function mountCatalog(root, actions, { title, columns, cells, filters = [
   );
   return {
     update({ rows, total, loading, error }) {
-      if (error) return body.replaceChildren(h('p', { role: 'alert' }, error));
+      if (loading) return body.replaceChildren(h('p', { role: 'status' }, 'Đang tải…'));
+      if (error) return body.replaceChildren(h('p', { role: 'alert' }, error), button('Thử lại', actions.load));
+      if (!rows.length) return body.replaceChildren(h('p', { role: 'status' }, 'Chưa có dữ liệu.'));
       body.replaceChildren(h('div', { className: 'catalog-scroll' }, [
         h('table', { className: 'catalog-table', 'aria-label': title }, [
           h('thead', {}, h('tr', {}, columns.map(text => h('th', { scope: 'col' }, text)))),

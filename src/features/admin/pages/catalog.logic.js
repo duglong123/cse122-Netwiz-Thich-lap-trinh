@@ -5,12 +5,19 @@ export function createCatalog(fetchRows, matches) {
   }
   async function load() {
     const id = ++request;
+    loading = true;
+    error = '';
+    refresh();
     try {
       const result = await fetchRows();
-      if (id === request) items = result;
+      if (id !== request) return;
+      if (!Array.isArray(result)) throw new Error('Invalid collection');
+      items = result;
     } catch {
+      if (id !== request) return;
       error = 'Không thể tải dữ liệu.';
     }
+    loading = false;
     refresh();
   }
   return {
