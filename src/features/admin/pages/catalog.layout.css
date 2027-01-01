@@ -38,3 +38,6 @@
   .catalog-filters { grid-template-columns: minmax(0, 1fr); }
   .catalog-heading .catalog-actions, .catalog-heading .nw-btn { width: 100%; }
 }
+
+.catalog-pager:not([hidden]) { margin-top: 1rem; }
+.catalog-pager .catalog-actions { justify-content: center; align-items: center; }

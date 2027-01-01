@@ -10,5 +10,5 @@ export function matches(user, { query, role, status }) {
   return [user.name, user.email, user.code].some(value => normalize(value).includes(normalize(query)));
 }
 export function createLogic() {
-  return createCatalog(userService.getUsers, matches);
+  return createCatalog(userService.getUsers, matches, 10);
 }

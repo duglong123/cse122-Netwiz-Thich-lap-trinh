@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { teachingCourses } from '../src/features/lecturer/lecturerData.logic.js';
 import { roleRestriction } from '../src/features/admin/pages/UserManagement/UserForm.logic.js';
+import { createCatalog } from '../src/features/admin/pages/catalog.logic.js';
 import test from 'node:test';
 import { AppStore } from '../src/store/appStore.js';
 import { dashboard } from '../src/features/admin/pages/AdminDashboard/AdminDashboard.logic.js';
@@ -100,4 +101,23 @@ test('Returning to a tab rechecks the active account', async t => {
   db.users = db.users.map(u => ({ ...u, disabled: true }));
   await store.refreshSession();
   assert.equal(store.state.role, 'guest');
+});
+
+test('Paging clamps the last page and resets on filter changes', async () => {
+  let list = Array.from({ length: 21 }, (_, i) => String(i));
+  const catalog = createCatalog(async () => list, (item, f) => item.includes(f.query || ''), 10);
+  let vm;
+  const stop = catalog.subscribe(value => { vm = value; });
+  await catalog.actions.load();
+  catalog.actions.move(2);
+  assert.deepEqual(vm.rows, ['20']);
+  list = list.slice(0, 20);
+  await catalog.actions.load();
+  assert.equal(vm.page, 2);
+  catalog.actions.filter('query', '19');
+  assert.deepEqual(vm.rows, ['19']);
+  assert.equal(vm.page, 1);
+  catalog.actions.reset();
+  assert.equal(vm.pages, 2);
+  stop();
 });

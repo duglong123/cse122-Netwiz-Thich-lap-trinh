@@ -15,6 +15,12 @@ export function selectField(actions, key, label, choices) {
 
 export function mountCatalog(root, actions, { title, heading = 'h1', columns, cells, filters = [], buttons = [], empty = 'Chưa có dữ liệu.', failure, summarize }) {
   const body = h('div');
+  const back = button('Trang trước', () => actions.move(-1));
+  const next = button('Trang sau', () => actions.move(1));
+  const position = h('span', { 'aria-live': 'polite' });
+  const pager = h('nav', { className: 'catalog-pager', 'aria-label': 'Phân trang ' + title }, [
+    h('div', { className: 'catalog-actions' }, [back, position, next]),
+  ]);
   const controls = h('div', { className: 'catalog-filters' }, filters);
   const summary = h('p', { className: 'catalog-summary', role: 'status' });
   if (filters.length) controls.append(button('Xóa bộ lọc', () => {
@@ -24,11 +30,17 @@ export function mountCatalog(root, actions, { title, heading = 'h1', columns, ce
   root.replaceChildren(
     h('div', { className: 'catalog-heading' }, [
       h(heading, {}, title), h('div', { className: 'catalog-actions' }, buttons),
-    ]), controls, summary, body,
+    ]), controls, summary, body, pager,
   );
   return {
-    update({ rows, total, loading, error }) {
-      summary.textContent = error || loading ? '' : rows.length + ' / ' + total + ' kết quả' + (summarize && rows.length ? ' · ' + summarize(rows) : '');
+    update({ rows, total, matched, page, pages, loading, error }) {
+      pager.hidden = !!(loading || error || pages <= 1);
+      position.textContent = 'Trang ' + page + ' / ' + pages;
+      back.disabled = page === 1;
+      next.disabled = page === pages;
+      if (back.disabled && document.activeElement === back) next.focus();
+      if (next.disabled && document.activeElement === next) back.focus();
+      summary.textContent = error || loading ? '' : matched + ' / ' + total + ' kết quả' + (summarize && rows.length ? ' · ' + summarize(rows) : '');
       if (loading) return body.replaceChildren(h('p', { role: 'status' }, 'Đang tải…'));
       if (error) return body.replaceChildren(h('p', { role: 'alert' }, failure || error), button('Thử lại', actions.load));
       if (!rows.length) return body.replaceChildren(h('p', { role: 'status' }, total ? 'Không tìm thấy kết quả phù hợp.' : empty));
