@@ -79,3 +79,34 @@ test('Create accounts, reject duplicates and keep identity through edits', () =>
       assert.equal((await json(apiUrl,'users')).find(u => u.email === email).id, first.id);
     }
   }));
+
+test('Soft deletion, protected accounts and eligible role changes', () =>
+  withNetwiz(async ({ page, appUrl, apiUrl }) => {
+    await setup(page, appUrl);
+    const email = 'eligible@demo.edu';
+    await fetch(apiUrl + '/users', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'QA Demo', role: 'student', code: 'QA-01', email }),
+    });
+    await page.goto(appUrl + accounts);
+    const target = row(page,email);
+    await target.waitFor();
+    assert.equal(await row(page,'ADM-001').getByRole('button').count(), 1);
+    for (const [action, next] of [['Vô hiệu hóa','Kích hoạt lại'],['Kích hoạt lại','Vô hiệu hóa']]) {
+      await button(target, action).click();
+      await save(page,'Xác nhận');
+      await page.reload();
+      await button(target, next).waitFor();
+      const record = (await json(apiUrl,'users')).find(u => u.email === email);
+      assert.equal(record.disabled, action === 'Vô hiệu hóa');
+    }
+    await button(target, 'Sửa').click();
+    await field(page, 'role').selectOption('lecturer');
+    await save(page);
+    await page.reload();
+    await target.getByText('Giảng viên', { exact: true }).waitFor();
+    await button(row(page, 'GV-0102'), 'Sửa').click();
+    await field(page,'role').selectOption('student');
+    await button(dialog(page),'Lưu').click();
+    await dialog(page).getByText(/đang phụ trách/).waitFor();
+  }));
