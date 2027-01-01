@@ -1,9 +1,12 @@
 import { mountCatalog, searchField, selectField } from '../catalog.ui.js';
+import { button } from '../../../../components/ui/widget.ui.js';
+import { openUserForm } from './UserForm.ui.js';
 import { roles } from './UserManagement.logic.js';
 
 export function mountUI(root, actions) {
   return mountCatalog(root, actions, {
     title: 'Quản lý người dùng',
+    buttons: [button('Thêm sinh viên', () => openUserForm(actions), 'btn nw-btn-primary nw-btn-md')],
     filters: [searchField(actions, 'Tìm họ tên, email hoặc mã'),
       selectField(actions, 'role', 'Vai trò', roles),
       selectField(actions, 'status', 'Trạng thái', { active: 'Đang hoạt động', disabled: 'Đã vô hiệu hóa' })],

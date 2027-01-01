@@ -17,3 +17,7 @@
 
 .catalog-summary { margin: 1rem 0; }
 .catalog-filters { align-items: end; }
+
+.catalog-form { display: grid; gap: 1rem; }
+.catalog-form [role=alert] { color: var(--red); overflow-wrap: anywhere; }
+.catalog-form .catalog-actions { justify-content: flex-end; }
