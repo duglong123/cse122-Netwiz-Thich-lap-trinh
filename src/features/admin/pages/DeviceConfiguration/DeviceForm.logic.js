@@ -1,0 +1,17 @@
+import { types } from './DeviceConfiguration.logic.js';
+import { deviceService } from '../../../../services/api/deviceService.js';
+
+export function validateDevice({ name, type }) {
+  if (!name.trim()) return 'Vui lòng nhập tên mẫu.';
+  if (!Object.hasOwn(types, type)) return 'Loại thiết bị không hợp lệ.';
+  return '';
+}
+
+export async function checkDevice(data, id) {
+  const error = validateDevice(data);
+  if (error) return error;
+  const devices = await deviceService.getDevices();
+  if (devices.some(row => row.id !== id && row.name.trim().toLowerCase() === data.name.toLowerCase()))
+    return 'Tên mẫu đã tồn tại.';
+  return '';
+}
