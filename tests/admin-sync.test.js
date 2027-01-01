@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { teachingCourses } from '../src/features/lecturer/lecturerData.logic.js';
 import test from 'node:test';
 import { AppStore } from '../src/store/appStore.js';
 import { dashboard } from '../src/features/admin/pages/AdminDashboard/AdminDashboard.logic.js';
@@ -31,4 +32,21 @@ test('Dashboard counts an API course created after the session started', async t
   await store.syncFromApi();
   assert.equal(store.apiStatus, 'connected');
   assert.equal(Object.fromEntries(dashboard(store.state).metrics)['Khóa học'], db.courses.length);
+});
+
+test('Lecturer sees assigned course and edited metadata without losing local lessons', async t => {
+  const { store, db } = session(t);
+  const currentUserId = store.state.lecturers[0].id;
+  const course = { id: 'qa', code: 'QA', title: 'First', chapters: [], collaboratorIds: [currentUserId] };
+  db.courses.push(course);
+  await store.syncFromApi();
+  store.loginAs('lecturer', currentUserId);
+  const assigned = () => teachingCourses(store.state).find(row => row.id === course.id);
+  assert.equal(assigned().title, 'First');
+  assigned().chapters.push({ id: 'local', lessons: [] });
+  Object.assign(course, { title: 'Revised', updatedAt: '2030-01-01T00:00:00Z' });
+  await store.syncFromApi();
+  assert.equal(assigned().title, 'Revised');
+  assert.equal(assigned().chapters[0].id, 'local');
+  assert.ok(!teachingCourses({ ...store.state, currentUserId: 'other' }).includes(assigned()));
 });
