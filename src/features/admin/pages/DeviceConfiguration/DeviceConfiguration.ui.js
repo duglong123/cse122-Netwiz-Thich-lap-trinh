@@ -8,6 +8,8 @@ export function mountUI(root, actions) {
     failure: 'Không tải được danh mục thiết bị. Kiểm tra Mock API /devices rồi thử lại.',
     filters: [searchField(actions, 'Tìm tên hoặc IPv4'),
       selectField(actions, 'type', 'Loại thiết bị', types)],
+    summarize: rows => Object.keys(types).map(type =>
+      type + ' ' + rows.filter(row => row.type === type).length).join(' · '),
     columns: ['Tên mẫu', 'Loại', 'IPv4 mặc định'],
     cells: device => [device.name, device.type, device.ip || '—'],
   });

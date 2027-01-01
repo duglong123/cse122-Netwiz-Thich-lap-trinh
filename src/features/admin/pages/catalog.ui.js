@@ -13,7 +13,7 @@ export function selectField(actions, key, label, choices) {
   }, Object.entries({ '': 'Tất cả', ...choices }).map(([value, text]) => h('option', { value }, text)))]);
 }
 
-export function mountCatalog(root, actions, { title, columns, cells, filters = [], buttons = [], empty = 'Chưa có dữ liệu.', failure }) {
+export function mountCatalog(root, actions, { title, columns, cells, filters = [], buttons = [], empty = 'Chưa có dữ liệu.', failure, summarize }) {
   const body = h('div');
   const controls = h('div', { className: 'catalog-filters' }, filters);
   const summary = h('p', { className: 'catalog-summary', role: 'status' });
@@ -28,7 +28,7 @@ export function mountCatalog(root, actions, { title, columns, cells, filters = [
   );
   return {
     update({ rows, total, loading, error }) {
-      summary.textContent = error || loading ? '' : rows.length + ' / ' + total + ' kết quả';
+      summary.textContent = error || loading ? '' : rows.length + ' / ' + total + ' kết quả' + (summarize && rows.length ? ' · ' + summarize(rows) : '');
       if (loading) return body.replaceChildren(h('p', { role: 'status' }, 'Đang tải…'));
       if (error) return body.replaceChildren(h('p', { role: 'alert' }, failure || error), button('Thử lại', actions.load));
       if (!rows.length) return body.replaceChildren(h('p', { role: 'status' }, total ? 'Không tìm thấy kết quả phù hợp.' : empty));
