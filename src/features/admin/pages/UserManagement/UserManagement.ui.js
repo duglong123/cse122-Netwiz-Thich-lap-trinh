@@ -44,7 +44,8 @@ export function mountUI(root, actions) {
       selectField(actions, 'status', 'Trạng thái', { active: 'Đang hoạt động', disabled: 'Đã vô hiệu hóa' })],
     columns: ['Họ tên', 'Email', 'Vai trò', 'Mã', 'Trạng thái', 'Thao tác'],
     cells: user => [user.name, user.email, roles[user.role], user.code,
-      user.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động',
+      h('span', { className: user.disabled ? 'account-off' : 'account-on' },
+        user.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động'),
       accountActions(user, actions)],
   });
 }
