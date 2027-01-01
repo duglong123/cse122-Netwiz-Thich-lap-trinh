@@ -46,8 +46,11 @@ export function mountCatalog(root, actions, { title, heading = 'h1', columns, ce
       if (!rows.length) return body.replaceChildren(h('p', { role: 'status' }, total ? 'Không tìm thấy kết quả phù hợp.' : empty));
       body.replaceChildren(h('div', { className: 'catalog-scroll' }, [
         h('table', { className: 'catalog-table', 'aria-label': title }, [
-          h('thead', {}, h('tr', {}, columns.map(text => h('th', { scope: 'col' }, text)))),
-          h('tbody', {}, rows.map(row => h('tr', {}, cells(row).map((value, index) => h('td', { dataset: { label: columns[index] } }, value))))),
+          h('thead', {}, h('tr', {}, columns.map((text, index) =>
+            h('th', { scope: 'col', id: title.replaceAll(' ', '-') + '-' + index }, text)))),
+          h('tbody', {}, rows.map(row => h('tr', {}, cells(row).map((value, index) => h('td', {
+            dataset: { label: columns[index] }, headers: title.replaceAll(' ', '-') + '-' + index,
+          }, value))))),
         ]),
       ]));
     },

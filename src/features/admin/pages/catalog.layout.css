@@ -50,3 +50,12 @@
   .catalog-form .catalog-actions button { flex: 1; min-height: 44px; }
   .catalog-form [role=alert]:empty { display: none; }
 }
+
+.catalog-form select option, .catalog-filters select option { color: var(--text); background: var(--panel); }
+:is(.catalog-actions, .catalog-filters, .catalog-form) :focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .catalog-table td, .catalog-form :is(input, select) { border-color: CanvasText; }
+}
