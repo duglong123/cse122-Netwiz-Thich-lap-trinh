@@ -143,3 +143,33 @@ test('Device validation, failed write, retry, edit and reload', () =>
     await row(page,'QA Router').getByText('10.0.0.2').waitFor();
     assert.deepEqual(await match(), [{ ...first, ip: '10.0.0.2' }]);
   }));
+
+test('Course creation and metadata updates preserve lessons and collaborators', () =>
+  withNetwiz(async ({ page, appUrl, apiUrl }) => {
+    await setup(page, appUrl);
+    const [before] = await json(apiUrl,'courses');
+    await page.goto(appUrl + devices);
+    await button(page,'Tạo khóa học').click();
+    await field(page,'code').fill(before.code.toLowerCase());
+    await field(page,'title').fill('Kiểm tra danh mục');
+    await button(dialog(page),'Lưu').click();
+    await dialog(page).getByText(/đã tồn tại/).waitFor();
+    await field(page,'code').fill('qa-42');
+    const lecturer = await field(page,'lecturer').inputValue();
+    await save(page);
+    await page.reload();
+    await row(page,'QA-42').waitFor();
+    const created = (await json(apiUrl,'courses')).find(c => c.code === 'QA-42');
+    assert.deepEqual(created.chapters, []);
+    assert.deepEqual(created.collaboratorIds, [lecturer]);
+    assert.equal(created.isPublic, false);
+    await button(row(page,before.code),'Sửa khóa học').click();
+    await field(page,'title').fill('Tên khóa đã sửa');
+    await save(page);
+    await page.reload();
+    await row(page,'Tên khóa đã sửa').waitFor();
+    const after = await json(apiUrl,'courses/' + before.id);
+    assert.equal(after.title, 'Tên khóa đã sửa');
+    for (const k of ['chapters','collaboratorIds','isPublic','enrolledCount'])
+      assert.deepEqual(after[k], before[k]);
+  }));
