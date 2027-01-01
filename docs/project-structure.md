@@ -1,93 +1,79 @@
 # Tổ chức Thư mục & Mã nguồn NetWiz (Project Structure)
 
-> **Trạng thái:** `TARGET / PLANNED` — Tài liệu tổ chức thư mục mục tiêu biên tập từ [`User/architecture.md`](../User/architecture.md), đi kèm với [`docs/architecture.md`](./architecture.md).
+> **Trạng thái:** `CURRENT / IMPLEMENTED` — Phản ánh cấu trúc thực tế của kiến trúc **MPA 28 trang** thuần HTML5, CSS3 và Vanilla JavaScript (ES Modules) sau Phần 7. Đi kèm với [`docs/architecture.md`](./architecture.md).
 
 ---
 
-## 1. Sơ đồ cây thư mục mục tiêu
+## 1. Sơ đồ cây thư mục hiện tại
 
 ```text
 NetWiz/
 ├── db.json                                # Cơ sở dữ liệu tập trung cho JSON Server
-├── index.html
-├── package.json
-├── vite.config.js
+├── index.html                             # Trang chủ MPA (entry gốc)
+├── package.json                           # 0 runtime dependencies; devDependencies: vite, json-server
+├── vite.config.js                         # base: './', rollupOptions.input quét index.html + pages/**/*.html
 ├── public/
-│   └── images/                            # Ảnh tĩnh Hero & Boss
-└── src/
-    ├── app/
-    │   ├── main.jsx                       # Điểm khởi chạy ứng dụng
-    │   ├── App.jsx                        # Root providers & shell
-    │   └── router/                        # HashRouter, RoleGuard, RBAC permissions, 403/404
-    ├── styles/
-    │   ├── index.css                      # Import tập trung các file CSS nền
-    │   ├── tokens.css                     # Biến toàn cục về màu sắc & theme (dark/light/calm)
-    │   ├── base.css                       # CSS Reset (thay Preflight), html, body, grain, focus, scrollbar
-    │   ├── typography.css                 # Font & nhận diện dùng nhiều nơi (.display-font, .mono, .eyebrow, .outline-headline)
-    │   ├── animations.css                 # @keyframes dùng chung + luật tắt chuyển động ([data-calm="true"], prefers-reduced-motion)
-    │   └── layout.css                     # Các biến và class layout dùng chung
-    ├── constants/                         # Hằng số bất biến toàn dự án
-    ├── types/                             # Định nghĩa cấu trúc dữ liệu (JSDoc @typedef) + index.js
-    ├── hooks/                             # Custom Hooks dùng chung
-    ├── utils/                             # Hàm tiện ích thuần không phụ thuộc React
-    ├── domain/                            # Luật nghiệp vụ thuần (subnet, Boss rematch, đồng thuận 100%)
-    ├── store/                             # Global State & đồng bộ localStorage (có schemaVersion)
-    ├── services/
-    │   └── api/                           # apiConfig.js, apiClient.js & domain services
-    ├── data/                              # Dữ liệu seed / fallback offline
-    ├── components/
-    │   ├── layout/                        # Khung bố cục chung (AcademyShell + CSS đi kèm)
-    │   └── ui/                            # UI primitive thuần trình bày + CSS Modules đi kèm
-    └── features/
-        ├── guest/                         # { pages/, components/ } + CSS layout trùng tên từng page
-        ├── student/                       # { pages/, components/ } + CSS layout trùng tên từng page
-        ├── lecturer/                      # { pages/, components/ } + CSS layout trùng tên từng page
-        └── admin/                         # { pages/, components/ } + CSS layout trùng tên từng page
+│   └── images/                            # Ảnh tĩnh Hero & 5 Boss
+├── pages/                                 # 27 file HTML MPA còn lại
+│   ├── shared/                            # 403.html, 404.html
+│   ├── guest/                             # discovery, course-preview, packet-preview, shared-note, topic-feedback, login, register
+│   ├── student/                           # dashboard, learning, topology-editor, packet-sim, network-calc, protocol-flashcards, boss-battle, notes
+│   ├── lecturer/                          # dashboard, classrooms, grading, knowledge, topology-builder, exercise-build, proposals, analytics
+│   └── admin/                             # dashboard, moderation
+├── src/
+│   ├── mpa/                               # routes.js, guard.logic.js, bootPage.js, links.js, themeSync.ui.js
+│   ├── styles/
+│   │   ├── index.css                      # Entry nhập tập trung CSS nền
+│   │   ├── tokens.css                     # Hệ 12 màu phẳng & biến theme (dark/light/calm)
+│   │   ├── base.css                       # Reset, html, body, focus, scrollbar
+│   │   ├── typography.css                 # Font & lớp kiểu chữ (.display-font, .mono, .eyebrow)
+│   │   ├── animations.css                 # @keyframes & luật [data-calm="true"], prefers-reduced-motion
+│   │   ├── layout.css                     # Biến và class layout dùng chung
+│   │   └── components.css                 # 6 CSS primitives (.nw-btn, .nw-badge, .nw-panel, .nw-progress, .nw-link, .nw-input/select/textarea)
+│   ├── domain/                            # Logic thuần không phụ thuộc DOM (fileIntake, listReorder, packetFlow, subnetCalculator, topologyGraph, topologyValidator)
+│   ├── constants/                         # inspectorData.js, packetScenarios.js, protocolDeck.js
+│   ├── types/                             # JSDoc @typedef domain contracts + index.js
+│   ├── utils/                             # date.js, dom.js (helper h(), clearAndMount())
+│   ├── store/                             # appStore.js (EventTarget + sync API + 3 khóa localStorage)
+│   ├── services/api/                      # apiConfig.js, apiClient.js, index.js & domain services
+│   ├── data/                              # mockData.js (dữ liệu seed/fallback offline)
+│   ├── components/
+│   │   ├── layout/AcademyShell/           # AcademyShell.{logic,ui}.js + AcademyShell.css
+│   │   └── ui/                            # 7 widget dùng chung (*.ui.js, *.css), DataFeedback/, ToastContainer.ui.js, icons.ui.js, widget.ui.js
+│   └── features/
+│       ├── shared/pages/                  # ForbiddenPage/, NotFoundPage/
+│       ├── guest/pages/                   # 8 trang Guest
+│       ├── student/                       # pages/ (8 trang Student) + components/{MissionPanel,NetworkInspector}/
+│       ├── lecturer/pages/                # 8 trang Lecturer + lecturerWidgets.ui.js
+│       └── admin/pages/                   # AdminDashboard/, ContentModeration/
+└── tests/
+    ├── core.test.js                       # Unit test routes, guard, store, domain thuần
+    ├── guest-student.logic.test.js        # Unit test logic 16 trang Guest & Student
+    ├── mpa.chrome.cjs                     # Script QA 403/404 & widget cũ
+    └── browser/                           # netwiz.mjs, admin-mpa.test.mjs
 ```
 
----
-
-## 2. Chi tiết tổ chức theo từng nhóm
-
-### 2.1. Style (`src/styles/` & CSS đi kèm)
-- `src/styles/tokens.css`: Lưu các biến toàn cục về màu sắc, bề mặt, accent và bảng màu chương cho các theme (`dark`, `light`, `calm`).
-- `src/styles/index.css`: Đóng vai trò file nhập tập trung các file CSS nền.
-- `src/styles/base.css`: CSS Reset (thay Tailwind Preflight), quy tắc cho `html`, `body`, nền grain, `::selection`, `:focus-visible`, và thanh cuộn (`scrollbar`).
-- `src/styles/typography.css`: Quy định font chữ và các lớp nhận diện dùng nhiều nơi (`.display-font`, `.mono`, `.eyebrow`, `.outline-headline`).
-- `src/styles/animations.css`: Toàn bộ `@keyframes` dùng chung cùng luật tắt chuyển động cho `[data-calm="true"]` và `prefers-reduced-motion`.
-- `src/styles/layout.css`: Chứa các biến layout dùng chung và lớp bố cục lặp lại.
-- **CSS theo Page:** Tạo 1 file layout bằng CSS cho từng page và đặt trùng tên với tên page.
-- **CSS theo Component:** Những class chỉ dùng riêng cho một component được viết kèm một file CSS Modules (`*.module.css`) đặt cạnh component đó.
-
-### 2.2. Logic (`src/constants/`, `src/types/`, `src/hooks/`, `src/utils/`, `src/domain/`)
-- `src/constants/`: Lưu các hằng số bất biến dùng chung toàn dự án (cấu hình vai trò, bảng cổng/giao thức chuẩn, cấu hình Inspector).
-- `src/types/`: Chia theo domain (`user`, `course`, `game`, `note`, `governance`) kèm file `index.js` re-export (dùng JSDoc `@typedef` khi chuyển sang JavaScript).
-- `src/hooks/`: Chứa các Custom Hooks dùng chung cho nhiều màn hình (`useTheme`, `useCalmMode`, `useDebounce`, `useToast`, ...).
-- `src/utils/` & `src/domain/`: Chứa các hàm logic thuần không phụ thuộc React (tính subnet IPv4, luật tái đấu Boss, luật đồng thuận 100%, hash mật khẩu, format ngày giờ).
-
-### 2.3. Component & Feature (`src/app/`, `src/components/`, `src/features/`)
-- `src/app/`: Chứa điểm khởi chạy (`main.jsx`, `App.jsx`) và cấu hình điều hướng.
-- `src/components/ui/`: Chứa các UI primitive thuần trình bày (`Button`, `Badge`, `Panel`, `FormControls`, `Modal`, `Dropdown`, `Tabs`, `ProgressBar`, `DataFeedback` kèm 9 trạng thái).
-- `src/components/layout/`: Chứa khung bố cục chung (`AcademyShell`).
-- `src/features/{guest,student,lecturer,admin}/{pages,components}/`: Tách riêng từng vai trò; mỗi page có file CSS layout trùng tên đi kèm.
-
-### 2.4. Routing & Bảo mật (`src/app/router/`)
-- Quản lý cấu hình `HashRouter`, `RoleGuard`, bảng quyền RBAC theo route và các trang dùng chung (`403`, `404`).
-
-### 2.5. State & Dữ liệu (`src/store/`, `src/services/api/`, `src/data/`, `db.json`)
-- `src/store/`: Quản lý Global State (tách theo domain hoặc Store gọn nhẹ) và đồng bộ `localStorage` có `schemaVersion`.
-- `src/services/api/`: Chứa `apiConfig.js`, `apiClient.js` và các domain service (`courseService`, `userService`, `noteService`, `governanceService`, `topologyService`).
-- `src/data/`: Chứa dữ liệu seed/fallback offline khi chưa kết nối Mock API.
-- [`db.json`](../db.json): Cơ sở dữ liệu tập trung tại thư mục gốc cho JSON Server.
-
-### 2.6. Tài nguyên & Dọn dẹp
-- `public/images/`: Lưu ảnh tĩnh của Hero và Boss.
-- `Design/Style/`: Xóa sau khi hoàn tất hệ thống CSS mới trong `src/styles/`.
+> Thư mục `Design/` và `User/` được giữ lại làm tài liệu/sandbox tham chiếu ngoài bundle MPA chính (`vite.config.js` chỉ quét `index.html` và `pages/**/*.html`).
 
 ---
 
-## 3. Quy tắc đặt tên & Phụ thuộc
+## 2. Chi tiết các thư mục chính
 
-- Component dùng `PascalCase` (`BossBattle.jsx`), CSS Modules đặt cùng tên (`Button.module.css`), Layout page đặt trùng tên page (`StudentDashboard.layout.css`), Hook dùng tiền tố `use` (`useCalmMode.js`).
-- `components/ui/` không import từ `store/` hay `services/`; các thư mục `features/{guest,student,lecturer,admin}/` không import chéo lẫn nhau.
-- Chi tiết nguyên tắc thiết kế xem thêm tại [`docs/architecture.md`](./architecture.md).
+- **`pages/` & `index.html`:** Mỗi file HTML chỉ chứa khung ngữ nghĩa (`#shell-header`, `#page-root`, `#shell-footer`, `#toast-root`), gắn CSS layout của trang và 1 `<script type="module">` trỏ về `<Page>.entry.js`.
+- **`src/mpa/`:** Điểm lõi điều phối đa trang — bảng route (`routes.js`), kiểm tra quyền (`guard.logic.js`), tạo đường dẫn tương đối (`links.js`), đồng bộ theme/calm (`themeSync.ui.js`) và khởi chạy trang (`bootPage.js`).
+- **`src/features/<role>/pages/<Page>/`:** Mỗi trang gồm 4 file chuẩn:
+  - `<Page>.logic.js` — logic thuần, không chạm DOM.
+  - `<Page>.ui.js` — dựng DOM, gắn widget, chuyển sự kiện thô.
+  - `<Page>.entry.js` — file nối mỏng gọi `bootPage`.
+  - `<Page>.layout.css` — CSS bố cục riêng của trang.
+- **`src/components/ui/`:** 7 widget tương tác dùng chung (`Dropdown`, `FileDropzone`, `ImageFigure`, `Modal`, `SortableList`, `Tabs`, `TopologyBoard`), `DataFeedback/` kèm `ToastContainer.ui.js`, `icons.ui.js` (SVG nội tuyến) và `widget.ui.js`.
+
+---
+
+## 3. Quy tắc đặt tên & ranh giới phụ thuộc
+
+- File trang dùng `PascalCase` kèm hậu tố vai trò: `<Page>.logic.js`, `<Page>.ui.js`, `<Page>.entry.js`, `<Page>.layout.css`.
+- File trong `src/components/ui/` và `src/features/student/components/` chỉ chứa `*.ui.js` và `*.css`; **cấm** import từ `store/`, `services/api/` hoặc `domain/`.
+- File `*.logic.js`, `src/domain/*.js`, `src/store/*.js`, `src/mpa/routes.js` **cấm** truy cập DOM (`document`, `querySelector`, `innerHTML`, `classList`, `createElement`, ...).
+- Các file CSS trong `src/` **cấm** dùng `rgba()`, `color-mix()` hoặc mã `#hex` cứng ngoài `src/styles/tokens.css`.
+- Không còn bất kỳ file `.jsx`, `.module.css`, thư mục `src/app/` hay `src/store/AppContext.jsx` nào trong mã nguồn.
