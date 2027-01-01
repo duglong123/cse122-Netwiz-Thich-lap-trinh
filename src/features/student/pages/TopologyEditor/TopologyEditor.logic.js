@@ -148,7 +148,21 @@ function formatDateTime(iso) {
 
 const DEVICES_LIST = Object.values(DEVICE_CATALOG).map(({ type, label }) => ({ type, label }));
 
-export function createTopologyEditorLogic({ store }) {
+import { deviceService } from '../../../../services/api/deviceService.js';
+
+export function createTopologyEditorLogic({ store, loadDevices = deviceService.getDevices }) {
+  let templates = [];
+  async function refreshDevices() {
+    try {
+      const rows = await loadDevices();
+      templates = rows.filter(row => Object.hasOwn(DEVICE_CATALOG, row.type) && row.name && row.id)
+        .map(({ type, name, id, ip }) => ({ type, label: name, templateId: id, ip }));
+    } catch {
+      return; // Built-in tools remain usable offline.
+    }
+    bumpBoard();
+    notify();
+  }
   let savedList = readSavedTopologies();
   let activeId = null;
   let title = STARTER_TEMPLATES[0].title;
@@ -302,7 +316,7 @@ export function createTopologyEditorLogic({ store }) {
       board: {
         nodes: workingGraph.nodes,
         links: workingGraph.links,
-        devices: DEVICES_LIST,
+        devices: [...DEVICES_LIST, ...templates],
         nodeId: selectedNodeId,
         linkId: selectedLinkId,
         issues: validation.issues,
@@ -329,6 +343,7 @@ export function createTopologyEditorLogic({ store }) {
     getViewModel,
     subscribe(fn) {
       listeners.add(fn);
+      if (listeners.size === 1) void refreshDevices();
       fn(getViewModel());
       return () => listeners.delete(fn);
     },
@@ -473,7 +488,8 @@ export function createTopologyEditorLogic({ store }) {
         pendingConfirm = null;
         notify();
       },
-      onRequestAddNode({ type, x, y }) {
+      onRequestAddNode({ type, x, y, templateId }) {
+        const template = templates.find(item => item.templateId === templateId && item.type === type);
         const spec = DEVICE_CATALOG[type];
         if (!spec) return;
         const count = workingGraph.nodes.filter((n) => n.type === type).length + 1;
@@ -481,8 +497,9 @@ export function createTopologyEditorLogic({ store }) {
         workingGraph = addNode(workingGraph, {
           id,
           type,
-          label: `${spec.label}-${count}`,
-          ip: suggestIp(type),
+          label: template?.label ?? `${spec.label}-${count}`,
+          ip: template?.ip && !workingGraph.nodes.some(node => node.ip === template.ip)
+            ? template.ip : suggestIp(type),
           x,
           y,
         });

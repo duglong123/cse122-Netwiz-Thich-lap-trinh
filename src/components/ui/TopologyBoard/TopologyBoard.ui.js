@@ -47,10 +47,10 @@ export function createTopologyBoard(root, initial, events = {}) {
           { 'aria-pressed': tool === id },
         ),
       ),
-      !p.readOnly && p.devices.map(({ type, label }) =>
+      !p.readOnly && p.devices.map(({ type, label, templateId }) =>
         button(
           '+ ' + label,
-          () => events.onRequestAddNode?.({ type, ...point(center()) }),
+          () => events.onRequestAddNode?.({ type, templateId, ...point(center()) }),
           'topo-tool-btn',
         ),
       ),
