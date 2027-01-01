@@ -110,3 +110,36 @@ test('Soft deletion, protected accounts and eligible role changes', () =>
     await button(dialog(page),'Lưu').click();
     await dialog(page).getByText(/đang phụ trách/).waitFor();
   }));
+
+test('Device validation, failed write, retry, edit and reload', () =>
+  withNetwiz(async ({ page, appUrl, apiUrl }) => {
+    await setup(page, appUrl);
+    await page.goto(appUrl + devices);
+    const table = page.locator('table').first();
+    await table.waitFor();
+    await button(page,'Thêm thiết bị').click();
+    await field(page,'name').fill('QA Router');
+    await field(page,'type').selectOption('Router');
+    await field(page,'ip').fill('999.0.0.1');
+    await button(dialog(page),'Lưu').click();
+    await dialog(page).getByText(/IPv4 không hợp lệ/).waitFor();
+    await field(page,'ip').fill('10.0.0.1');
+    const url = apiUrl + '/devices';
+    await page.route(url, route => route.request().method() === 'POST'
+      ? route.fulfill({ status: 503 }) : route.continue());
+    await button(dialog(page),'Lưu').click();
+    await button(dialog(page),'Thử lưu lại').waitFor();
+    assert.equal(await field(page,'name').inputValue(), 'QA Router');
+    await page.unroute(url);
+    await save(page,'Thử lưu lại');
+    const match = async () => (await json(apiUrl,'devices')).filter(d => d.name === 'QA Router');
+    const [first] = await match();
+    assert.equal(first.type, 'Router');
+    await page.reload();
+    await button(row(page,'QA Router'),'Sửa').click();
+    await field(page,'ip').fill('10.0.0.2');
+    await save(page);
+    await page.reload();
+    await row(page,'QA Router').getByText('10.0.0.2').waitFor();
+    assert.deepEqual(await match(), [{ ...first, ip: '10.0.0.2' }]);
+  }));
