@@ -1,91 +1,62 @@
-# Kiến trúc Dự án NetWiz (Target Architecture)
+# Kiến trúc Dự án NetWiz (MPA Architecture)
 
-> **Trạng thái:** `TARGET / PLANNED` — Tài liệu này tổng hợp kiến trúc mục tiêu từ [`User/architecture.md`](../User/architecture.md). Để xem kiến trúc mã nguồn hiện đang chạy tại root, tham khảo [`docs/technical-knowledge/architecture.md`](./technical-knowledge/architecture.md) và [`docs/project-structure.md`](./project-structure.md).
+> **Trạng thái:** `CURRENT / IMPLEMENTED` — Tài liệu này phản ánh kiến trúc **Multi-Page Application (MPA) 28 trang** bằng **100% HTML5, CSS3 và Vanilla JavaScript (ES Modules)** đang chạy sau khi hoàn tất chuyển đổi Phần 1–7 và gỡ bỏ hoàn toàn React/JSX/CSS Modules.
 
 ---
 
 ## 1. Mục đích
 
-- Giúp việc phát triển và bảo trì dễ dàng nhất có thể: các phần dùng lặp lại chỉ cần sửa tại một nơi duy nhất, đồng thời chia nhỏ theo trách nhiệm để quản lý và tìm kiếm nhanh.
+- Đơn giản, không phụ thuộc runtime framework (`dependencies` trống trong `package.json`), tải nhanh và build độc lập 28 trang HTML tĩnh cho GitHub Pages.
+- Tách bạch rõ tầng giao diện, tầng nghiệp vụ thuần và tầng dữ liệu để dễ kiểm thử trên Node.js thuần và dễ bảo trì theo từng vai trò.
 
 ---
 
 ## 2. Stack & Ngôn ngữ
 
-- Chuyển toàn bộ mã nguồn sang **JavaScript thuần** (`.js` / `.jsx`) trên nền **React 18** + **Vite 6**
-- Thư viện bổ sung dự kiến (cài có chọn lọc khi triển khai tính năng tương ứng):
-  - `@dnd-kit/react`: kéo–thả Topology và bài tập sắp xếp.
-  - `react-dropzone`: tải/import tệp dữ liệu hoặc hình ảnh.
-  - `Motion for React`: hoạt ảnh giao diện, bắt buộc đồng bộ với `[data-calm="true"]` thông qua `MotionConfig`.
+- **HTML5** (28 entry file: `index.html` + 27 file trong `pages/`).
+- **CSS3 thuần** (hệ 12 màu phẳng trong `src/styles/tokens.css`, không Tailwind CSS, không CSS Modules, không `rgba()`/`color-mix()`, không `#hex` cứng ngoài `tokens.css`).
+- **Vanilla JavaScript (ES2022+ ES Modules + JSDoc `@typedef`)** — 0 React, 0 JSX, 0 Lucide React, 0 `@dnd-kit`, 0 `react-dropzone`, 0 `motion`.
+- **Build & Mock API:** `vite: ^6.0.3` (cấu hình `base: './'`, quét tự động `index.html` + `pages/**/*.html`) và `json-server: ^1.0.0-beta.15`.
 
 ---
 
-## 3. Kiến trúc Style
+## 3. Bốn quy tắc kiến trúc bắt buộc
 
-- Sử dụng **100% CSS thuần** kết hợp **CSS Modules** (loại bỏ phụ thuộc Tailwind CSS).
-- Các thông số layout lặp lại (kích thước container, khoảng cách chuẩn, breakpoint) có thể tách thành biến CSS; các mẫu bố cục dùng lại đặt trong file layout dùng chung.
-- **Nguyên tắc ranh giới Component vs Layout:** Component chỉ tự quản lý `padding` và hình dáng bên trong, **không** tự đặt `margin` bên ngoài; khoảng cách giữa các khối do Layout cha quyết định bằng `gap`.
-
----
-
-## 4. Kiến trúc Component & Feature
-
-- **Tách biệt 2 lớp giao diện:**
-  - `components/ui`: Presentational UI thuần trình bày, không import `store` hay `services`.
-  - `features/*/pages`: Page Container kết nối state, gọi xử lý nghiệp vụ và ghép layout hoàn chỉnh.
-- **Quy tắc phụ thuộc một chiều:** Các feature theo vai trò (`guest`, `student`, `lecturer`, `admin`) không import chéo lẫn nhau; thành phần dùng chung được đưa ra `components/`, `hooks/` hoặc `utils/`.
-- **Chuẩn hóa 9 trạng thái UI bắt buộc (`BTL-23`):** Bao phủ `Đang tải`, `Rỗng`, `Thành công`, `Lỗi`, `Vô hiệu hóa`, `Đang chờ`, `Bị từ chối`, `Hoàn thành`, `Đã hủy / Lưu trữ` thông qua `DataFeedback` và `StatusBadge`.
-
----
-
-## 5. Kiến trúc Logic
-
-Chia phần logic thành 4 nhóm rõ ràng theo tính chất sử dụng:
-
-- **Consts:** Lưu các hằng số bất biến dùng chung cho toàn dự án (cấu hình vai trò, bảng cổng/giao thức chuẩn, cấu hình Inspector).
-- **Types:** Lưu định nghĩa cấu trúc dữ liệu của dự án (khi dùng JavaScript thuần, sử dụng JSDoc `@typedef` để giữ gợi ý kiểu và kiểm tra logic rõ ràng).
-- **Hooks:** Lưu các React Hook dùng chung cho nhiều thành phần (`useTheme`, `useCalmMode`, `useDebounce`, `useToast`, ...).
-- **Utils / Domain:** Bổ sung cho các hàm logic thuần không phải React Hook (tính toán subnet IPv4, lọc câu hỏi khi tái đấu Boss, kiểm tra đồng thuận 100%, băm mật khẩu, định dạng ngày giờ).
+1. **Tách biệt tuyệt đối `UI !== Logic`:**
+   - `<Page>.logic.js`, `src/domain/*.js`, `src/store/*.js`, `src/mpa/routes.js`: chỉ chứa state, validation, lọc/sắp xếp, gọi store/API và trả `viewModel`; **không** chạm DOM (chạy trực tiếp bằng Node.js).
+   - `<Page>.ui.js`: chỉ tạo/cập nhật DOM qua `src/utils/dom.js`, gắn widget và chuyển sự kiện thô sang `actions`; **không** import `store/`, `services/api/` hay `domain/`.
+   - `<Page>.entry.js`: điểm nối mỏng gọi `bootPage({ routeId, createLogic, mountUI })`.
+2. **Component tương tác chỉ xử lý GUI:**
+   - Widget chỉ giữ trạng thái hiển thị/tương tác vật lý (mở/đóng dropdown, pan/zoom, timer phát hoạt ảnh) và bắn callback thô (`onRequestMove`, `onRequestConnect`, `onFilesDropped`, ...). Logic cập nhật mảng/đồ thị/tệp nằm ở `src/domain/*` và `*.logic.js`.
+3. **Hệ thống 3 nhóm component:**
+   - **Nhóm 1 — Stateless CSS Primitives (0 file JS):** `Button`, `Badge`, `Panel`, `ProgressBar`, `TextLink`, `FormControls` định nghĩa qua class `.nw-*` trong `src/styles/components.css`.
+   - **Nhóm 2 — Shared Layout & Feedback:** `AcademyShell` (`#shell-header`, `#shell-footer`), `ToastContainer` (`#toast-root`), `DataFeedback` và `icons.ui.js` (SVG nội tuyến).
+   - **Nhóm 3 — 9 Interactive Factory Widgets:** `Tabs`, `Dropdown`, `Modal` (`ConfirmDialog`), `ImageFigure`, `SortableList`, `FileDropzone`, `TopologyBoard`, `NetworkInspector`, `MissionPanel` theo chữ ký chung `create<Widget>(containerEl, initialProps, guiEvents)` trả `{ update(nextProps), destroy() }`.
+4. **Hệ thống thiết kế 12 màu phẳng:**
+   - Dùng duy nhất biến CSS từ `src/styles/tokens.css`, hỗ trợ `[data-theme="dark"|"light"]` và `[data-calm="true"]`. Component chỉ quản lý `padding` bên trong, khoảng cách ngoài do Layout cha quyết định bằng `gap`.
 
 ---
 
-## 6. Kiến trúc Routing & Điều hướng
+## 4. Routing & Điều hướng MPA (`src/mpa/`)
 
-- Sử dụng `react-router-dom` với **`HashRouter`** cho giai đoạn hiện tại để hỗ trợ nút Back/Forward của trình duyệt và chạy ổn định khi deploy tĩnh trên GitHub Pages; có thể nâng cấp sang URL router (`BrowserRouter`) ở giai đoạn sau.
-- Tổ chức theo **4 nhánh trang chính** (`Admin`, `Lecturer`, `Student`, `Guest`) và các trang con bên trong từng vai trò.
-- Bọc `RoleGuard` theo ma trận quyền cho từng nhóm route, đồng thời chuẩn bị màn hình `403` (không đủ quyền) và `404` (không tìm thấy).
-
----
-
-## 7. Kiến trúc State & Lưu trữ cục bộ
-
-- **Tách rõ Global State và Local State:**
-  - **Global State:** Dữ liệu dùng chung nhiều màn hình (tài khoản/vai trò, khóa học, câu hỏi, ghi chú, lớp học, đề xuất, tiến độ Boss, `theme`, `calmMode`, thông báo `toast`).
-  - **Local State:** Trạng thái tìm kiếm, bộ lọc, dữ liệu đang nhập trên form và trạng thái đóng/mở modal cục bộ của từng trang.
-- **Lưu trữ `localStorage`:** Dùng cho `theme`, `calmMode`, phiên đăng nhập demo và bộ nhớ đệm offline; có đánh trường `schemaVersion` để tự động tương thích hoặc làm mới khi thay đổi cấu trúc dữ liệu.
+- `routes.js`: định nghĩa duy nhất **28 route** (`id`, `path`, `access`, `title`, `query`).
+- `guard.logic.js`: đánh giá phân quyền RBAC thuần (`public`, `student`, `lecturer`, `admin`) và quyết định chuyển hướng `403` / `404`.
+- `links.js`: sinh URL tương đối chính xác từ trang gốc (`index.html`) và trang sâu 2 cấp (`pages/<role>/*.html`) kèm query string (`?courseId=...`, `?noteId=...`, `?chapterId=...`, `?lessonId=...`, `?from=...`).
+- `bootPage.js`: đọc `data-root`, kiểm tra RBAC trước khi mount, đồng bộ theme/calm mode (`themeSync.ui.js`), gắn `AcademyShell` & `ToastContainer`, và nối 1 chiều `logic` → `ui`.
 
 ---
 
-## 8. Kiến trúc Dữ liệu & API
+## 5. State, Mock API & Lưu trữ cục bộ
 
-- Giao tiếp REST thông qua tầng `services/api/` với `apiClient` tập trung (xử lý timeout, HTTP error, parse JSON an toàn), tách riêng các domain service (`courseService`, `userService`, `noteService`, `governanceService`, `topologyService`).
-- Dữ liệu Mock API tập trung tại [`db.json`](../db.json) (chạy bằng `json-server`), hỗ trợ đồng bộ `id` trả về từ server khi `POST` và tự động fallback về `localStorage` / seed mặc định khi chạy offline hoặc deploy tĩnh.
-
----
-
-## 9. Kiến trúc Bảo mật & Phân quyền
-
-- **Tài khoản & mật khẩu:** Bổ sung xác thực tài khoản và mật khẩu lưu dưới dạng mã băm (`hash` bằng Web Crypto `SHA-256` + salt ở Frontend + `db.json` phục vụ mô phỏng học thuật, không thay thế xác thực Backend thật).
-- **Phân cấp & Ma trận quyền (RBAC):**
-  - Phân mức độ vai trò từ lớn đến bé (`Admin → Lecturer → Student → Guest`): vai trò nhỏ hơn không truy cập được màn hình của vai trò lớn hơn.
-  - Kết hợp ma trận phân quyền RBAC theo chức năng để giữ đúng 2 ràng buộc nghiệp vụ của NetWiz:
-    1. **Admin** chỉ xem học liệu ở chế độ đọc (không tự thêm/sửa kiến thức của Lecturer).
-    2. **Ghi chú `private`** của Student ẩn hoàn toàn với Lecturer và Admin.
+- **`src/store/appStore.js`**: store duy nhất kế thừa `EventTarget`, phát sự kiện `change:state`, `change:role`, `change:display`, `change:api`, `change:toast`.
+- **3 khóa `localStorage` được bảo toàn:** `netwiz_superhero_demo_v3_state`, `netwiz_v3_theme`, `netwiz_v3_calm_mode`.
+- **Tầng API (`src/services/api/`):** `apiClient.js` + `apiConfig.js` + domain services (`courseService`, `userService`, `noteService`, `governanceService`) kết nối `json-server` (`db.json`). Khi `POST /notes` trả về `id` sinh tự động từ `json-server@1.0.0-beta.15`, `appStore.createNote` đồng bộ lại `id` vào state để các thao tác `PATCH`/`DELETE` kế tiếp khớp đúng bản ghi. Khi server không chạy, ứng dụng tự fallback về `localStorage` / `src/data/mockData.js`.
 
 ---
 
-## 10. Kiến trúc Tính năng đặc thù (`BTL-23`)
+## 6. Bảo mật demo & Phân quyền (RBAC)
 
-- **Packet Flow Simulation:** Nâng cấp `NetworkInspector` thành engine mô phỏng luồng gói tin từng bước (`stepIndex`, `Play / Pause / Next / Prev`), dùng chung dữ liệu cho cả Guest Preview và Student Learning.
-- **Topology Editor:** Vẽ sơ đồ mạng tương tác kết hợp SVG/Canvas và thao tác kéo–thả thiết bị (`PC`, `Switch`, `Router`, `Hub`), nối dây và kiểm tra lỗi kết nối.
-- **Subnet Calculator & Protocol Flashcards:** Công cụ tính địa chỉ network/broadcast/host kèm minh họa bit và bộ thẻ ghi nhớ số cổng/giao thức.
+- Mật khẩu tài khoản đăng ký mới được băm ở frontend bằng Web Crypto `SHA-256` (phục vụ mô phỏng học thuật, không thay thế xác thực Backend thật).
+- **2 ràng buộc nghiệp vụ cốt lõi được bảo toàn:**
+  1. **Admin** chỉ xem học liệu ở chế độ đọc (`moderation.html`), chỉ thực hiện cảnh báo/khóa/khôi phục kèm lý do & nhật ký kiểm duyệt.
+  2. **Ghi chú `private`** của Student ẩn hoàn toàn khỏi `shared-note.html`, Lecturer và Admin.

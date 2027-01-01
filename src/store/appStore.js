@@ -435,7 +435,15 @@ export class AppStore extends EventTarget {
       authorName: this.state.demoStudent.name,
     };
     this.updateState((prev) => ({ ...prev, notes: [newNote, ...prev.notes] }));
-    this.persistRemote(() => noteService.createNote(newNote));
+    this.persistRemote(async () => {
+      const saved = await noteService.createNote(newNote);
+      if (saved?.id && saved.id !== newNote.id) {
+        this.updateState((prev) => ({
+          ...prev,
+          notes: prev.notes.map((n) => (n.id === newNote.id ? { ...n, id: saved.id } : n)),
+        }));
+      }
+    });
     this.addToast({
       type: 'success',
       title: 'Đã lưu ghi chú mới',

@@ -1,11 +1,5 @@
 export function buildBattleDeck(allQuestions, chapterId, passedIds, wrongIds, isFinalBoss) {
-  const eligible = (allQuestions || []).filter((q) =>
-    q.chapterId === chapterId && q.status !== 'disabled' && q.status !== 'archived',
-  );
-  const chapterQuestions = [
-    ...eligible.filter((q) => q.type === 'boss'),
-    ...eligible.filter((q) => q.type !== 'boss'),
-  ];
+  const chapterQuestions = (allQuestions || []).filter((q) => q.chapterId === chapterId);
   const targetSize = isFinalBoss
     ? Math.min(6, chapterQuestions.length)
     : Math.min(5, chapterQuestions.length);

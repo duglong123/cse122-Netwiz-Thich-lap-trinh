@@ -66,7 +66,7 @@
 }
 
 .boss-arena-final {
-  border-color: rgba(var(--stage-purple-rgb), 0.45);
+  border-color: var(--purple);
 }
 
 .boss-confetti-layer {
@@ -128,7 +128,7 @@
   width: 16rem;
   height: 16rem;
   border-radius: 9999px;
-  border: 1px solid rgba(var(--ch-4-rgb), 0.2);
+  border: 1px solid var(--red-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -142,7 +142,7 @@
   width: 13rem;
   height: 13rem;
   border-radius: 9999px;
-  border: 1px solid rgba(var(--ch-4-rgb), 0.15);
+  border: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -153,12 +153,12 @@
   height: 11rem;
   border-radius: var(--radius-xl);
   object-fit: cover;
-  border: 2px solid rgba(var(--ch-4-rgb), 0.6);
+  border: 2px solid var(--red-border);
   box-shadow: var(--shadow-panel);
 }
 
 .boss-portrait-img-final {
-  border-color: rgba(var(--stage-purple-rgb), 0.7);
+  border-color: var(--purple);
 }
 
 .boss-damage-popup {

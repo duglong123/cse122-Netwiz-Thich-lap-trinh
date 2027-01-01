@@ -10,9 +10,9 @@
 |---|---|
 | **Tên dự án** | NetWiz – Project: Superhero (CSE122 Frontend Prototype) |
 | **Mục tiêu** | Nền tảng hỗ trợ giảng dạy và học tập môn Mạng máy tính cho 4 vai trò (**Guest, Student, Lecturer, Admin**), kết hợp quản lý học liệu, lớp học, đồng thuận khóa học chung và Gamification. |
-| **Giai đoạn hiện tại** | **Phase 3: Pure JavaScript (`.js`/`.jsx` + JSDoc) & Pure CSS / CSS Modules** |
-| **Trạng thái tổng thể** | Đã hoàn tất chuyển đổi Pure JavaScript (zero TypeScript) & 100% Pure CSS + CSS Modules (zero Tailwind CSS); tích hợp đầy đủ **28 route** vào `PageRouter.jsx` (RBAC `403`/`404`, đồng bộ hash routing, thanh điều hướng nhóm trên `AcademyShell`), bổ sung `14` UI primitives, `ComponentLab` (2 nhóm thu gọn, mới nhất lên đầu), `PagePreview`, 4 phòng Lab Student, 5 trang Lecturer mới/nâng cấp, cùng Mock API (`db.json` + JSON Server) và fallback `localStorage`. |
-| **Các module chính** | `app/` (`main.jsx`, `App.jsx`, `router/{PageRouter.jsx, ForbiddenPage/, NotFoundPage/}`), `components/` (`ui/` 14 primitives + `layout/AcademyShell/`), `features/{guest,student,lecturer,admin}/`, `services/api/`, `store/AppContext.jsx`, `styles/`, `types/` (JSDoc), `constants/{inspectorData,packetScenarios,protocolDeck}.js`, `domain/{topologyValidator,subnetCalculator}.js`, `db.json`. |
+| **Giai đoạn hiện tại** | **Phase 4: Pure HTML5 / CSS3 / Vanilla JavaScript Multi-Page Application (28 MPA pages, Zero React)** |
+| **Trạng thái tổng thể** | Đã hoàn tất chuyển đổi toàn bộ 28 trang MPA (Phần 1–7), gỡ bỏ hoàn toàn React, JSX, CSS Modules và toàn bộ runtime dependencies (`dependencies` trống; `devDependencies` chỉ còn `vite` và `json-server`). Toàn bộ 5 kiểm định kiến trúc đều đạt chuẩn (0 JSX/CSS Module, 0 import React, 0 truy cập DOM trong logic/domain/store/routes, 0 import store/api/domain trong UI, 0 `rgba()`/`color-mix()`, 0 `#hex` ngoài `tokens.css`). |
+| **Các module chính** | `index.html`, `pages/{shared,guest,student,lecturer,admin}/*.html` (28 trang), `src/mpa/`, `src/components/{layout/AcademyShell/,ui/}`, `src/features/{shared,guest,student,lecturer,admin}/`, `src/domain/`, `src/services/api/`, `src/store/appStore.js`, `src/styles/`, `src/types/` (JSDoc), `db.json`, `tests/`. |
 
 ---
 
@@ -35,6 +35,7 @@
 | `TASK-011` | Backend Server, PostgreSQL & Production Auth *(Ngoài phạm vi CSE122 hiện tại)* | `NOT_STARTED` | Chưa triển khai theo giới hạn phạm vi prototype | `2026-12-02` |
 | `TASK-012` | Bổ sung UI primitives (`TopologyBoard`, `SortableList`, `TextLink`, `FileDropzone`) & chuẩn hóa `ComponentLab` (2 nhóm thu gọn, mới nhất lên đầu) / `PagePreview` | `COMPLETED` | `src/components/ui/` (13 primitives), `Design/component-lab/`, `Design/page-preview/` | `2026-12-20` |
 | `TASK-013` | Xây dựng & tích hợp đủ 28 route vào `PageRouter.jsx` (RBAC `403`/`404`, hash routing, `LoginPage`/`RegisterPage` thay `LoginModal`, nav nhóm trên `AcademyShell`, 4 Student Labs, 5 trang Lecturer mới) | `COMPLETED` | `npm.cmd run build` (`1692 modules`), audit tĩnh/RBAC/link & kiểm thử Chrome headless (`0` lỗi JS, `37/37` viewport pass) | `2026-12-20` |
+| `TASK-014` | Viết lại toàn bộ sang MPA 28 trang thuần HTML5/CSS3/Vanilla JS, gỡ bỏ React/JSX/CSS Modules, kiểm định 5 quy tắc kiến trúc & E2E Online/Offline (Phần 1–7) | `COMPLETED` | `vite build` (`182 modules`, 28 HTML, `784ms`), `node --test` (`21/21`), Chromium E2E Online `5/5` & Offline `4/4` (28/28 trang, 0 lỗi JS/404), 5 kiểm định kiến trúc sạch | `2027-01-01` |
 
 ---
 
@@ -46,7 +47,8 @@
 | **M1: UI/UX Prototypes (V1–V3) & Style Freeze** | Thử nghiệm và chốt một Design System duy nhất | Xây dựng V1–V3, tinh chỉnh công thái học, Network Lab, Sáng/Tối & chốt `Design/Style/` | `COMPLETED` | Chốt Cyber Academy style, dọn bản thử nghiệm cũ | M0 |
 | **M2: Documentation & Agent Memory** | Tạo hệ thống tài liệu & nhật ký tiến trình | Hoàn thiện `README.md`, `PROJECT_PROGRESS.md`, `docs/*` | `COMPLETED` | Toàn bộ file tồn tại, không rỗng, 100% link nội bộ hợp lệ | M0, M1 |
 | **M3: Canonical Root & Mock API** | Chuẩn hóa Application Root & tích hợp JSON Server | Đưa app về root, modular hóa `src/`, tạo `db.json` + `src/services/api/`, lưu trữ `legacy/` | `COMPLETED` | `typecheck`, `vite build`, HTTP `200` assets & JSON Server CRUD đều pass | M1, M2 |
-| **M4: QA Automation** | Bổ sung Linter & Automated Tests | Cấu hình ESLint, Vitest/Playwright cho các luồng chính | `NOT_STARTED` | Lint & test suite chạy tự động pass 100% | M3 |
+| **M4: QA Automation** | Bổ sung Linter & Automated Tests | Cấu hình ESLint, test unit thuần Node (`tests/*.test.js` đã chạy `21/21` pass) | `IN_PROGRESS` | Đã có Node unit tests; chưa cấu hình ESLint/Prettier và E2E runner cố định | M3 |
+| **M5: Vanilla MPA Cutover** | Chuyển đổi hoàn toàn sang 28 trang HTML/CSS/Vanilla JS MPA & gỡ React | Hoàn tất Phần 1–7, kiểm thử liên vai trò Online/Offline, 5 audit kiến trúc & đồng bộ tài liệu | `COMPLETED` | Build 28 HTML sạch, 0 React/JSX/CSS Modules, 0 runtime deps, Online/Offline pass | M3 |
 
 ---
 
@@ -145,6 +147,32 @@
 
 ---
 
+## 2027-01-01
+
+### Completed (Phần 7 — Tích hợp MPA, gỡ React & nghiệm thu)
+- **Tạo nhánh `refactor/mpa-cutover`:** Tách nhánh từ `feature/sv1-student-and-guest` (giữ nguyên `BossBattle.logic.js` bản gốc theo yêu cầu người dùng).
+- **Gỡ bỏ hoàn toàn React, JSX, CSS Modules & test SPA cũ:** Xóa `src/app/`, `src/store/AppContext.jsx`, `AcademyShell.{jsx,module.css}`, 6 thư mục primitive cũ (`Badge`, `Button`, `FormControls`, `Panel`, `ProgressBar`, `TextLink`), toàn bộ `*.jsx` & `*.module.css` trong 8 thư mục UI + 2 Student widget + các trang vai trò, 4 thư mục trang cũ không dùng (`KnowledgeManagement`, `SharedProposals`, `DeviceConfiguration`, `UserManagement`) và 8 file test hash-route SPA cũ trong `tests/browser/`.
+- **Gỡ dependency & cập nhật cấu hình:** Gỡ `react`, `react-dom`, `@vitejs/plugin-react`, `lucide-react`, `@dnd-kit/react`, `react-dropzone`, `motion` và `playwright`; xóa script `test:browser`. `package.json` không còn `dependencies` và `devDependencies` chỉ còn `json-server` và `vite`. Gỡ plugin React khỏi `vite.config.js`.
+- **Sửa vi phạm kiểm định CSS & comment:** Thay 11 dòng `rgba(...)` sang token phẳng (`--shadow-panel`, `--backdrop`, `--purple`, `--red-border`, `--line`) trong `LecturerSharedProposals.layout.css` (6) và `BossBattle.layout.css` (5); chỉnh sửa chú thích ở `src/styles/tokens.css:169` và `LoginPage.logic.js:111`.
+- **Sửa bug đồng bộ `id` từ Mock API (`src/store/appStore.js`):** Khi `createNote()` gửi `POST /notes` tới `json-server@1.0.0-beta.15`, server tự sinh `id` mới khác `id` lạc quan ở client khiến thao tác `PATCH /notes/<id>` tiếp theo bị miss. Đã đồng bộ lại `saved.id` vào `this.state.notes` trong `persistRemote`.
+- **Cập nhật 6 tài liệu dự án:** `README.md`, `docs/architecture.md`, `docs/project-structure.md`, `docs/technical-knowledge/tech-stack.md`, `docs/screen-list.md` và `PROJECT_PROGRESS.md` (xóa liên kết gãy `docs/admin-integration-acceptance.md`).
+
+### Verification
+- **Production Build (`npm.cmd run build`):** **PASS** (`✓ 182 modules transformed`, **28 file HTML**, built in `784ms`).
+- **Node Unit Tests (`node --test tests/core.test.js tests/guest-student.logic.test.js`):** **PASS** (`21/21`, `0` fail).
+- **Playwright MPA Admin Test (`tests/browser/admin-mpa.test.mjs`, trước khi gỡ `playwright`):** **PASS** (`2/2`).
+- **Chromium E2E Online (Mock API trên bản sao tạm `db.json`) & Offline (`vite preview` tĩnh):** **PASS** — Online `5/5` (Login→Dashboard, RBAC→403, Student note private/public→Guest `shared-note.html`, Lecturer tạo lớp `POST` + reload, Admin khóa bài→Lecturer `Bị khóa` & Student `tạm khóa`); Offline `4/4` (28/28 trang HTTP 200, 0 lỗi JS, 0 lỗi 404 cục bộ, ảnh tải đủ ở gốc & trang sâu 2 cấp, điều hướng tương đối và fallback `localStorage`).
+- **5 Kiểm định kiến trúc (Phần 7.3) + Audit `#hex`:**
+  1. `*.jsx`, `*.module.css` trong `src/`: **0 hits**.
+  2. Import React/thư viện cũ trong `src/**/*.js`: **0 hits**.
+  3. Từ khóa DOM trong `*.logic.js`, `src/domain`, `src/store`, `src/mpa/routes.js`: **0 truy cập DOM** (chỉ 1 chuỗi literal `'document'` hợp lệ trong `classifyFileType` ở `src/domain/fileIntake.js:44`).
+  4. Import `store/`/`services/api`/`domain/` trong UI component & toàn bộ `*.ui.js`: **0 hits**.
+  5. `rgba()` / `color-mix()` trong `src/**/*.css`: **0 hits**.
+  - Bonus `#hex` ngoài `src/styles/tokens.css`: **0 hits**.
+- **Graphify:** Không có `graphify` CLI trên môi trường hiện tại nên bỏ qua `graphify update .`.
+
+---
+
 ## 5. Open Issues
 
 ### Bugs chưa xử lý
@@ -153,7 +181,8 @@
 ### Technical Debt & Gaps
 - Dữ liệu tạo mới ở các trang mới (`TopicFeedback`, `TopologyEditor`, `PacketSimulation`, `NetworkCalculation`, `ProtocolFlashcards`, `LecturerTopologyBuilder`, `LecturerExerciseBuild`, `LecturerGrading`) hiện lưu tạm trong `localStorage`, chưa đồng bộ lên endpoint tương ứng trong `db.json`.
 - Các nhánh ghi `toggleLessonComplete`, `completeMission`, `recordBossAttemptResult`, `voteProposal` cập nhật `localStorage` ngay lập tức nhưng chưa đẩy đầy đủ lên endpoint `/meta` và `/proposals` của `db.json` (hiện `createNote`, `updateNote`, `deleteNote`, `createClassroom`, `createCourse`, `upsertQuestion`, `deleteQuestion`, `createModerationLog` đã đồng bộ trực tiếp).
-- Chưa có ESLint, Prettier, Vitest/Jest hay bộ test E2E tự động cấu hình trong `package.json`.
+- Chưa có ESLint, Prettier hay E2E runner cố định cấu hình trong `package.json` (đã có `tests/core.test.js` & `tests/guest-student.logic.test.js` chạy `21/21` pass bằng `node --test`).
+- Các nhánh `createClassroom`, `createCourse`, `upsertQuestion` trong `src/store/appStore.js` chưa đồng bộ ngược `id` tự sinh từ `json-server@1.0.0-beta.15` giống `createNote` vừa sửa.
 - Chưa chốt 7 **OPEN QUESTION** nghiệp vụ trong [`docs/requirements/business-requirements.md`](./docs/requirements/business-requirements.md).
 
 ---

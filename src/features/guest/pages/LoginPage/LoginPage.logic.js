@@ -108,7 +108,7 @@ export function createLoginPageLogic({ store, query = {}, navigateTo }) {
             return true;
           }
 
-          // Fallback demo sign-in matching legacy LoginPage.jsx when no backend auth exists.
+          // Fallback demo sign-in when no backend auth exists.
           store.loginAs('student', store.state.demoStudent?.id);
           isSubmitting = false;
           navigateTo(getTargetRoute('student'));

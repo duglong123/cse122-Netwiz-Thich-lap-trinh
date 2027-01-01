@@ -4,13 +4,13 @@
 
 **NetWiz (Project: Superhero)** là nền tảng hỗ trợ giảng dạy và học tập môn **Mạng máy tính (Computer Networking)** cho bài tập lớn **CSE122**, kết hợp quản lý học liệu theo chương, lớp học, cộng tác giảng viên và các hoạt động học tập được **game hóa**.
 
-> **Trạng thái hiện tại:** Đây là **Frontend Prototype** chạy từ thư mục gốc (`src/`) kết hợp **Mock API (JSON Server + `db.json`)** và fallback `localStorage`. **Chưa triển khai Node.js Backend Server, PostgreSQL, Production Auth hay AI API thật.** Xem chi tiết tại [`PROJECT_PROGRESS.md`](./PROJECT_PROGRESS.md).
+> **Trạng thái hiện tại:** Ứng dụng chạy theo kiến trúc **Multi-Page Application (MPA) 28 trang** bằng **100% HTML5, CSS3 và Vanilla JavaScript (ES Modules)** — **không còn React, JSX, CSS Modules hay runtime dependencies**. Dự án kết nối **Mock API (JSON Server + `db.json`)** và tự động fallback về `localStorage` khi chạy offline/tĩnh (GitHub Pages). Chưa triển khai Backend Server thật, PostgreSQL hay Production Auth. Xem chi tiết tại [`PROJECT_PROGRESS.md`](./PROJECT_PROGRESS.md).
 
 ---
 
 ## 2. Tầm nhìn sản phẩm (Product Vision)
 
-NetWiz giúp sinh viên tiếp cận kiến thức Mạng máy tính qua bài giảng theo chương, mô phỏng trực quan (`NetworkInspector`), nhiệm vụ tương tác và thử thách Boss Battle. Gamification đóng vai trò thúc đẩy động lực; trọng tâm vẫn là hiểu bản chất kiến thức thông qua lời giải thích chi tiết và ôn tập câu sai.
+NetWiz giúp sinh viên tiếp cận kiến thức Mạng máy tính qua bài giảng theo chương, mô phỏng trực quan (`NetworkInspector`), 4 phòng Lab tương tác và thử thách Boss Battle. Gamification thúc đẩy động lực; trọng tâm vẫn là hiểu bản chất kiến thức thông qua lời giải thích chi tiết và ôn tập câu sai.
 
 ---
 
@@ -18,16 +18,18 @@ NetWiz giúp sinh viên tiếp cận kiến thức Mạng máy tính qua bài gi
 
 | Vai trò | Trách nhiệm chính |
 |---|---|
-| **Guest** | Khám phá nền tảng, tìm kiếm/lọc khóa học công khai, xem mô phỏng gói tin mẫu (`PacketPreview`), góp ý chủ đề (`TopicFeedback`), đọc ghi chú công khai và đăng nhập/đăng ký (`LoginPage` / `RegisterPage`). |
-| **Student** | Học kiến thức theo chương, thực hành 4 phòng Lab (`TopologyEditor`, `PacketSimulation`, `NetworkCalculation`, `ProtocolFlashcards`), làm nhiệm vụ nhận vật phẩm cho 1 Hero (`Aegis-01`), đánh Boss, ôn câu sai và quản lý ghi chú. |
-| **Lecturer** | Quản lý lớp học, chấm bài (`LecturerGrading`), biên soạn `Course → Chapter → Lesson` có kéo thả (`LecturerKnowledgeManagement`), dựng tô pô mẫu (`LecturerTopologyBuilder`), xây bài tập (`LecturerExerciseBuild`), biểu quyết đồng thuận kèm đối chiếu (`LecturerSharedProposals`) và xem thống kê. |
-| **Admin** | [Quản lý tài khoản, phân quyền SV/GV, thiết bị mẫu và chương trình học](docs/admin-integration-acceptance.md), giám sát hệ thống, xem nội dung chỉ đọc, gửi cảnh báo/nhắc nhở và khóa/mở khóa học liệu kèm lý do & lịch sử. |
+| **Guest** | Khám phá nền tảng, tìm kiếm/lọc khóa học công khai, xem mô phỏng gói tin mẫu (`packet-preview.html`), góp ý chủ đề (`topic-feedback.html`), đọc ghi chú công khai (`shared-note.html`) và đăng nhập/đăng ký (`login.html` / `register.html`). |
+| **Student** | Học kiến thức theo chương (`learning.html`), thực hành 4 phòng Lab (`topology-editor.html`, `packet-sim.html`, `network-calc.html`, `protocol-flashcards.html`), làm nhiệm vụ cho Hero `Aegis-01`, đấu Boss (`boss-battle.html`), ôn câu sai và quản lý ghi chú (`notes.html`). |
+| **Lecturer** | Quản lý lớp học (`classrooms.html`), chấm bài (`grading.html`), biên soạn `Course → Chapter → Lesson` có kéo–thả (`knowledge.html`), dựng tô pô mẫu (`topology-builder.html`), xây bài tập (`exercise-build.html`), biểu quyết đồng thuận (`proposals.html`) và phân tích lớp (`analytics.html`). |
+| **Admin** | Giám sát tổng quan hệ thống (`pages/admin/dashboard.html`) và kiểm duyệt nội dung chỉ đọc (`pages/admin/moderation.html`): xem chi tiết học liệu (không tự sửa nội dung của Giảng viên, không truy cập ghi chú riêng tư của Sinh viên), gửi cảnh báo, khóa/khôi phục kèm lý do & nhật ký kiểm duyệt. |
 
 ---
 
 ## 4. Tính năng cốt lõi & Quy tắc nghiệp vụ
 
-- **30 màn hình tương tác** (`8` Guest, `8` Student, `8` Lecturer, `4` Admin và `2` trang lỗi hệ thống `403`/`404` kèm kiểm soát quyền RBAC & đồng bộ hash routing), đồng bộ REST Mock API qua `src/services/api/` với fallback `localStorage`.
+- **28 trang HTML MPA** (`index.html` + 27 trang trong `pages/{shared,guest,student,lecturer,admin}/`) với bảo vệ phân quyền RBAC (`src/mpa/guard.logic.js`) và tham số query string (`src/mpa/routes.js`), không dùng `HashRouter`.
+- **Kiến trúc tách biệt `UI !== Logic`:** Mọi trang tách 3 file `<Page>.logic.js` (thuần logic, chạy được trên Node.js), `<Page>.ui.js` (chỉ render DOM & bắt sự kiện) và `<Page>.entry.js` (nối qua `bootPage`).
+- **3 nhóm component chuẩn hóa:** 6 CSS primitive phẳng `.nw-*` (`src/styles/components.css`), nhóm khung/phản hồi dùng chung (`AcademyShell`, `ToastContainer`, `DataFeedback`, `icons.ui.js`) và 9 widget tương tác theo mẫu factory `create<Widget>(el, props, events)` (`update`/`destroy`).
 - **Đồng thuận 100% khóa học chung:** Chỉnh sửa bài học `published` trên khóa nhiều giảng viên tạo `ChangeProposal`, chỉ công bố khi tất cả giảng viên đồng ý.
 - **Ranh giới Admin & Quyền riêng tư:** Admin chỉ đọc kiến thức, không tự sửa nội dung; ghi chú sinh viên mặc định `private`, ẩn hoàn toàn khỏi Giảng viên/Admin.
 - **Game & Tái đấu Boss:** 1 Hero duy nhất (`Aegis-01`); đánh Boss lại giữ câu sai kèm giải thích và hoán đổi câu đã đúng sang câu mới cùng `knowledgeObjective`.
@@ -38,7 +40,7 @@ Chi tiết quy tắc xem tại [`docs/requirements/business-requirements.md`](./
 
 ## 5. Cài đặt & Chạy dự án (Installation & Running)
 
-- **Yêu cầu:** Node.js (`v26.13.1`), npm (`11.20.0`).
+- **Yêu cầu:** Node.js (đã kiểm thử trên `v26.13.1`), npm (`11.20.0`).
 - **Lưu ý Windows PowerShell:** Dùng `npm.cmd` / `npx.cmd` và dấu `;` thay cho `&&`.
 
 ```powershell
@@ -57,15 +59,19 @@ npm.cmd run mock-api
 npm.cmd run dev
 ```
 
-*(Nếu chỉ chạy `npm.cmd run dev`, ứng dụng vẫn hoạt động ở chế độ `API: Offline (Local)` sử dụng `localStorage` + `src/data/mockData.js`.)*
+*(Nếu chỉ chạy `npm.cmd run dev` hoặc `npm.cmd run preview`, ứng dụng tự chuyển sang chế độ `API: Offline (Local)` dùng `localStorage` + `src/data/mockData.js`.)*
 
-- **Mở Component Lab (test & phát triển UI component với Vite HMR):** `http://localhost:5173/Design/component-lab/index.html`
-- **Mở Page Preview (xem trước & phát triển page cô lập với Vite HMR):** `http://localhost:5173/Design/page-preview/index.html`
-
-Build production (`vite build`):
+Build production (28 file HTML MPA trong `dist/`) & xem thử tĩnh:
 
 ```powershell
 npm.cmd run build
+npm.cmd run preview
+```
+
+Chạy bộ unit test thuần Node.js:
+
+```powershell
+node --test tests/core.test.js tests/guest-student.logic.test.js
 ```
 
 ---
@@ -76,53 +82,48 @@ npm.cmd run build
 NetWiz/
 ├── README.md                              # Giới thiệu & hướng dẫn chạy nhanh
 ├── PROJECT_PROGRESS.md                    # Theo dõi tiến trình, milestone & open issues
-├── package.json, package-lock.json        # Cấu hình & dependencies tại Application Root
-├── index.html, vite.config.js
+├── package.json, package-lock.json        # 0 runtime dependencies; devDependencies: vite, json-server
+├── index.html                             # Trang chủ (entry MPA ở gốc)
+├── vite.config.js                         # base: './', rollupOptions.input quét index.html + pages/**/*.html
 ├── db.json                                # Cơ sở dữ liệu Mock API tập trung (JSON Server)
 ├── .env.example, .gitignore
 ├── public/images/                         # Ảnh Hero & 5 Boss phục vụ tĩnh
+├── pages/                                 # 27 trang HTML MPA theo vai trò
+│   ├── shared/                            # 403.html, 404.html
+│   ├── guest/                             # discovery, course-preview, packet-preview, shared-note, topic-feedback, login, register
+│   ├── student/                           # dashboard, learning, topology-editor, packet-sim, network-calc, protocol-flashcards, boss-battle, notes
+│   ├── lecturer/                          # dashboard, classrooms, grading, knowledge, topology-builder, exercise-build, proposals, analytics
+│   └── admin/                             # dashboard, moderation
 ├── src/
-│   ├── app/                               # Entry (`main.jsx`, `App.jsx`, `router/{PageRouter.jsx, ForbiddenPage/, NotFoundPage/}`)
+│   ├── mpa/                               # routes.js, guard.logic.js, bootPage.js, links.js, themeSync.ui.js
 │   ├── components/
-│   │   ├── layout/AcademyShell/           # Khung ứng dụng chính (`AcademyShell.jsx` + `AcademyShell.module.css`)
-│   │   └── ui/<Component>/                # 14 UI primitives (`Badge`, `Button`, `DataFeedback`, `Dropdown`, `FileDropzone`, `FormControls`, `ImageFigure`, `Modal`, `Panel`, `ProgressBar`, `SortableList`, `Tabs`, `TextLink`, `TopologyBoard`)
-│   ├── constants/                         # `inspectorData.js`, `packetScenarios.js`, `protocolDeck.js`
-│   ├── domain/                            # `topologyValidator.js`, `subnetCalculator.js`
-│   ├── features/                          # `guest/`, `student/`, `lecturer/`, `admin/` (`pages/<Page>/<Page>.{jsx,layout.css}` & `components/<Comp>/<Comp>.{jsx,module.css}`)
-│   ├── services/api/                      # `apiClient.js`, `apiConfig.js`, `index.js` & domain services
-│   ├── data/                              # `mockData.js` (seed/fallback)
-│   ├── store/                             # `AppContext.jsx` (State + API sync + LocalStorage fallback)
-│   ├── styles/                            # `tokens.css`, `base.css`, `typography.css`, `animations.css`, `layout.css`, `index.css` (100% Pure CSS)
-│   ├── types/                             # JSDoc `@typedef` domain contracts (`user.js`, `course.js`, `game.js`, `note.js`, `governance.js`, `index.js`)
-│   └── utils/                             # `date.js`
-├── Design/
-│   ├── component-lab/                     # Workbench React + Vite HMR (`ComponentLab/`, `sandbox/SandboxComponent/`, `index.html`, `main.jsx`)
-│   ├── page-preview/                      # Workbench React + Vite HMR xem trước & phát triển page cô lập (`PagePreview/`, `draft/DraftPage/`)
-│   └── Style/                             # Bộ CSS tokens & cyber-academy tách riêng để tham chiếu
-└── docs/
-    ├── README.md                          # Chỉ mục hệ thống tài liệu
-    ├── project-proposal.md                # Đề xuất dự án BTL-23 (CSE122)
-    ├── screen-list.md                     # Bảng kiểm kê màn hình & đối chiếu SPA
-    ├── team-assignment.md                 # Phân công nhóm 3 thành viên (SV1–SV3)
-    ├── architecture.md                    # Kiến trúc mục tiêu (Target Architecture)
-    ├── project-structure.md               # Tổ chức thư mục mục tiêu
-    ├── workflow.md                        # Quy trình làm việc chuẩn (src -> Design -> web chính)
-    ├── requirements/                      # Tổng quan, nghiệp vụ, user flows, screens, nghiệm thu
-    ├── design/                            # Design System, UI guidelines, responsive guidelines
-    ├── technical-knowledge/               # Kiến trúc, component, data model, mock API, tech stack
-    ├── project-experience/                # Bài học, bug log, guidelines, checklist
-    ├── quality/                           # Test plan & testing checklist
-    └── Usage/                             # Báo cáo AI (`ai-usage-report.md`) & `Prompts/` (`Prompt UI.md`, `Prompt Init.md`)
+│   │   ├── layout/AcademyShell/           # Khung header/footer chung (.logic.js, .ui.js, .css)
+│   │   └── ui/                            # 7 widget dùng chung (*.ui.js, *.css), DataFeedback, icons.ui.js, widget.ui.js
+│   ├── constants/                         # inspectorData.js, packetScenarios.js, protocolDeck.js
+│   ├── domain/                            # fileIntake.js, listReorder.js, packetFlow.js, subnetCalculator.js, topologyGraph.js, topologyValidator.js
+│   ├── features/                          # shared/, guest/, student/, lecturer/, admin/
+│   │   ├── <role>/pages/<Page>/           # <Page>.{entry,logic,ui}.js + <Page>.layout.css
+│   │   └── student/components/            # MissionPanel/, NetworkInspector/ (*.ui.js, *.css)
+│   ├── services/api/                      # apiClient.js, apiConfig.js, index.js & domain services
+│   ├── data/                              # mockData.js (seed/fallback)
+│   ├── store/                             # appStore.js (EventTarget + API sync + 3 khóa localStorage)
+│   ├── styles/                            # tokens.css, base.css, typography.css, animations.css, layout.css, components.css, index.css
+│   ├── types/                             # JSDoc @typedef domain contracts
+│   └── utils/                             # date.js, dom.js
+├── tests/                                 # core.test.js, guest-student.logic.test.js, mpa.chrome.cjs, browser/{netwiz.mjs,admin-mpa.test.mjs}
+├── Design/                                # Tham chiếu thiết kế/sandbox cũ (không nằm trong bundle MPA chính)
+└── docs/                                  # Tài liệu kiến trúc, màn hình, kế hoạch & báo cáo tiến độ
 ```
 
 ---
 
 ## 7. Tài liệu & Theo dõi Tiến trình
 
-- [`docs/README.md`](./docs/README.md) — Chỉ mục và thứ tự đọc tài liệu bắt buộc cho AI Agent / thành viên mới.
+- [`docs/README.md`](./docs/README.md) — Chỉ mục hệ thống tài liệu.
+- [`docs/architecture.md`](./docs/architecture.md) — Kiến trúc MPA thuần HTML/CSS/Vanilla JS hiện tại.
+- [`docs/project-structure.md`](./docs/project-structure.md) — Cấu trúc thư mục & quy ước phụ thuộc.
+- [`docs/screen-list.md`](./docs/screen-list.md) — Bảng kiểm kê 28 trang MPA.
 - [`PROJECT_PROGRESS.md`](./PROJECT_PROGRESS.md) — Tiến trình hiện tại, lịch sử thay đổi và các vấn đề đang mở.
-- [`Design/component-lab/README.md`](./Design/component-lab/README.md) — Hướng dẫn sử dụng Component Lab (`Design/component-lab/`) để test và phát triển component mới.
-- [`Design/page-preview/README.md`](./Design/page-preview/README.md) — Hướng dẫn sử dụng Page Preview (`Design/page-preview/`) để xem trước và phát triển page cô lập.
 
 ---
 
