@@ -1,4 +1,5 @@
 import { button } from '../../../../components/ui/widget.ui.js';
+import { openCourseForm } from './CourseForm.ui.js';
 import { openDeviceForm } from './DeviceForm.ui.js';
 import { types, levelOptions } from './DeviceConfiguration.logic.js';
 import { mountCatalog, selectField, searchField } from '../catalog.ui.js';
@@ -11,10 +12,12 @@ export function mountUI(root, { devices: actions, courses }) {
   root.replaceChildren(top, bottom);
   const curriculum = mountCatalog(bottom, courses, {
     title: 'Danh mục chương trình học', heading: 'h2',
+    buttons: [button('Tạo khóa học', () => openCourseForm(courses), 'btn nw-btn-primary nw-btn-md')],
     filters: [searchField(courses, 'Tìm tên hoặc mã khóa học'),
       selectField(courses, 'level', 'Cấp độ', levelOptions)],
-    columns: ['Mã khóa học', 'Tên khóa học', 'Cấp độ', 'Số chương'],
-    cells: course => [course.code, course.title, course.level, course.chapters.length],
+    columns: ['Mã khóa học', 'Tên khóa học', 'Cấp độ', 'Số chương', 'Thao tác'],
+    cells: course => [course.code, course.title, course.level, course.chapters.length,
+      button('Sửa khóa học', () => openCourseForm(courses, course))],
     failure: 'Không thể tải chương trình học.',
   });
   const devices = mountCatalog(top, actions, {
