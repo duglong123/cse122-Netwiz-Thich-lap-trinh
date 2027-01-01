@@ -16,16 +16,22 @@ export function selectField(actions, key, label, choices) {
 export function mountCatalog(root, actions, { title, columns, cells, filters = [], buttons = [] }) {
   const body = h('div');
   const controls = h('div', { className: 'catalog-filters' }, filters);
+  const summary = h('p', { className: 'catalog-summary', role: 'status' });
+  if (filters.length) controls.append(button('Xóa bộ lọc', () => {
+    controls.querySelectorAll('input, select').forEach(field => { field.value = ''; });
+    actions.reset();
+  }));
   root.replaceChildren(
     h('div', { className: 'catalog-heading' }, [
       h('h1', {}, title), h('div', { className: 'catalog-actions' }, buttons),
-    ]), controls, body,
+    ]), controls, summary, body,
   );
   return {
     update({ rows, total, loading, error }) {
+      summary.textContent = error || loading ? '' : rows.length + ' / ' + total + ' kết quả';
       if (loading) return body.replaceChildren(h('p', { role: 'status' }, 'Đang tải…'));
       if (error) return body.replaceChildren(h('p', { role: 'alert' }, error), button('Thử lại', actions.load));
-      if (!rows.length) return body.replaceChildren(h('p', { role: 'status' }, 'Chưa có dữ liệu.'));
+      if (!rows.length) return body.replaceChildren(h('p', { role: 'status' }, total ? 'Không tìm thấy kết quả phù hợp.' : 'Chưa có dữ liệu.'));
       body.replaceChildren(h('div', { className: 'catalog-scroll' }, [
         h('table', { className: 'catalog-table', 'aria-label': title }, [
           h('thead', {}, h('tr', {}, columns.map(text => h('th', { scope: 'col' }, text)))),

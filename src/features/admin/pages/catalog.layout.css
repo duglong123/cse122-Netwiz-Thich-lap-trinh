@@ -14,3 +14,6 @@
   width: 100%; min-width: 0; font: inherit; color: inherit; padding: .75rem;
   border: 1px solid var(--line); background: var(--surface); border-radius: .6rem;
 }
+
+.catalog-summary { margin: 1rem 0; }
+.catalog-filters { align-items: end; }
