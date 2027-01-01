@@ -35,7 +35,7 @@ export function mountCatalog(root, actions, { title, columns, cells, filters = [
       body.replaceChildren(h('div', { className: 'catalog-scroll' }, [
         h('table', { className: 'catalog-table', 'aria-label': title }, [
           h('thead', {}, h('tr', {}, columns.map(text => h('th', { scope: 'col' }, text)))),
-          h('tbody', {}, rows.map(row => h('tr', {}, cells(row).map(value => h('td', {}, value))))),
+          h('tbody', {}, rows.map(row => h('tr', {}, cells(row).map((value, index) => h('td', { dataset: { label: columns[index] } }, value))))),
         ]),
       ]));
     },

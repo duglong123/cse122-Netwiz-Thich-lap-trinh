@@ -23,3 +23,18 @@
 .catalog-form .catalog-actions { justify-content: flex-end; }
 
 .catalog-form :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .catalog-filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .catalog-filters > label:first-child { grid-column: 1 / -1; }
+  .catalog-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .catalog-table, .catalog-table tbody, .catalog-table tr { display: block; }
+  .catalog-table tr + tr { border-top: 3px solid var(--line); }
+  .catalog-table td { display: grid; grid-template-columns: 32% minmax(0, 1fr); gap: .75rem; padding: .75rem; overflow-wrap: anywhere; }
+  .catalog-table td::before { content: attr(data-label); color: var(--muted); font-weight: 600; }
+  .catalog-table td:last-child { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .catalog-filters { grid-template-columns: minmax(0, 1fr); }
+  .catalog-heading .catalog-actions, .catalog-heading .nw-btn { width: 100%; }
+}
