@@ -25,14 +25,19 @@ export function openEditor({ title, fields, submit, confirm = 'Lưu', descriptio
     if (busy) return;
     const data = Object.fromEntries([...new FormData(content)].map(([key, value]) => [key, value.trim()]));
     busy = save.disabled = true;
+    save.textContent = 'Đang xử lý…';
+    for (const field of content.elements) field.disabled = true;
     error.textContent = '';
     try {
       const message = await submit(data);
       if (message) error.textContent = message;
       else modal.destroy();
     } catch {
-      error.textContent = 'Không thể kết nối API.';
+      error.textContent = 'Không thể hoàn tất. Dữ liệu nhập vẫn được giữ. Kiểm tra kết nối và thử lại.';
+      save.textContent = 'Thử lưu lại';
     } finally {
+      if (save.textContent === 'Đang xử lý…') save.textContent = confirm;
+      for (const field of content.elements) field.disabled = false;
       busy = save.disabled = false;
     }
   });
