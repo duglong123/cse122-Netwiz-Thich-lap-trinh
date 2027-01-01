@@ -25,6 +25,7 @@ const routes = [
   ['analytics', 'pages/lecturer/analytics.html', 'lecturer', 'Phân tích', []],
   ['admin-dashboard', 'pages/admin/dashboard.html', 'admin', 'Quản trị', []],
   ['moderation', 'pages/admin/moderation.html', 'admin', 'Kiểm duyệt', []],
+  ['admin-user-management', 'pages/admin/user-management.html', 'admin', 'Người dùng', []],
   ['403', 'pages/shared/403.html', 'public', 'Từ chối truy cập', ['from']],
   ['404', 'pages/shared/404.html', 'public', 'Không tìm thấy trang', []],
 ];
