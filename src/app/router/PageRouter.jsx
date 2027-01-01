@@ -26,6 +26,8 @@ import { LecturerSharedProposals } from '../../features/lecturer/pages/LecturerS
 import { LearningAnalytics } from '../../features/lecturer/pages/LearningAnalytics/LearningAnalytics';
 import { AdminDashboard } from '../../features/admin/pages/AdminDashboard/AdminDashboard';
 import { ContentModeration } from '../../features/admin/pages/ContentModeration/ContentModeration';
+import { DeviceConfiguration } from '../../features/admin/pages/DeviceConfiguration/DeviceConfiguration';
+import { UserManagement } from '../../features/admin/pages/UserManagement/UserManagement';
 import { ForbiddenPage } from './ForbiddenPage/ForbiddenPage';
 import { NotFoundPage } from './NotFoundPage/NotFoundPage';
 
@@ -67,6 +69,8 @@ const LECTURER_ROUTES = new Set([
 const ADMIN_ROUTES = new Set([
   'admin-dashboard',
   'moderation',
+  'admin-user-management',
+  'admin-device-config',
 ]);
 
 export const PageRouter = () => {
@@ -152,6 +156,10 @@ export const PageRouter = () => {
       return <AdminDashboard />;
     case 'moderation':
       return <ContentModeration />;
+    case 'admin-user-management':
+      return <UserManagement />;
+    case 'admin-device-config':
+      return <DeviceConfiguration />;
     default:
       return <NotFoundPage />;
   }

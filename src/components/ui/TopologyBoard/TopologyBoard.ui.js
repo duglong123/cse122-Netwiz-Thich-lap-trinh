@@ -29,7 +29,7 @@ export function createTopologyBoard(root, initial, events = {}) {
   }
   function renderTools() {
     clearAndMount(toolbar, [
-      [
+      !p.readOnly && [
         ['select', 'Chọn'],
         ['connect', 'Nối'],
         ['delete', 'Xóa'],
@@ -47,7 +47,7 @@ export function createTopologyBoard(root, initial, events = {}) {
           { 'aria-pressed': tool === id },
         ),
       ),
-      p.devices.map(({ type, label }) =>
+      !p.readOnly && p.devices.map(({ type, label }) =>
         button(
           '+ ' + label,
           () => events.onRequestAddNode?.({ type, ...point(center()) }),
@@ -64,14 +64,15 @@ export function createTopologyBoard(root, initial, events = {}) {
         },
         'topo-tool-btn',
       ),
-      button('Kiểm tra', () => events.onRequestValidate?.()),
-      button('Đặt lại', () => {
+      !p.readOnly && button('Kiểm tra', () => events.onRequestValidate?.()),
+      !p.readOnly && button('Đặt lại', () => {
         source = null;
         events.onRequestReset?.();
       }),
     ]);
   }
   function select(nodeId = null, linkId = null) {
+    if (p.readOnly) return;
     const entity = { nodeId, linkId };
     if (tool === 'delete') events.onRequestDelete?.(entity);
     else if (tool === 'connect' && nodeId != null) {
@@ -136,7 +137,7 @@ export function createTopologyBoard(root, initial, events = {}) {
               if (e.key === 'Enter') select(n.id);
             },
             onPointerdown: (e) => {
-              if (space || e.button !== 0) return;
+              if (p.readOnly || space || e.button !== 0) return;
               e.stopPropagation();
               drag = {
                 id: e.pointerId,
@@ -228,7 +229,7 @@ export function createTopologyBoard(root, initial, events = {}) {
     renderTools();
     draw();
     clearAndMount(inspector, [
-      node &&
+      !p.readOnly && node &&
         ['label', 'ip'].map((field) =>
           h('label', { className: 'nw-field' }, [
             field === 'ip' ? 'IP' : 'Tên thiết bị',

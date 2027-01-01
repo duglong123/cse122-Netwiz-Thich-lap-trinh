@@ -15,8 +15,11 @@ import { API_ENDPOINTS } from './apiConfig.js';
 
 export const userService = {
   getUsers: () => apiClient.get(API_ENDPOINTS.users),
+  createUser: (user) => apiClient.post(API_ENDPOINTS.users, user),
   updateUser: (userId, user) =>
     apiClient.put(`${API_ENDPOINTS.users}/${userId}`, user),
+  setUserDisabled: (userId, disabled) =>
+    apiClient.patch(`${API_ENDPOINTS.users}/${userId}`, { disabled }),
 
   getHero: () => apiClient.get(API_ENDPOINTS.hero),
   updateHero: (hero) => apiClient.put(API_ENDPOINTS.hero, hero),

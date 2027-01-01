@@ -287,6 +287,21 @@ export class AppStore extends EventTarget {
       };
 
       const wrongIdsThisRun = wrongEntries.map((w) => w.questionId);
+      const questionAttempts = { ...prev.questionAttempts };
+      for (const [questionId, isWrong] of [
+        ...passedIds.map((id) => [id, false]),
+        ...wrongIdsThisRun.map((id) => [id, true]),
+      ]) {
+        const studentId = prev.currentUserId;
+        const courseId = prev.activeCourseId;
+        const key = JSON.stringify([studentId, courseId, questionId]);
+        const record = questionAttempts[key];
+        questionAttempts[key] = {
+          studentId, courseId, questionId, chapterId,
+          attempts: (record?.attempts ?? 0) + 1,
+          wrong: (record?.wrong ?? 0) + Number(isWrong),
+        };
+      }
       const mergedPassed = Array.from(new Set([...prevProg.passedQuestionIds, ...passedIds])).filter(
         (id) => !wrongIdsThisRun.includes(id),
       );
@@ -298,13 +313,16 @@ export class AppStore extends EventTarget {
       const updatedWrongAnswers = [...prev.wrongAnswers];
       for (let i = 0; i < updatedWrongAnswers.length; i++) {
         const rec = updatedWrongAnswers[i];
-        if (rec.chapterId === chapterId && resolvedIds.has(rec.questionId)) {
+        if ((rec.studentId ?? prev.demoStudent.id) === prev.currentUserId &&
+            rec.chapterId === chapterId && resolvedIds.has(rec.questionId)) {
           updatedWrongAnswers[i] = { ...rec, status: 'resolved', lastAttemptAt: nowFormatted() };
         }
       }
 
       for (const entry of wrongEntries) {
-        const idx = updatedWrongAnswers.findIndex((r) => r.questionId === entry.questionId);
+        const idx = updatedWrongAnswers.findIndex((r) =>
+          r.questionId === entry.questionId && (r.studentId ?? prev.demoStudent.id) === prev.currentUserId,
+        );
         if (idx >= 0) {
           updatedWrongAnswers[idx] = {
             ...updatedWrongAnswers[idx],
@@ -317,6 +335,7 @@ export class AppStore extends EventTarget {
           updatedWrongAnswers.unshift({
             id: `wa-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
             questionId: entry.questionId,
+            studentId: prev.currentUserId,
             courseId: prev.activeCourseId,
             chapterId,
             selectedIndex: entry.selectedIndex,
@@ -347,6 +366,7 @@ export class AppStore extends EventTarget {
           },
         },
         wrongAnswers: updatedWrongAnswers,
+        questionAttempts,
         hero: {
           ...prev.hero,
           level: leveledUp ? prev.hero.level + 1 : prev.hero.level,
@@ -854,7 +874,17 @@ export class AppStore extends EventTarget {
   }
 
   voteProposal(proposalId, decision, comment) {
-    const voterId = this.currentUser?.id ?? this.state.lecturers[0].id;
+    const voterId = this.state.currentUserId;
+    const proposal = this.state.proposals.find((p) => p.id === proposalId);
+    const course = this.state.courses.find((c) => c.id === proposal?.courseId);
+    if (this.state.role !== 'lecturer' || proposal?.status !== 'pending' ||
+        !course?.collaboratorIds.includes(voterId) || proposal.votes[voterId] ||
+        !['approved', 'rejected'].includes(decision) || (decision === 'rejected' && !comment?.trim())) {
+      return;
+    }
+    const target = course.chapters.find((ch) => ch.id === proposal.chapterId)
+      ?.lessons.find((lesson) => lesson.id === proposal.lessonId);
+    if (target?.status !== 'published' || target.moderation?.status === 'locked') return;
     let outcomeToast = { type: 'info', title: 'Đã ghi nhận biểu quyết' };
 
     this.updateState((prev) => {

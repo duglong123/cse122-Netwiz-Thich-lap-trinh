@@ -4,6 +4,8 @@ import { AcademyShell } from '../../../src/components/layout/AcademyShell/Academ
 import { ToastContainer } from '../../../src/components/ui/DataFeedback/DataFeedback';
 import { AdminDashboard } from '../../../src/features/admin/pages/AdminDashboard/AdminDashboard';
 import { ContentModeration } from '../../../src/features/admin/pages/ContentModeration/ContentModeration';
+import { DeviceConfiguration } from '../../../src/features/admin/pages/DeviceConfiguration/DeviceConfiguration';
+import { UserManagement } from '../../../src/features/admin/pages/UserManagement/UserManagement';
 import { CourseDiscovery } from '../../../src/features/guest/pages/CourseDiscovery/CourseDiscovery';
 import { CoursePreview } from '../../../src/features/guest/pages/CoursePreview/CoursePreview';
 import { LandingPage } from '../../../src/features/guest/pages/LandingPage/LandingPage';
@@ -65,6 +67,8 @@ const PAGES = [
   { id: 'teacher-grading', label: 'LecturerGrading (Mới)', group: 'Lecturer', Component: LecturerGrading },
   { id: 'admin-dashboard', label: 'AdminDashboard', group: 'Admin', Component: AdminDashboard },
   { id: 'moderation', label: 'ContentModeration', group: 'Admin', Component: ContentModeration },
+  { id: 'admin-device-config', label: 'DeviceConfiguration', group: 'Admin', Component: DeviceConfiguration },
+  { id: 'admin-user-management', label: 'UserManagement', group: 'Admin', Component: UserManagement },
 ];
 
 const PAGE_GROUPS = ['Nháp', 'Guest', 'Student', 'Lecturer', 'Admin'];

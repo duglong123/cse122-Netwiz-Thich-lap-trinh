@@ -21,3 +21,18 @@
 - [ ] **RBAC & Lỗi (`403`/`404`):** Sai vai trò hiện `ForbiddenPage`, route lạ hiện `NotFoundPage`, hash URL đồng bộ 2 chiều.
 - [ ] **Theme, Calm Mode & Responsive:** Nút icon gộp trên header chuyển mượt Tối ↔ Sáng và Hiệu ứng ↔ Dịu mắt; không tràn ngang ở `1440px`, `1024px`, `768px`, `390px`.
 - [ ] **Workbenches:** `ComponentLab` (2 nhóm thu gọn, mới nhất lên đầu, 13 `ui/` + 2 `student/components/`) và `PagePreview` (mở được các trang & `?page=403`/`?page=404`).
+
+## D. Nghiệm thu luồng kiểm duyệt Admin
+
+Dùng Chrome, Vite và JSON Server chạy với bản sao `admin-users-practice.local`. Chọn một bài học công khai mà Sinh viên mở được và thuộc khóa của Giảng viên dùng để kiểm tra. Ghi tên bài và số phiên bản trong **Xem (chỉ đọc)** trước khi thao tác.
+
+| Ca | Thao tác và kết quả mong đợi | Kết quả |
+|---|---|---|
+| Cảnh báo | Admin gửi cảnh báo có nội dung nhận diện được. **Lịch sử xử lý** có mục `WARNING` đúng bài, sau đó Giảng viên phụ trách thấy cùng nội dung ở **Cảnh báo từ Admin**. | Đạt |
+| Nhắc nhở | Admin chọn **Nhắc nhở** trong hộp thoại cảnh báo và gửi lý do. Nhật ký ghi `REMINDER` đúng bài và đúng lý do. Giảng viên thấy nội dung ở Dashboard. | Đạt |
+| Khóa và tải lại | Admin khóa bài với lý do, chờ yêu cầu lưu thành công rồi tải lại. Bài vẫn **Đã khóa** và lịch sử có mục `LOCK` với lý do tương ứng. | Đạt khi kiểm tra commit `7fe7751` |
+| Sinh viên mở bài bị khóa | Chuyển sang Sinh viên, mở đúng bài vừa khóa từ mục **Học bài**. Trang báo bài đã khóa cùng lý do. | Đạt |
+| Mở khóa và tải lại | Admin mở khóa, chờ yêu cầu lưu thành công rồi tải lại. Bài hết khóa và có mục `UNLOCK` trong lịch sử. | Đạt khi kiểm tra commit `7fe7751` |
+| Nội dung và lịch sử phiên bản | So sánh **Xem (chỉ đọc)** trước và sau khi kiểm duyệt. Đối chiếu nội dung, số phiên bản và các mục lịch sử. | Đạt |
+| Sinh viên mở trang Admin | Khi ở vai Sinh viên, mở trực tiếp `/#/moderation`. Ứng dụng hiển thị trang 403. | Đạt |
+| Không có kết quả tìm kiếm | Gõ từ khóa không khớp. Thấy thông báo **Không tìm thấy học liệu**. Bấm **Xóa bộ lọc** để hiện lại danh sách. | Đạt khi kiểm tra commit `f1769f5` |

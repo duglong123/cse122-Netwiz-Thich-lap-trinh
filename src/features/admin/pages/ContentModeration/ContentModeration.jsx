@@ -6,6 +6,7 @@ import { Button } from '../../../../components/ui/Button/Button';
 import { Input, Select, Textarea } from '../../../../components/ui/FormControls/FormControls';
 import { ConfirmDialog, Modal } from '../../../../components/ui/Modal/Modal';
 import { Eyebrow, Panel, PanelContent } from '../../../../components/ui/Panel/Panel';
+import { EmptyState } from '../../../../components/ui/DataFeedback/DataFeedback';
 import { Tabs } from '../../../../components/ui/Tabs/Tabs';
 import './ContentModeration.layout.css';
 
@@ -57,11 +58,11 @@ export const ContentModeration = () => {
         <div className="mod-content-section">
           <div className="mod-filters">
             <div className="mod-search-wrap">
-              <Input placeholder="Tìm bài học hoặc khóa học..." value={search} onChange={(e) => setSearch(e.target.value)} className="mod-search-input" />
+              <Input aria-label="Tìm học liệu" placeholder="Tìm bài học hoặc khóa học..." value={search} onChange={(e) => setSearch(e.target.value)} className="mod-search-input" />
               <Search className="mod-search-icon" />
             </div>
             <div>
-              <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+              <Select aria-label="Trạng thái kiểm duyệt" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
                 <option value="all">Tất cả trạng thái</option>
                 <option value="normal">Bình thường</option>
                 <option value="warned">Đang cảnh báo</option>
@@ -71,6 +72,24 @@ export const ContentModeration = () => {
           </div>
 
           <div className="mod-rows">
+            {rows.length === 0 && (
+              <EmptyState icon={<Search />} title="Chưa có học liệu để kiểm duyệt" />
+            )}
+            {rows.length > 0 && filtered.length === 0 && (
+              <EmptyState
+                icon={<Search />}
+                title="Không tìm thấy học liệu"
+                description="Thử đổi từ khóa hoặc bộ lọc trạng thái."
+                action={
+                  <Button variant="secondary" onClick={() => {
+                    setSearch('');
+                    setStatusFilter('all');
+                  }}>
+                    Xóa bộ lọc
+                  </Button>
+                }
+              />
+            )}
             {filtered.map((row) => {
               const { course, chapter, lesson } = row;
               const mod = lesson.moderation;
@@ -108,6 +127,7 @@ export const ContentModeration = () => {
       ) : (
         <Panel>
           <PanelContent className="mod-history-list">
+            {state.moderationLogs.length === 0 && <EmptyState icon={<History />} title="Chưa có lần kiểm duyệt nào" />}
             {state.moderationLogs.map((log) => (
               <div key={log.id} className="mod-history-row">
                 <div className="mod-history-main">

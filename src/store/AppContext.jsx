@@ -85,6 +85,7 @@ export const AppProvider = ({ children }) => {
   const [apiError, setApiError] = useState(null);
   const stateRef = useRef(state);
   stateRef.current = state;
+  const moderationWrites = useRef(Promise.resolve());
   const apiConnectedRef = useRef(false);
   apiConnectedRef.current = apiStatus === 'connected';
   const [theme, setTheme] = useState(() => loadInitialTheme());
@@ -183,7 +184,16 @@ export const AppProvider = ({ children }) => {
     setApiError(null);
     try {
       const remote = await fetchBootstrapData();
-      setState(remote);
+      setState((prev) => {
+        const account = remote.demoAccounts.find((user) => user.id === prev.currentUserId);
+        const signedIn = prev.role !== 'guest' && account && !account.disabled;
+        return {
+          ...remote,
+          role: signedIn ? account.role : 'guest',
+          currentUserId: signedIn ? account.id : null,
+          demoStudent: signedIn && account.role === 'student' ? account : remote.demoStudent,
+        };
+      });
       setApiStatus('connected');
     } catch (err) {
       setApiStatus('offline');
@@ -239,17 +249,41 @@ export const AppProvider = ({ children }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const loginAs = (role, userId) => {
-    const nextUserId =
-      userId ??
-      (role === 'student'
-        ? state.demoStudent.id
-        : role === 'admin'
-          ? state.demoAdmin.id
-          : state.lecturers[0].id);
+  const canUseDemoAccount = (account) => {
+    if (account && !account.disabled) return true;
+    addToast({
+      type: 'warning',
+      title: account ? 'Tài khoản đã bị vô hiệu hóa' : 'Không tìm thấy tài khoản demo',
+    });
+    return false;
+  };
 
+  const syncDemoAccountStatus = (account) => {
+    setState((prev) => {
+      const accounts = prev.demoAccounts ?? [prev.demoStudent, ...prev.lecturers, prev.demoAdmin];
+      const demoAccounts = accounts.some((item) => item.id === account.id)
+        ? accounts.map((item) => item.id === account.id ? account : item)
+        : [...accounts, account];
+      return {
+        ...prev,
+        demoAccounts,
+        lecturers: demoAccounts.filter((item) => item.role === 'lecturer'),
+        demoStudent: demoAccounts.find((item) => item.role === 'student') ?? prev.demoStudent,
+      };
+    });
+  };
+
+  const loginAs = (requestedRole, userId, latestAccounts) => {
+    const accounts = latestAccounts ?? state.demoAccounts ?? [state.demoStudent, ...state.lecturers, state.demoAdmin];
+    const account = accounts.find((item) => item.role === requestedRole && (userId == null || item.id === userId));
+    if (!canUseDemoAccount(account)) return;
+    const role = account.role;
     const targetPage = defaultPageForRole(role);
-    setState((prev) => ({ ...prev, role, currentUserId: nextUserId }));
+    setState((prev) => ({
+      ...prev, role, currentUserId: account.id, demoAccounts: accounts,
+      lecturers: accounts.filter((item) => item.role === 'lecturer'),
+      demoStudent: role === 'student' ? account : prev.demoStudent,
+    }));
     setPage(targetPage);
     syncHash(`#/${targetPage}`);
     const roleLabel = role === 'student' ? 'Sinh viên' : role === 'lecturer' ? 'Giảng viên' : 'Quản trị viên';
@@ -257,6 +291,8 @@ export const AppProvider = ({ children }) => {
   };
 
   const registerDemoStudent = (name, email) => {
+    if (!canUseDemoAccount(state.demoStudent)) return;
+
     const newStudent = {
       id: 'stu-01',
       name: name.trim() || 'Học viên Mới',
@@ -280,7 +316,7 @@ export const AppProvider = ({ children }) => {
 
   const switchActiveLecturer = (lecturerId) => {
     const found = state.lecturers.find((l) => l.id === lecturerId);
-    if (!found) return;
+    if (!canUseDemoAccount(found)) return;
     setState((prev) => ({ ...prev, role: 'lecturer', currentUserId: lecturerId }));
     addToast({ type: 'info', title: `Đang thao tác với tư cách ${found.name}` });
   };
@@ -554,13 +590,13 @@ export const AppProvider = ({ children }) => {
     return true;
   };
 
-  const createCourse = (input) => {
+  const buildCourse = (input, lecturerId) => {
     const newCourseId = `course-${Date.now()}`;
     const chId = `ch-${Date.now()}`;
     const newCourse = {
       id: newCourseId,
       ...input,
-      collaboratorIds: [currentUser?.id ?? state.lecturers[0].id],
+      collaboratorIds: [lecturerId],
       enrolledCount: 0,
       updatedAt: nowFormatted(),
       chapters: [
@@ -595,6 +631,29 @@ export const AppProvider = ({ children }) => {
         },
       ],
     };
+    return newCourse;
+  };
+
+  const editCatalogCourse = async (id, details) => {
+    if (state.role !== 'admin') throw new Error('Admin required');
+    const changes = { ...details, updatedAt: nowFormatted() };
+    await courseService.patchCourse(id, changes);
+    setState((prev) => ({
+      ...prev,
+      courses: prev.courses.map((course) => course.id === id ? { ...course, ...changes } : course),
+    }));
+  };
+
+  const createCatalogCourse = async (input, lecturerId) => {
+    if (state.role !== 'admin') throw new Error('Admin required');
+    const saved = await courseService.createCourse(buildCourse(input, lecturerId));
+    setState((prev) => ({ ...prev, courses: [...prev.courses, saved] }));
+  };
+
+  const createCourse = (input) => {
+    const newCourse = buildCourse(input, currentUser?.id ?? state.lecturers[0].id);
+    const newCourseId = newCourse.id;
+    const chId = newCourse.chapters[0].id;
     setState((prev) => ({ ...prev, courses: [newCourse, ...prev.courses], activeCourseId: newCourseId, activeChapterId: chId }));
     persistRemote(() => courseService.createCourse(newCourse));
     addToast({ type: 'success', title: `Đã tạo khóa học ${input.title}` });
@@ -916,114 +975,62 @@ export const AppProvider = ({ children }) => {
     addToast(outcomeToast);
   };
 
-  const sendModerationWarning = ({ courseId, chapterId, lessonId, type, reason }) => {
-    const actorName = `${state.demoAdmin.name} (Admin)`;
-    const timestamp = nowFormatted();
-    let targetLabel = lessonId;
+  const moderateLesson = ({courseId, chapterId, lessonId, action, reason}) => {
+    const current = stateRef.current;
+    if (current.role !== 'admin' || !reason.trim()) return;
+    const course = current.courses.find((item) => item.id === courseId);
+    const chapter = course?.chapters.find((item) => item.id === chapterId);
+    const lesson = chapter?.lessons.find((item) => item.id === lessonId);
+    if (!lesson) return;
 
-    setState((prev) => {
-      const nextCourses = prev.courses.map((c) =>
-        c.id !== courseId
-          ? c
-          : {
-              ...c,
-              chapters: c.chapters.map((ch) =>
-                ch.id !== chapterId
-                  ? ch
-                  : {
-                      ...ch,
-                      lessons: ch.lessons.map((l) => {
-                        if (l.id !== lessonId) return l;
-                        targetLabel = `${c.title} › Chương ${ch.order} › ${l.title}`;
-                        return {
-                          ...l,
-                          moderation: {
-                            ...l.moderation,
-                            status: l.moderation.status === 'locked' ? 'locked' : 'warned',
-                            warnings: [{ id: `warn-${Date.now()}`, type, message: reason, actorName, createdAt: timestamp }, ...l.moderation.warnings],
-                          },
-                        };
-                      }),
-                    },
-              ),
-            },
-      );
-      const logEntry = { id: `mod-log-${Date.now()}`, action: type, targetLabel, courseId, chapterId, lessonId, reason, actorName, timestamp };
-      persistRemote(() => governanceService.createModerationLog(logEntry));
-      return { ...prev, courses: nextCourses, moderationLogs: [logEntry, ...prev.moderationLogs] };
+    const id = 'mod-log-' + crypto.randomUUID();
+    const actorName = current.demoAdmin.name + ' (Admin)';
+    const timestamp = nowFormatted();
+    const moderation = { ...lesson.moderation };
+    if (action === 'lock') {
+      Object.assign(moderation, { status: 'locked', reason, lockedBy: actorName, lockedAt: timestamp });
+    } else if (action === 'unlock') {
+      Object.assign(moderation, { status: 'normal', reason: undefined, lockedBy: undefined, lockedAt: undefined });
+    } else {
+      if (moderation.status !== 'locked') moderation.status = 'warned';
+      moderation.warnings = [
+        { id, type: action, message: reason, actorName, createdAt: timestamp },
+        ...moderation.warnings,
+      ];
+    }
+
+    const logEntry = {
+      id, action, courseId, chapterId, lessonId, reason, actorName, timestamp, moderation,
+      targetLabel: [course.title, 'Chương ' + chapter.order, lesson.title].join(' › '),
+    };
+    setState((prev) => ({
+      ...prev,
+      courses: prev.courses.map((item) => item.id === courseId ? {
+        ...item,
+        chapters: item.chapters.map((entry) => entry.id === chapterId ? {
+          ...entry,
+          lessons: entry.lessons.map((target) => target.id === lessonId ? { ...target, moderation } : target),
+        } : entry),
+      } : item),
+      moderationLogs: [logEntry, ...prev.moderationLogs],
+    }));
+    persistRemote(() => {
+      const write = moderationWrites.current.then(() => governanceService.createModerationLog(logEntry));
+      moderationWrites.current = write.catch(() => {});
+      return write;
     });
-    addToast({ type: 'warning', title: type === 'warning' ? 'Đã gửi cảnh báo cho giảng viên' : 'Đã gửi nhắc nhở rà soát' });
+    const titles = {
+      warning: 'Đã gửi cảnh báo cho giảng viên',
+      reminder: 'Đã gửi nhắc nhở rà soát',
+      lock: 'Đã khóa phần kiến thức',
+      unlock: 'Đã mở khóa nội dung kiến thức',
+    };
+    addToast({ type: action === 'unlock' ? 'success' : 'warning', title: titles[action] });
   };
 
-  const lockLessonContent = ({ courseId, chapterId, lessonId, reason }) => {
-    const actorName = `${state.demoAdmin.name} (Admin)`;
-    const timestamp = nowFormatted();
-    let targetLabel = lessonId;
-
-    setState((prev) => {
-      const nextCourses = prev.courses.map((c) =>
-        c.id !== courseId
-          ? c
-          : {
-              ...c,
-              chapters: c.chapters.map((ch) =>
-                ch.id !== chapterId
-                  ? ch
-                  : {
-                      ...ch,
-                      lessons: ch.lessons.map((l) => {
-                        if (l.id !== lessonId) return l;
-                        targetLabel = `${c.title} › Chương ${ch.order} › ${l.title}`;
-                        return {
-                          ...l,
-                          moderation: { ...l.moderation, status: 'locked', reason, lockedBy: actorName, lockedAt: timestamp },
-                        };
-                      }),
-                    },
-              ),
-            },
-      );
-      const logEntry = { id: `mod-log-${Date.now()}`, action: 'lock', targetLabel, courseId, chapterId, lessonId, reason, actorName, timestamp };
-      persistRemote(() => governanceService.createModerationLog(logEntry));
-      return { ...prev, courses: nextCourses, moderationLogs: [logEntry, ...prev.moderationLogs] };
-    });
-    addToast({ type: 'error', title: 'Đã khóa phần kiến thức', message: 'Dữ liệu & lịch sử phiên bản được giữ nguyên.' });
-  };
-
-  const unlockLessonContent = ({ courseId, chapterId, lessonId, reason }) => {
-    const actorName = `${state.demoAdmin.name} (Admin)`;
-    const timestamp = nowFormatted();
-    let targetLabel = lessonId;
-
-    setState((prev) => {
-      const nextCourses = prev.courses.map((c) =>
-        c.id !== courseId
-          ? c
-          : {
-              ...c,
-              chapters: c.chapters.map((ch) =>
-                ch.id !== chapterId
-                  ? ch
-                  : {
-                      ...ch,
-                      lessons: ch.lessons.map((l) => {
-                        if (l.id !== lessonId) return l;
-                        targetLabel = `${c.title} › Chương ${ch.order} › ${l.title}`;
-                        return {
-                          ...l,
-                          moderation: { ...l.moderation, status: 'normal', reason: undefined, lockedBy: undefined, lockedAt: undefined },
-                        };
-                      }),
-                    },
-              ),
-            },
-      );
-      const logEntry = { id: `mod-log-${Date.now()}`, action: 'unlock', targetLabel, courseId, chapterId, lessonId, reason, actorName, timestamp };
-      persistRemote(() => governanceService.createModerationLog(logEntry));
-      return { ...prev, courses: nextCourses, moderationLogs: [logEntry, ...prev.moderationLogs] };
-    });
-    addToast({ type: 'success', title: 'Đã mở khóa nội dung kiến thức' });
-  };
+  const sendModerationWarning = ({ type, ...target }) => moderateLesson({ ...target, action: type });
+  const lockLessonContent = (target) => moderateLesson({ ...target, action: 'lock' });
+  const unlockLessonContent = (target) => moderateLesson({ ...target, action: 'unlock' });
 
   return (
     <AppContext.Provider
@@ -1042,6 +1049,7 @@ export const AppProvider = ({ children }) => {
         currentUser,
         navigate,
         loginAs,
+        syncDemoAccountStatus,
         registerDemoStudent,
         logout,
         switchActiveLecturer,
@@ -1059,6 +1067,8 @@ export const AppProvider = ({ children }) => {
         updateClassroom,
         enrollStudentToClass,
         createCourse,
+        createCatalogCourse,
+        editCatalogCourse,
         addChapter,
         saveLessonOrPropose,
         reorderLesson,

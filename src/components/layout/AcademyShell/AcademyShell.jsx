@@ -36,6 +36,7 @@ export const AcademyShell = ({ children }) => {
   const [resetOpen, setResetOpen] = useState(false);
   const [displayOpen, setDisplayOpen] = useState(false);
   const displayRef = useRef(null);
+  const mobileMenuButtonRef = useRef(null);
 
   useEffect(() => {
     if (!displayOpen) return;
@@ -150,6 +151,8 @@ export const AcademyShell = ({ children }) => {
     admin: [
       { id: 'admin-dashboard', label: 'Giám sát' },
       { id: 'moderation', label: 'Kiểm duyệt', badge: flaggedCount || undefined },
+      { id: 'admin-user-management', label: 'Người dùng' },
+      { id: 'admin-device-config', label: 'Thiết bị mẫu' },
       { id: 'discovery', label: 'Khóa học', matchIds: ['discovery', 'course-preview'] },
     ],
   };
@@ -342,9 +345,12 @@ export const AcademyShell = ({ children }) => {
                 }
                 items={[
                   { id: 'g', label: 'Guest – Khách', description: 'Landing, Khóa học, Ghi chú công khai', onClick: () => logout() },
-                  { id: 's', label: 'Student – Nguyễn Minh Anh', description: 'Hero Aegis-01, Inspector, Boss Arena', onClick: () => loginAs('student', state.demoStudent.id) },
-                  { id: 'l', label: 'Lecturer – TS. Nguyễn Minh Quân', description: 'Lớp học, Kiến thức, Đồng thuận 100%', onClick: () => loginAs('lecturer', state.lecturers[0].id) },
-                  { id: 'a', label: 'Admin – Phạm Quốc Bảo', description: 'Kiểm duyệt chỉ đọc, Cảnh báo & Khóa', onClick: () => loginAs('admin', state.demoAdmin.id) },
+                  ...(state.demoAccounts ?? [state.demoStudent, ...state.lecturers, state.demoAdmin]).map((user) => ({
+                    id: user.id,
+                    label: (user.role === 'student' ? 'Student' : user.role === 'lecturer' ? 'Lecturer' : 'Admin') + ' – ' + user.name,
+                    description: user.disabled ? 'Đã vô hiệu hóa' : user.email,
+                    onClick: () => loginAs(user.role, user.id),
+                  })),
                   { id: 'r', label: 'Đặt lại dữ liệu UI Final', description: 'Khôi phục LocalStorage về mặc định', icon: <RotateCcw className={styles.iconXs} />, onClick: () => setResetOpen(true) },
                 ]}
               />
@@ -363,8 +369,11 @@ export const AcademyShell = ({ children }) => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
+              ref={mobileMenuButtonRef}
               className={styles.mobileMenuBtn}
-              aria-label="Mở menu"
+              aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls={mobileMenuOpen ? 'academy-mobile-nav' : undefined}
             >
               {mobileMenuOpen ? <X className={styles.iconMd} /> : <Menu className={styles.iconMd} />}
             </button>
@@ -373,7 +382,16 @@ export const AcademyShell = ({ children }) => {
 
         {/* Mobile Nav */}
         {mobileMenuOpen && (
-          <nav className={styles.mobileNav} aria-label="Điều hướng di động">
+          <nav
+            id="academy-mobile-nav"
+            className={styles.mobileNav}
+            aria-label="Điều hướng di động"
+            onKeyDown={(event) => {
+              if (event.key !== 'Escape') return;
+              setMobileMenuOpen(false);
+              mobileMenuButtonRef.current?.focus();
+            }}
+          >
             {activeNav.map((item) => {
               if (item.children) {
                 return (
