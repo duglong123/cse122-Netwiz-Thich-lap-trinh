@@ -20,7 +20,11 @@ export function dashboard(state) {
 
 export function createLogic({ store, navigateTo }) {
   return {
-    actions: { review: () => navigateTo('moderation') },
+    actions: {
+      review: () => navigateTo('moderation'),
+      users: () => navigateTo('admin-user-management'),
+      devices: () => navigateTo('admin-device-config'),
+    },
     subscribe(render) {
       const refresh = () => render(dashboard(store.state));
       refresh();

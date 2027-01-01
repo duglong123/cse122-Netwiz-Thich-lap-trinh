@@ -9,7 +9,11 @@ export function mountUI(root, actions) {
       root.replaceChildren(
         h('div', { className: 'admin-heading' }, [
           h('h1', {}, 'Quản trị & giám sát'),
-          button('Kiểm duyệt nội dung', actions.review, 'btn nw-btn-primary nw-btn-md'),
+          h('div', { className: 'admin-header-actions' }, [
+            button('Người dùng', actions.users),
+            button('Thiết bị mẫu', actions.devices),
+            button('Kiểm duyệt nội dung', actions.review, 'btn nw-btn-primary nw-btn-md'),
+          ]),
         ]),
         h('dl', { className: 'admin-metrics' }, metrics.map(([label, value]) =>
           h('div', {}, [h('dt', {}, label), h('dd', {}, value)]))),
