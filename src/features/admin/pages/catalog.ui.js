@@ -1,0 +1,23 @@
+import { h } from '../../../utils/dom.js';
+import { button } from '../../../components/ui/widget.ui.js';
+
+export function mountCatalog(root, actions, { title, columns, cells, filters = [], buttons = [] }) {
+  const body = h('div');
+  const controls = h('div', { className: 'catalog-filters' }, filters);
+  root.replaceChildren(
+    h('div', { className: 'catalog-heading' }, [
+      h('h1', {}, title), h('div', { className: 'catalog-actions' }, buttons),
+    ]), controls, body,
+  );
+  return {
+    update({ rows, total, loading, error }) {
+      if (error) return body.replaceChildren(h('p', { role: 'alert' }, error));
+      body.replaceChildren(h('div', { className: 'catalog-scroll' }, [
+        h('table', { className: 'catalog-table', 'aria-label': title }, [
+          h('thead', {}, h('tr', {}, columns.map(text => h('th', { scope: 'col' }, text)))),
+          h('tbody', {}, rows.map(row => h('tr', {}, cells(row).map(value => h('td', {}, value))))),
+        ]),
+      ]));
+    },
+  };
+}

@@ -1,0 +1,8 @@
+.catalog-heading, .catalog-actions, .catalog-filters {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.catalog-heading { justify-content: space-between; margin-bottom: 1.5rem; }
+.catalog-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 1rem; }
+.catalog-table { width: 100%; border-collapse: collapse; text-align: left; background: var(--surface); }
+.catalog-table :is(th, td) { padding: 1rem; border-bottom: 1px solid var(--line); }
+.catalog-table tr:last-child td { border: 0; }
