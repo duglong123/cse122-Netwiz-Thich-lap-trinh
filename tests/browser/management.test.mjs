@@ -14,8 +14,9 @@ const json = async (api, path) => (await fetch(api + '/' + path)).json();
 async function setup(page, appUrl) {
   await page.route('https://fonts.**', route => route.abort());
   await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  const state = createInitialDemoState();
   await page.evaluate(([k, s]) => localStorage.setItem(k, JSON.stringify(s)),
-    [key, { ...createInitialDemoState(), role: 'admin' }]);
+    [key, { ...state, role: 'admin', currentUserId: state.demoAdmin.id }]);
 }
 async function save(page, label = 'Lưu') {
   await button(dialog(page), label).click();
@@ -189,6 +190,46 @@ test('Retry both lists and check page width at five viewports', () =>
         await page.setViewportSize({width,height:844});
         const size = await page.evaluate(() => document.documentElement.scrollWidth);
         assert.ok(size <= width, path + ' overflows ' + width + 'px: ' + size);
+      }
+    }
+  }));
+
+test('Bounded rendering at 100, 500 and 1000 rows per catalog', () =>
+  withNetwiz(async ({ page, appUrl, apiUrl }) => {
+    await setup(page, appUrl);
+    let count;
+    for (const path of ['users', 'devices', 'courses']) {
+      const seed = await json(apiUrl, path);
+      await page.route(apiUrl + '/' + path, route => {
+        const rows = Array.from({ length: count }, (_, i) => ({
+          ...seed[0], id: 'qa-' + i, name: 'Sample ' + i, code: 'QA-' + i,
+          title: 'Sample ' + i, chapters: [], email: i + '@demo.edu',
+        }));
+        if (path === 'users') rows[0] = seed.find(user => user.role === 'admin');
+        return route.fulfill({ json: rows });
+      });
+    }
+    for (count of [100, 500, 1000]) {
+      for (const path of [accounts, devices]) {
+        const start = Date.now();
+        await page.goto(appUrl + path, { waitUntil: 'domcontentloaded' });
+        const pagers = page.locator('.catalog-pager');
+        const expected = path === accounts ? 1 : 2;
+        await pagers.nth(expected - 1).getByText('Trang 1 / ' + count / 10, { exact: true }).waitFor();
+        for (let i = 0; i < expected; i++) {
+          const table = page.locator('.catalog-table').nth(i);
+          await table.waitFor();
+          assert.equal(await table.locator('tbody tr').count(), 10);
+        }
+        console.log(path, count, 'rows per catalog, navigation to tables (ms)', Date.now() - start);
+        await button(pagers.first(), 'Trang sau').click();
+        await page.locator('table').first().getByText('Sample 10', { exact: true }).waitFor();
+        if (expected === 2) assert.match(await pagers.last().innerText(), /Trang 1 /);
+        const search = page.locator('.catalog-filters input').first();
+        await search.fill('Sample ' + (count - 1));
+        assert.equal(await page.locator('table').first().locator('tbody tr').count(), 1);
+        await search.fill('');
+        assert.match(await pagers.first().innerText(), /Trang 1 /);
       }
     }
   }));
