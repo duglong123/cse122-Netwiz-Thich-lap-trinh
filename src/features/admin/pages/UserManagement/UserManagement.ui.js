@@ -11,8 +11,10 @@ export function mountUI(root, actions) {
     filters: [searchField(actions, 'Tìm họ tên, email hoặc mã'),
       selectField(actions, 'role', 'Vai trò', roles),
       selectField(actions, 'status', 'Trạng thái', { active: 'Đang hoạt động', disabled: 'Đã vô hiệu hóa' })],
-    columns: ['Họ tên', 'Email', 'Vai trò', 'Mã', 'Trạng thái'],
+    columns: ['Họ tên', 'Email', 'Vai trò', 'Mã', 'Trạng thái', 'Thao tác'],
     cells: user => [user.name, user.email, roles[user.role], user.code,
-      user.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động'],
+      user.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động',
+      user.role === 'admin' ? 'Được bảo vệ' : user.disabled ? '—' :
+        button('Sửa', () => openUserForm(actions, user.role, user))],
   });
 }

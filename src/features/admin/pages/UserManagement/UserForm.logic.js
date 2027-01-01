@@ -20,10 +20,14 @@ export async function checkUser(data, id) {
   return '';
 }
 
-export async function saveUser(data, actions, role) {
+export async function saveUser(data, actions, role, id) {
   if (!['student', 'lecturer'].includes(role)) return 'Vai trò không hợp lệ.';
-  const error = await checkUser(data);
+  const error = await checkUser(data, id);
   if (error) return error;
-  await userService.createUser({ ...data, role, title: role === 'student' ? 'Sinh viên' : 'Giảng viên', disabled: false });
+  if (id) {
+    const current = (await userService.getUsers()).find(user => user.id === id);
+    if (!current || current.role !== role || current.disabled) return 'Tài khoản đã thay đổi. Vui lòng tải lại.';
+    await userService.updateUser(id, { ...current, name: data.name, email: data.email, code: data.code });
+  } else await userService.createUser({ ...data, role, title: role === 'student' ? 'Sinh viên' : 'Giảng viên', disabled: false });
   await actions.load();
 }
