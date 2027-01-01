@@ -83,3 +83,31 @@ Số thứ tự theo kế hoạch nhóm. Bỏ #86 vì #81 đã thực hiện xó
 | 122 | ea220f2 | `tests/admin-topology.test.js` | Lưu sơ đồ rồi đổi mẫu hoặc ngắt API để kiểm tra bản đã lưu. |
 | 122b | 47d9882 | `tests/browser/admin-mpa.test.mjs` | Vô hiệu hóa một sinh viên thử nghiệm để kiểm tra đủ 10 chỉ số. |
 | 123 | Tài liệu | README.md, docs/architecture.md, docs/project-structure.md, docs/screen-list.md, docs/quality/admin-mpa.md | Đồng bộ số trang và ghi kết quả kiểm thử. |
+
+## Nghiệm thu bổ sung #124–139
+
+| Mốc | Tệp hoặc module | Thay đổi và mục đích |
+| --- | --- | --- |
+| 124 d35b03b | tests/admin-sync.test.js | Tái hiện Dashboard vẫn hiện 3 khi API có 4 khóa. |
+| 125 d99eb23 | src/store/appStore.js | Thêm khóa mới từ API vào phiên đã lưu. |
+| 126 a4619fb | tests/admin-sync.test.js | Tái hiện tên khóa cũ ở phiên Giảng viên. |
+| 127 2375fa9 | src/store/appStore.js | Đồng bộ thông tin mới hơn theo updatedAt, giữ chương cục bộ. |
+| 128 676574f | tests/admin-sync.test.js | Kiểm tra các vai, trạng thái và liên kết lớp, khóa. |
+| 129 027d585 | appStore.js và admin-sync.test.js | Xử lý danh bạ trống và chọn tài khoản khả dụng khi không chỉ định ID. |
+| 130 dab77cd | tests/admin-sync.test.js | Tái hiện phiên cũ vẫn còn quyền sau khi đổi vai hoặc khóa tài khoản. |
+| 131 37184a5 | appStore.js, src/mpa/bootPage.js, admin-sync.test.js | Kiểm tra khi đồng bộ hoặc trở lại tab. Tách đăng ký cục bộ khỏi tài khoản quản lý. |
+| 132 39a5de5 | catalog.logic.js, catalog.ui.js, catalog.layout.css, UserManagement.logic.js, admin-sync.test.js | 10 tài khoản mỗi trang. Lọc đưa về đầu và tự điều chỉnh trang cuối. |
+| 133 8157a3c | catalog.logic.js, catalog.ui.js, DeviceConfiguration.logic.js, admin-sync.test.js | Tách phân trang thiết bị và khóa. Thống kê trên toàn bộ kết quả lọc. |
+| 134 a87b4c9 | catalog.layout.css | Co hộp thoại, tăng vùng bấm trên màn hình hẹp và thấp. |
+| 135 a843962 | editor.ui.js, catalog.ui.js, catalog.layout.css | Nhãn trường, liên kết tiêu đề bảng và viền khi dùng bàn phím. |
+| 136 b2b00d8 | tests/browser/management.test.mjs | Kiểm tra 100, 500, 1.000 bản ghi mỗi bảng bằng phản hồi API mô phỏng. |
+| 137 92ca552 | tests/browser/management.test.mjs, admin-mpa.test.mjs, netwiz.mjs | Kiểm tra ba vai, đặt đúng ID Admin và hỗ trợ NETWIZ_TEST_DB. |
+| 138 467c68c | docs/quality/testing-checklist.md, test-plan.md | Cập nhật phạm vi 30 trang và đánh dấu các ca đã thử. |
+| 139 | docs/quality/admin-mpa.md | Ghi kết quả và giới hạn của đợt nghiệm thu. |
+
+### Kết quả
+
+- Node đạt 52/52. Build Vite tạo 30 HTML. Các ca tái hiện lỗi ở #124, #126 và #130 thất bại trước khi sửa và đạt sau khi sửa.
+- Chrome đạt ca danh mục lớn và ca tạo khóa ở 390 × 680, kiểm tra Dashboard, mở Tạo lớp với Giảng viên và thử URL Admin ở vai Sinh viên. Thời gian từ điều hướng đến khi thấy bảng trong 6 lượt từ 699 đến 2.288 ms. Đây là số đo trên một máy với phản hồi mô phỏng, không phải cam kết hiệu năng API.
+- Kiểm tra dữ liệu riêng tư đạt. Hồi quy Kiểm duyệt lần đầu hết 60 giây khi mở trang chủ. Lần hai hết thời gian đợi số tài khoản bị vô hiệu hóa. Sau khi đặt phiên Admin trước khi mã Dashboard chạy thay vì ghi từ trang 403, tests/browser/admin-mpa.test.mjs đạt 2/2 với tệp mẫu lấy từ Git. Không hạ điều kiện kiểm tra chỉ số.
+- Phân trang phía trình duyệt vẫn tải toàn bộ danh mục. Thu hồi quyền diễn ra khi đồng bộ hoặc trở lại tab có kết nối. Kiểm thử hai store dùng bộ nhớ mô phỏng. Xem thêm [các ca còn mở](testing-checklist.md).

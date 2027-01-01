@@ -20,13 +20,12 @@ test('Admin MPA guards, metrics, filters, decisions and reload', () =>
     const key = 'netwiz_superhero_demo_v3_state';
     const admin = appUrl + '/pages/admin/';
     await page.route('https://fonts.**', route => route.abort());
-    await page.goto(appUrl);
+    await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
     const state = createInitialDemoState();
     state.notes = [{ visibility: 'private', content: 'SECRET' }];
-    for (const role of ['guest', 'student', 'lecturer', 'admin']) {
+    for (const role of ['guest', 'student', 'lecturer']) {
       await page.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify(data)),
-        [key, { ...state, role, currentUserId: role === 'admin' ? state.demoAdmin.id : state.currentUserId }]);
-      if (role === 'admin') break;
+        [key, { ...state, role }]);
       for (const path of ['dashboard', 'moderation']) {
         await page.goto(admin + path + '.html');
         await page.waitForURL('**/403.html?from=*');
@@ -40,6 +39,13 @@ test('Admin MPA guards, metrics, filters, decisions and reload', () =>
       body: JSON.stringify({ disabled: true }),
     });
     assert.ok(response.ok);
+    // Seed the admin identity before page scripts run, independent of pending 403 requests.
+    await page.addInitScript(([key, data]) => {
+      if (location.pathname.endsWith('/admin/dashboard.html') && !sessionStorage.getItem('seed-admin')) {
+        localStorage.setItem(key, JSON.stringify(data));
+        sessionStorage.setItem('seed-admin', '1');
+      }
+    }, [key, { ...state, role: 'admin', currentUserId: state.demoAdmin.id }]);
     await page.goto(admin + 'dashboard.html');
     await page.locator('.admin-metrics div').filter({ hasText: 'Đã vô hiệu hóa' })
       .locator('dd').filter({ hasText: /^1$/ }).waitFor();
