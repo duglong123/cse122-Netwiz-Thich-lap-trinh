@@ -141,7 +141,13 @@ export class AppStore extends EventTarget {
         this.updateState({ ...remote, role: initial.role, currentUserId: initial.currentUserId });
       } else if (Array.isArray(remote.demoAccounts)) {
         // Preserve local course work when refreshing the account directory.
-        this.updateState(prev => ({ ...prev, demoAccounts: remote.demoAccounts }));
+        this.updateState(prev => {
+          const known = new Set(prev.courses.map(course => course.id));
+          return {
+            ...prev, demoAccounts: remote.demoAccounts,
+            courses: [...prev.courses, ...remote.courses.filter(course => !known.has(course.id))],
+          };
+        });
       }
       this.apiStatus = 'connected';
     } catch (error) {
