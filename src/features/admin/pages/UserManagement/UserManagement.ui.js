@@ -3,6 +3,22 @@ import { button } from '../../../../components/ui/widget.ui.js';
 import { openUserForm } from './UserForm.ui.js';
 import { roles } from './UserManagement.logic.js';
 
+import { h } from '../../../../utils/dom.js';
+import { openEditor } from '../editor.ui.js';
+import { manageable, toggleAccount } from './UserForm.logic.js';
+
+function accountActions(user, actions) {
+  if (!manageable(user)) return 'Được bảo vệ';
+  const title = 'Vô hiệu hóa';
+  return h('div', { className: 'catalog-actions' }, [
+    !user.disabled && button('Sửa', () => openUserForm(actions, user.role, user)),
+    !user.disabled && button(title, () => openEditor({
+      title, description: title + ' tài khoản ' + user.name + ' (' + user.email + ')?',
+      fields: [], confirm: 'Xác nhận', submit: () => toggleAccount(user, actions),
+    }), 'btn nw-btn-danger nw-btn-sm'),
+  ]);
+}
+
 export function mountUI(root, actions) {
   return mountCatalog(root, actions, {
     title: 'Quản lý người dùng',
@@ -14,7 +30,6 @@ export function mountUI(root, actions) {
     columns: ['Họ tên', 'Email', 'Vai trò', 'Mã', 'Trạng thái', 'Thao tác'],
     cells: user => [user.name, user.email, roles[user.role], user.code,
       user.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động',
-      user.role === 'admin' ? 'Được bảo vệ' : user.disabled ? '—' :
-        button('Sửa', () => openUserForm(actions, user.role, user))],
+      accountActions(user, actions)],
   });
 }

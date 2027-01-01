@@ -1,5 +1,17 @@
 import { userService } from '../../../../services/api/userService.js';
 
+export function manageable(user) {
+  return ['student', 'lecturer'].includes(user?.role);
+}
+
+export async function toggleAccount(user, actions) {
+  const current = (await userService.getUsers()).find(row => row.id === user.id);
+  if (!manageable(current) || current.role !== user.role || current.disabled)
+    return 'Tài khoản đã thay đổi hoặc được bảo vệ.';
+  await userService.setUserDisabled(current.id, true);
+  await actions.load();
+}
+
 export function validateUser({ name, email, code }) {
   if (!name?.trim()) return 'Vui lòng nhập họ tên.';
   if (!email?.trim()) return 'Vui lòng nhập email.';
