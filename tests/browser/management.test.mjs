@@ -173,3 +173,22 @@ test('Course creation and metadata updates preserve lessons and collaborators', 
     for (const k of ['chapters','collaboratorIds','isPublic','enrolledCount'])
       assert.deepEqual(after[k], before[k]);
   }));
+
+test('Retry both lists and check page width at five viewports', () =>
+  withNetwiz(async ({ page, appUrl, apiUrl }) => {
+    await setup(page, appUrl);
+    for (const [path, endpoint] of [[accounts,'users'],[devices,'devices']]) {
+      const url = apiUrl + '/' + endpoint;
+      await page.route(url, route => route.abort());
+      await page.goto(appUrl + path);
+      await button(page,'Thử lại').waitFor();
+      await page.unroute(url);
+      await button(page,'Thử lại').click();
+      await page.locator('tbody tr').first().waitFor();
+      for (const width of [320,390,768,1024,1440]) {
+        await page.setViewportSize({width,height:844});
+        const size = await page.evaluate(() => document.documentElement.scrollWidth);
+        assert.ok(size <= width, path + ' overflows ' + width + 'px: ' + size);
+      }
+    }
+  }));
