@@ -8,7 +8,10 @@ export function matchesDevice(device, { type, query = '' }) {
   if (![device.name, device.ip].some(text => (text || '').toLowerCase().includes(term))) return false;
   return !type || device.type === type;
 }
-export function matchesCourse(course, { query = '' }) {
+export const levels = ['Cơ bản', 'Trung cấp', 'Nâng cao'];
+export const levelOptions = Object.fromEntries(levels.map(level => [level, level]));
+export function matchesCourse(course, { query = '', level }) {
+  if (level && course.level !== level) return false;
   return [course.code, course.title].some(text => text.toLowerCase().includes(query.trim().toLowerCase()));
 }
 
