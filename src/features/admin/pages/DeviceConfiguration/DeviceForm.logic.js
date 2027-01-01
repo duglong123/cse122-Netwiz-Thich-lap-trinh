@@ -18,10 +18,11 @@ export async function checkDevice(data, id) {
   return '';
 }
 
-export async function saveDevice(data, actions) {
-  const error = await checkDevice(data);
+export async function saveDevice(data, actions, id) {
+  const error = await checkDevice(data, id);
   if (error) return error;
   const payload = { name: data.name, type: data.type, ip: data.ip || null };
-  await deviceService.createDevice(payload);
+  if (id) await deviceService.updateDevice(id, payload);
+  else await deviceService.createDevice(payload);
   await actions.load();
 }

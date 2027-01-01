@@ -13,7 +13,8 @@ export function mountUI(root, actions) {
       selectField(actions, 'type', 'Loại thiết bị', types)],
     summarize: rows => Object.keys(types).map(type =>
       type + ' ' + rows.filter(row => row.type === type).length).join(' · '),
-    columns: ['Tên mẫu', 'Loại', 'IPv4 mặc định'],
-    cells: device => [device.name, device.type, device.ip || '—'],
+    columns: ['Tên mẫu', 'Loại', 'IPv4 mặc định', 'Thao tác'],
+    cells: device => [device.name, device.type, device.ip || '—',
+      button('Sửa', () => openDeviceForm(actions, device))],
   });
 }
