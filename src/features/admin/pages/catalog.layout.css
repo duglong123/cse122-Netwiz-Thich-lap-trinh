@@ -21,3 +21,5 @@
 .catalog-form { display: grid; gap: 1rem; }
 .catalog-form [role=alert] { color: var(--red); overflow-wrap: anywhere; }
 .catalog-form .catalog-actions { justify-content: flex-end; }
+
+.catalog-form :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }

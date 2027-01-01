@@ -3,7 +3,7 @@ import { createModal } from '../../../components/ui/Modal/Modal.ui.js';
 import { button } from '../../../components/ui/widget.ui.js';
 
 export function openEditor({ title, fields, submit, confirm = 'Lưu', description }) {
-  const error = h('p', { role: 'alert' });
+  const error = h('p', { role: 'alert', tabindex: -1 });
   const controls = fields.map(({ name, label, options, value = '', type = 'text' }) => {
     const control = options
       ? h('select', { name }, Object.entries(options).map(([key, text]) =>
@@ -39,7 +39,9 @@ export function openEditor({ title, fields, submit, confirm = 'Lưu', descriptio
       if (save.textContent === 'Đang xử lý…') save.textContent = confirm;
       for (const field of content.elements) field.disabled = false;
       busy = save.disabled = false;
+      if (error.textContent) error.focus();
     }
   });
   const modal = createModal(null, { isOpen: true, title, content }, { onClose: close });
+  content.querySelector('input, select, button')?.focus();
 }
