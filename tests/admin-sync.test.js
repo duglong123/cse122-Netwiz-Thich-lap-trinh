@@ -75,3 +75,18 @@ test('Quick role selection handles unavailable accounts without bypassing explic
   store.loginAs('lecturer');
   assert.equal(store.currentUser.id, second.id);
 });
+
+for (const change of [{ disabled: true }, { role: 'lecturer' }]) {
+  test('Refresh an existing student session after ' + JSON.stringify(change), async t => {
+    const { store, db } = session(t);
+    await store.syncFromApi();
+    store.loginAs('student');
+    const other = new AppStore();
+    assert.equal(other.state.role, 'student');
+    db.users = db.users.map(u => u.id === other.state.currentUserId ? { ...u, ...change } : u);
+    await other.syncFromApi();
+    assert.equal(other.state.role, 'guest');
+    store.reloadFromStorage();
+    assert.equal(store.state.role, 'guest');
+  });
+}
