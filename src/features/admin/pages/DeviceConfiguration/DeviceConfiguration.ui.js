@@ -6,7 +6,7 @@ import { types } from './DeviceConfiguration.logic.js';
 import { mountCatalog, selectField, searchField } from '../catalog.ui.js';
 
 import { transports, saveProtocol, deleteProtocol } from './ProtocolForm.logic.js';
-import { saveTopology } from './TopologyForm.logic.js';
+import { saveTopology, deleteTopology } from './TopologyForm.logic.js';
 import { h } from '../../../../utils/dom.js';
 
 function deviceActions(device, actions) {
@@ -103,7 +103,16 @@ export function mountUI(root, actions) {
       row.name,
       row.nodes.join(', ') || 'Chưa có nút',
       row.links.map(([a, b]) => a + ' ↔ ' + b).join(', ') || 'Chưa có liên kết',
-      button('Sửa', () => openTopologyForm(topologyControls, row)),
+      h('div', { className: 'catalog-actions' }, [
+        button('Sửa', () => openTopologyForm(topologyControls, row)),
+        button('Xóa', () => openEditor({
+          title: 'Xóa sơ đồ mạng',
+          description: 'Xóa vĩnh viễn ' + row.name + '? Thao tác này không thể hoàn tác.',
+          fields: [{ name: 'confirmation', label: 'Nhập đúng tên sơ đồ để xác nhận' }],
+          confirm: 'Xóa vĩnh viễn',
+          submit: ({ confirmation }) => deleteTopology(row, confirmation, topologyControls),
+        }), 'btn nw-btn-danger nw-btn-sm'),
+      ]),
     ],
     empty: 'Chưa có sơ đồ mạng mẫu.',
     failure: 'Không tải được sơ đồ mạng. Kiểm tra Mock API /topologies rồi thử lại.',

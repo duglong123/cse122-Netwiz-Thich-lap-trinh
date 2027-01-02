@@ -46,3 +46,10 @@ async function refreshConflict(actions) {
   await actions.load();
   return 'Sơ đồ đã thay đổi hoặc bị xóa. Hãy đóng hộp thoại và kiểm tra lại.';
 }
+
+export async function deleteTopology(row, confirmation, actions) {
+  if (confirmation !== row.name.trim()) return 'Tên xác nhận chưa đúng.';
+  if (!isCurrent(await deviceService.getTopologies(), row)) return refreshConflict(actions);
+  await deviceService.deleteTopology(row.id);
+  await actions.load();
+}
