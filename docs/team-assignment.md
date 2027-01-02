@@ -15,41 +15,42 @@
 
 ---
 
-## 2. Phân công màn hình & công việc chi tiết
+## 2. Phân công theo 28 trang hiện hành
 
-### 2.1. Nông Tiến Dũng (Guest & Student)
+Bảng áp dụng phân vai ở mục 1, gồm hai trang lỗi dùng chung thuộc phần tích hợp của SV3. Các tên video là gợi ý để đối chiếu từng trang được duyệt, chưa xác nhận đã quay hoặc nộp. Nếu đã có minh chứng, giữ tên gốc và gắn liên kết vào thẻ công việc tương ứng. Tra [quyền và tham số](./screen-list.md) và [luồng cần trình bày](./requirements/user-flows.md).
 
-| # | Màn hình (`BTL-23`) | Module SPA tương ứng (`src/`) | CRUD | Nội dung & Trách nhiệm chính | Nhánh Git gợi ý | Video OBS |
-|---|---|---|---|---|---|---|
-| 1 | `index.html` – Trang chủ | `LandingPage.jsx` | `R` | Giới thiệu NetWiz, bản đồ 5 chương, điểm nhấn môn Mạng máy tính | `feature/sv1-guest-landing` | `SV1-01-index.mp4` |
-| 2 | `visitor-packet-preview.html` | `PacketPreview.jsx`, `CourseDiscovery.jsx`, `CoursePreview.jsx` | `R` | Khám phá khóa học công khai, xem mô phỏng gói tin mẫu | `feature/sv1-visitor-preview` | `SV1-02-visitor-packet-preview.mp4` |
-| 3 | `visitor-topic-feedback.html` | `TopicFeedback.jsx`, `SharedNoteView.jsx` | `C/R` | Đọc ghi chú công khai, gửi góp ý chủ đề cần bổ sung | `feature/sv1-visitor-feedback` | `SV1-03-visitor-topic-feedback.mp4` |
-| 4 | `student-dashboard.html` | `StudentDashboard.jsx` | `R` | Tiến độ học tập, 4 phòng Lab, Hero `Aegis-01`, câu sai & túi đồ | `feature/sv1-student-dashboard` | `SV1-04-student-dashboard.mp4` |
-| 5 | `student-topology-editor.html` | `TopologyEditor.jsx` + `TopologyBoard.jsx` | `C/R/U` | Kéo–thả thiết bị (PC, Switch, Router, Hub), nối dây SVG/Canvas, kiểm tra lỗi IP/kết nối | `feature/sv1-topology-editor` | `SV1-05-student-topology-editor.mp4` |
-| 6 | `student-packet-sim.html` | `PacketSimulation.jsx`, `LearningInterface.jsx`, `NetworkInspector.jsx` | `C/R` | Diễn hoạt luồng gói tin qua các lớp OSI/TCP/IP, điều khiển tiến/lùi | `feature/sv1-packet-sim` | `SV1-06-student-packet-sim.mp4` |
-| 7 | `student-network-calculation.html` | `NetworkCalculation.jsx`, `BossBattle.jsx`, `NotesHub.jsx` | `C/R/U` | Luyện tính subnet, IP, cổng, đối chiếu đáp án giải thích từng bước | `feature/sv1-network-calc` | `SV1-07-student-network-calculation.mp4` |
-| 8 | `student-protocol-flashcards.html` | `ProtocolFlashcards.jsx` + `protocolDeck.js` | `R` | Flashcard số cổng/giao thức và trắc nghiệm nhanh | `feature/sv1-flashcards` | `SV1-08-student-protocol-flashcards.mp4` |
+| STT | Phụ trách | Trang HTML theo route | Thư mục mã nguồn | Video gợi ý |
+|---|---|---|---|---|
+| 1 | SV1 | [`landing`](../index.html) | [LandingPage](../src/features/guest/pages/LandingPage/) | `SV1-01-landing.mp4` |
+| 2 | SV1 | [`discovery`](../pages/guest/discovery.html) | [CourseDiscovery](../src/features/guest/pages/CourseDiscovery/) | `SV1-02-discovery.mp4` |
+| 3 | SV1 | [`course-preview`](../pages/guest/course-preview.html) | [CoursePreview](../src/features/guest/pages/CoursePreview/) | `SV1-03-course-preview.mp4` |
+| 4 | SV1 | [`packet-preview`](../pages/guest/packet-preview.html) | [PacketPreview](../src/features/guest/pages/PacketPreview/) | `SV1-04-packet-preview.mp4` |
+| 5 | SV1 | [`shared-note`](../pages/guest/shared-note.html) | [SharedNoteView](../src/features/guest/pages/SharedNoteView/) | `SV1-05-shared-note.mp4` |
+| 6 | SV1 | [`topic-feedback`](../pages/guest/topic-feedback.html) | [TopicFeedback](../src/features/guest/pages/TopicFeedback/) | `SV1-06-topic-feedback.mp4` |
+| 7 | SV1 | [`login`](../pages/guest/login.html) | [LoginPage](../src/features/guest/pages/LoginPage/) | `SV1-07-login.mp4` |
+| 8 | SV1 | [`register`](../pages/guest/register.html) | [RegisterPage](../src/features/guest/pages/RegisterPage/) | `SV1-08-register.mp4` |
+| 9 | SV1 | [`student-dashboard`](../pages/student/dashboard.html) | [StudentDashboard](../src/features/student/pages/StudentDashboard/) | `SV1-09-student-dashboard.mp4` |
+| 10 | SV1 | [`learning`](../pages/student/learning.html) | [LearningInterface](../src/features/student/pages/LearningInterface/) | `SV1-10-learning.mp4` |
+| 11 | SV1 | [`topology-editor`](../pages/student/topology-editor.html) | [TopologyEditor](../src/features/student/pages/TopologyEditor/) | `SV1-11-topology-editor.mp4` |
+| 12 | SV1 | [`packet-sim`](../pages/student/packet-sim.html) | [PacketSimulation](../src/features/student/pages/PacketSimulation/) | `SV1-12-packet-sim.mp4` |
+| 13 | SV1 | [`network-calc`](../pages/student/network-calc.html) | [NetworkCalculation](../src/features/student/pages/NetworkCalculation/) | `SV1-13-network-calc.mp4` |
+| 14 | SV1 | [`protocol-flashcards`](../pages/student/protocol-flashcards.html) | [ProtocolFlashcards](../src/features/student/pages/ProtocolFlashcards/) | `SV1-14-protocol-flashcards.mp4` |
+| 15 | SV1 | [`boss-battle`](../pages/student/boss-battle.html) | [BossBattle](../src/features/student/pages/BossBattle/) | `SV1-15-boss-battle.mp4` |
+| 16 | SV1 | [`notes`](../pages/student/notes.html) | [NotesHub](../src/features/student/pages/NotesHub/) | `SV1-16-notes.mp4` |
+| 17 | SV2 | [`lecturer-dashboard`](../pages/lecturer/dashboard.html) | [LecturerDashboard](../src/features/lecturer/pages/LecturerDashboard/) | `SV2-01-lecturer-dashboard.mp4` |
+| 18 | SV2 | [`classrooms`](../pages/lecturer/classrooms.html) | [ClassroomManagement](../src/features/lecturer/pages/ClassroomManagement/) | `SV2-02-classrooms.mp4` |
+| 19 | SV2 | [`teacher-grading`](../pages/lecturer/grading.html) | [LecturerGrading](../src/features/lecturer/pages/LecturerGrading/) | `SV2-03-teacher-grading.mp4` |
+| 20 | SV2 | [`knowledge`](../pages/lecturer/knowledge.html) | [LecturerKnowledgeManagement](../src/features/lecturer/pages/LecturerKnowledgeManagement/) | `SV2-04-knowledge.mp4` |
+| 21 | SV2 | [`teacher-topology-builder`](../pages/lecturer/topology-builder.html) | [LecturerTopologyBuilder](../src/features/lecturer/pages/LecturerTopologyBuilder/) | `SV2-05-teacher-topology-builder.mp4` |
+| 22 | SV2 | [`teacher-exercise-build`](../pages/lecturer/exercise-build.html) | [LecturerExerciseBuild](../src/features/lecturer/pages/LecturerExerciseBuild/) | `SV2-06-teacher-exercise-build.mp4` |
+| 23 | SV2 | [`proposals`](../pages/lecturer/proposals.html) | [LecturerSharedProposals](../src/features/lecturer/pages/LecturerSharedProposals/) | `SV2-07-proposals.mp4` |
+| 24 | SV2 | [`analytics`](../pages/lecturer/analytics.html) | [LearningAnalytics](../src/features/lecturer/pages/LearningAnalytics/) | `SV2-08-analytics.mp4` |
+| 25 | SV3 | [`admin-dashboard`](../pages/admin/dashboard.html) | [AdminDashboard](../src/features/admin/pages/AdminDashboard/) | `SV3-01-admin-dashboard.mp4` |
+| 26 | SV3 | [`moderation`](../pages/admin/moderation.html) | [ContentModeration](../src/features/admin/pages/ContentModeration/) | `SV3-02-moderation.mp4` |
+| 27 | SV3 | [`403`](../pages/shared/403.html) | [ForbiddenPage](../src/features/shared/pages/ForbiddenPage/) | `SV3-03-403.mp4` |
+| 28 | SV3 | [`404`](../pages/shared/404.html) | [NotFoundPage](../src/features/shared/pages/NotFoundPage/) | `SV3-04-404.mp4` |
 
-### 2.2. Nguyễn Phương Đông (Lecturer & Mock API)
-
-| # | Màn hình (`BTL-23`) | Module SPA tương ứng (`src/`) | CRUD | Nội dung & Trách nhiệm chính | Nhánh Git gợi ý | Video OBS |
-|---|---|---|---|---|---|---|
-| 1 | `teacher-dashboard.html` | `LecturerDashboard.jsx` | `R` | Tổng quan lớp học, 6 workspace, cảnh báo Admin, đề xuất chờ duyệt | `feature/sv2-teacher-dashboard` | `SV2-01-teacher-dashboard.mp4` |
-| 2 | `teacher-topology-builder.html` | `LecturerTopologyBuilder.jsx` | `C/R/U` | Xây dựng sơ đồ tô pô mẫu chuẩn để gắn vào bài giảng/bài tập | `feature/sv2-topology-builder` | `SV2-02-teacher-topology-builder.mp4` |
-| 3 | `teacher-exercise-build.html` | `LecturerExerciseBuild.jsx`, `LecturerKnowledgeManagement.jsx`, `LecturerSharedProposals.jsx` | `C/R/U/D` | Soạn khóa học, chương, bài học (kéo thả), bài tập, ngân hàng đề, Boss & đồng thuận 100% | `feature/sv2-exercise-build` | `SV2-03-teacher-exercise-build.mp4` |
-| 4 | `teacher-grading.html` | `LecturerGrading.jsx`, `ClassroomManagement.jsx` | `R/U` | Xem bài nộp sinh viên, chấm điểm, cập nhật trạng thái Đạt/Chưa đạt & phản hồi | `feature/sv2-teacher-grading` | `SV2-04-teacher-grading.mp4` |
-| 5 | `teacher-class-analysis.html` | `LearningAnalytics.jsx` | `R` | Thống kê tỷ lệ đúng, hoàn thành chương, chủ đề sinh viên hay sai | `feature/sv2-class-analysis` | `SV2-05-teacher-class-analysis.mp4` |
-
-**Trách nhiệm kỹ thuật chéo của Nguyễn Phương Đông:** Chuẩn hóa cấu trúc [`db.json`](../db.json), tầng [`src/services/api/`](../src/services/api/index.js), dữ liệu bài tập/câu hỏi và Review Pull Request cho các thành viên.
-
-### 2.3. Khuất Quang Huy (Admin & System Integration)
-
-| # | Màn hình (`BTL-23`) | Module SPA tương ứng (`src/`) | CRUD | Nội dung & Trách nhiệm chính | Nhánh Git gợi ý | Video OBS |
-|---|---|---|---|---|---|---|
-| 1 | `admin-dashboard.html` | `AdminDashboard.jsx` | `R` | Giám sát tổng quan người dùng, khóa học, lớp học, cảnh báo & nhật ký | `feature/sv3-admin` | `SV3-01-admin-dashboard.mp4` |
-| 2 | `admin-user-management.html` | `UserManagement.jsx` | `C/R/U/D` | Quản lý tài khoản SV/GV, phân quyền | `feature/sv3-admin` | `SV3-02-admin-user-management.mp4` |
-| 3 | `admin-device-config.html` | `DeviceConfiguration.jsx` | `C/R/U` | Cấu hình bộ thiết bị chuẩn (PC, Switch, Router, Hub) & danh mục chương trình | `feature/sv3-admin` | `SV3-03-admin-device-config.mp4` |
-| 4 | Tích hợp & Điều hướng | `App.jsx`, `PageRouter.jsx`, `ForbiddenPage.jsx`, `NotFoundPage.jsx`, `AcademyShell.jsx`, `ui/*` | — | Hợp nhất layout, điều hướng nhóm 4 vai trò, RBAC `403`/`404`, Light/Dark + Calm Mode & QA | `feature/sv3-integration-qa` | *(Tích hợp cùng các video Admin)* |
+SV1 phụ trách các luồng học, Lab, ghi chú và trải nghiệm khách. SV2 phụ trách học liệu, chấm bài, lớp học, [Mock API](./technical-knowledge/mock-api.md) và review PR. SV3 phụ trách kiểm duyệt, shell, phân quyền, hai trang lỗi, QA và tích hợp. Quản lý tài khoản và cấu hình thiết bị thuộc đề xuất ban đầu, đã ra khỏi danh mục MPA.
 
 ---
 
@@ -57,7 +58,7 @@
 
 ### 3.1. Ba trục trách nhiệm chung của cả nhóm
 
-1. **Hệ thống thiết kế / Điều hướng / Khả năng tiếp cận:** Tuân thủ Cyber Academy Design System, semantic HTML/JSX, keyboard navigation và tương phản Light/Dark.
+1. **Hệ thống thiết kế / Điều hướng / Khả năng tiếp cận:** Tuân thủ Cyber Academy Design System, semantic HTML, keyboard navigation và tương phản Light/Dark.
 2. **JavaScript / Dữ liệu / Tương tác:** Xử lý sự kiện, DOM/SVG/Canvas, validation biểu mẫu, CRUD qua Mock API (`db.json` + `localStorage` fallback).
 3. **Responsive / Tích hợp / Phát hành / Đảm bảo chất lượng:** Kiểm tra đa kích thước màn hình, bao phủ 9 trạng thái UI, kiểm thử trước khi merge.
 
@@ -66,7 +67,7 @@
 Mỗi sinh viên phải tự hoàn thành ít nhất một luồng end-to-end theo chuỗi:
 
 ```text
-Mockup Figma/Canva → HTML/JSX → CSS/Responsive → JavaScript/TypeScript → Mock API/Data → Nhánh Git → Commit → Pull Request → Video OBS giảng giải
+Mockup Figma/Canva → HTML → CSS/Responsive → JavaScript → Mock API/Data → Nhánh Git → Commit → Pull Request → Video OBS giảng giải
 ```
 
 ---
@@ -83,7 +84,7 @@ Mockup Figma/Canva → HTML/JSX → CSS/Responsive → JavaScript/TypeScript →
 
 - **5 cột trạng thái:** `TỒN ĐỌNG` → `CẦN LÀM` → `ĐANG LÀM` → `CHỜ DUYỆT` → `HOÀN THÀNH`.
 - **Thông tin mỗi thẻ task:** Mã task, tên tệp/màn hình, người phụ trách, deadline, tên nhánh, link PR/commit, link video OBS.
-- **Nhóm task chuẩn (`TASK-01`..`TASK-08`):** `TASK-01` Mockup Figma/Canva; `TASK-02` HTML/JSX theo vai trò; `TASK-03` Responsive CSS; `TASK-04` JS Topology + Packet Sim; `TASK-05` Mock API (`db.json`); `TASK-06` *(tùy chọn)* AI frontend; `TASK-07` Kiểm thử đa trình duyệt; `TASK-08` Video OBS + README.
+- **Nhóm task chuẩn (`TASK-01`..`TASK-08`):** `TASK-01` Mockup Figma/Canva; `TASK-02` HTML theo vai trò; `TASK-03` Responsive CSS; `TASK-04` JS Topology + Packet Sim; `TASK-05` Mock API (`db.json`); `TASK-06` *(tùy chọn)* AI frontend; `TASK-07` Kiểm thử đa trình duyệt; `TASK-08` Video OBS + README.
 
 ---
 
@@ -97,7 +98,7 @@ Mockup Figma/Canva → HTML/JSX → CSS/Responsive → JavaScript/TypeScript →
 Mỗi video bắt buộc có đủ 7 bước:
 1. Hiển thị khuôn mặt + giọng sinh viên tự giải thích.
 2. Mở mockup Figma/Canva và giải thích lý do thiết kế.
-3. Mở đúng tệp HTML/TSX/CSS/JS phụ trách.
+3. Mở đúng tệp HTML/CSS/JS phụ trách.
 4. Giải thích layout, logic nghiệp vụ và ý nghĩa từng thành phần UI.
 5. **Thực hiện một thay đổi nhỏ tại chỗ** (thêm filter, đổi style, thêm field + validation) và chạy lại chứng minh.
 6. Commit thay đổi lên GitHub (nêu rõ task / nhánh / commit).
@@ -105,7 +106,7 @@ Mỗi video bắt buộc có đủ 7 bước:
 
 ### 5.2. Khai báo công cụ AI ([`docs/Usage/ai-usage-report.md`](./Usage/ai-usage-report.md))
 
-Theo mục 21 của `NetWiz.md`, trước khi nộp bài cả nhóm cần hoàn thiện báo cáo sử dụng AI tại [`docs/Usage/ai-usage-report.md`](./Usage/ai-usage-report.md) ghi rõ công cụ, prompt chính, phần AI sinh, phần tự chỉnh sửa, cách kiểm chứng và ranh giới mock vs thật.
+Theo mục 21 của đề xuất gốc BTL-23, trước khi nộp bài cả nhóm cần hoàn thiện báo cáo sử dụng AI tại [`docs/Usage/ai-usage-report.md`](./Usage/ai-usage-report.md) ghi rõ công cụ, prompt chính, phần AI sinh, phần tự chỉnh sửa, cách kiểm chứng và ranh giới mock vs thật.
 
 ### 5.3. Nguyên tắc phối hợp & Nghiệm thu cá nhân
 

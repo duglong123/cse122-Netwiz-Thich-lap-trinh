@@ -1,4 +1,6 @@
 # PROJECT: SUPERHERO – GAMIFIED LEARNING PLATFORM
+
+> **Prompt gốc được lưu để đối chiếu.** Phần bên dưới phản ánh yêu cầu tại thời điểm giao việc. Xem [kiến trúc MPA hiện hành](../../architecture.md) và [quy tắc nghiệp vụ](../../requirements/business-requirements.md) trước khi triển khai.
 ## UI/UX DEMO V1
 
 ### 1. VAI TRÒ

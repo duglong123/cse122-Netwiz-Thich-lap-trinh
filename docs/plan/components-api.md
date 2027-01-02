@@ -39,4 +39,4 @@ Với TopologyBoard, entry import `* as geometry` từ `src/domain/topologyGraph
 
 Chạy `node --test tests/core.test.js` và `npm run build`. Để chạy [kiểm thử Chrome](../../tests/mpa.chrome.cjs), mở Vite bằng `npm run dev -- --host 127.0.0.1 --strictPort` trên cổng 5173. Cần Chrome và playwright-core (đã thử bản 1.57). Có thể cài playwright-core ở thư mục tạm rồi đặt NODE_PATH trỏ tới node_modules ở đó. Chạy `node tests/mpa.chrome.cjs` trong terminal khác. Script dùng phiên tạm riêng và thử khôi phục dữ liệu demo.
 
-Các URL trang role thuộc Part 3–6. Chỉ kiểm tra đích route trước khi các trang đó được tích hợp.
+Các trang của bốn vai trò đã tích hợp. Tra [danh sách URL và quyền](../screen-list.md) để kiểm tra điều hướng trực tiếp.

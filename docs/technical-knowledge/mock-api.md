@@ -17,32 +17,31 @@ Dự án **NetWiz** sử dụng **JSON Server** (`1.0.0-beta.15`) chạy từ fi
 
 ---
 
-## 2. Danh sách Endpoints (`http://localhost:3000`)
+## 2. Dữ liệu nạp và phạm vi ghi
 
-| Endpoint | Kiểu dữ liệu | Hỗ trợ HTTP Methods | Mô tả |
-|---|---|---|---|
-| `/users` | Array (`UserAccount[]`) | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | 5 tài khoản demo (Student, 3 Lecturers, Admin). |
-| `/hero` | Object (`HeroProfile`) | `GET`, `PUT`, `PATCH` | Hồ sơ Hero duy nhất `Aegis-01`. |
-| `/courses` | Array (`Course[]`) | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | 3 khóa học kèm `chapters`, `lessons`, `mission`, `boss`. |
-| `/questions` | Array (`Question[]`) | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | Ngân hàng 32 câu hỏi tách rời bài học. |
-| `/inventoryCatalog` | Array (`InventoryItem[]`) | `GET` | Danh mục 7 vật phẩm thưởng/chiến đấu. |
-| `/notes` | Array (`Note[]`) | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | 5 ghi chú mẫu (`private` / `public`). |
-| `/classrooms` | Array (`Classroom[]`) | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | Lớp `NW-2026-K22` và danh sách `StudentMetric`. |
-| `/proposals` | Array (`ChangeProposal[]`) | `GET`, `POST`, `PUT`, `PATCH`, `DELETE` | Đề xuất chỉnh sửa khóa học dùng chung. |
-| `/moderationLogs` | Array (`ModerationLogEntry[]`) | `GET`, `POST` | Lịch sử cảnh báo/khóa/mở khóa của Admin. |
-| `/wrongAnswers` | Array (`WrongAnswerRecord[]`) | `GET`, `POST`, `PUT`, `PATCH` | Câu trả lời sai cần ôn tập của sinh viên. |
-| `/studentHistory` | Array (`LearningHistoryItem[]`) | `GET`, `POST` | Nhật ký học tập gần đây. |
-| `/meta` | Object (`MetaStatePayload`) | `GET`, `PUT`, `PATCH` | Vai trò hiện tại, bài đang học, tiến độ bài/nhiệm vụ/Boss. |
+[fetchBootstrapData](../../src/services/api/index.js) đọc song song 12 tài nguyên bằng GET. [db.json](../../db.json) còn có `devices` (4 thiết bị), được khai báo trong `API_ENDPOINTS` nhưng không tham gia khởi tạo phiên. Bảng dưới mô tả yêu cầu do ứng dụng gửi khi kết nối thành công.
 
----
+| Tài nguyên | Dữ liệu | Thao tác ghi từ ứng dụng |
+|---|---|---|
+| `/users`, `/hero`, `/inventoryCatalog` | Tài khoản mẫu, Hero và vật phẩm | Đăng ký demo và tiến độ Hero lưu trong trình duyệt |
+| `/courses` | Khóa học, chương, bài, nhiệm vụ và Boss | Store có POST tạo khóa. Trang học liệu sửa bài, thứ tự và cấu hình Boss trong state cục bộ |
+| `/questions` | Ngân hàng câu hỏi | POST khi thêm, PUT khi sửa. Store cũng có DELETE. Màn hình biên soạn hỗ trợ vô hiệu hóa và lưu trữ |
+| `/notes` | Ghi chú cá nhân | POST nhận lại ID của server. PATCH và DELETE dùng ID của ghi chú |
+| `/classrooms` | Lớp và danh sách sinh viên | POST khi tạo. Sửa lớp, ghi danh và lưu trữ cập nhật cục bộ |
+| `/proposals` | Đề xuất và phiếu | Tạo và biểu quyết trong state cục bộ |
+| `/moderationLogs` | Nhật ký kiểm duyệt | POST kèm trạng thái `moderation`. Khi khởi tạo từ API, áp dụng bản ghi trạng thái cuối cho từng bài |
+| `/wrongAnswers`, `/studentHistory`, `/meta` | Câu sai, lịch sử, tiến độ | Thay đổi khi học và đánh Boss được lưu cục bộ |
 
-## 3. Cơ chế Online / Offline & Fallback
+Các hàm có sẵn ở tầng service có thể nhiều hơn những hàm trang đang gọi. Xem [appStore.js](../../src/store/appStore.js) và [logic kiểm duyệt](../../src/features/admin/pages/ContentModeration/ContentModeration.logic.js).
 
-- Khi `AppProvider` mount, gọi `fetchBootstrapData()`:
-  - **Nếu JSON Server đang chạy:** State nạp từ `db.json` và `apiStatus` chuyển sang `'connected'` (hiển thị `API: JSON Server` ở footer). Các thao tác ghi (`createNote`, `updateNote`, `deleteNote`, `createClassroom`, `createCourse`, `upsertQuestion`, `deleteQuestion`, log kiểm duyệt) được đồng bộ xuống `db.json`.
-  - **Nếu JSON Server chưa bật:** State giữ nguyên dữ liệu từ `localStorage` / `src/data/mockData.js` và `apiStatus` là `'offline'` (`API: Offline (Local)`), đảm bảo ứng dụng không bị crash. Nhấp vào pill ở footer để thử đồng bộ lại (`syncFromApi()`).
+## 3. Vòng đời dữ liệu
 
----
+1. Trang bắt đầu với state đã lưu hoặc [dữ liệu mẫu](../../src/data/mockData.js). `bootPage` gọi `syncFromApi()` ở nền.
+2. Chỉ dùng kết quả API để khởi tạo khi chưa có khóa state và state chưa bị thay đổi trong lúc chờ. Store giữ vai trò và ID người dùng hiện tại. Trạng thái `connected` xác nhận kết nối, không bảo đảm hai bản dữ liệu giống nhau.
+3. Khi tải thất bại, trạng thái là `offline`. Người dùng có thể thử kết nối lại ở footer. `persistRemote` chỉ gửi yêu cầu lúc `connected`. Hiện chưa có hàng đợi phát lại thao tác ngoại tuyến.
+4. Tải lại trên cùng trình duyệt có thể chỉ đọc bản lưu cục bộ. Để xác nhận ghi từ xa, đối chiếu tài nguyên API hoặc bản sao `db.json` dùng để kiểm thử.
+
+Xem [danh sách khóa localStorage](./architecture.md) cho tài khoản, góp ý, các Lab và dữ liệu giảng viên.
 
 ## 4. Cách chạy Mock API
 

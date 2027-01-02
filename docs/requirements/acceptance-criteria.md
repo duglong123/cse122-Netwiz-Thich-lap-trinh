@@ -1,17 +1,15 @@
-# Tiêu chí Nghiệm thu (Acceptance Criteria)
+# Tiêu chí nghiệm thu
 
-Tổng hợp tiêu chí nghiệm thu từ đặc tả gốc [`docs/Usage/Prompts/Prompt UI.md`](../Usage/Prompts/Prompt%20UI.md) và yêu cầu cấu trúc dự án [`docs/Usage/Prompts/Prompt Init.md`](../Usage/Prompts/Prompt%20Init.md):
+Đối chiếu [đặc tả giao diện gốc](../Usage/Prompts/Prompt%20UI.md), [đề xuất BTL-23](../project-proposal.md) và [quy tắc nghiệp vụ](./business-requirements.md). Bảng này phân biệt phạm vi đang có với phần còn mở. Kết quả từng lần chạy được ghi ở [tiến trình](../../PROJECT_PROGRESS.md).
 
-## A. Nghiệp vụ & Phân quyền
-- [x] Giao diện nhất quán trên 4 khu vực **Guest, Student, Lecturer, Admin** + `403`/`404`, không có lỗi điều hướng giữa **28 màn hình** (`PageRouter.jsx`).
-- [x] Mọi thao tác chính đều có tương tác thực tế qua State, `localStorage` và Mock API (`db.json` + JSON Server), không dùng nút giả.
-- [x] Thể hiện đúng cơ chế đồng thuận **100%** khi sửa bài học `published` trên khóa học dùng chung (`LecturerSharedProposals.jsx`). *(Ghi chú: phạm vi mở rộng cho thao tác cấu trúc/câu hỏi vẫn mở tại `BUG-004`.)*
-- [x] Ghi chú mặc định ở chế độ `private`, sinh viên có thể bật/tắt `public`, trang chia sẻ từ chối ghi chú `private`, và Giảng viên/Admin không thấy ghi chú riêng tư của sinh viên.
-- [x] Admin chỉ xem nội dung ở chế độ chỉ đọc; gửi cảnh báo, nhắc nhở, khóa/mở khóa đều lưu lý do & lịch sử mà không mất `versionHistory`.
-- [x] Chỉ có 1 Hero duy nhất (`Aegis-01`); Boss Battle hiển thị lời giải thích sau mỗi câu trả lời và khi tái đấu giữ lại câu sai, thay thế câu đúng bằng câu mới cùng `knowledgeObjective`.
-
-## B. Kiến trúc, Mock API & Tài liệu
-- [x] Một Application Root duy nhất tại thư mục gốc (`package.json`, `vite.config.js`, `index.html`, `src/` — Pure JS + Pure CSS / CSS Modules).
-- [x] Tách tập trung Mock Data (`db.json`) và tầng giao tiếp API (`src/services/api/*`) sử dụng `apiClient` chung.
-- [x] Đầy đủ tài liệu có tổ chức trong `docs/`, `README.md`, `PROJECT_PROGRESS.md` và `Design/Style/`.
-- [ ] Bộ kiểm thử tự động (Unit/E2E suite) trong `package.json` *(chưa thiết lập; đã kiểm chứng thủ công/CLI bằng Playwright Chrome headless trên 4 vai trò và 3–4 viewport)*.
+| Hạng mục | Tiêu chí và hiện trạng |
+|---|---|
+| Điều hướng | [28 trang MPA](../screen-list.md), phân vai phía trình duyệt, 403 cho sai quyền và 404 cho ID route lạ. Admin có 2 trang, cần chốt chênh lệch với mục tiêu O2. |
+| Học và thực hành | Bốn Lab, nhiệm vụ, một Hero và Boss theo chương. Khi tái đấu giữ câu sai, ưu tiên câu mới cùng mục tiêu nếu có. Cần rà việc lọc câu đã vô hiệu hóa hoặc lưu trữ. |
+| Ghi chú | Mặc định riêng tư, cho phép chuyển công khai và thu hồi. Cần xử lý trường hợp cờ `isShared` mâu thuẫn với `visibility`. Demo chưa tách sổ tay theo từng tài khoản. |
+| Giảng viên | Quản lý lớp, học liệu, bài tập và chấm bài mẫu. Chưa nối tự động bài Lab vào danh sách chấm. |
+| Đồng thuận | Sửa nội dung bài đã công bố trên khóa chung cần đủ 100% phiếu. Các thay đổi khác còn giới hạn theo `BUG-004`. |
+| Kiểm duyệt | Admin chỉ đọc học liệu, cảnh báo, khóa và khôi phục có nhật ký, bảo toàn phiên bản. Chưa có thao tác nhắc nhở riêng. |
+| Kỹ thuật | HTML, CSS thuần và ES Modules. Tách logic, UI, entry. Hỗ trợ Mock API và dữ liệu cục bộ theo [phạm vi ghi](../technical-knowledge/mock-api.md). |
+| Kiểm thử | Có hai tệp test Node và script trình duyệt cần thêm phụ thuộc. Chưa có bộ chạy E2E cố định trong npm. Dùng [checklist](../quality/testing-checklist.md). |
+| Minh chứng | Cần đối chiếu PR, video OBS theo màn hình được duyệt và hoàn thiện [báo cáo AI](../Usage/ai-usage-report.md) trước khi nộp. |

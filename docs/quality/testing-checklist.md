@@ -3,46 +3,38 @@
 > Chỉ đánh dấu `[x]` khi thực sự đã chạy kiểm tra sau lần chỉnh sửa gần nhất.
 
 ## A. Build, Quy tắc tĩnh & Tài nguyên
-- [ ] Quét tĩnh: `0` `#hex` ngoài `tokens.css`, `0` `color-mix(`, `0` cú pháp TS, `0` Tailwind, `0` import chéo feature.
-- [ ] `npm.cmd run build` tạo thư mục `dist/` sạch sẽ không lỗi.
+- [ ] Kiểm tra CSS trong `src/` không dùng hex ngoài `tokens.css`, `rgba()` hay `color-mix()`. Rà ranh giới giữa logic và DOM, giữa UI và store/API/domain.
+- [ ] Chạy hai tệp Node theo [kế hoạch kiểm thử](./test-plan.md) và ghi kết quả.
+- [ ] `npm.cmd run build` tạo thư mục `dist/` có đủ trang gốc và 27 trang con.
 - [ ] Tải trực tiếp ảnh tĩnh trong `public/images/` (`hero-sentinel.jpg`, `boss-1.jpg`..`boss-5.jpg`) trả về HTTP `200`.
 
 ## B. Mock API (JSON Server)
 - [ ] `npm.cmd run mock-api` chạy thành công trên `http://localhost:3000`.
 - [ ] `GET /courses`, `GET /notes`, `GET /hero`, `GET /meta` trả về đúng JSON.
-- [ ] `POST`, `PATCH`, `PUT`, `DELETE` trên `/notes` cập nhật đúng vào `db.json` và khôi phục sạch sau test.
-- [ ] Khi tắt JSON Server, ứng dụng chuyển về trạng thái `API: Offline (Local)` ở footer mà không crash.
+- [ ] Dùng bản sao `db.json`. Tạo ghi chú bằng `POST /notes`, lấy ID trả về để sửa bằng PATCH và xóa bằng DELETE tại `/notes/<id>`.
+- [ ] Khi tắt JSON Server, ứng dụng chuyển về trạng thái `Mock API · offline` ở footer mà không crash.
 
-## C. Hồi quy 30 màn hình, RBAC & Workbench
-- [ ] **Guest (8):** `LandingPage`, `CourseDiscovery`, `CoursePreview`, `PacketPreview`, `TopicFeedback` (validation + lưu `localStorage`), `SharedNoteView` (từ chối ghi chú `private`), `LoginPage`, `RegisterPage`.
-- [ ] **Student (8):** `StudentDashboard` (4 thẻ Phòng thực hành), `LearningInterface` + Network Lab, `TopologyEditor`, `PacketSimulation`, `NetworkCalculation`, `ProtocolFlashcards`, `BossBattle` (giải thích, thua 0 HP, Rematch đổi câu đúng cùng `knowledgeObjective` và giữ câu sai), `NotesHub`.
-- [ ] **Lecturer (8):** `LecturerDashboard` (6 workspace), `ClassroomManagement`, `LecturerGrading` (điểm `0..30`, bắt buộc nhận xét khi `Chưa đạt`), `LecturerKnowledgeManagement` (kéo thả `SortableList`, sửa bài `published` tạo `ChangeProposal`), `LecturerTopologyBuilder`, `LecturerExerciseBuild` (xem trước bằng `Modal`), `LecturerSharedProposals` (đối chiếu + 100% đồng thuận), `LearningAnalytics` (ẩn ghi chú SV).
-- [ ] **Admin (4):** `UserManagement`, `DeviceConfiguration`, `AdminDashboard`, `ContentModeration` (chỉ đọc, cảnh báo/nhắc nhở, khóa/mở khóa bảo toàn `versionHistory`).
-- [ ] **RBAC & Lỗi (`403`/`404`):** Sai vai trò hiện `ForbiddenPage`, route lạ hiện `NotFoundPage`, mở trực tiếp đường dẫn HTML theo vai trò.
-- [ ] **Theme, Calm Mode & Responsive:** Nút icon gộp trên header chuyển mượt Tối ↔ Sáng và Hiệu ứng ↔ Dịu mắt; không tràn ngang ở `1440px`, `1024px`, `768px`, `390px`.
-- [ ] **Workbenches:** `ComponentLab` (2 nhóm thu gọn, mới nhất lên đầu, 13 `ui/` + 2 `student/components/`) và `PagePreview` (mở được các trang & `?page=403`/`?page=404`).
+## C. Hồi quy 28 trang, quyền và giao diện
 
-## D. Nghiệm thu luồng kiểm duyệt Admin
+Tra [28 đường dẫn](../screen-list.md) và [luồng từng vai trò](../requirements/user-flows.md).
 
-Dùng Chrome, Vite và JSON Server chạy với bản sao `admin-users-practice.local`. Chọn một bài học công khai mà Sinh viên mở được và thuộc khóa của Giảng viên dùng để kiểm tra. Ghi tên bài và số phiên bản trong **Xem (chỉ đọc)** trước khi thao tác.
+- [ ] Guest (8) — kiểm tra tìm kiếm, xem trước, góp ý, ghi chú công khai, đăng ký và đăng nhập với `redirect` hợp lệ và sai quyền.
+- [ ] Student (8) — mở bốn Lab, đánh dấu bài, hoàn thành nhiệm vụ, tái đấu Boss khi có và thiếu câu tương đương. Kiểm tra giải thích, thua khi hết HP và luyện lại câu sai.
+- [ ] Student → Guest — tạo ghi chú riêng, công khai, mở URL có `noteId` rồi chuyển lại riêng tư. Kiểm tra trường hợp ID không có và dữ liệu cũ có `isShared`.
+- [ ] Lecturer (8) — tạo và sửa lớp, ghi danh, chấm bài trong giới hạn `maxScore`, bắt buộc nhận xét khi yêu cầu làm lại. Kiểm tra sắp xếp, câu hỏi, Boss, tô pô và thống kê không chứa ghi chú.
+- [ ] Đồng thuận — sửa nội dung bài đã công bố trên khóa chung, kiểm tra phiếu mặc định, chặn phiếu trùng, yêu cầu lý do từ chối và chỉ áp dụng khi đủ phiếu. Đối chiếu giới hạn `BUG-004`.
+- [ ] Admin (2) — thực hiện các ca ở mục D.
+- [ ] Trang lỗi (2) — Student mở `pages/admin/moderation.html` phải tới `403.html?from=moderation`. Kiểm tra ID lạ trong điều hướng nội bộ dẫn đến trang 404.
+- [ ] Kiểm tra theme sáng, tối, Calm Mode, giảm chuyển động, bàn phím và tràn ngang tại 390, 768, 1024, 1440px.
 
-| Ca | Thao tác và kết quả mong đợi | Kết quả |
-|---|---|---|
-| Cảnh báo | Admin gửi cảnh báo có nội dung nhận diện được. **Lịch sử xử lý** có mục `WARNING` đúng bài, sau đó Giảng viên phụ trách thấy cùng nội dung ở **Cảnh báo từ Admin**. | Đạt |
-| Nhắc nhở | Admin chọn **Nhắc nhở** trong hộp thoại cảnh báo và gửi lý do. Nhật ký ghi `REMINDER` đúng bài và đúng lý do. Giảng viên thấy nội dung ở Dashboard. | Đạt |
-| Khóa và tải lại | Admin khóa bài với lý do, chờ yêu cầu lưu thành công rồi tải lại. Bài vẫn **Đã khóa** và lịch sử có mục `LOCK` với lý do tương ứng. | Đạt khi kiểm tra commit `7fe7751` |
-| Sinh viên mở bài bị khóa | Chuyển sang Sinh viên, mở đúng bài vừa khóa từ mục **Học bài**. Trang báo bài đã khóa cùng lý do. | Đạt |
-| Mở khóa và tải lại | Admin mở khóa, chờ yêu cầu lưu thành công rồi tải lại. Bài hết khóa và có mục `UNLOCK` trong lịch sử. | Đạt khi kiểm tra commit `7fe7751` |
-| Nội dung và lịch sử phiên bản | So sánh **Xem (chỉ đọc)** trước và sau khi kiểm duyệt. Đối chiếu nội dung, số phiên bản và các mục lịch sử. | Đạt |
-| Sinh viên mở trang Admin | Khi ở vai Sinh viên, mở trực tiếp `/#/moderation`. Ứng dụng hiển thị trang 403. | Đạt |
-| Không có kết quả tìm kiếm | Gõ từ khóa không khớp. Thấy thông báo **Không tìm thấy học liệu**. Bấm **Xóa bộ lọc** để hiện lại danh sách. | Đạt khi kiểm tra commit `f1769f5` |
+## D. Hồi quy kiểm duyệt Admin
 
-## Bổ sung Admin MPA (#124–137)
+Chọn một bài công khai mà sinh viên có thể học và giảng viên đang phụ trách. Dùng cùng origin khi đổi vai trò. Với dữ liệu máy chủ, đối chiếu riêng nhật ký trên bản sao Mock API.
 
-Phạm vi kiểm tra sau khi tách phần tích hợp Guest, Student và Lecturer khỏi Admin.
+- [ ] Kiểm tra số liệu Dashboard và năm sự kiện gần nhất. Xem chi tiết bài ở chế độ chỉ đọc, lọc theo trạng thái và tìm kiếm không có kết quả.
+- [ ] Cảnh báo và khóa đều yêu cầu lý do. Kiểm tra cảnh báo bên giảng viên, sau đó khóa bài và kiểm tra trạng thái bên sinh viên.
+- [ ] Tải lại trang để kiểm tra trạng thái cục bộ. Với API kết nối, đối chiếu bản ghi mới tại `/moderationLogs` và trạng thái khi khởi tạo phiên mới.
+- [ ] Khôi phục bài, kiểm tra nhật ký và xác nhận nội dung cùng `versionHistory` không đổi trong dữ liệu.
+- [ ] Xác nhận dữ liệu hiển thị Admin không chứa ghi chú riêng tư.
 
-- [x] Dashboard phản ánh số khóa sau khi tạo. Kiểm tra lại trong phiên đã lưu.
-- [x] Chặn đổi vai khi tài khoản bị khóa, được bảo vệ hoặc đang có liên kết lớp, khóa.
-- [x] Thử 100, 500, 1.000 dòng mỗi danh mục với Chrome, tìm dòng cuối, trở về trang đầu, chuyển trang độc lập.
-- [x] Tạo khóa ở 390 × 680, Tab từ mã đến tên và đối chiếu số khóa trên Dashboard. Kiểm tra riêng quyền truy cập URL Admin.
-- [ ] Nghiệm thu trực quan sáng, tối, dịu mắt và phóng to trên thiết bị thật.
+Kết quả cũ tại `7fe7751` và `f1769f5` thuộc giai đoạn SPA. Mốc nghiệm thu MPA có trong [nhật ký dự án](../../PROJECT_PROGRESS.md).

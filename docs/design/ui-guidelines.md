@@ -1,14 +1,7 @@
-# Hướng dẫn UI & Công thái học Học tập (UI Guidelines)
+# Hướng dẫn giao diện và trải nghiệm học tập
 
-1. **Tách vùng đọc khỏi hiệu ứng Game UI:**
-   - Cột đọc bài giảng (`LearningInterface.tsx`), ghi chú (`NotesHub.tsx`, `SharedNoteView.tsx`) và giải thích Boss dùng nền `--reading-bg` cùng độ rộng đọc thoải mái (`max-w-[68ch]`).
-   - Hỗ trợ thu gọn mục lục (`focusReading`) và mở panel ghi chú song song (`notesSideOpen`) để không che nội dung bài học.
-2. **Header đóng khung & Điều khiển hiển thị gộp (`AcademyShell.tsx`):**
-   - Nhóm link điều hướng đặt trong khung bo viền (`border-[var(--line)] bg-[var(--panel-deep)] rounded-xl p-1`) với `whitespace-nowrap shrink-0` để không gãy dòng.
-   - Một nút icon đơn duy nhất (không chữ) mở popover bật/tắt cả **Giao diện (Tối / Sáng)** và **Chế độ đọc (Hiệu ứng / Dịu mắt)**.
-3. **Chế độ Dịu mắt (`[data-calm="true"]`) & Tiếp cận:**
-   - Khi bật Dịu mắt hoặc `prefers-reduced-motion: reduce`, tắt film-grain `body::before`, dùng nền phẳng không radial glow, và dừng toàn bộ hoạt ảnh (`.ticker-track`, `.poster-float`, `.net-flow-dash`, `.arena-flash`, `.confetti-piece`, `.enrage-ring`).
-4. **Quy chuẩn Boss Arena (`BossBattle.tsx`):**
-   - `.boss-side` giữ nền tối kịch tính bảo toàn tương phản chân dung Boss; cột câu hỏi/giải thích dùng nền thích ứng Sáng/Tối và khoanh vùng hiệu ứng flash để không che chữ giải thích.
-5. **Quy chuẩn Network Lab (`NetworkInspector.tsx`):**
-   - Dùng 5 mô hình mạng chuyên biệt (`pipeline`, `topology`, `encapsulation` + Wire Frame, `handshake-cidr`, `security-perimeter`) với nút `<button>` có `aria-pressed` thay cho mô hình hộp CSS lồng nhau.
+1. Dùng vùng đọc có độ tương phản rõ cho bài giảng, ghi chú và giải thích đáp án. Hỗ trợ thu gọn mục lục và mở ghi chú song song theo [bố cục trang học](./responsive-guidelines.md).
+2. Dùng [AcademyShell](../../src/components/layout/AcademyShell/) cho điều hướng, chuyển vai trò, theme và Calm Mode. Giữ nhãn dễ hiểu cho nút biểu tượng, trạng thái focus rõ và lối thao tác bằng bàn phím.
+3. Khi bật `data-calm="true"` hoặc `prefers-reduced-motion: reduce`, giảm chuyển động trang trí. Đối chiếu [animations.css](../../src/styles/animations.css) và CSS riêng của widget khi thêm hiệu ứng.
+4. Trong Boss Battle, giữ hiệu ứng trong vùng nhân vật, bảo đảm lời giải luôn đọc được ở cả hai theme. Dùng [token](./design-system.md) cho màu nền, thanh HP và thông báo đúng sai.
+5. Với NetworkInspector, thể hiện rõ bước hiện tại và lớp đang chọn. Phân biệt trạng thái bằng nhãn hoặc biểu tượng bên cạnh màu sắc. Với sơ đồ và danh sách kéo thả, giữ các điều khiển thay thế nếu có.

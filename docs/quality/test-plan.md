@@ -1,21 +1,25 @@
-# Kế hoạch Kiểm thử (Test Plan)
+# Kế hoạch kiểm thử MPA
 
-## 1. Phạm vi Kiểm thử Hiện tại (`CSE122 Frontend Prototype`)
+Dùng [checklist](./testing-checklist.md) để ghi phạm vi đã chạy cho mỗi lần thay đổi. [Tiến trình dự án](../../PROJECT_PROGRESS.md) lưu kết quả theo thời điểm. Mốc 21/21 ngày 01/01/2027 chỉ áp dụng cho hai tệp Node dưới đây.
 
-Do dự án hiện ở giai đoạn **Frontend Prototype + Mock API (JSON Server)**, thuần JavaScript (không còn bước `typecheck`) và **chưa cấu hình** test suite tự động trong `package.json`, quy trình kiểm chứng tập trung vào 4 lớp:
+## Kiểm tra logic và đóng gói
 
-1. **Audit tĩnh & ranh giới CSS/JS:** Rà `0` mã `#hex` ngoài `tokens.css`, `0` `color-mix(`, `0` cú pháp TS, `0` Tailwind, `0` import chéo feature, và kiểm tra toàn bộ `navigate()` / liên kết markdown.
-2. **Production Bundle (`npm.cmd run build`):** Chạy `vite build`, đảm bảo đóng gói không lỗi module/CSS/asset.
-3. **Mock API CRUD (`json-server`):** Khởi động `npm.cmd run mock-api` trên cổng `3000` và kiểm tra trực tiếp `GET`, `POST`, `PUT`/`PATCH`, `DELETE` với `db.json` (và dọn sạch bản ghi test sau khi chạy).
-4. **Hồi quy 4 vai trò, `ComponentLab` & `PagePreview`:** Xác minh điều hướng **30 màn hình** (kèm RBAC `403`/`404` và đường dẫn HTML trực tiếp), 4 Lab Student, 5 workspace Lecturer, Sáng/Tối + Dịu mắt (`Calm Mode`), responsive (`1440px`/`1024px`/`768px`/`390px`) và offline fallback khi không bật JSON Server (thủ công hoặc Playwright CLI).
+Từ thư mục gốc sau khi cài phụ thuộc, chạy các lệnh phù hợp với thay đổi.
 
----
+```powershell
+node --test tests/core.test.js tests/guest-student.logic.test.js
+npm.cmd run build
+npm.cmd run preview
+```
 
-## 2. Hạn chế đã ghi nhận (`UNKNOWN` / Chưa tự động hóa)
-- Chưa có unit test tự động trong `package.json` cho `buildBattleDeck`, `voteProposal`, `subnetCalculator` hay `apiClient`.
-- Chưa có GitHub Actions workflow chạy lint/E2E tự động (mới có workflow build & deploy GitHub Pages).
-- Quy trình kiểm tra chi tiết từng mục xem tại [`testing-checklist.md`](./testing-checklist.md).
+- [core.test.js](../../tests/core.test.js) kiểm tra route, quyền, store, sắp xếp, xử lý tệp, đồ thị và điều khiển gói tin.
+- [guest-student.logic.test.js](../../tests/guest-student.logic.test.js) kiểm tra logic Guest và Student, gồm đăng ký, đăng nhập, ghi chú, Lab, bài học và Boss.
+- Bản build cần có `dist/index.html` và 27 trang trong `dist/pages/`. Kiểm tra tài nguyên và điều hướng ở cả trang gốc và trang sâu hai cấp.
+- [package.json](../../package.json) chưa có script test, lint hay phụ thuộc Playwright. [Workflow triển khai](../../.github/workflows/deploy.yml) cài gói và build trước khi phát hành.
 
-### Quản trị MPA
+## Trình duyệt và dữ liệu
 
-Đối chiếu [checklist](testing-checklist.md) và [kết quả Admin](admin-mpa.md). Dùng `node --test tests/*.test.js` cho logic. Khi chạy Chrome, đặt `NETWIZ_TEST_DB` trỏ đến tệp JSON mẫu sạch nếu db.json đang có dữ liệu riêng. Máy chủ thử nghiệm sao chép tệp này trước khi ghi.
+- [mpa.chrome.cjs](../../tests/mpa.chrome.cjs) dùng Chrome, `playwright-core` và Vite. Xem [cách chuẩn bị](../plan/components-api.md#kiểm-thử).
+- [admin-mpa.test.mjs](../../tests/browser/admin-mpa.test.mjs) dùng [netwiz.mjs](../../tests/browser/netwiz.mjs). Cần Playwright có thể nạp bằng `require` hoặc qua `NETWIZ_PLAYWRIGHT` và Chromium tương ứng. Có thể chỉ định trình duyệt bằng `NETWIZ_CHROME`. Chạy riêng bằng `node --test tests/browser/admin-mpa.test.mjs` trong môi trường đã chuẩn bị.
+- Khi kiểm tra ghi dữ liệu, dùng bản sao `db.json` và đối chiếu phản hồi API. Khi tắt JSON Server, kiểm tra fallback cục bộ ở cùng origin. Xem [phạm vi đồng bộ](../technical-knowledge/mock-api.md).
+- Ưu tiên kiểm tra thủ công các luồng liên vai trò, đặc biệt biểu quyết, dữ liệu lớp, chấm bài và kiểm duyệt. Ghi lại commit, trình duyệt, kích thước, kết quả và các trường hợp chưa kiểm tra.

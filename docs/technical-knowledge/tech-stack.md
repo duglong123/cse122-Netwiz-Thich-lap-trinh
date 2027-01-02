@@ -36,15 +36,15 @@ Thông tin dưới đây được xác minh trực tiếp từ [`package.json`](
 ## 3. Môi trường Phát triển & Quy ước CLI (`CONFIRMED`)
 
 - **Runtime đã quan sát:** Node.js `v26.13.1`, npm `11.20.0`, Windows PowerShell 5.1.
-- **Ràng buộc Windows PowerShell:** Chính sách thực thi script chặn `.ps1` (`npm.ps1`, `npx.ps1`). Luôn chạy bằng `npm.cmd` / `npx.cmd` và nối lệnh bằng `;` thay cho `&&`.
+- **Ràng buộc Windows PowerShell:** Nếu chính sách thực thi script chặn `.ps1` (`npm.ps1`, `npx.ps1`), chạy bằng `npm.cmd` / `npx.cmd` và nối lệnh bằng `;` thay cho `&&`.
 
 ---
 
-## 4. Các thành phần Chưa có / Ngoài phạm vi Hiện tại (`NOT IMPLEMENTED`)
+## 4. Tình trạng công cụ và hạ tầng
 
 | Hạng mục | Trạng thái | Ghi chú |
 |---|---|---|
 | **Linter / Formatter (ESLint, Prettier)** | `NOT IMPLEMENTED` | Chưa cấu hình script lint/format. |
-| **E2E Browser Runner cố định trong `package.json`** | `NOT IMPLEMENTED` | Đã gỡ `playwright` khỏi `package.json` theo đúng Phần 7.2.3 (kiểm thử trình duyệt thực hiện thủ công hoặc qua Chromium/Playwright bên ngoài khi cần). |
+| **E2E Browser Runner cố định trong `package.json`** | `NOT IMPLEMENTED` | Các script trình duyệt cần Playwright bên ngoài. Xem [kế hoạch kiểm thử](../quality/test-plan.md). |
 | **Production Backend, PostgreSQL & Real Auth** | `NOT IMPLEMENTED` | Ngoài phạm vi CSE122 Frontend Prototype hiện tại. |
 | **CI/CD Pipeline** | `IMPLEMENTED` | [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml) — tự động build & deploy GitHub Pages từ `dist/` khi push vào `main`. |

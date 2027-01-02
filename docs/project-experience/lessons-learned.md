@@ -1,5 +1,7 @@
 # Bài học Thực tế (Lessons Learned)
 
+> LL-001 đến LL-007 ghi lại các bản demo trước MPA. Các tên tệp TSX và lệnh TypeScript thuộc bối cảnh lịch sử. Khi triển khai, dùng [quy trình hiện hành](../workflow.md).
+
 Tài liệu này chỉ ghi nhận các bài học có cơ sở thực tế từ quá trình khảo sát, phát triển và kiểm tra dự án **NetWiz**. Không ghi các giả định hoặc kinh nghiệm chưa từng xảy ra trong repository.
 
 ---
@@ -94,11 +96,15 @@ Tài liệu này chỉ ghi nhận các bài học có cơ sở thực tế từ 
 
 ---
 
-## Tổng hợp: Nên tiếp tục vs Cần tránh
+## LL-008 — Tách kết quả bàn giao khỏi hướng dẫn hiện hành
+
+Sau đợt chuyển đổi, hai bảng màn hình cùng mô tả hiện trạng nhưng lệch nhau hai trang Admin. Khi thay đổi route, cập nhật [danh mục trang](../screen-list.md) theo `src/mpa/routes.js`. Các tài liệu còn lại trỏ về bảng này. Ghi ngày và phạm vi cho bằng chứng kiểm thử, giữ hướng dẫn hiện hành tách khỏi nhật ký.
+
+## Tổng hợp
 
 | Nên tiếp tục sử dụng | Cần tránh |
 |---|---|
 | Giữ `Question` tách khỏi `Lesson` và gắn `knowledgeObjective`. | Nhúng cứng danh sách câu hỏi vào bên trong `Lesson` hoặc `Boss`. |
 | Cô lập hiệu ứng Game UI khỏi vùng đọc bài giảng và giải thích câu sai. | Đặt flash/animation phủ đè lên văn bản giải thích hoặc ép dùng font trang trí cho ghi chú dài. |
-| Dùng pre-paint `<script>` cho theme/calm mode và lưu tách key `localStorage` theo từng bản demo. | Chỉnh sửa nhầm dữ liệu hoặc `localStorage` key giữa các bản demo. |
-| Luôn dùng `npm.cmd` / `npx.cmd` trên Windows PowerShell và ghi đúng kết quả thực tế sau kiểm tra. | Khẳng định "đã test/đã kiểm tra" khi chưa chạy `tsc`, `build` hoặc chưa kiểm tra thực tế trên trình duyệt. |
+| Dùng pre-paint `<script>` cho theme/calm mode trên từng trang HTML. | Dùng nhầm vùng lưu trữ giữa máy chủ dev và preview. |
+| Luôn dùng `npm.cmd` / `npx.cmd` trên Windows PowerShell và ghi đúng kết quả thực tế sau kiểm tra. | Khẳng định "đã test/đã kiểm tra" khi chưa chạy các bước tương ứng. |

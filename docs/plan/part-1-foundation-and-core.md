@@ -1,5 +1,7 @@
 # Phần 1 — Hạ Tầng Multi-Page (MPA), Global Store Thuần Logic & Rút Tách Domain
 
+> **Đã hoàn tất chuyển đổi MPA.** Đây là kế hoạch lịch sử. Các ô bàn giao, lệnh chuyển đổi và ví dụ phản ánh giai đoạn triển khai. Tra [quy trình hiện hành](../workflow.md) và [kết quả bàn giao](../../PROJECT_PROGRESS.md).
+
 > **Thuộc bộ kế hoạch:** [`docs/plan/README.md`](./README.md)  
 > **Người phụ trách:** ___  
 > **Nhánh gợi ý:** `refactor/mpa-core`  

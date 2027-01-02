@@ -6,7 +6,7 @@
 
 ## 1. Mục đích
 
-- Đơn giản, không phụ thuộc runtime framework (`dependencies` trống trong `package.json`), tải nhanh và build độc lập 30 trang HTML tĩnh cho GitHub Pages.
+- Đơn giản, không phụ thuộc runtime framework (`package.json` chỉ khai báo `devDependencies`), tải nhanh và build độc lập 28 trang HTML tĩnh cho GitHub Pages.
 - Tách bạch rõ tầng giao diện, tầng nghiệp vụ thuần và tầng dữ liệu để dễ kiểm thử trên Node.js thuần và dễ bảo trì theo từng vai trò.
 
 ---
@@ -48,15 +48,15 @@
 
 ## 5. State, Mock API & Lưu trữ cục bộ
 
-- **`src/store/appStore.js`**: store duy nhất kế thừa `EventTarget`, phát sự kiện `change:state`, `change:role`, `change:display`, `change:api`, `change:toast`.
+- **`src/store/appStore.js`**: store duy nhất kế thừa `EventTarget`, phát sự kiện `change:state`, `change:role`, `change:display`, `change:api`, `change:toasts`.
 - **3 khóa `localStorage` được bảo toàn:** `netwiz_superhero_demo_v3_state`, `netwiz_v3_theme`, `netwiz_v3_calm_mode`.
-- **Tầng API (`src/services/api/`):** `apiClient.js` + `apiConfig.js` + domain services (`courseService`, `userService`, `noteService`, `governanceService`) kết nối `json-server` (`db.json`). Khi `POST /notes` trả về `id` sinh tự động từ `json-server@1.0.0-beta.15`, `appStore.createNote` đồng bộ lại `id` vào state để các thao tác `PATCH`/`DELETE` kế tiếp khớp đúng bản ghi. Khi server không chạy, ứng dụng tự fallback về `localStorage` / `src/data/mockData.js`.
+- **Tầng API (`src/services/api/`):** `apiClient.js` + `apiConfig.js` + domain services (`courseService`, `userService`, `noteService`, `governanceService`) kết nối `json-server` (`db.json`). Khi `POST /notes` trả về `id` sinh tự động từ `json-server@1.0.0-beta.15`, `appStore.createNote` đồng bộ lại `id` vào state để các thao tác `PATCH`/`DELETE` kế tiếp khớp đúng bản ghi. Dữ liệu từ API chỉ khởi tạo phiên chưa lưu và chưa thay đổi trong lúc tải. Xem [phạm vi ghi dữ liệu](./technical-knowledge/mock-api.md) và [các khóa theo tính năng](./technical-knowledge/architecture.md).
 
 ---
 
 ## 6. Bảo mật demo & Phân quyền (RBAC)
 
-- Mật khẩu tài khoản đăng ký mới được băm ở frontend bằng Web Crypto `SHA-256` (phục vụ mô phỏng học thuật, không thay thế xác thực Backend thật).
+- Mật khẩu tài khoản đăng ký mới được băm ở frontend bằng Web Crypto `SHA-256` khi có hỗ trợ, với hàm dự phòng cho môi trường demo (phục vụ mô phỏng học thuật, không thay thế xác thực Backend thật).
 - **2 ràng buộc nghiệp vụ cốt lõi được bảo toàn:**
   1. **Admin** chỉ xem học liệu ở chế độ đọc (`moderation.html`), chỉ thực hiện cảnh báo/khóa/khôi phục kèm lý do & nhật ký kiểm duyệt.
-  2. **Ghi chú `private`** của Student ẩn hoàn toàn khỏi `shared-note.html`, Lecturer và Admin.
+  2. **Ghi chú riêng tư** phải được ẩn trên trang chia sẻ và giao diện Lecturer/Admin. Xem [giới hạn của bản demo](./requirements/business-requirements.md).
