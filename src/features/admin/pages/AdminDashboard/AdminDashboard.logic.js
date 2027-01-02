@@ -8,7 +8,8 @@ export function dashboard(state) {
   const count = role => accounts.filter(user => user.role === role).length;
   const chapters = state.courses.flatMap(course => course.chapters);
   const lessons = chapters.flatMap(chapter => chapter.lessons);
-  const total = (...statuses) => lessons.filter(l => statuses.includes(l.moderation?.status)).length;
+  const targets = [...state.courses, ...lessons];
+  const total = (...statuses) => targets.filter(l => statuses.includes(l.moderation?.status)).length;
   return {
     metrics: [
       ['Tổng tài khoản', accounts.length],
