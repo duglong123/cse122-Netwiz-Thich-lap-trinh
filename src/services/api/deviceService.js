@@ -2,6 +2,7 @@ import { apiClient } from './apiClient.js';
 import { API_ENDPOINTS } from './apiConfig.js';
 
 export const deviceService = {
+  getTopologies: () => apiClient.get(API_ENDPOINTS.topologies),
   getProtocols: () => apiClient.get(API_ENDPOINTS.protocols),
   createProtocol: data => apiClient.post(API_ENDPOINTS.protocols, data),
   updateProtocol: (id, data) => apiClient.patch(API_ENDPOINTS.protocols + '/' + encodeURIComponent(id), data),

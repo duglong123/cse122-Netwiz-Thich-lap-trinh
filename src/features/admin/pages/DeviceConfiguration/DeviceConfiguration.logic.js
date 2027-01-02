@@ -14,6 +14,8 @@ export function createLogic() {
   return {
     actions: {
       ...catalog.actions,
+      topologies: createCatalog(deviceService.getTopologies, (row, { query = '' }) =>
+        row.name.toLowerCase().includes(query.trim().toLowerCase())),
       protocols: createCatalog(deviceService.getProtocols, (row, { query = '' }) =>
         [row.name, row.port, row.protocol].some(value =>
           String(value).toLowerCase().includes(query.trim().toLowerCase()))),
