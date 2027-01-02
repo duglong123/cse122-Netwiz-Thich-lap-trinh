@@ -1,4 +1,7 @@
 {
+  "topologies": [
+    { "id": 1, "name": "Mạng văn phòng mẫu", "nodes": [1, 2, 3], "links": [[1, 2], [2, 3]] }
+  ],
   "protocols": [
     { "id": "1", "name": "HTTP", "port": 80, "protocol": "TCP" },
     { "id": "2", "name": "HTTPS", "port": 443, "protocol": "TCP" },
