@@ -72,15 +72,15 @@ erDiagram
 
 ---
 
-## Phần B: Proposed Data Model (`PLANNED / NOT IMPLEMENTED`)
+## Phần B — Mô hình dữ liệu đề xuất
 
-> **Cảnh báo:** Phần dưới đây là định hướng chuẩn hóa khi xây dựng Backend & Database thực tế; **chưa tồn tại bảng hay schema nào trong repository hiện tại**.
+Xem [đặc tả đầy đủ và sơ đồ quan hệ](./data-schema.md). Mô hình này dùng cho bộ JSON mẫu độc lập. Phần A vẫn mô tả ứng dụng hiện tại. JSON Server tiếp tục đọc [db.json](../../db.json).
 
-Khi chuyển từ `PersistedDemoState` trên `localStorage` sang cơ sở dữ liệu quan hệ phía Backend, cần tách các cấu trúc lồng nhau thành bảng chuẩn hóa:
-1. **`users` & `user_roles`**: Tách xác thực, hash mật khẩu/OAuth và phân quyền thực tế.
-2. **`course_collaborators`**: Bảng nhiều-nhiều giữa `courses` và `users` (giảng viên) thay cho mảng `collaboratorIds`.
-3. **`classroom_enrollments`**: Bảng liên kết `classrooms` với `users` (sinh viên), hợp nhất dữ liệu học thật thay vì tách `StudentMetric` tĩnh khỏi `demoStudent`.
-4. **`student_lesson_progress`, `student_mission_completions`, `boss_attempts`, `wrong_answer_records`, `hero_profiles`**: Gắn khóa ngoại `user_id` để hỗ trợ nhiều sinh viên học đồng thời.
-5. **`notes`**: Đánh chỉ mục theo `(author_id, visibility)` và kiểm tra quyền sở hữu ở tầng API trước khi trả dữ liệu.
-6. **`change_proposals` & `proposal_votes`**: Lưu lịch sử biểu quyết và kiểm tra giao dịch (transaction) khi đạt 100% đồng thuận.
-7. **`lesson_versions` & `moderation_logs`**: Lưu bất biến phục vụ kiểm toán (audit trail) và hoàn tác phiên bản.
+| Dữ liệu hiện tại | Cách tổ chức trong mô hình mới |
+|---|---|
+| Học liệu lồng trong khóa | Tách Course, Book, Chapter và Lesson theo ID cha và thứ tự |
+| Tiến độ và điểm | Enrollment xác định lần học theo lớp. ClassroomAssignment liên kết lớp với đề thực hành hoặc quiz |
+| Kết quả câu hỏi | Lưu từng QuestionAttempt để đối chiếu với QuizAttempt hoặc BossAttempt |
+| Hero và vật phẩm | Tính XP và số dư từ RewardTransaction theo sinh viên |
+| Thẻ giao thức | Đếm thẻ khác nhau đã nhận để hiển thị thành tựu, theo dõi mức độ ghi nhớ riêng |
+| Lịch sử | LearningActivity lưu hoạt động học tập, AuditLog lưu thao tác quản trị và kiểm duyệt |
