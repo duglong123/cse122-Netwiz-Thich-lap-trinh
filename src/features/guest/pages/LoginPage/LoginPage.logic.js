@@ -102,24 +102,14 @@ export function createLoginPageLogic({ store, query = {}, navigateTo }) {
 
           const seedUser = findSeedUser(store.state, acc);
           if (seedUser) {
-            if (store.loginAs(seedUser.role, seedUser.id) === false) {
-              isSubmitting = false;
-              authError = 'Tài khoản không khả dụng.';
-              notify();
-              return false;
-            }
+            store.loginAs(seedUser.role, seedUser.id);
             isSubmitting = false;
             navigateTo(getTargetRoute(seedUser.role));
             return true;
           }
 
           // Fallback demo sign-in when no backend auth exists.
-          if (store.loginAs('student', store.state.demoStudent?.id) === false) {
-            isSubmitting = false;
-            authError = 'Tài khoản không khả dụng.';
-            notify();
-            return false;
-          }
+          store.loginAs('student', store.state.demoStudent?.id);
           isSubmitting = false;
           navigateTo(getTargetRoute('student'));
           return true;
@@ -139,7 +129,7 @@ export function createLoginPageLogic({ store, query = {}, navigateTo }) {
             : targetRole === 'admin'
               ? state.demoAdmin?.id
               : state.lecturers?.[0]?.id;
-        if (store.loginAs(targetRole, userId) === false) return false;
+        store.loginAs(targetRole, userId);
         navigateTo(getTargetRoute(targetRole));
       },
       forgotPassword() {

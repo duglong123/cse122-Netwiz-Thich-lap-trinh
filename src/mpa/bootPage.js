@@ -59,12 +59,9 @@ export function bootPage({ routeId, createLogic, mountUI }) {
       window.location.replace(resolveRouteUrl(defaultRouteForRole(store.state.role)));
   });
   const sync = (event) => store.reloadFromStorage(event.key);
-  const checkSession = () => store.refreshSession();
-  window.addEventListener('focus', checkSession);
   window.addEventListener('storage', sync);
   void store.syncFromApi();
   return function destroy() {
-    window.removeEventListener('focus', checkSession);
     window.removeEventListener('storage', sync);
     stops.forEach((stop) => stop());
     shell.destroy();

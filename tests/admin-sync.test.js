@@ -1,56 +1,27 @@
 import assert from 'node:assert/strict';
-import { teachingCourses } from '../src/features/lecturer/lecturerData.logic.js';
 import { roleRestriction } from '../src/features/admin/pages/UserManagement/UserForm.logic.js';
 import { createCatalog } from '../src/features/admin/pages/catalog.logic.js';
 import test from 'node:test';
-import { AppStore } from '../src/store/appStore.js';
-import { dashboard } from '../src/features/admin/pages/AdminDashboard/AdminDashboard.logic.js';
+import { createLogic } from '../src/features/admin/pages/AdminDashboard/AdminDashboard.logic.js';
+import { createInitialDemoState } from '../src/data/mockData.js';
 
-function session(t) {
-  const store = new AppStore();
-  const { demoStudent, demoAdmin, lecturers, courses } = store.state;
+test('Only Dashboard sees fresh account and course counts. Shared state is unchanged', async t => {
+  const state = createInitialDemoState();
+  const before = structuredClone(state);
   const db = {
-    users: [demoStudent, demoAdmin, ...lecturers], meta: {},
-    courses: structuredClone(courses), moderationLogs: [],
+    users: [{ role: 'student', disabled: true }, { role: 'admin' }],
+    courses: [...state.courses, { id: 'qa', chapters: [] }],
   };
-  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
-  const data = new Map();
-  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
-    getItem: key => data.get(key) ?? null, setItem: (k, v) => data.set(k, v),
-  } });
-  t.after(() => {
-    if (original) Object.defineProperty(globalThis, 'localStorage', original);
-    else delete globalThis.localStorage;
-  });
-  t.mock.method(globalThis, 'fetch', async url =>
-    Response.json(db[new URL(url).pathname.slice(1)] ?? []));
-  store.updateState({ ...store.state, role: 'admin', currentUserId: demoAdmin.id });
-  return { store, db };
-}
-
-test('Dashboard counts an API course created after the session started', async t => {
-  const { store, db } = session(t);
-  db.courses.push({ id: 'qa', chapters: [], collaboratorIds: [] });
-  await store.syncFromApi();
-  assert.equal(store.apiStatus, 'connected');
-  assert.equal(Object.fromEntries(dashboard(store.state).metrics)['Khóa học'], db.courses.length);
-});
-
-test('Lecturer sees assigned course and edited metadata without losing local lessons', async t => {
-  const { store, db } = session(t);
-  const currentUserId = store.state.lecturers[0].id;
-  const course = { id: 'qa', code: 'QA', title: 'First', chapters: [], collaboratorIds: [currentUserId] };
-  db.courses.push(course);
-  await store.syncFromApi();
-  store.loginAs('lecturer', currentUserId);
-  const assigned = () => teachingCourses(store.state).find(row => row.id === course.id);
-  assert.equal(assigned().title, 'First');
-  assigned().chapters.push({ id: 'local', lessons: [] });
-  Object.assign(course, { title: 'Revised', updatedAt: '2030-01-01T00:00:00Z' });
-  await store.syncFromApi();
-  assert.equal(assigned().title, 'Revised');
-  assert.equal(assigned().chapters[0].id, 'local');
-  assert.ok(!teachingCourses({ ...store.state, currentUserId: 'other' }).includes(assigned()));
+  t.mock.method(globalThis, 'fetch', async url => Response.json(db[new URL(url).pathname.slice(1)]));
+  const store = { state, subscribeEvent: () => () => {} };
+  let metrics;
+  const stop = createLogic({ store }).subscribe(vm => { metrics = Object.fromEntries(vm.metrics); });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(metrics['Khóa học'], db.courses.length);
+  assert.equal(metrics['Tổng tài khoản'], 2);
+  assert.equal(metrics['Đã vô hiệu hóa'], 1);
+  assert.deepEqual(state, before);
+  stop();
 });
 
 test('Only active students and lecturers without dependencies may change role', () => {
@@ -62,45 +33,6 @@ test('Only active students and lecturers without dependencies may change role', 
       assert.ok(roleRestriction(user, [{ lecturerId: 'qa', students: [user] }], []));
     }
   }
-});
-
-test('Quick role selection handles unavailable accounts without bypassing explicit IDs', t => {
-  const { store, db } = session(t);
-  const [first, second] = store.state.lecturers;
-  store.state.lecturers = [];
-  assert.equal(store.loginAs('lecturer'), false);
-  store.state.demoAccounts = db.users.map(u => ({ ...u, disabled: u.role === 'lecturer' }));
-  assert.equal(store.loginAs('lecturer'), false);
-  store.state.demoAccounts.find(u => u.id === second.id).disabled = false;
-  assert.equal(store.loginAs('lecturer', first.id), false);
-  store.loginAs('lecturer');
-  assert.equal(store.currentUser.id, second.id);
-});
-
-for (const change of [{ disabled: true }, { role: 'lecturer' }]) {
-  test('Refresh an existing student session after ' + JSON.stringify(change), async t => {
-    const { store, db } = session(t);
-    await store.syncFromApi();
-    store.loginAs('student');
-    const other = new AppStore();
-    assert.equal(other.state.role, 'student');
-    db.users = db.users.map(u => u.id === other.state.currentUserId ? { ...u, ...change } : u);
-    await other.syncFromApi();
-    assert.equal(other.state.role, 'guest');
-    store.reloadFromStorage();
-    assert.equal(store.state.role, 'guest');
-  });
-}
-
-test('Returning to a tab rechecks the active account', async t => {
-  const { store, db } = session(t);
-  await store.syncFromApi();
-  store.loginAs('student');
-  await store.refreshSession();
-  assert.equal(store.state.role, 'student');
-  db.users = db.users.map(u => ({ ...u, disabled: true }));
-  await store.refreshSession();
-  assert.equal(store.state.role, 'guest');
 });
 
 test('Paging clamps the last page and resets on filter changes', async () => {

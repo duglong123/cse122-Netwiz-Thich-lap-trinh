@@ -39,13 +39,10 @@ Dùng Chrome, Vite và JSON Server chạy với bản sao `admin-users-practice.
 
 ## Bổ sung Admin MPA (#124–137)
 
-Các dấu đã kiểm tra dưới đây chỉ áp dụng cho đợt thử trên nhánh feature/sv3-admin-mpa.
+Phạm vi kiểm tra sau khi tách phần tích hợp Guest, Student và Lecturer khỏi Admin.
 
 - [x] Dashboard phản ánh số khóa sau khi tạo. Kiểm tra lại trong phiên đã lưu.
-- [x] Giảng viên thấy khóa được giao ở Tạo lớp. Khi đổi tên, giữ nguyên chương cục bộ (kiểm thử logic).
 - [x] Chặn đổi vai khi tài khoản bị khóa, được bảo vệ hoặc đang có liên kết lớp, khóa.
-- [x] Không có giảng viên khả dụng vẫn chọn vai an toàn. Đổi vai hoặc vô hiệu hóa làm hết hiệu lực phiên cũ khi đồng bộ (mô phỏng hai store).
 - [x] Thử 100, 500, 1.000 dòng mỗi danh mục với Chrome, tìm dòng cuối, trở về trang đầu, chuyển trang độc lập.
-- [x] Tạo khóa ở 390 × 680, Tab từ mã đến tên, đối chiếu số khóa và kiểm tra Sinh viên nhận 403.
+- [x] Tạo khóa ở 390 × 680, Tab từ mã đến tên và đối chiếu số khóa trên Dashboard. Kiểm tra riêng quyền truy cập URL Admin.
 - [ ] Nghiệm thu trực quan sáng, tối, dịu mắt và phóng to trên thiết bị thật.
-- [ ] Kiểm tra thu hồi phiên giữa hai trình duyệt độc lập với API đang chạy.

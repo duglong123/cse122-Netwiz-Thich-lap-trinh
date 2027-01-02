@@ -5,11 +5,22 @@
 Chạy `npm run mock-api` và `npm run dev` ở hai terminal. Mở URL Vite, chọn Quản trị viên. Các màn quản lý cần JSON Server. Nếu bảng báo lỗi, kiểm tra API rồi bấm Thử lại.
 
 - **Người dùng**. Tìm theo họ tên, mã hoặc email. Lọc theo vai và trạng thái. Thêm, sửa, vô hiệu hóa hoặc kích hoạt lại sinh viên và giảng viên. Mở chi tiết để xem điều kiện đổi vai. Tài khoản Admin được bảo vệ. Không xóa vĩnh viễn.
-- **Thiết bị mẫu**. Tạo hoặc sửa PC, Switch, Hub, Router. Trên trình tô pô của sinh viên, mẫu cung cấp giá trị ban đầu khi thêm nút. Nếu IP đã được dùng, trình tô pô đề xuất IP khác.
+- **Thiết bị mẫu**. Tạo hoặc sửa PC, Switch, Hub, Router. Danh mục ghi vào /devices. Trình tô pô dùng bộ thiết bị có sẵn của nhóm.
 - **Danh mục chương trình học** nằm dưới thiết bị. Tạo khóa riêng tư với giảng viên hoạt động. Sửa mã, tên, mô tả và cấp độ. Học liệu vẫn do giảng viên soạn.
 - **Giới hạn**. Phân quyền trong giao diện demo chỉ phục vụ bài tập. JSON Server không thực thi phân quyền máy chủ. Danh mục đọc trực tiếp từ API, các màn học tập giữ dữ liệu phiên cục bộ để bảo toàn bài đang làm.
 
-## Nhật ký kiểm thử
+## Phạm vi sau khi tách Admin
+
+- Guest, Student, Lecturer, TopologyBoard, bootPage và appStore giữ nguyên như dev tại c0e228f.
+- Thay đổi vai và trạng thái chỉ ghi vào /users. Admin không can thiệp vào đăng nhập demo, chọn tài khoản hoặc thu hồi phiên.
+- Dashboard đọc /users và bổ sung khóa mới từ /courses vào phần hiển thị. Không ghi dữ liệu này vào phiên học tập. Khi API không sẵn sàng Dashboard dùng dữ liệu phiên.
+- Gán giảng viên và sửa thông tin khóa vẫn ghi vào /courses. Đồng bộ các phiên Giảng viên đã mở thuộc phạm vi tích hợp riêng.
+
+Kiểm tra sau khi tách phạm vi đạt 45/45 bài Node và 10/10 bài Chrome với bản sao dữ liệu dev. Vite build tạo đủ 30 tệp HTML. Bộ kiểm thử đã bỏ các ca yêu cầu thay đổi mã đăng nhập, phiên liên vai trò và trình tô pô.
+
+## Nhật ký lịch sử trước khi tách Admin
+
+Các mốc dưới đây mô tả từng phiên bản cũ. Các thay đổi liên vai trò ở #113–115, #125–127 và #129–131 đã được gỡ hoặc giới hạn lại cho Admin. Các số liệu kiểm thử bên dưới thuộc thời điểm thực hiện từng mốc.
 
 - Chạy `node --test tests/*.test.js` đạt 43/43. Chạy 6 ca trong management.test.mjs và 2 ca trong admin-mpa.test.mjs đạt 8/8 với Chrome, Playwright và bản sao db.json. Dùng biến NETWIZ_PLAYWRIGHT và NETWIZ_CHROME theo tests/browser/netwiz.mjs.
 - Kiểm tra 72 tổ hợp bộ lọc với 10.000 tài khoản và vòng lặp 10.000 cặp tài khoản, thiết bị ở tầng logic. Đây không phải phép đo tải đồng thời lên máy chủ.
