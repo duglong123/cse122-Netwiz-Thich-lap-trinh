@@ -1,7 +1,7 @@
 # BẢNG KIỂM KÊ MÀN HÌNH (SCREEN LIST)
 ## Dự án BTL-23 – NetWiz – Hệ thống hỗ trợ giảng dạy và học tập môn Mạng máy tính
 
-> **Trạng thái:** Đã hoàn tất chuyển đổi toàn bộ sang **Multi-Page Application (MPA) 28 trang** bằng HTML5, CSS3 và Vanilla JavaScript (`src/mpa/routes.js`). Không còn React/JSX hay `PageRouter.jsx`.
+> **Trạng thái:** Đã hoàn tất chuyển đổi toàn bộ sang **Multi-Page Application (MPA) 30 trang** bằng HTML5, CSS3 và Vanilla JavaScript (`src/mpa/routes.js`). Không còn React/JSX hay `PageRouter.jsx`.
 
 ---
 
@@ -12,7 +12,7 @@
 
 ---
 
-## 2. Danh mục 28 trang MPA đã triển khai (`src/mpa/routes.js`)
+## 2. Danh mục 30 trang MPA đã triển khai (`src/mpa/routes.js`)
 
 ### 2.1. Vai trò Khách (Guest) — 8 trang (`access: 'public'`)
 
@@ -55,21 +55,21 @@ Cột query ghi tham số khai báo tại `routes.js`. [Logic trang học](../sr
 | 23 | `proposals` | `pages/lecturer/proposals.html` | — | `LecturerSharedProposals/` |
 | 24 | `analytics` | `pages/lecturer/analytics.html` | — | `LearningAnalytics/` |
 
-### 2.4. Vai trò Quản trị viên (Admin) — 2 trang (`access: 'admin'`)
+### 2.4. Vai trò Quản trị viên (Admin) — 4 trang (`access: 'admin'`)
 
 | # | `routeId` | Đường dẫn HTML | Query params | Module (`src/features/admin/pages/`) |
 |---|---|---|---|---|
 | 25 | `admin-dashboard` | `pages/admin/dashboard.html` | — | `AdminDashboard/` |
 | 26 | `moderation` | `pages/admin/moderation.html` | — | `ContentModeration/` |
-
-> **Lưu ý:** Hai màn hình SPA cũ (`UserManagement`, `DeviceConfiguration`) không nằm trong bảng 28 route MPA đã chốt (`src/mpa/routes.js`) và đã được gỡ cùng phần mã React/JSX cũ ở Phần 7.
+| 27 | `admin-user-management` | `pages/admin/user-management.html` | — | `UserManagement/` |
+| 28 | `admin-device-config` | `pages/admin/device-config.html` | — | `DeviceConfiguration/` |
 
 ### 2.5. Trang lỗi dùng chung (Shared) — 2 trang (`access: 'public'`)
 
 | # | `routeId` | Đường dẫn HTML | Query params | Module (`src/features/shared/pages/`) |
 |---|---|---|---|---|
-| 27 | `403` | `pages/shared/403.html` | `from` | `ForbiddenPage/` |
-| 28 | `404` | `pages/shared/404.html` | — | `NotFoundPage/` |
+| 29 | `403` | `pages/shared/403.html` | `from` | `ForbiddenPage/` |
+| 30 | `404` | `pages/shared/404.html` | — | `NotFoundPage/` |
 
 ---
 
@@ -78,7 +78,7 @@ Cột query ghi tham số khai báo tại `routes.js`. [Logic trang học](../sr
 - **Guest (3 nhóm gốc):** Trang chủ (`index.html`), Xem mô phỏng mẫu (`packet-preview.html`, `discovery.html`, `course-preview.html`), Góp ý chủ đề (`topic-feedback.html`, `shared-note.html`).
 - **Student (5 nhóm gốc):** Dashboard (`dashboard.html`), Topology Editor (`topology-editor.html`), Packet Flow Simulation (`packet-sim.html`, `learning.html`), Bài tập tính toán (`network-calc.html`, `boss-battle.html`, `notes.html`), Thẻ giao thức (`protocol-flashcards.html`).
 - **Lecturer (5 nhóm gốc):** Dashboard (`dashboard.html`), Xây tô pô mẫu (`topology-builder.html`), Xây bài tập (`exercise-build.html`, `knowledge.html`, `proposals.html`), Chấm bài (`grading.html`, `classrooms.html`), Phân tích lớp (`analytics.html`).
-- **Admin:** Dashboard (`dashboard.html`), Kiểm duyệt học liệu chỉ đọc (`moderation.html`).
+- **Admin:** Người dùng, Thiết bị mẫu và danh mục khóa học, Dashboard (`dashboard.html`), Kiểm duyệt học liệu chỉ đọc (`moderation.html`).
 - **Auth & Lỗi:** `login.html`, `register.html`, `403.html`, `404.html`.
 
 ---

@@ -1,17 +1,20 @@
+import { loadAdminLearningData } from '../adminData.js';
 import { governanceService } from '../../../../services/api/governanceService.js';
 import { nowFormatted } from '../../../../utils/date.js';
 
-// Keep the moderation snapshot on the log for fetchBootstrapData to replay.
-export function moderate(store, row, action, input) {
+// Each decision affects one target only.
+async function moderate(store, { courses }, row, action, input) {
   if (store.state.role !== 'admin') return 'Cần quyền quản trị.';
   const { courseId, chapterId, lessonId } = row;
-  const course = store.state.courses.find(c => c.id === courseId);
+  const course = courses.find(c => c.id === courseId);
   const chapter = course?.chapters.find(c => c.id === chapterId);
   const lesson = chapter?.lessons.find(l => l.id === lessonId);
-  const previous = lesson?.moderation ?? {};
+  const whole = row.scope === 'course';
+  const target = whole ? course : lesson;
+  const previous = target?.moderation ?? {};
   const status = previous.status === 'warned' ? 'flagged' : previous.status ?? 'normal';
   const allowed = { normal: ['warning', 'lock'], flagged: ['lock', 'unlock'], locked: ['unlock'] };
-  if (!lesson || status !== row.status || !allowed[status]?.includes(action))
+  if (!target || status !== row.status || !allowed[status]?.includes(action))
     return 'Trạng thái đã thay đổi. Hãy đóng hộp thoại và chọn lại.';
   const reason = input.trim() || (action === 'unlock' ? 'Khôi phục học liệu' : '');
   if (!reason) return 'Vui lòng nhập lý do kiểm duyệt.';
@@ -34,22 +37,10 @@ export function moderate(store, row, action, input) {
   }
   const entry = {
     id: crypto.randomUUID(), courseId, chapterId, lessonId, actorName, timestamp, action, reason,
-    targetLabel: course.title + ' › Chương ' + chapter.order + ' › ' + lesson.title, moderation,
+    scope: whole ? 'course' : 'lesson',
+    targetLabel: whole ? 'Khóa học · ' + course.title : course.title + ' › Chương ' + chapter.order + ' › ' + lesson.title, moderation,
   };
-  store.updateState(state => ({
-    ...state,
-    courses: state.courses.map(c => c !== course ? c : {
-      ...c, chapters: c.chapters.map(ch => ch !== chapter ? ch : {
-        ...ch, lessons: ch.lessons.map(l => l === lesson ? { ...l, moderation } : l),
-      }),
-    }),
-    moderationLogs: [entry, ...state.moderationLogs],
-  }));
-  if (store.apiStatus === 'connected') {
-    void store.persistRemote(() => governanceService.createModerationLog(entry));
-  } else {
-    store.addToast({ type: 'warning', title: 'Đã lưu trên trình duyệt, chưa đồng bộ API.' });
-  }
+  await governanceService.createModerationLog(entry);
   return '';
 }
 
@@ -77,19 +68,81 @@ export function selectLessons({ courses }, filter = 'all', query = '') {
   return rows;
 }
 
+export function selectCourses({ courses }, filter = 'all', query = '') {
+  const term = query.trim().toLocaleLowerCase('vi');
+  const matches = text => text?.toLocaleLowerCase('vi').includes(term);
+  return courses.flatMap(course => {
+    const mod = course.moderation ?? {};
+    const status = mod.status === 'warned' ? 'flagged' : mod.status ?? 'normal';
+    const lessons = selectLessons({ courses: [course] });
+    const ownMatch = !term || matches(course.title) || matches(course.code);
+    const chapters = course.chapters.map(chapter => ({
+      title: 'Chương ' + chapter.order + ' · ' + chapter.title,
+      lessons: lessons.filter(row => row.chapterId === chapter.id),
+    }));
+    const direct = ownMatch && (filter === 'all' || status === filter);
+    const visible = direct ? chapters : chapters.flatMap(chapter => {
+      const chapterMatch = ownMatch || matches(chapter.title);
+      const hits = chapter.lessons.filter(row =>
+        (chapterMatch || matches(row.title)) && (filter === 'all' || filter === row.status));
+      return hits.length || (chapterMatch && filter === 'all') ? [{ ...chapter, lessons: hits }] : [];
+    });
+    if (!direct && !visible.length) return [];
+    return [{
+      scope: 'course', courseId: course.id, title: course.title, status,
+      reason: status === 'normal' ? '' : mod.reason ?? mod.warnings?.[0]?.message,
+      context: [course.code, course.level, chapters.length + ' chương', lessons.length + ' bài'].filter(Boolean).join(' · '),
+      subtitle: course.subtitle, chapters: visible, expand: !direct,
+      summary: ['flagged', 'locked'].map((key, i) => {
+        const count = lessons.filter(row => row.status === key).length;
+        return count ? count + (i ? ' bài đã khóa' : ' bài cảnh báo') : '';
+      }).filter(Boolean).join(' · '),
+    }];
+  });
+}
+
 export function createLogic({ store }) {
-  let query = '', filter = 'all', render;
-  const refresh = () => render({ filter, rows: selectLessons(store.state, filter, query) });
+  let query = '', filter = 'all', render, data, loading = false, error = '', busy = false;
+  const refresh = () => render?.({
+    filter, rows: data ? selectCourses(data, filter, query) : [], loading, error,
+  });
+  async function load() {
+    loading = true;
+    error = '';
+    refresh();
+    try {
+      data = await loadAdminLearningData();
+    } catch {
+      error = 'Không thể tải học liệu và nhật ký từ Mock API.';
+    } finally {
+      loading = false;
+      refresh();
+    }
+  }
   return {
     actions: {
-      moderate: (row, action, reason) => moderate(store, row, action, reason),
+      load,
+      async moderate(row, action, reason) {
+        if (busy || loading || error || !data) return 'Vui lòng tải lại học liệu.';
+        busy = true;
+        try {
+          const current = await loadAdminLearningData();
+          const message = await moderate(store, current, row, action, reason);
+          await load();
+          return message;
+        } catch {
+          return 'Không thể xác nhận đã lưu kiểm duyệt. Hãy tải lại trước khi thử lại.';
+        } finally {
+          busy = false;
+        }
+      },
       search(value) { query = value; refresh(); },
       filter(value) { filter = value; refresh(); },
     },
     subscribe(listener) {
       render = listener;
-      refresh();
-      return store.subscribeEvent('change:state', refresh);
+      void load();
+      return () => { render = undefined; };
     },
   };
 }

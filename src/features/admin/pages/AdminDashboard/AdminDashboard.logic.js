@@ -1,3 +1,6 @@
+import { userService } from '../../../../services/api/userService.js';
+import { loadAdminLearningData } from '../adminData.js';
+
 export function dashboard(state) {
   const accounts = state.demoAccounts ?? [
     state.demoStudent, ...state.lecturers, state.demoAdmin,
@@ -5,9 +8,12 @@ export function dashboard(state) {
   const count = role => accounts.filter(user => user.role === role).length;
   const chapters = state.courses.flatMap(course => course.chapters);
   const lessons = chapters.flatMap(chapter => chapter.lessons);
-  const total = (...statuses) => lessons.filter(l => statuses.includes(l.moderation?.status)).length;
+  const targets = [...state.courses, ...lessons];
+  const total = (...statuses) => targets.filter(l => statuses.includes(l.moderation?.status)).length;
   return {
     metrics: [
+      ['Tổng tài khoản', accounts.length],
+      ['Đã vô hiệu hóa', accounts.filter(user => user.disabled).length],
       ['Sinh viên', count('student')], ['Giảng viên', count('lecturer')],
       ['Quản trị viên', count('admin')], ['Khóa học', state.courses.length],
       ['Chương', chapters.length], ['Bài học', lessons.length],
@@ -20,11 +26,31 @@ export function dashboard(state) {
 
 export function createLogic({ store, navigateTo }) {
   return {
-    actions: { review: () => navigateTo('moderation') },
+    actions: {
+      review: () => navigateTo('moderation'),
+      users: () => navigateTo('admin-user-management'),
+      devices: () => navigateTo('admin-device-config'),
+    },
     subscribe(render) {
-      const refresh = () => render(dashboard(store.state));
+      let active = true;
+      let accounts, learningData;
+      function refresh() {
+        const state = store.state;
+        render(dashboard({
+          ...state,
+          ...learningData,
+          demoAccounts: accounts ?? state.demoAccounts,
+        }));
+      }
       refresh();
-      return store.subscribeEvent('change:state', refresh);
+      const stop = store.subscribeEvent('change:state', refresh);
+      Promise.allSettled([userService.getUsers(), loadAdminLearningData()]).then(([users, catalog]) => {
+        if (!active) return;
+        if (Array.isArray(users.value)) accounts = users.value;
+        if (catalog.status === 'fulfilled') learningData = catalog.value;
+        refresh();
+      });
+      return () => { active = false; stop(); };
     },
   };
 }

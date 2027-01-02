@@ -42,7 +42,7 @@ export async function withNetwiz(test) {
   let browser;
   const errors = [];
   try {
-    await copyFile('db.json', data);
+    await copyFile(process.env.NETWIZ_TEST_DB || 'db.json', data);
     const apiPort = await freePort();
     const appPort = await freePort();
     const apiUrl = `http://127.0.0.1:${apiPort}`;
