@@ -5,7 +5,7 @@
 Chạy `npm run mock-api` và `npm run dev` ở hai terminal. Mở URL Vite, chọn Quản trị viên. Các màn quản lý cần JSON Server. Nếu bảng báo lỗi, kiểm tra API rồi bấm Thử lại.
 
 - **Người dùng**. Tìm theo họ tên, mã hoặc email. Lọc theo vai và trạng thái. Thêm, sửa, vô hiệu hóa hoặc kích hoạt lại sinh viên và giảng viên. Mở chi tiết để xem điều kiện đổi vai. Tài khoản Admin được bảo vệ. Không xóa vĩnh viễn.
-- **Thiết bị mẫu**. Tạo hoặc sửa PC, Switch, Hub, Router. Danh mục ghi vào /devices. Trình tô pô dùng bộ thiết bị có sẵn của nhóm.
+- **Thiết bị mẫu**. Tạo hoặc sửa PC, Switch, Hub, Router. Danh mục ghi vào /devices. Trình tô pô dùng bộ thiết bị có sẵn của nhóm. Vô hiệu hóa hoặc kích hoạt lại để cập nhật trạng thái. Với mẫu đã vô hiệu hóa, nút **Xóa vĩnh viễn** yêu cầu nhập đúng tên mẫu và xóa bản ghi khỏi Mock API.
 - **Danh mục chương trình học** nằm dưới thiết bị. Tạo khóa riêng tư với giảng viên hoạt động. Sửa mã, tên, mô tả và cấp độ. Học liệu vẫn do giảng viên soạn.
 - **Giới hạn**. Phân quyền trong giao diện demo chỉ phục vụ bài tập. JSON Server không thực thi phân quyền máy chủ. Danh mục đọc trực tiếp từ API, các màn học tập giữ dữ liệu phiên cục bộ để bảo toàn bài đang làm.
 

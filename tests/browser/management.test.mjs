@@ -251,3 +251,53 @@ test('Admin creates a course on mobile and Dashboard counts it', () =>
     await page.locator('dt').filter({ hasText: /^Khóa học$/ }).locator('..').locator('dd')
       .filter({ hasText: new RegExp('^' + total + '$') }).waitFor();
   }));
+
+test('Device disable, restore and confirmed deletion persist in Mock API', () =>
+  withNetwiz(async ({ page, appUrl, apiUrl }) => {
+    const name = 'QA device lifecycle';
+    const response = await fetch(apiUrl + '/devices', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, type: 'Switch', ip: null }),
+    });
+    assert.ok(response.ok);
+    const { id } = await response.json();
+    const endpoint = apiUrl + '/devices/' + id;
+    await setup(page, appUrl);
+    await page.goto(appUrl + devices);
+    const target = row(page, name);
+    await button(target, 'Vô hiệu hóa').waitFor();
+    assert.equal(await button(target, 'Xóa vĩnh viễn').count(), 0);
+    for (const [action, disabled] of [
+      ['Vô hiệu hóa', true], ['Kích hoạt lại', false], ['Vô hiệu hóa', true],
+    ]) {
+      await button(target, action).click();
+      await save(page, 'Xác nhận');
+      await page.reload();
+      await button(target, disabled ? 'Kích hoạt lại' : 'Vô hiệu hóa').waitFor();
+      assert.equal((await json(apiUrl, 'devices/' + id)).disabled, disabled);
+    }
+    await page.getByLabel('Trạng thái thiết bị').selectOption('active');
+    await target.waitFor({ state: 'hidden' });
+    await page.getByLabel('Trạng thái thiết bị').selectOption('disabled');
+    await button(target, 'Xóa vĩnh viễn').click();
+    await button(dialog(page), 'Hủy').click();
+    assert.ok((await fetch(endpoint)).ok);
+    await button(target, 'Xóa vĩnh viễn').click();
+    await field(page, 'confirmation').fill('Sai tên');
+    await button(dialog(page), 'Xóa vĩnh viễn').click();
+    await dialog(page).getByText('Tên xác nhận chưa đúng.').waitFor();
+    assert.ok((await fetch(endpoint)).ok);
+    await field(page, 'confirmation').fill(name);
+    await page.route(endpoint, route => route.request().method() === 'DELETE'
+      ? route.fulfill({ status: 503 }) : route.continue());
+    await button(dialog(page), 'Xóa vĩnh viễn').click();
+    await button(dialog(page), 'Thử lưu lại').waitFor();
+    assert.ok((await fetch(endpoint)).ok);
+    assert.equal(await field(page, 'confirmation').inputValue(), name);
+    await page.unroute(endpoint);
+    await save(page, 'Thử lưu lại');
+    assert.equal((await fetch(endpoint)).status, 404);
+    await page.reload();
+    await page.locator('table').first().waitFor();
+    assert.equal(await target.count(), 0);
+  }));
