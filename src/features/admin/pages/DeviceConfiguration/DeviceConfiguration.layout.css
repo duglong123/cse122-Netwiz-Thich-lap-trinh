@@ -13,3 +13,24 @@
   .catalog-actions .nw-btn { flex: 1; }
   .catalog-summary { line-height: 1.9; }
 }
+
+.device-choices {
+  display: flex;
+  gap: .5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.device-choices button {
+  padding: .8rem 1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.device-choices button:hover, .device-choices button[aria-pressed="true"] {
+  color: var(--primary, #2563eb);
+  border-bottom-color: currentColor;
+  font-weight: 700;
+}

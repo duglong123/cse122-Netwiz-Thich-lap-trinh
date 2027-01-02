@@ -5,6 +5,7 @@ import { openDeviceForm } from './DeviceForm.ui.js';
 import { types } from './DeviceConfiguration.logic.js';
 import { mountCatalog, selectField, searchField } from '../catalog.ui.js';
 
+import { transports, saveProtocol, deleteProtocol } from './ProtocolForm.logic.js';
 import { h } from '../../../../utils/dom.js';
 
 function deviceActions(device, actions) {
@@ -28,8 +29,63 @@ function deviceActions(device, actions) {
   ]);
 }
 
+function openProtocolForm(actions, row) {
+  openEditor({
+    title: row ? 'Sửa giao thức' : 'Thêm giao thức',
+    fields: [
+      { name: 'name', label: 'Tên giao thức', value: row?.name },
+      { name: 'port', type: 'number', label: 'Cổng mặc định', hint: 'Từ 1 đến 65535', value: row?.port },
+      { name: 'protocol', label: 'Giao thức vận chuyển', options: transports, value: row?.protocol ?? 'TCP' },
+    ],
+    submit: data => saveProtocol(data, row, actions),
+  });
+}
+
+function protocolActions(row, actions) {
+  return h('div', { className: 'catalog-actions' }, [
+    button('Sửa', () => openProtocolForm(actions, row)),
+    button('Xóa', () => openEditor({
+      title: 'Xóa giao thức',
+      description: 'Xóa vĩnh viễn ' + row.name + '? Thao tác này không thể hoàn tác.',
+      fields: [{ name: 'confirmation', label: 'Nhập đúng tên giao thức để xác nhận' }],
+      confirm: 'Xóa vĩnh viễn',
+      submit: ({ confirmation }) => deleteProtocol(row, confirmation, actions),
+    }), 'btn nw-btn-danger nw-btn-sm'),
+  ]);
+}
+
 export function mountUI(root, actions) {
-  return mountCatalog(root, actions, {
+  const devices = h('section', { id: 'device-list' });
+  const protocols = h('section', { id: 'protocol-list', hidden: true });
+  const choices = h('div', { className: 'device-choices', role: 'group', 'aria-label': 'Danh mục' });
+  let stopProtocols;
+  for (const [panel, label] of [[devices, 'Thiết bị'], [protocols, 'Giao thức']]) {
+    choices.append(h('button', {
+      type: 'button', 'aria-controls': panel.id, 'aria-pressed': !panel.hidden,
+      onClick() {
+        for (const item of choices.children) {
+          item.setAttribute('aria-pressed', item.getAttribute('aria-controls') === panel.id);
+        }
+        devices.hidden = panel !== devices;
+        protocols.hidden = panel !== protocols;
+        if (!protocols.hidden && !stopProtocols) {
+          stopProtocols = actions.protocols.subscribe(protocolView.update);
+        }
+      },
+    }, label));
+  }
+  root.replaceChildren(choices, devices, protocols);
+  const protocolControls = actions.protocols.actions;
+  const protocolView = mountCatalog(protocols, protocolControls, {
+    buttons: [button('Thêm giao thức', () => openProtocolForm(protocolControls), 'btn nw-btn-primary nw-btn-md')],
+    title: 'Danh sách giao thức',
+    filters: [searchField(protocolControls, 'Tìm theo tên, cổng hoặc giao thức vận chuyển')],
+    columns: ['Tên giao thức', 'Cổng mặc định', 'Giao thức vận chuyển', 'Thao tác'],
+    cells: row => [row.name, row.port, row.protocol, protocolActions(row, protocolControls)],
+    empty: 'Chưa có giao thức.',
+    failure: 'Không tải được danh sách giao thức. Kiểm tra Mock API /protocols rồi thử lại.',
+  });
+  const deviceView = mountCatalog(devices, actions, {
     title: 'Cấu hình thiết bị mẫu',
     buttons: [button('Thêm thiết bị', () => openDeviceForm(actions), 'btn nw-btn-primary nw-btn-md')],
     empty: 'Chưa có thiết bị mẫu. Hãy thêm thiết bị đầu tiên.',
@@ -43,4 +99,5 @@ export function mountUI(root, actions) {
     cells: device => [device.name, device.type, device.ip || '—',
       device.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động', deviceActions(device, actions)],
   });
+  return { update: deviceView.update, destroy: () => stopProtocols?.() };
 }

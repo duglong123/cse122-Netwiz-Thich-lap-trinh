@@ -12,7 +12,12 @@ export function matchesDevice(device, { type, status, query = '' }) {
 export function createLogic() {
   const catalog = createCatalog(deviceService.getDevices, matchesDevice, 10);
   return {
-    actions: catalog.actions,
+    actions: {
+      ...catalog.actions,
+      protocols: createCatalog(deviceService.getProtocols, (row, { query = '' }) =>
+        [row.name, row.port, row.protocol].some(value =>
+          String(value).toLowerCase().includes(query.trim().toLowerCase()))),
+    },
     subscribe(render) {
       let failed = false;
       const retry = () => { if (failed) catalog.actions.load(); };

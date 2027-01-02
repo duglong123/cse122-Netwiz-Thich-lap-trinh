@@ -6,6 +6,7 @@ export const API_TIMEOUT_MS = 5000;
 
 export const API_ENDPOINTS = {
   users: '/users',
+  protocols: '/protocols',
   devices: '/devices',
   hero: '/hero',
   courses: '/courses',
