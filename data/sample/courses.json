@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "2.0",
+  "courses": [
+    {
+      "id": "course-01",
+      "code": "CN-101",
+      "title": "Mạng máy tính",
+      "subtitle": "Từ tên miền đến gói tin",
+      "description": "Tìm hiểu cách các ứng dụng trao đổi dữ liệu.",
+      "category": "Mạng",
+      "level": "Cơ bản",
+      "isPublic": true,
+      "ownerId": "usr-01",
+      "collaboratorIds": [
+        "usr-02"
+      ],
+      "status": "published",
+      "createdAt": "2027-01-02T08:00:00.000Z",
+      "updatedAt": "2027-01-02T08:00:00.000Z",
+      "publishedAt": "2027-01-02T08:00:00.000Z"
+    }
+  ],
+  "books": [
+    {
+      "id": "book-01",
+      "courseId": "course-01",
+      "title": "Cơ sở mạng",
+      "description": "Các tầng mạng và giao thức.",
+      "order": 1,
+      "createdBy": "usr-01",
+      "status": "published",
+      "createdAt": "2027-01-02T08:00:00.000Z",
+      "updatedAt": "2027-01-02T08:00:00.000Z"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-01",
+      "courseId": "course-01",
+      "bookId": "book-01",
+      "title": "Tầng ứng dụng",
+      "description": "DNS và dịch vụ web.",
+      "order": 1,
+      "createdBy": "usr-01",
+      "status": "published",
+      "createdAt": "2027-01-02T08:00:00.000Z",
+      "updatedAt": "2027-01-02T08:00:00.000Z",
+      "visualThemeId": "theme-01"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les-01",
+      "courseId": "course-01",
+      "chapterId": "ch-01",
+      "bookId": "book-01",
+      "title": "DNS và địa chỉ IP",
+      "summary": "Đọc bản ghi A.",
+      "durationMinutes": 10,
+      "order": 1,
+      "content": "## DNS\nBản ghi A ánh xạ tên miền tới địa chỉ IPv4.",
+      "keyTakeaways": [
+        "Bản ghi A chứa IPv4."
+      ],
+      "images": [],
+      "attachmentIds": [
+        "att-01"
+      ],
+      "prerequisiteLessonIds": [],
+      "createdBy": "usr-01",
+      "status": "published",
+      "createdAt": "2027-01-02T08:00:00.000Z",
+      "updatedAt": "2027-01-02T08:00:00.000Z",
+      "publishedAt": "2027-01-02T08:00:00.000Z",
+      "version": 1,
+      "versionHistory": [],
+      "moderation": {
+        "status": "normal"
+      }
+    }
+  ],
+  "attachments": [
+    {
+      "id": "att-01",
+      "uploadedBy": "usr-01",
+      "fileName": "dns.txt",
+      "mimeType": "text/plain",
+      "sizeBytes": 34,
+      "storageKey": "files/dns.txt",
+      "createdAt": "2027-01-02T08:00:00.000Z"
+    }
+  ],
+  "chapterVisualThemes": [
+    {
+      "id": "theme-01",
+      "number": 1,
+      "alias": "DNS",
+      "sector": "Application",
+      "color": "#2563eb",
+      "rgb": "37,99,235",
+      "mode": "pipeline",
+      "stageBadge": "01",
+      "inspectorTitle": "Tra cứu DNS",
+      "coreTitle": "DNS",
+      "coreSub": "Tên miền",
+      "layers": [
+        {
+          "id": "layer-01",
+          "shortTag": "L7",
+          "label": "Ứng dụng",
+          "name": "DNS",
+          "value": "53",
+          "protocolPrompt": "Cần tìm địa chỉ nào?",
+          "telemetry": [
+            "UDP"
+          ],
+          "code": "A",
+          "note": "Tra cứu IPv4"
+        }
+      ]
+    }
+  ]
+}

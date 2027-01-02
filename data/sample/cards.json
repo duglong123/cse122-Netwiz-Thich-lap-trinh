@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "2.0",
+  "protocolCards": [
+    {
+      "id": "card-dns",
+      "protocol": "DNS",
+      "port": "53",
+      "transport": "UDP / TCP",
+      "layer": "Application (L7)",
+      "rarity": "common",
+      "unlockCondition": "starter",
+      "shortDesc": "Phân giải tên miền",
+      "howItWorks": "Tra cứu bản ghi A",
+      "examTip": "A cho IPv4",
+      "example": "www.example.test"
+    },
+    {
+      "id": "card-http",
+      "protocol": "HTTP",
+      "port": "80",
+      "transport": "TCP",
+      "layer": "Application (L7)",
+      "rarity": "rare",
+      "unlockCondition": "boss:boss-01",
+      "shortDesc": "Trao đổi tài nguyên web",
+      "howItWorks": "Gửi yêu cầu và nhận phản hồi",
+      "examTip": "GET để đọc",
+      "example": "GET /"
+    },
+    {
+      "id": "card-https",
+      "protocol": "HTTPS",
+      "port": "443",
+      "transport": "TCP",
+      "layer": "Application (L7)",
+      "rarity": "rare",
+      "unlockCondition": "mastery:card-http:known",
+      "shortDesc": "HTTP qua TLS",
+      "howItWorks": "Thiết lập TLS trước khi trao đổi HTTP/1.1",
+      "examTip": "Cổng mặc định 443",
+      "example": "https://example.test"
+    }
+  ],
+  "studentCardCollection": [
+    {
+      "id": "col-01",
+      "studentId": "usr-03",
+      "cardId": "card-dns",
+      "unlockedAt": "2027-01-03T08:00:00.000Z",
+      "unlockSource": "starter",
+      "mastery": "known",
+      "reviewCount": 2,
+      "lastReviewedAt": "2027-01-06T08:00:00.000Z"
+    },
+    {
+      "id": "col-02",
+      "studentId": "usr-03",
+      "cardId": "card-http",
+      "unlockedAt": "2027-01-05T12:02:00.000Z",
+      "unlockSource": "boss:boss-01",
+      "mastery": "review",
+      "reviewCount": 1,
+      "lastReviewedAt": "2027-01-06T08:00:00.000Z"
+    }
+  ]
+}
