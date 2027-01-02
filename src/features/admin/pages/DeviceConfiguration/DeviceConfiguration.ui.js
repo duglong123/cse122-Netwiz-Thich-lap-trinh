@@ -6,6 +6,7 @@ import { types } from './DeviceConfiguration.logic.js';
 import { mountCatalog, selectField, searchField } from '../catalog.ui.js';
 
 import { transports, saveProtocol, deleteProtocol } from './ProtocolForm.logic.js';
+import { saveTopology } from './TopologyForm.logic.js';
 import { h } from '../../../../utils/dom.js';
 
 function deviceActions(device, actions) {
@@ -54,6 +55,18 @@ function protocolActions(row, actions) {
   ]);
 }
 
+function openTopologyForm(actions) {
+  openEditor({
+    title: 'Thêm sơ đồ mạng',
+    fields: [
+      { name: 'name', label: 'Tên sơ đồ' },
+      { name: 'nodes', label: 'Các nút', hint: 'Ví dụ: 1, 2, 3' },
+      { name: 'links', label: 'Liên kết', hint: 'Ví dụ: 1-2, 2-3. Để trống nếu chưa có liên kết.' },
+    ],
+    submit: data => saveTopology(data, actions),
+  });
+}
+
 export function mountUI(root, actions) {
   const devices = h('section', { id: 'device-list' });
   const protocols = h('section', { id: 'protocol-list', hidden: true });
@@ -83,6 +96,7 @@ export function mountUI(root, actions) {
   const topologyControls = actions.topologies.actions;
   const topologyView = mountCatalog(topologies, topologyControls, {
     title: 'Sơ đồ mạng mẫu',
+    buttons: [button('Thêm sơ đồ', () => openTopologyForm(topologyControls), 'btn nw-btn-primary nw-btn-md')],
     filters: [searchField(topologyControls, 'Tìm theo tên sơ đồ mạng')],
     columns: ['Tên sơ đồ', 'Các nút', 'Liên kết giữa các nút'],
     cells: row => [
