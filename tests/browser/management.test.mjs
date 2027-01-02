@@ -186,11 +186,12 @@ test('Bounded rendering at 100, 500 and 1000 rows per catalog', () =>
     for (const path of ['users', 'devices']) {
       const seed = await json(apiUrl, path);
       await page.route(apiUrl + '/' + path, route => {
+        const sample = path === 'users' ? seed.find(user => user.role === 'student') : seed[0];
         const rows = Array.from({ length: count }, (_, i) => ({
-          ...seed[0], id: 'qa-' + i, name: 'Sample ' + i, code: 'QA-' + i,
+          ...sample, id: 'qa-' + i, name: 'Sample ' + i, code: 'QA-' + i,
           title: 'Sample ' + i, chapters: [], email: i + '@demo.edu',
         }));
-        if (path === 'users') rows[0] = seed.find(user => user.role === 'admin');
+        if (path === 'users') rows.unshift(seed.find(user => user.role === 'admin'));
         return route.fulfill({ json: rows });
       });
     }
@@ -201,6 +202,10 @@ test('Bounded rendering at 100, 500 and 1000 rows per catalog', () =>
         const pagers = page.locator('.catalog-pager');
         await pagers.getByText('Trang 1 / ' + count / 10, { exact: true }).waitFor();
         assert.equal(await page.locator('.catalog-table tbody tr').count(), 10);
+        if (path === accounts) {
+          assert.equal(await page.locator('option[value="admin"]').count(), 0);
+          assert.ok((await page.locator('.catalog-summary').innerText()).startsWith(count + ' / ' + count));
+        }
         console.log(path, count, 'rows per catalog, navigation to tables (ms)', Date.now() - start);
         await button(pagers.first(), 'Trang sau').click();
         await page.locator('table').first().getByText('Sample 10', { exact: true }).waitFor();

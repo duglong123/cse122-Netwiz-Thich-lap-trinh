@@ -1,7 +1,7 @@
 import { userService } from '../../../../services/api/userService.js';
 import { createCatalog } from '../catalog.logic.js';
 
-export const roles = { student: 'Sinh viên', lecturer: 'Giảng viên', admin: 'Quản trị viên' };
+export const roles = { student: 'Sinh viên', lecturer: 'Giảng viên' };
 const normalize = value => String(value ?? '').trim().toLowerCase()
   .normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').replace(/\s+/g, ' ');
 export function matches(user, { query, role, status }) {
@@ -10,5 +10,9 @@ export function matches(user, { query, role, status }) {
   return [user.name, user.email, user.code].some(value => normalize(value).includes(normalize(query)));
 }
 export function createLogic() {
-  return createCatalog(userService.getUsers, matches, 10);
+  const loadUsers = async () => {
+    const users = await userService.getUsers();
+    return users.filter(user => Object.hasOwn(roles, user.role));
+  };
+  return createCatalog(loadUsers, matches, 10);
 }
