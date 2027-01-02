@@ -1,0 +1,17 @@
+[
+  {
+    "id": "ex-01",
+    "courseId": "course-01",
+    "chapterId": "ch-01",
+    "createdBy": "usr-01",
+    "status": "published",
+    "createdAt": "2027-01-02T08:00:00.000Z",
+    "updatedAt": "2027-01-02T08:00:00.000Z",
+    "title": "Tra cứu tên miền",
+    "prompt": "Giải thích ý nghĩa của bản ghi www.example.test. IN A 192.0.2.10",
+    "type": "written",
+    "points": 10,
+    "rubric": "Tên miền 3 điểm, loại bản ghi 3 điểm, địa chỉ 4 điểm.",
+    "allowAttachments": false
+  }
+]

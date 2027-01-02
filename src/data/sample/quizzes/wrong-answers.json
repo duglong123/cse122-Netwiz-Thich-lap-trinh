@@ -1,0 +1,13 @@
+[
+  {
+    "id": "wa-01",
+    "studentId": "usr-03",
+    "questionId": "q-01",
+    "courseId": "course-01",
+    "chapterId": "ch-01",
+    "selectedIndex": 1,
+    "attempts": 1,
+    "status": "needs_review",
+    "lastAttemptAt": "2027-01-05T12:01:00.000Z"
+  }
+]

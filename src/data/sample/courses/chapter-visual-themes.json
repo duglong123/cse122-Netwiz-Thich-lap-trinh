@@ -1,0 +1,30 @@
+[
+  {
+    "id": "theme-01",
+    "number": 1,
+    "alias": "DNS",
+    "sector": "Application",
+    "color": "#2563eb",
+    "rgb": "37,99,235",
+    "mode": "pipeline",
+    "stageBadge": "01",
+    "inspectorTitle": "Tra cứu DNS",
+    "coreTitle": "DNS",
+    "coreSub": "Tên miền",
+    "layers": [
+      {
+        "id": "layer-01",
+        "shortTag": "L7",
+        "label": "Ứng dụng",
+        "name": "DNS",
+        "value": "53",
+        "protocolPrompt": "Cần tìm địa chỉ nào?",
+        "telemetry": [
+          "UDP"
+        ],
+        "code": "A",
+        "note": "Tra cứu IPv4"
+      }
+    ]
+  }
+]

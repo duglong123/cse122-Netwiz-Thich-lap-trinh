@@ -1,0 +1,14 @@
+[
+  {
+    "id": "prop-01",
+    "lessonId": "les-01",
+    "baseVersion": 1,
+    "proposerId": "usr-02",
+    "summary": "Bổ sung ví dụ IPv6",
+    "beforeContent": "## DNS\nBản ghi A ánh xạ tên miền tới địa chỉ IPv4.",
+    "afterContent": "## DNS\nBản ghi A ánh xạ tên miền tới địa chỉ IPv4.\\nBản ghi AAAA dùng cho IPv6.",
+    "status": "pending",
+    "votes": {},
+    "createdAt": "2027-01-07T08:00:00.000Z"
+  }
+]

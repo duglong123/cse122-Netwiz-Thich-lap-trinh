@@ -1,0 +1,9 @@
+[
+  {
+    "id": "notir-01",
+    "notificationId": "noti-01",
+    "userId": "usr-03",
+    "isRead": true,
+    "readAt": "2027-01-07T10:00:00.000Z"
+  }
+]

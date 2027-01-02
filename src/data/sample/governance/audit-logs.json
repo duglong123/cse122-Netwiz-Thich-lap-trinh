@@ -1,0 +1,14 @@
+[
+  {
+    "id": "audit-01",
+    "actorId": "usr-01",
+    "action": "grade",
+    "targetType": "submission",
+    "targetId": "sub-01",
+    "after": {
+      "score": 7
+    },
+    "reason": "Chấm theo tiêu chí của đề.",
+    "createdAt": "2027-01-07T08:00:00.000Z"
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "les-01",
+    "courseId": "course-01",
+    "chapterId": "ch-01",
+    "bookId": "book-01",
+    "title": "DNS và địa chỉ IP",
+    "summary": "Đọc bản ghi A.",
+    "durationMinutes": 10,
+    "order": 1,
+    "content": "## DNS\nBản ghi A ánh xạ tên miền tới địa chỉ IPv4.",
+    "keyTakeaways": [
+      "Bản ghi A chứa IPv4."
+    ],
+    "images": [],
+    "attachmentIds": [
+      "att-01"
+    ],
+    "prerequisiteLessonIds": [],
+    "createdBy": "usr-01",
+    "status": "published",
+    "createdAt": "2027-01-02T08:00:00.000Z",
+    "updatedAt": "2027-01-02T08:00:00.000Z",
+    "publishedAt": "2027-01-02T08:00:00.000Z",
+    "version": 1,
+    "versionHistory": [],
+    "moderation": {
+      "status": "normal"
+    }
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "qa-01",
+    "quizId": "quiz-01",
+    "studentId": "usr-03",
+    "enrollmentId": "enr-01",
+    "assignmentId": "as-01",
+    "attemptNumber": 1,
+    "startedAt": "2027-01-05T10:00:00.000Z",
+    "expiresAt": "2027-01-05T10:05:00.000Z",
+    "submittedAt": "2027-01-05T10:01:00.000Z",
+    "status": "submitted",
+    "score": 0,
+    "maxScore": 1
+  },
+  {
+    "id": "qa-02",
+    "quizId": "quiz-01",
+    "studentId": "usr-03",
+    "enrollmentId": "enr-01",
+    "assignmentId": "as-01",
+    "attemptNumber": 2,
+    "startedAt": "2027-01-05T11:00:00.000Z",
+    "expiresAt": "2027-01-05T11:05:00.000Z",
+    "submittedAt": "2027-01-05T11:01:00.000Z",
+    "status": "submitted",
+    "score": 1,
+    "maxScore": 1
+  }
+]

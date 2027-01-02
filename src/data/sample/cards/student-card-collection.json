@@ -1,0 +1,22 @@
+[
+  {
+    "id": "col-01",
+    "studentId": "usr-03",
+    "cardId": "card-dns",
+    "unlockedAt": "2027-01-03T08:00:00.000Z",
+    "unlockSource": "starter",
+    "mastery": "known",
+    "reviewCount": 2,
+    "lastReviewedAt": "2027-01-06T08:00:00.000Z"
+  },
+  {
+    "id": "col-02",
+    "studentId": "usr-03",
+    "cardId": "card-http",
+    "unlockedAt": "2027-01-05T12:02:00.000Z",
+    "unlockSource": "boss:boss-01",
+    "mastery": "review",
+    "reviewCount": 1,
+    "lastReviewedAt": "2027-01-06T08:00:00.000Z"
+  }
+]

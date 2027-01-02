@@ -1,0 +1,19 @@
+[
+  {
+    "id": "act-01",
+    "studentId": "usr-03",
+    "enrollmentId": "enr-01",
+    "action": "lesson_completed",
+    "targetType": "lesson",
+    "targetId": "les-01",
+    "createdAt": "2027-01-05T09:00:00.000Z"
+  },
+  {
+    "id": "act-02",
+    "studentId": "usr-03",
+    "action": "card_unlocked",
+    "targetType": "card",
+    "targetId": "card-http",
+    "createdAt": "2027-01-05T12:02:00.000Z"
+  }
+]

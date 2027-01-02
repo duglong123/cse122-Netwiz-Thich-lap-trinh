@@ -1,0 +1,13 @@
+[
+  {
+    "id": "hero-01",
+    "studentId": "usr-03",
+    "name": "Aegis",
+    "title": "Tân binh",
+    "avatar": "🛡️",
+    "hp": 90,
+    "maxHp": 100,
+    "attack": 20,
+    "defense": 5
+  }
+]

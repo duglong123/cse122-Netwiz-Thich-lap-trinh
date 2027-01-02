@@ -74,7 +74,9 @@ erDiagram
 
 ## Phần B — Mô hình dữ liệu đề xuất
 
-Xem [đặc tả đầy đủ và sơ đồ quan hệ](./data-schema.md). Mô hình này dùng cho bộ JSON mẫu độc lập. Phần A vẫn mô tả ứng dụng hiện tại. JSON Server tiếp tục đọc [db.json](../../db.json).
+Xem [đặc tả đầy đủ và sơ đồ quan hệ](./data-schema.md). Bộ mẫu trong [src/data/sample](../../src/data/sample/) được chia theo nghiệp vụ và nạp bằng `createSampleData()`. Xem [cách sử dụng và ví dụ](../../src/data/README.md).
+
+Ứng dụng hiện tại dùng [dữ liệu offline](../../src/data/demo/) thông qua `mockData.js` như mô tả ở phần A. JSON Server tiếp tục đọc [db.json](../../db.json).
 
 | Dữ liệu hiện tại | Cách tổ chức trong mô hình mới |
 |---|---|

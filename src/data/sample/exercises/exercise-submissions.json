@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sub-01",
+    "exerciseId": "ex-01",
+    "exerciseType": "written",
+    "studentId": "usr-03",
+    "enrollmentId": "enr-01",
+    "assignmentId": "as-02",
+    "attemptNumber": 1,
+    "status": "graded",
+    "answerText": "www.example.test trỏ tới 192.0.2.10.",
+    "submittedAt": "2027-01-06T08:00:00.000Z",
+    "updatedAt": "2027-01-07T08:00:00.000Z",
+    "result": "passed",
+    "score": 7,
+    "comment": "Đúng tên và địa chỉ. Cần giải thích thêm loại A.",
+    "gradedBy": "usr-01",
+    "gradedAt": "2027-01-07T08:00:00.000Z"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ans-01",
+    "studentId": "usr-03",
+    "questionId": "q-01",
+    "questionVersion": 1,
+    "context": "quiz",
+    "quizAttemptId": "qa-01",
+    "order": 1,
+    "questionSnapshot": {
+      "prompt": "Bản ghi nào chứa địa chỉ IPv4?",
+      "options": [
+        "A",
+        "AAAA",
+        "MX"
+      ],
+      "correctIndex": 0,
+      "explanation": "A chứa IPv4, AAAA chứa IPv6 và MX chỉ máy chủ thư."
+    },
+    "optionOrder": [
+      1,
+      0,
+      2
+    ],
+    "selectedIndex": 1,
+    "answeredAt": "2027-01-05T10:01:00.000Z",
+    "timeSpentSeconds": 60,
+    "maxPoints": 1,
+    "isCorrect": false,
+    "earnedPoints": 0
+  },
+  {
+    "id": "ans-02",
+    "studentId": "usr-03",
+    "questionId": "q-01",
+    "questionVersion": 1,
+    "context": "quiz",
+    "quizAttemptId": "qa-02",
+    "order": 1,
+    "questionSnapshot": {
+      "prompt": "Bản ghi nào chứa địa chỉ IPv4?",
+      "options": [
+        "A",
+        "AAAA",
+        "MX"
+      ],
+      "correctIndex": 0,
+      "explanation": "A chứa IPv4, AAAA chứa IPv6 và MX chỉ máy chủ thư."
+    },
+    "optionOrder": [
+      1,
+      0,
+      2
+    ],
+    "selectedIndex": 0,
+    "answeredAt": "2027-01-05T11:01:00.000Z",
+    "timeSpentSeconds": 60,
+    "maxPoints": 1,
+    "isCorrect": true,
+    "earnedPoints": 1
+  },
+  {
+    "id": "ans-03",
+    "studentId": "usr-03",
+    "questionId": "q-01",
+    "questionVersion": 1,
+    "context": "boss",
+    "bossAttemptId": "ba-01",
+    "order": 1,
+    "questionSnapshot": {
+      "prompt": "Bản ghi nào chứa địa chỉ IPv4?",
+      "options": [
+        "A",
+        "AAAA",
+        "MX"
+      ],
+      "correctIndex": 0,
+      "explanation": "A chứa IPv4, AAAA chứa IPv6 và MX chỉ máy chủ thư."
+    },
+    "optionOrder": [
+      1,
+      0,
+      2
+    ],
+    "selectedIndex": 0,
+    "answeredAt": "2027-01-05T12:01:00.000Z",
+    "timeSpentSeconds": 60,
+    "maxPoints": 1,
+    "isCorrect": true,
+    "earnedPoints": 1
+  }
+]

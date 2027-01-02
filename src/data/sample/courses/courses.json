@@ -1,0 +1,20 @@
+[
+  {
+    "id": "course-01",
+    "code": "CN-101",
+    "title": "Mạng máy tính",
+    "subtitle": "Từ tên miền đến gói tin",
+    "description": "Tìm hiểu cách các ứng dụng trao đổi dữ liệu.",
+    "category": "Mạng",
+    "level": "Cơ bản",
+    "isPublic": true,
+    "ownerId": "usr-01",
+    "collaboratorIds": [
+      "usr-02"
+    ],
+    "status": "published",
+    "createdAt": "2027-01-02T08:00:00.000Z",
+    "updatedAt": "2027-01-02T08:00:00.000Z",
+    "publishedAt": "2027-01-02T08:00:00.000Z"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "mis-01",
+    "chapterId": "ch-01",
+    "title": "Ghép cổng",
+    "type": "match",
+    "description": "Ghép giao thức với cổng mặc định.",
+    "rewardItemId": "item-01",
+    "matchPairs": [
+      {
+        "left": "DNS",
+        "right": "53"
+      },
+      {
+        "left": "HTTP",
+        "right": "80"
+      }
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "sublab-01",
+    "courseId": "course-01",
+    "chapterId": "ch-01",
+    "difficulty": "basic",
+    "category": "CIDR",
+    "title": "Xác định địa chỉ mạng",
+    "prompt": "Tìm địa chỉ mạng của 192.0.2.10/24.",
+    "given": {
+      "ip": "192.0.2.10",
+      "prefix": 24
+    },
+    "fields": [
+      {
+        "key": "network",
+        "label": "Địa chỉ mạng",
+        "placeholder": "x.x.x.x"
+      }
+    ],
+    "expected": {
+      "network": "192.0.2.0"
+    },
+    "hints": [
+      "Giữ nguyên 24 bit đầu."
+    ],
+    "solutionSteps": [
+      "Đặt 8 bit cuối về 0."
+    ]
+  }
+]

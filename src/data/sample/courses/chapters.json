@@ -1,0 +1,15 @@
+[
+  {
+    "id": "ch-01",
+    "courseId": "course-01",
+    "bookId": "book-01",
+    "title": "Tầng ứng dụng",
+    "description": "DNS và dịch vụ web.",
+    "order": 1,
+    "createdBy": "usr-01",
+    "status": "published",
+    "createdAt": "2027-01-02T08:00:00.000Z",
+    "updatedAt": "2027-01-02T08:00:00.000Z",
+    "visualThemeId": "theme-01"
+  }
+]

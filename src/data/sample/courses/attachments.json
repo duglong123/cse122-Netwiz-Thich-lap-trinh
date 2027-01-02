@@ -1,0 +1,11 @@
+[
+  {
+    "id": "att-01",
+    "uploadedBy": "usr-01",
+    "fileName": "dns.txt",
+    "mimeType": "text/plain",
+    "sizeBytes": 34,
+    "storageKey": "files/dns.txt",
+    "createdAt": "2027-01-02T08:00:00.000Z"
+  }
+]

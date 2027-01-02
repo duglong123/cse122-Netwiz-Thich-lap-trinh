@@ -1,0 +1,13 @@
+[
+  {
+    "id": "book-01",
+    "courseId": "course-01",
+    "title": "Cơ sở mạng",
+    "description": "Các tầng mạng và giao thức.",
+    "order": 1,
+    "createdBy": "usr-01",
+    "status": "published",
+    "createdAt": "2027-01-02T08:00:00.000Z",
+    "updatedAt": "2027-01-02T08:00:00.000Z"
+  }
+]

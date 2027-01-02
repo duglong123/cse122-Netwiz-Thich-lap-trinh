@@ -1,0 +1,10 @@
+[
+  {
+    "id": "ba-01",
+    "studentId": "usr-03",
+    "bossId": "boss-01",
+    "startedAt": "2027-01-05T12:00:00.000Z",
+    "endedAt": "2027-01-05T12:02:00.000Z",
+    "status": "won"
+  }
+]

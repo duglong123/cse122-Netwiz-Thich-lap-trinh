@@ -1,0 +1,21 @@
+[
+  {
+    "id": "noti-01",
+    "senderId": "usr-01",
+    "senderRole": "lecturer",
+    "title": "Đã chấm bài tra cứu tên miền",
+    "content": "Xem nhận xét tại bài nộp.",
+    "category": "grading",
+    "priority": "normal",
+    "targetScope": "users",
+    "targetUserIds": [
+      "usr-03"
+    ],
+    "relatedEntity": {
+      "type": "submission",
+      "id": "sub-01"
+    },
+    "isPinned": false,
+    "createdAt": "2027-01-07T09:00:00.000Z"
+  }
+]

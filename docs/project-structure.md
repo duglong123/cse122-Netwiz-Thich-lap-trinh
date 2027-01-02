@@ -36,7 +36,10 @@ NetWiz/
 │   ├── utils/                             # date.js, dom.js (helper h(), clearAndMount())
 │   ├── store/                             # appStore.js (EventTarget + sync API + 3 khóa localStorage)
 │   ├── services/api/                      # apiConfig.js, apiClient.js, index.js & domain services
-│   ├── data/                              # mockData.js (dữ liệu seed/fallback offline)
+│   ├── data/
+│   │   ├── mockData.js                    # Khởi tạo state cho AppStore
+│   │   ├── demo/                          # Dữ liệu offline theo nghiệp vụ
+│   │   └── sample/                        # JSON mẫu và createSampleData() theo đặc tả mới
 │   ├── components/
 │   │   ├── layout/AcademyShell/           # AcademyShell.{logic,ui}.js + AcademyShell.css
 │   │   └── ui/                            # 7 widget dùng chung (*.ui.js, *.css), DataFeedback/, ToastContainer.ui.js, icons.ui.js, widget.ui.js

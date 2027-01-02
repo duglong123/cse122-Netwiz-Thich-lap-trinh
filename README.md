@@ -105,7 +105,10 @@ NetWiz/
 │   │   ├── <role>/pages/<Page>/           # <Page>.{entry,logic,ui}.js + <Page>.layout.css
 │   │   └── student/components/            # MissionPanel/, NetworkInspector/ (*.ui.js, *.css)
 │   ├── services/api/                      # apiClient.js, apiConfig.js, index.js & domain services
-│   ├── data/                              # mockData.js (seed/fallback)
+│   ├── data/                              # Dữ liệu offline và dữ liệu mẫu theo đặc tả mới
+│   │   ├── mockData.js                    # Khởi tạo state cho AppStore
+│   │   ├── demo/                          # Dữ liệu offline theo nghiệp vụ
+│   │   └── sample/                        # JSON mẫu và createSampleData()
 │   ├── store/                             # appStore.js (EventTarget + API sync + 3 khóa localStorage)
 │   ├── styles/                            # tokens.css, base.css, typography.css, animations.css, layout.css, components.css, index.css
 │   ├── types/                             # JSDoc @typedef domain contracts

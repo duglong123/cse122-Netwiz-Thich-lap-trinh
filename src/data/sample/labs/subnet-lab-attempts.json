@@ -1,0 +1,13 @@
+[
+  {
+    "id": "subatt-01",
+    "studentId": "usr-03",
+    "subnetExerciseId": "sublab-01",
+    "answers": {
+      "network": "192.0.2.0"
+    },
+    "status": "passed",
+    "attempts": 1,
+    "updatedAt": "2027-01-06T08:00:00.000Z"
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "quiz-01",
+    "courseId": "course-01",
+    "chapterId": "ch-01",
+    "lessonId": "les-01",
+    "status": "published",
+    "createdAt": "2027-01-02T08:00:00.000Z",
+    "updatedAt": "2027-01-02T08:00:00.000Z",
+    "createdBy": "usr-01",
+    "maxAttempts": 2,
+    "passingPercent": 60,
+    "scoringPolicy": "highest",
+    "title": "Kiểm tra DNS",
+    "timeLimitMinutes": 5,
+    "shuffleQuestions": false,
+    "shuffleAnswers": true
+  }
+]

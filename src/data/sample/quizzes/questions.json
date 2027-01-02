@@ -1,0 +1,22 @@
+[
+  {
+    "id": "q-01",
+    "courseId": "course-01",
+    "chapterId": "ch-01",
+    "createdBy": "usr-01",
+    "status": "published",
+    "createdAt": "2027-01-02T08:00:00.000Z",
+    "updatedAt": "2027-01-02T08:00:00.000Z",
+    "version": 1,
+    "knowledgeObjective": "Phân biệt bản ghi DNS",
+    "prompt": "Bản ghi nào chứa địa chỉ IPv4?",
+    "options": [
+      "A",
+      "AAAA",
+      "MX"
+    ],
+    "correctIndex": 0,
+    "explanation": "A chứa IPv4, AAAA chứa IPv6 và MX chỉ máy chủ thư.",
+    "difficulty": "basic"
+  }
+]

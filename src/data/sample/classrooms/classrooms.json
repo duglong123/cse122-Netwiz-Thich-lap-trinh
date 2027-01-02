@@ -1,0 +1,26 @@
+[
+  {
+    "id": "cls-01",
+    "code": "CN101-01",
+    "name": "Mạng máy tính nhóm 1",
+    "joinCode": "DEMO-01",
+    "semester": "2026-2027 HK2",
+    "courseId": "course-01",
+    "lecturerId": "usr-01",
+    "status": "active",
+    "createdAt": "2027-01-02T08:00:00.000Z",
+    "updatedAt": "2027-01-02T08:00:00.000Z"
+  },
+  {
+    "id": "cls-02",
+    "code": "CN101-02",
+    "name": "Mạng máy tính nhóm 2",
+    "joinCode": "DEMO-02",
+    "semester": "2026-2027 HK2",
+    "courseId": "course-01",
+    "lecturerId": "usr-01",
+    "status": "active",
+    "createdAt": "2027-01-02T08:00:00.000Z",
+    "updatedAt": "2027-01-02T08:00:00.000Z"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "prog-01",
+    "studentId": "usr-03",
+    "enrollmentId": "enr-01",
+    "courseId": "course-01",
+    "chapterId": "ch-01",
+    "bookId": "book-01",
+    "lessonId": "les-01",
+    "status": "completed",
+    "completedAt": "2027-01-05T09:00:00.000Z",
+    "lastAccessedAt": "2027-01-05T09:00:00.000Z",
+    "timeSpentSeconds": 600
+  },
+  {
+    "id": "prog-02",
+    "studentId": "usr-03",
+    "courseId": "course-01",
+    "chapterId": "ch-01",
+    "bookId": "book-01",
+    "lessonId": "les-01",
+    "status": "in_progress",
+    "lastAccessedAt": "2027-01-04T08:00:00.000Z",
+    "timeSpentSeconds": 120
+  }
+]

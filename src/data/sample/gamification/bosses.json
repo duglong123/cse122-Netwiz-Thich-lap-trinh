@@ -1,0 +1,16 @@
+[
+  {
+    "id": "boss-01",
+    "chapterId": "ch-01",
+    "name": "Cache",
+    "title": "Người gác cổng",
+    "avatar": "🤖",
+    "maxHp": 20,
+    "attackPower": 10,
+    "trait": "DNS",
+    "description": "Trả lời đúng một câu về DNS.",
+    "requiredMissionIds": [
+      "mis-01"
+    ]
+  }
+]

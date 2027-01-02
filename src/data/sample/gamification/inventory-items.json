@@ -1,0 +1,11 @@
+[
+  {
+    "id": "item-01",
+    "name": "Bình máu",
+    "description": "Hồi 10 HP",
+    "rarity": "common",
+    "effectType": "heal",
+    "effectValue": 10,
+    "sourceLabel": "Nhiệm vụ DNS"
+  }
+]

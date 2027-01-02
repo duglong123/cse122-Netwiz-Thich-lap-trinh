@@ -1,0 +1,23 @@
+[
+  {
+    "id": "reward-01",
+    "studentId": "usr-03",
+    "sourceType": "mission",
+    "sourceId": "mis-01",
+    "eventKey": "mission:mis-01:first:item:item-01",
+    "xpDelta": 40,
+    "itemId": "item-01",
+    "quantityDelta": 1,
+    "createdAt": "2027-01-05T11:30:00.000Z"
+  },
+  {
+    "id": "reward-02",
+    "studentId": "usr-03",
+    "sourceType": "boss",
+    "sourceId": "boss-01",
+    "eventKey": "boss:boss-01:first:xp",
+    "xpDelta": 60,
+    "quantityDelta": 0,
+    "createdAt": "2027-01-05T12:02:00.000Z"
+  }
+]
