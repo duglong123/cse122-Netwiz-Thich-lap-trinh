@@ -1,7 +1,7 @@
 import { button } from '../../../../components/ui/widget.ui.js';
 import { openCourseForm } from './CourseForm.ui.js';
 import { openEditor } from '../editor.ui.js';
-import { setDeviceDisabled } from './DeviceStatus.js';
+import { deleteDisabledDevice, setDeviceDisabled } from './DeviceStatus.js';
 import { openDeviceForm } from './DeviceForm.ui.js';
 import { types, levelOptions } from './DeviceConfiguration.logic.js';
 import { mountCatalog, selectField, searchField } from '../catalog.ui.js';
@@ -12,6 +12,13 @@ function deviceActions(device, actions) {
   const label = device.disabled ? 'Kích hoạt lại' : 'Vô hiệu hóa';
   return h('div', { className: 'catalog-actions' }, [
     button('Sửa', () => openDeviceForm(actions, device)),
+    device.disabled === true && button('Xóa vĩnh viễn', () => openEditor({
+      title: 'Xóa vĩnh viễn thiết bị',
+      description: 'Xóa mẫu ' + device.name + ' khỏi danh mục. Thao tác này không thể hoàn tác.',
+      fields: [{ name: 'confirmation', label: 'Nhập đúng tên thiết bị để xác nhận' }],
+      confirm: 'Xóa vĩnh viễn',
+      submit: ({ confirmation }) => deleteDisabledDevice(device, confirmation, actions),
+    }), 'btn nw-btn-danger nw-btn-sm'),
     button(label, () => openEditor({
       title: label + ' thiết bị',
       description: label + ' mẫu ' + device.name + '?',
