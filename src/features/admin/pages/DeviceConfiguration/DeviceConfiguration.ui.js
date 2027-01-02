@@ -57,9 +57,10 @@ function protocolActions(row, actions) {
 export function mountUI(root, actions) {
   const devices = h('section', { id: 'device-list' });
   const protocols = h('section', { id: 'protocol-list', hidden: true });
+  const topologies = h('section', { id: 'topology-list', hidden: true });
   const choices = h('div', { className: 'device-choices', role: 'group', 'aria-label': 'Danh mục' });
-  let stopProtocols;
-  for (const [panel, label] of [[devices, 'Thiết bị'], [protocols, 'Giao thức']]) {
+  let stopProtocols, stopTopologies;
+  for (const [panel, label] of [[devices, 'Thiết bị'], [protocols, 'Giao thức'], [topologies, 'Topologies']]) {
     choices.append(h('button', {
       type: 'button', 'aria-controls': panel.id, 'aria-pressed': !panel.hidden,
       onClick() {
@@ -68,13 +69,30 @@ export function mountUI(root, actions) {
         }
         devices.hidden = panel !== devices;
         protocols.hidden = panel !== protocols;
+        topologies.hidden = panel !== topologies;
+        if (!topologies.hidden && !stopTopologies) {
+          stopTopologies = actions.topologies.subscribe(topologyView.update);
+        }
         if (!protocols.hidden && !stopProtocols) {
           stopProtocols = actions.protocols.subscribe(protocolView.update);
         }
       },
     }, label));
   }
-  root.replaceChildren(choices, devices, protocols);
+  root.replaceChildren(choices, devices, protocols, topologies);
+  const topologyControls = actions.topologies.actions;
+  const topologyView = mountCatalog(topologies, topologyControls, {
+    title: 'Sơ đồ mạng mẫu',
+    filters: [searchField(topologyControls, 'Tìm theo tên sơ đồ mạng')],
+    columns: ['Tên sơ đồ', 'Các nút', 'Liên kết giữa các nút'],
+    cells: row => [
+      row.name,
+      row.nodes.join(', ') || 'Chưa có nút',
+      row.links.map(([a, b]) => a + ' ↔ ' + b).join(', ') || 'Chưa có liên kết',
+    ],
+    empty: 'Chưa có sơ đồ mạng mẫu.',
+    failure: 'Không tải được sơ đồ mạng. Kiểm tra Mock API /topologies rồi thử lại.',
+  });
   const protocolControls = actions.protocols.actions;
   const protocolView = mountCatalog(protocols, protocolControls, {
     buttons: [button('Thêm giao thức', () => openProtocolForm(protocolControls), 'btn nw-btn-primary nw-btn-md')],
@@ -99,5 +117,5 @@ export function mountUI(root, actions) {
     cells: device => [device.name, device.type, device.ip || '—',
       device.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động', deviceActions(device, actions)],
   });
-  return { update: deviceView.update, destroy: () => stopProtocols?.() };
+  return { update: deviceView.update, destroy() { stopProtocols?.(); stopTopologies?.(); } };
 }

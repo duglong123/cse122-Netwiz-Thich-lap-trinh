@@ -34,3 +34,8 @@
   border-bottom-color: currentColor;
   font-weight: 700;
 }
+
+@media (max-width: 540px) {
+  .device-choices { gap: 0; flex-wrap: wrap; }
+  .device-choices button { flex: 1 0 auto; padding-inline: .5rem; }
+}
