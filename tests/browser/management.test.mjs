@@ -145,34 +145,19 @@ test('Device validation, failed write, retry, edit and reload', () =>
     assert.deepEqual(await match(), [{ ...first, ip: '10.0.0.2' }]);
   }));
 
-test('Course creation and metadata updates preserve lessons and collaborators', () =>
-  withNetwiz(async ({ page, appUrl, apiUrl }) => {
+test('Device page only shows device management after reload', () =>
+  withNetwiz(async ({ page, appUrl }) => {
     await setup(page, appUrl);
-    const [before] = await json(apiUrl,'courses');
     await page.goto(appUrl + devices);
-    await button(page,'Tạo khóa học').click();
-    await field(page,'code').fill(before.code.toLowerCase());
-    await field(page,'title').fill('Kiểm tra danh mục');
-    await button(dialog(page),'Lưu').click();
-    await dialog(page).getByText(/đã tồn tại/).waitFor();
-    await field(page,'code').fill('qa-42');
-    const lecturer = await field(page,'lecturer').inputValue();
-    await save(page);
-    await page.reload();
-    await row(page,'QA-42').waitFor();
-    const created = (await json(apiUrl,'courses')).find(c => c.code === 'QA-42');
-    assert.deepEqual(created.chapters, []);
-    assert.deepEqual(created.collaboratorIds, [lecturer]);
-    assert.equal(created.isPublic, false);
-    await button(row(page,before.code),'Sửa khóa học').click();
-    await field(page,'title').fill('Tên khóa đã sửa');
-    await save(page);
-    await page.reload();
-    await row(page,'Tên khóa đã sửa').waitFor();
-    const after = await json(apiUrl,'courses/' + before.id);
-    assert.equal(after.title, 'Tên khóa đã sửa');
-    for (const k of ['chapters','collaboratorIds','isPublic','enrolledCount'])
-      assert.deepEqual(after[k], before[k]);
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.reload();
+      await page.locator('tbody tr').first().waitFor();
+      assert.equal(await page.locator('.catalog-table').count(), 1);
+      assert.equal(await page.locator('.course-catalog').count(), 0);
+      assert.equal(await page.getByText(/Danh mục chương trình học|Tạo khóa học|Sửa khóa học/).count(), 0);
+      await button(page, 'Thêm thiết bị').waitFor();
+    }
   }));
 
 test('Retry both lists and check page width at five viewports', () =>
@@ -198,7 +183,7 @@ test('Bounded rendering at 100, 500 and 1000 rows per catalog', () =>
   withNetwiz(async ({ page, appUrl, apiUrl }) => {
     await setup(page, appUrl);
     let count;
-    for (const path of ['users', 'devices', 'courses']) {
+    for (const path of ['users', 'devices']) {
       const seed = await json(apiUrl, path);
       await page.route(apiUrl + '/' + path, route => {
         const rows = Array.from({ length: count }, (_, i) => ({
@@ -214,17 +199,11 @@ test('Bounded rendering at 100, 500 and 1000 rows per catalog', () =>
         const start = Date.now();
         await page.goto(appUrl + path, { waitUntil: 'domcontentloaded' });
         const pagers = page.locator('.catalog-pager');
-        const expected = path === accounts ? 1 : 2;
-        await pagers.nth(expected - 1).getByText('Trang 1 / ' + count / 10, { exact: true }).waitFor();
-        for (let i = 0; i < expected; i++) {
-          const table = page.locator('.catalog-table').nth(i);
-          await table.waitFor();
-          assert.equal(await table.locator('tbody tr').count(), 10);
-        }
+        await pagers.getByText('Trang 1 / ' + count / 10, { exact: true }).waitFor();
+        assert.equal(await page.locator('.catalog-table tbody tr').count(), 10);
         console.log(path, count, 'rows per catalog, navigation to tables (ms)', Date.now() - start);
         await button(pagers.first(), 'Trang sau').click();
         await page.locator('table').first().getByText('Sample 10', { exact: true }).waitFor();
-        if (expected === 2) assert.match(await pagers.last().innerText(), /Trang 1 /);
         const search = page.locator('.catalog-filters input').first();
         await search.fill('Sample ' + (count - 1));
         assert.equal(await page.locator('table').first().locator('tbody tr').count(), 1);
@@ -234,18 +213,10 @@ test('Bounded rendering at 100, 500 and 1000 rows per catalog', () =>
     }
   }));
 
-test('Admin creates a course on mobile and Dashboard counts it', () =>
+test('Dashboard counts courses on mobile', () =>
   withNetwiz(async ({ page, appUrl, apiUrl }) => {
     await setup(page, appUrl);
     await page.setViewportSize({ width: 390, height: 680 });
-    await page.goto(appUrl + devices);
-    await button(page,'Tạo khóa học').click();
-    assert.equal(await dialog(page).evaluate(el => el.scrollWidth <= el.clientWidth), true);
-    await page.getByLabel('Mã khóa học', { exact: true }).fill('AZ-39');
-    await page.keyboard.press('Tab');
-    assert.equal(await page.evaluate(() => document.activeElement.name), 'title');
-    await field(page,'title').fill('Lớp mạng thử nghiệm');
-    await save(page);
     const total = (await json(apiUrl, 'courses')).length;
     await page.goto(appUrl + '/pages/admin/dashboard.html');
     await page.locator('dt').filter({ hasText: /^Khóa học$/ }).locator('..').locator('dd')
