@@ -3,7 +3,8 @@ import { courseService } from '../../../../services/api/courseService.js';
 import { createCatalog } from '../catalog.logic.js';
 
 export const types = { PC: 'PC', Switch: 'Switch', Router: 'Router', Hub: 'Hub' };
-export function matchesDevice(device, { type, query = '' }) {
+export function matchesDevice(device, { type, status, query = '' }) {
+  if (status && Boolean(device.disabled) !== (status === 'disabled')) return false;
   const term = query.trim().toLowerCase();
   if (![device.name, device.ip].some(text => (text || '').toLowerCase().includes(term))) return false;
   return !type || device.type === type;

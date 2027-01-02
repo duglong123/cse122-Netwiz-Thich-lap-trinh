@@ -1,10 +1,26 @@
 import { button } from '../../../../components/ui/widget.ui.js';
 import { openCourseForm } from './CourseForm.ui.js';
+import { openEditor } from '../editor.ui.js';
+import { setDeviceDisabled } from './DeviceStatus.js';
 import { openDeviceForm } from './DeviceForm.ui.js';
 import { types, levelOptions } from './DeviceConfiguration.logic.js';
 import { mountCatalog, selectField, searchField } from '../catalog.ui.js';
 
 import { h } from '../../../../utils/dom.js';
+
+function deviceActions(device, actions) {
+  const label = device.disabled ? 'Kích hoạt lại' : 'Vô hiệu hóa';
+  return h('div', { className: 'catalog-actions' }, [
+    button('Sửa', () => openDeviceForm(actions, device)),
+    button(label, () => openEditor({
+      title: label + ' thiết bị',
+      description: label + ' mẫu ' + device.name + '?',
+      fields: [],
+      confirm: 'Xác nhận',
+      submit: () => setDeviceDisabled(device, !device.disabled, actions),
+    })),
+  ]);
+}
 
 export function mountUI(root, { devices: actions, courses }) {
   const top = h('section');
@@ -26,12 +42,13 @@ export function mountUI(root, { devices: actions, courses }) {
     empty: 'Chưa có thiết bị mẫu. Hãy thêm thiết bị đầu tiên.',
     failure: 'Không tải được danh mục thiết bị. Kiểm tra Mock API /devices rồi thử lại.',
     filters: [searchField(actions, 'Tìm tên hoặc IPv4'),
-      selectField(actions, 'type', 'Loại thiết bị', types)],
+      selectField(actions, 'type', 'Loại thiết bị', types),
+      selectField(actions, 'status', 'Trạng thái thiết bị', { active: 'Đang hoạt động', disabled: 'Đã vô hiệu hóa' })],
     summarize: rows => Object.keys(types).map(type =>
       type + ' ' + rows.filter(row => row.type === type).length).join(' · '),
-    columns: ['Tên mẫu', 'Loại', 'IPv4 mặc định', 'Thao tác'],
+    columns: ['Tên mẫu', 'Loại', 'IPv4 mặc định', 'Trạng thái', 'Thao tác'],
     cells: device => [device.name, device.type, device.ip || '—',
-      button('Sửa', () => openDeviceForm(actions, device))],
+      device.disabled ? 'Đã vô hiệu hóa' : 'Đang hoạt động', deviceActions(device, actions)],
   });
   return {
     update(vm) {
