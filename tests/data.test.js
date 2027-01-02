@@ -3,6 +3,36 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename } from 'node:path';
 import test from 'node:test';
 import { createSampleData } from '../src/data/sample/index.js';
+import { validateDevice } from '../src/features/admin/pages/DeviceConfiguration/DeviceForm.logic.js';
+import { transports } from '../src/features/admin/pages/DeviceConfiguration/ProtocolForm.logic.js';
+
+test('admin sample catalogs match the device, protocol and topology forms', () => {
+  for (const rows of [data.devices, data.protocols, data.topologies]) {
+    assert.ok(rows.length > 0);
+    const names = rows.map(row => row.name.trim().toLowerCase());
+    assert.ok(names.every(Boolean));
+    assert.equal(new Set(names).size, rows.length);
+  }
+  for (const device of data.devices) {
+    assert.equal(validateDevice(device), '');
+    assert.equal(typeof (device.disabled ?? false), 'boolean');
+  }
+  for (const { port, protocol } of data.protocols) {
+    assert.ok(Number.isInteger(port) && port >= 1 && port <= 65535);
+    assert.ok(Object.hasOwn(transports, protocol));
+  }
+  for (const { nodes, links } of data.topologies) {
+    assert.ok(nodes.length && nodes.every(id => Number.isSafeInteger(id) && id > 0));
+    assert.equal(new Set(nodes).size, nodes.length);
+    const pairs = new Set();
+    for (const link of links) {
+      const [a, b] = link;
+      assert.ok(link.length === 2 && a !== b && nodes.includes(a) && nodes.includes(b));
+      pairs.add([Math.min(a, b), Math.max(a, b)].join('-'));
+    }
+    assert.equal(pairs.size, links.length);
+  }
+});
 
 const root = new URL('../src/data/sample/', import.meta.url);
 const data = createSampleData();

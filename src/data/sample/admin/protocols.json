@@ -1,0 +1,26 @@
+[
+  {
+    "id": "protocol-http",
+    "name": "HTTP",
+    "port": 80,
+    "protocol": "TCP"
+  },
+  {
+    "id": "protocol-https",
+    "name": "HTTPS",
+    "port": 443,
+    "protocol": "TCP"
+  },
+  {
+    "id": "protocol-ftp",
+    "name": "FTP",
+    "port": 21,
+    "protocol": "TCP"
+  },
+  {
+    "id": "protocol-dns",
+    "name": "DNS",
+    "port": 53,
+    "protocol": "UDP/TCP"
+  }
+]

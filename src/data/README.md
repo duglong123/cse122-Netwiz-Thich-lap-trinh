@@ -29,6 +29,7 @@ Mỗi file JSON chứa một mảng. Tên file dùng dấu gạch ngang, tên tr
 | Thư mục trong `sample/` | Nội dung |
 |---|---|
 | [accounts](./sample/accounts/) | Tài khoản mẫu của ba vai trò |
+| [admin](./sample/admin/) | Thiết bị, giao thức và sơ đồ mạng của trang Quản lý thiết bị. HUB-01 được vô hiệu hóa để thử bộ lọc trạng thái |
 | [courses](./sample/courses/) | Khóa, quyển, chương, bài học, giao diện chương và thông tin tệp |
 | [files](./sample/files/) | Tệp đính kèm, tra theo `storageKey` tính từ `sample/` |
 | [classrooms](./sample/classrooms/) | Lớp, ghi danh và lần giao bài thực hành hoặc quiz |

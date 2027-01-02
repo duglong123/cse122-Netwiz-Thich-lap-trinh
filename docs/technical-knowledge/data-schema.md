@@ -336,6 +336,30 @@ Với cả hai loại bài, `assignmentId` và `enrollmentId` cùng có hoặc c
 
 ---
 
+# Danh mục mạng do Admin quản lý
+
+Trang `pages/admin/device-config.html` quản lý ba danh mục độc lập. Mỗi danh mục có `id` dạng chuỗi trong bộ mẫu mới và `name` bắt buộc, duy nhất trong danh mục sau khi bỏ khoảng trắng hai đầu và bỏ qua hoa thường.
+
+## Mẫu thiết bị (`Device` → `devices`)
+
+- `type` là `PC | Switch | Router | Hub`. Danh sách này theo biểu mẫu Admin. Loại `Server` trong Lab 1 thuộc danh mục của trình mô phỏng.
+- `ip` là địa chỉ IPv4 hợp lệ hoặc `null` khi chưa gán.
+- `disabled?` mặc định là `false`. Có thể vô hiệu hóa và kích hoạt lại. Chỉ được xóa vĩnh viễn sau khi vô hiệu hóa và nhập đúng tên mẫu.
+
+## Giao thức (`Protocol` → `protocols`)
+
+- `name` lưu dạng chữ hoa, `port` là số nguyên từ 1 đến 65535, `protocol` là phương thức vận chuyển `TCP | UDP | UDP/TCP`.
+- Ví dụ DNS có `port = 53` và `protocol = UDP/TCP`. Thẻ học tập `ProtocolCard` có nội dung, điều kiện mở khóa và tiến độ sưu tầm riêng.
+
+## Sơ đồ mạng (`Topology` → `topologies`)
+
+- `nodes` là danh sách không rỗng gồm các số nguyên dương khác nhau. Số nút chỉ có nghĩa bên trong sơ đồ, không tham chiếu `Device.id`.
+- `links` gồm các cặp nút vô hướng. Hai đầu phải khác nhau và thuộc `nodes`. Không lưu đồng thời `[1, 2]` và `[2, 1]`. Cho phép danh sách liên kết rỗng.
+- Ví dụ `nodes: [1, 2, 3]`, `links: [[1, 2], [2, 3]]`. Sơ đồ này độc lập với `TopologySimulationLab` có tọa độ, thông tin thiết bị và kịch bản gói tin.
+- Khi sửa hoặc xóa giao thức và sơ đồ, đối chiếu bản hiện tại với bản lúc mở biểu mẫu. Khi xóa phải nhập đúng tên.
+
+---
+
 # Dữ liệu 3 phòng Lab thực hành
 - Thiết kế **mỗi phòng Lab thành một kiểu dữ liệu riêng biệt** (không gộp chung 3 phòng Lab rồi phân biệt bằng `type` để tránh cộng/bớt thuộc tính lộn xộn).
 - Hai trang thiết kế tô pô và mô phỏng gói tin cùng dùng Lab 1. Trang tính subnet dùng Lab 2, trang thẻ giao thức dùng Lab 3.

@@ -33,7 +33,7 @@ test('Both admin URLs reject other roles and allow admin', () =>
       for (const path of [accounts, devices]) {
         await page.goto(appUrl + path);
         if (role === 'admin') {
-          await page.locator('#page-root h1').waitFor();
+          await page.locator('#page-root').getByRole('heading', { level: 1 }).waitFor();
           assert.equal(page.url(), appUrl + path);
         } else {
           await page.waitForURL('**/403.html?from=*');
@@ -92,7 +92,7 @@ test('Soft deletion, protected accounts and eligible role changes', () =>
     await page.goto(appUrl + accounts);
     const target = row(page,email);
     await target.waitFor();
-    assert.equal(await row(page,'ADM-001').getByRole('button').count(), 1);
+    assert.equal(await row(page, 'ADM-001').count(), 0);
     for (const [action, next] of [['Vô hiệu hóa','Kích hoạt lại'],['Kích hoạt lại','Vô hiệu hóa']]) {
       await button(target, action).click();
       await save(page,'Xác nhận');
@@ -145,7 +145,7 @@ test('Device validation, failed write, retry, edit and reload', () =>
     assert.deepEqual(await match(), [{ ...first, ip: '10.0.0.2' }]);
   }));
 
-test('Device page only shows device management after reload', () =>
+test('Admin can switch catalogs and reload back to the device list', () =>
   withNetwiz(async ({ page, appUrl }) => {
     await setup(page, appUrl);
     await page.goto(appUrl + devices);
@@ -157,6 +157,17 @@ test('Device page only shows device management after reload', () =>
       assert.equal(await page.locator('.course-catalog').count(), 0);
       assert.equal(await page.getByText(/Danh mục chương trình học|Tạo khóa học|Sửa khóa học/).count(), 0);
       await button(page, 'Thêm thiết bị').waitFor();
+      const choices = page.getByRole('group', { name: 'Danh mục', exact: true });
+      for (const [label, panel] of [
+        ['Giao thức', '#protocol-list'],
+        ['Topologies', '#topology-list'],
+        ['Thiết bị', '#device-list'],
+      ]) {
+        await button(choices, label).click();
+        await page.locator(panel + ' tbody tr').first().waitFor();
+        assert.equal(await choices.locator('[aria-pressed="true"]').count(), 1);
+        assert.equal(await page.locator('#page-root h1:visible').count(), 1);
+      }
     }
   }));
 

@@ -80,6 +80,7 @@ Xem [đặc tả đầy đủ và sơ đồ quan hệ](./data-schema.md). Bộ m
 
 | Dữ liệu hiện tại | Cách tổ chức trong mô hình mới |
 |---|---|
+| Trang Quản lý thiết bị của Admin | [Ba danh mục mẫu](../../src/data/sample/admin/) giữ các trường của `devices`, `protocols` và `topologies`. ID bản ghi dùng chuỗi có tiền tố, số nút trong sơ đồ vẫn là số nguyên |
 | Học liệu lồng trong khóa | Tách Course, Book, Chapter và Lesson theo ID cha và thứ tự |
 | Tiến độ và điểm | Enrollment xác định lần học theo lớp. ClassroomAssignment liên kết lớp với đề thực hành hoặc quiz |
 | Kết quả câu hỏi | Lưu từng QuestionAttempt để đối chiếu với QuizAttempt hoặc BossAttempt |

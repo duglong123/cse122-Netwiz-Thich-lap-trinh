@@ -1,5 +1,9 @@
 import users from './accounts/users.json' with { type: 'json' };
 
+import devices from './admin/devices.json' with { type: 'json' };
+import protocols from './admin/protocols.json' with { type: 'json' };
+import topologies from './admin/topologies.json' with { type: 'json' };
+
 import courses from './courses/courses.json' with { type: 'json' };
 import books from './courses/books.json' with { type: 'json' };
 import chapters from './courses/chapters.json' with { type: 'json' };
@@ -56,6 +60,10 @@ export function createSampleData() {
   return structuredClone({
     schemaVersion: '2.0',
     users,
+
+    devices,
+    protocols,
+    topologies,
 
     courses,
     books,

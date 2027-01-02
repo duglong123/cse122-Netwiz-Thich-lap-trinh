@@ -19,10 +19,12 @@ Dự án **NetWiz** sử dụng **JSON Server** (`1.0.0-beta.15`) chạy từ fi
 
 ## 2. Dữ liệu nạp và phạm vi ghi
 
-[fetchBootstrapData](../../src/services/api/index.js) đọc song song 12 tài nguyên bằng GET. [db.json](../../db.json) còn có `devices` (4 thiết bị), được khai báo trong `API_ENDPOINTS` nhưng không tham gia khởi tạo phiên. Bảng dưới mô tả yêu cầu do ứng dụng gửi khi kết nối thành công.
+[fetchBootstrapData](../../src/services/api/index.js) đọc song song 12 tài nguyên bằng GET. Trang quản lý thiết bị của Admin tải riêng ba danh mục qua [deviceService](../../src/services/api/deviceService.js) khi mở từng tab.
 
 | Tài nguyên | Dữ liệu | Thao tác ghi từ ứng dụng |
 |---|---|---|
+| `/devices` | Mẫu thiết bị và trạng thái | POST tạo, PATCH sửa hoặc đổi trạng thái, DELETE sau khi vô hiệu hóa và xác nhận tên |
+| `/protocols`, `/topologies` | Giao thức và sơ đồ mạng | POST tạo, PATCH sửa, DELETE khi xác nhận đúng tên |
 | `/users`, `/hero`, `/inventoryCatalog` | Tài khoản mẫu, Hero và vật phẩm | Đăng ký demo và tiến độ Hero lưu trong trình duyệt |
 | `/courses` | Khóa học, chương, bài, nhiệm vụ và Boss | Store có POST tạo khóa. Trang học liệu sửa bài, thứ tự và cấu hình Boss trong state cục bộ |
 | `/questions` | Ngân hàng câu hỏi | POST khi thêm, PUT khi sửa. Store cũng có DELETE. Màn hình biên soạn hỗ trợ vô hiệu hóa và lưu trữ |
