@@ -57,9 +57,14 @@ test('Admin MPA guards, metrics, filters, decisions and reload', () =>
     await search.fill('ZZZ-no-match');
     await page.getByText('Không tìm thấy học liệu phù hợp.').waitFor();
     await search.fill('Chương 1');
+    await page.locator('.review-lesson').first().waitFor();
+    await search.fill('');
     await page.getByRole('tab', { name: 'Bình thường' }).click();
-    const first = page.locator('.review-list article').first();
-    const original = await first.locator('h2').innerText();
+    const courseCard = page.locator('.review-course').first();
+    const toggle = courseCard.locator(':scope > .review-actions button').first();
+    await toggle.click();
+    const first = courseCard.locator('.review-lesson').first();
+    const original = await first.locator('h4').innerText();
     await first.getByText('Xem chi tiết').click();
     const dialog = page.getByRole('dialog');
     await dialog.waitFor();
@@ -79,8 +84,9 @@ test('Admin MPA guards, metrics, filters, decisions and reload', () =>
       await click('Xác nhận');
       assert.equal((await (await saved).json()).moderation.status, status);
       await page.reload();
+      await toggle.click();
       await first.waitFor();
-      assert.equal(await first.locator('h2').innerText(), original);
+      assert.equal(await first.locator('h4').innerText(), original);
       const log = (await (await fetch(apiUrl + '/moderationLogs')).json()).at(-1);
       assert.equal(log.moderation.status, status);
       const expected = { warned: 'Cảnh báo', locked: 'Đã khóa', normal: 'Bình thường' }[status];
@@ -88,6 +94,21 @@ test('Admin MPA guards, metrics, filters, decisions and reload', () =>
       const course = await (await fetch(apiUrl + '/courses/' + log.courseId)).json();
       const lesson = course.chapters.find(c => c.id === log.chapterId).lessons.find(l => l.id === log.lessonId);
       assert.equal(lesson.content, state.courses[0].chapters[0].lessons[0].content);
+    }
+    const originalCourse = await courseCard.locator('h2').innerText();
+    for (const [name, status] of [['Cảnh báo','warned'], ['Khóa','locked'], ['Khôi phục','normal']]) {
+      await courseCard.locator(':scope > .review-actions').getByRole('button', { name, exact: true }).click();
+      await dialog.locator('textarea').fill('QA toàn khóa');
+      await click('Xác nhận');
+      await dialog.waitFor({state:'hidden'});
+      await page.reload();
+      assert.equal(await courseCard.locator('h2').innerText(), originalCourse);
+      assert.ok(await courseCard.locator(':scope > .review-status.' + (status === 'warned' ? 'flagged' : status)).count());
+      const log = (await (await fetch(apiUrl + '/moderationLogs')).json()).at(-1);
+      assert.equal(log.scope, 'course');
+      assert.equal(log.moderation.status, status);
+      await toggle.click();
+      await first.locator('.review-status.normal').waitFor();
     }
     await page.setViewportSize({ width: 390, height: 844 });
     for (const path of ['moderation','dashboard']) {
