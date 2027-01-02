@@ -5,7 +5,7 @@ function nodeId(text) {
   return /^\d+$/.test(text.trim()) && Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
-export async function saveTopology(data, actions) {
+export async function saveTopology(data, actions, original) {
   const name = data.name.trim();
   if (!name) return 'Hãy nhập tên sơ đồ.';
   const nodes = data.nodes.split(',').map(nodeId);
@@ -27,8 +27,22 @@ export async function saveTopology(data, actions) {
   }
 
   const rows = await deviceService.getTopologies();
-  if (rows.some(row => row.name.trim().toLowerCase() === name.toLowerCase()))
+  if (original && !isCurrent(rows, original)) return refreshConflict(actions);
+  if (rows.some(row => row.id !== original?.id && row.name.trim().toLowerCase() === name.toLowerCase()))
     return 'Tên sơ đồ đã tồn tại.';
-  await deviceService.createTopology({ name, nodes, links });
+  const payload = { name, nodes, links };
+  if (original) await deviceService.updateTopology(original.id, payload);
+  else await deviceService.createTopology(payload);
   await actions.load();
+}
+
+function isCurrent(rows, original) {
+  return rows.some(row => row.id === original.id && row.name === original.name &&
+    JSON.stringify(row.nodes) === JSON.stringify(original.nodes) &&
+    JSON.stringify(row.links) === JSON.stringify(original.links));
+}
+
+async function refreshConflict(actions) {
+  await actions.load();
+  return 'Sơ đồ đã thay đổi hoặc bị xóa. Hãy đóng hộp thoại và kiểm tra lại.';
 }

@@ -55,15 +55,15 @@ function protocolActions(row, actions) {
   ]);
 }
 
-function openTopologyForm(actions) {
+function openTopologyForm(actions, row) {
   openEditor({
-    title: 'Thêm sơ đồ mạng',
+    title: row ? 'Sửa sơ đồ mạng' : 'Thêm sơ đồ mạng',
     fields: [
-      { name: 'name', label: 'Tên sơ đồ' },
-      { name: 'nodes', label: 'Các nút', hint: 'Ví dụ: 1, 2, 3' },
-      { name: 'links', label: 'Liên kết', hint: 'Ví dụ: 1-2, 2-3. Để trống nếu chưa có liên kết.' },
+      { name: 'name', label: 'Tên sơ đồ', value: row?.name },
+      { name: 'nodes', label: 'Các nút', value: row?.nodes.join(', '), hint: 'Ví dụ: 1, 2, 3' },
+      { name: 'links', label: 'Liên kết', value: row?.links.map(pair => pair.join('-')).join(', '), hint: 'Ví dụ: 1-2, 2-3. Để trống nếu chưa có liên kết.' },
     ],
-    submit: data => saveTopology(data, actions),
+    submit: data => saveTopology(data, actions, row),
   });
 }
 
@@ -98,11 +98,12 @@ export function mountUI(root, actions) {
     title: 'Sơ đồ mạng mẫu',
     buttons: [button('Thêm sơ đồ', () => openTopologyForm(topologyControls), 'btn nw-btn-primary nw-btn-md')],
     filters: [searchField(topologyControls, 'Tìm theo tên sơ đồ mạng')],
-    columns: ['Tên sơ đồ', 'Các nút', 'Liên kết giữa các nút'],
+    columns: ['Tên sơ đồ', 'Các nút', 'Liên kết giữa các nút', 'Thao tác'],
     cells: row => [
       row.name,
       row.nodes.join(', ') || 'Chưa có nút',
       row.links.map(([a, b]) => a + ' ↔ ' + b).join(', ') || 'Chưa có liên kết',
+      button('Sửa', () => openTopologyForm(topologyControls, row)),
     ],
     empty: 'Chưa có sơ đồ mạng mẫu.',
     failure: 'Không tải được sơ đồ mạng. Kiểm tra Mock API /topologies rồi thử lại.',
