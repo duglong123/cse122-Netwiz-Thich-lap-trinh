@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ROUTE_TABLE } from '../src/mpa/routes.js';
@@ -8,9 +9,10 @@ import { stepForward, stepBackward, extractLayerInspectData } from '../src/domai
 import * as graph from '../src/domain/topologyGraph.js';
 import { AppStore } from '../src/store/appStore.js';
 
-test('28 routes and four roles', () => {
-  assert.equal(Object.keys(ROUTE_TABLE).length, 28);
-  for (const { id, access } of Object.values(ROUTE_TABLE)) {
+test('30 routes and four roles', () => {
+  assert.equal(Object.keys(ROUTE_TABLE).length, 30);
+  for (const { id, access, path } of Object.values(ROUTE_TABLE)) {
+    assert.ok(existsSync(path), path);
     for (const currentRole of ['guest', 'student', 'lecturer', 'admin']) {
       assert.equal(
         evaluateRouteAccess({ routeId: id, currentRole }).redirectTo,

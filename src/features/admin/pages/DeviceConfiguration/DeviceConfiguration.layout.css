@@ -1,0 +1,41 @@
+@import '../catalog.layout.css';
+#page-root { min-width: 0; }
+
+.catalog-table td { overflow-wrap: anywhere; }
+.catalog-table th { color: var(--muted); }
+.catalog-table tbody tr:hover { background: var(--bg); }
+.catalog-form small, .catalog-summary { color: var(--muted); }
+@media (min-width: 901px) {
+  .catalog-table th:last-child { width: 10rem; }
+  .catalog-table td:nth-child(3) { font-family: var(--font-mono, monospace); }
+}
+@media (max-width: 540px) {
+  .catalog-actions .nw-btn { flex: 1; }
+  .catalog-summary { line-height: 1.9; }
+}
+
+.device-choices {
+  display: flex;
+  gap: .5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.device-choices button {
+  padding: .8rem 1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.device-choices button:hover, .device-choices button[aria-pressed="true"] {
+  color: var(--primary, #2563eb);
+  border-bottom-color: currentColor;
+  font-weight: 700;
+}
+
+@media (max-width: 540px) {
+  .device-choices { gap: 0; flex-wrap: wrap; }
+  .device-choices button { flex: 1 0 auto; padding-inline: .5rem; }
+}
