@@ -1,67 +1,15 @@
-# Kiến trúc Hệ thống (Architecture)
+# Vòng đời trang và trạng thái MPA
 
-Tài liệu này mô tả **kiến trúc thực tế** của dự án **NetWiz** sau khi chuẩn hóa Application Root về thư mục gốc (`PROJECT_ROOT`).
+[Kiến trúc chung](../architecture.md) quy định ranh giới UI, logic và dữ liệu. [Danh mục màn hình](../screen-list.md) liệt kê 28 URL, quyền và tham số. Mỗi lần chuyển trang, trình duyệt tải HTML mới và tạo lại store trong bộ nhớ.
 
----
+## Từ URL tới giao diện
 
-## 1. Tổng quan thực tế (`CONFIRMED`)
+1. HTML khai báo `data-root` và đọc theme trước khi nạp CSS. Entry gọi [bootPage](../../src/mpa/bootPage.js) với `routeId`, `createLogic` và `mountUI`.
+2. [Guard](../../src/mpa/guard.logic.js) đọc quyền từ [bảng route](../../src/mpa/routes.js). Khi vai trò không hợp lệ, trang chuyển tới `403.html?from=<routeId>`. ID lạ trong bộ điều hướng dẫn tới `404.html`. Máy chủ tĩnh tự xử lý yêu cầu đến tệp không tồn tại.
+3. `bootPage` đồng bộ theme, gắn shell, toast và icon, đọc query rồi nối `logic.subscribe(vm => ui.update(vm))`. Đổi vai trò làm mất quyền sẽ đưa người dùng về trang mặc định của vai trò mới.
+4. [appStore](../../src/store/appStore.js) lưu state, phát các sự kiện `change:state`, `change:role`, `change:display`, `change:api` và `change:toasts`. Trang lắng nghe `storage` từ tab khác và gọi `syncFromApi()` ở nền. Xem [điều kiện nạp và ghi API](./mock-api.md).
 
-- **Application Root duy nhất tại gốc:** `package.json`, `vite.config.js`, `index.html`, `db.json`, `public/`, `src/`.
-- **Bộ CSS tham chiếu độc lập:** [`Design/Style/`](../../Design/Style/README.md) (`tokens.css`, `cyber-academy.css`).
-- **Phạm vi hiện tại (CSE122 Frontend Prototype):** Frontend React + Pure JavaScript (`.js`/`.jsx` + JSDoc `@typedef`) + Pure CSS / CSS Modules + Vite giao tiếp với **Mock API (JSON Server + `db.json`)** qua tầng `src/services/api/`, có cơ chế fallback `localStorage` khi chạy offline. Backend Node.js thật, PostgreSQL, Production Auth và AI API thật **chưa triển khai (`NOT IMPLEMENTED / PLANNED`)**.
-
----
-
-## 2. Chi tiết từng lớp kiến trúc
-
-| Thành phần | Trạng thái | Mô tả thực tế đã xác minh |
-|---|---|---|
-| **App Entry & Router** | `IMPLEMENTED` | `index.html` → `src/app/main.jsx` → `src/app/App.jsx` (`AppProvider` → `AcademyShell` → `PageRouter` **28 `RoutePage`** + RBAC `403`/`404` + `ToastContainer`). |
-| **UI & Layout** | `IMPLEMENTED` | `src/components/layout/AcademyShell/` (thanh điều hướng theo nhóm tối đa 5 mục cấp 1 desktop) & **13 thư mục primitive** trong `src/components/ui/<Name>/` (`<Name>.jsx` + `.module.css`). |
-| **Styling System** | `IMPLEMENTED` | 100% Pure CSS + CSS Modules: `src/styles/{tokens,base,typography,animations,layout,index}.css` (12-color palette, zero Tailwind) + `<PageName>.layout.css`. |
-| **Features (4 vai trò)** | `IMPLEMENTED` | `src/features/{guest,student,lecturer,admin}/{pages,components}/` (`.jsx` + `*.layout.css` / `*.module.css`). |
-| **Services / Mock API Client** | `IMPLEMENTED` | `src/services/api/` (`apiConfig.js`, `apiClient.js`, `courseService.js`, `userService.js`, `noteService.js`, `governanceService.js`, `index.js`). |
-| **Mock Database** | `IMPLEMENTED` | `db.json` ở thư mục gốc, chạy bởi `json-server` (`npm.cmd run mock-api`, cổng `3000`). |
-| **State Management** | `IMPLEMENTED` | `src/store/AppContext.jsx` (`useApp()`) nạp dữ liệu từ JSON Server khi online (`apiStatus = 'connected'`), đồng bộ thao tác CRUD và fallback `localStorage` khi offline. |
-| **Routing & RBAC** | `IMPLEMENTED` | React state `page: RoutePage` + đồng bộ hai chiều `window.location.hash` (`#/<route>`, `#/shared-note/:noteId`; tự bỏ qua khi đang mở `Design/page-preview`), kiểm soát quyền `PUBLIC`/`STUDENT`/`LECTURER`/`ADMIN` → `ForbiddenPage (403)` / `NotFoundPage (404)`. |
-| **Backend / Database / Real Auth** | `NOT IMPLEMENTED` / `PLANNED` | Chưa có Node.js server, PostgreSQL, JWT/OAuth hay RBAC phía server. |
-
----
-
-## 3. Sơ đồ Kiến trúc Hiện tại
-
-```mermaid
-flowchart TD
-    Browser["Người dùng (Trình duyệt)"] --> Entry["index.html → src/app/main.jsx"]
-    Entry --> App["src/app/App.jsx (AppProvider)"]
-
-    subgraph FRONTEND["IMPLEMENTED: Frontend SPA (src/)"]
-        App --> Shell["components/layout/AcademyShell/AcademyShell.jsx"]
-        Shell --> Router["app/router/PageRouter.jsx (28 Views + RBAC 403/404)"]
-        Router --> Features["features/{guest,student,lecturer,admin}/"]
-        UI["components/ui/ (13 Primitives)"] -.-> Shell
-        UI -.-> Features
-        App --> Store["store/AppContext.jsx"]
-        Store --> LocalStorage[("Browser localStorage (Fallback)")]
-        Seed["data/mockData.js + constants/* + domain/*"] --> Store
-        Store --> ApiLayer["services/api/ (apiClient + Domain Services)"]
-    end
-
-    subgraph MOCKAPI["IMPLEMENTED: Local Mock API"]
-        ApiLayer -- "HTTP REST (http://localhost:3000)" --> JsonServer["JSON Server (npm run mock-api)"]
-        JsonServer --> DbJson[("db.json")]
-    end
-
-    subgraph PLANNED["PLANNED / NOT IMPLEMENTED"]
-        ProdAPI["Production Backend & PostgreSQL & Real Auth"]
-    end
-
-    ApiLayer -. "Thay thế ở giai đoạn sau" .-> ProdAPI
-```
-
----
-
-## 4. Khóa `localStorage` (`CONFIRMED`)
+## Khóa localStorage
 
 | Key | Mục đích | Giá trị |
 |---|---|---|
@@ -74,6 +22,10 @@ flowchart TD
 | `netwiz_student_packet_scenarios_v1` | Kịch bản mô phỏng gói tin tùy chỉnh (`PacketSimulation`) | JSON |
 | `netwiz_student_calc_submissions_v1` | Nháp & bài nộp bài tập CIDR/Subnet (`NetworkCalculation`) | JSON |
 | `netwiz_student_flashcards_v1` | Trạng thái thuộc thẻ giao thức (`ProtocolFlashcards`) | JSON |
-| `netwiz_lecturer_topologies_v1` | Thư viện tô pô mẫu của giảng viên (`LecturerTopologyBuilder`) | JSON |
-| `netwiz_lecturer_exercises_v1` | Bài tập giảng viên xây dựng (`LecturerExerciseBuild`) | JSON |
-| `netwiz_lecturer_grading_v1` | Điểm & nhận xét chấm bài (`LecturerGrading`) | JSON |
+| `netwiz_mpa_registered_accounts_v1` | Tài khoản đăng ký mô phỏng và giá trị băm mật khẩu | JSON |
+
+Điểm chấm và mẫu tô pô của giảng viên nằm trong state chung (`lecturerSubmissions`, `lecturerTopologyTemplates`). Trang tạo bài tập dùng `questions` và cấu hình Boss của chương. Các khóa riêng của phòng Lab sinh viên không tự chuyển thành bài nộp của giảng viên.
+
+## Phạm vi phiên
+
+Các trang cần cùng origin để đọc chung dữ liệu cục bộ. Khi đổi cổng giữa Vite dev và preview, trình duyệt dùng vùng lưu trữ khác. Trên GitHub Pages, liên kết chỉ mang ID. Người nhận cần có bản ghi tương ứng trong dữ liệu của họ.

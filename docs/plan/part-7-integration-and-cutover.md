@@ -1,5 +1,7 @@
 # Phần 7 — Tích hợp, gỡ React và nghiệm thu phát hành
 
+> **Đã hoàn tất chuyển đổi MPA.** Đây là kế hoạch lịch sử. Các ô bàn giao, lệnh chuyển đổi và ví dụ phản ánh giai đoạn triển khai. Tra [quy trình hiện hành](../workflow.md) và [kết quả bàn giao](../../PROJECT_PROGRESS.md).
+
 > **Thuộc bộ kế hoạch:** [Kế hoạch tổng thể](./README.md)  
 > **Người phụ trách:** ___ (bạn điền khi giao việc)  
 > **Nhánh gợi ý:** `refactor/mpa-cutover`  

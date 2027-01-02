@@ -1,6 +1,6 @@
 # NetWiz // Finalized Style Package (`Design/Style/`)
 
-Thư mục này lưu giữ bộ style CSS chuẩn đã chốt để tái sử dụng độc lập hoặc tham chiếu cho các quy chuẩn trong [`src/styles/index.css`](../../src/styles/index.css).
+Gói CSS này lưu thiết kế tham khảo từ giai đoạn demo. Khi sửa ứng dụng MPA, dùng [tokens.css của ứng dụng](../../src/styles/tokens.css) và [index.css](../../src/styles/index.css). Hai bộ CSS được lưu riêng và có thể khác giá trị màu.
 
 ## Thành phần
 

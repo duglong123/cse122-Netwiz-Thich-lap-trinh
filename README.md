@@ -31,8 +31,8 @@ NetWiz giúp sinh viên tiếp cận kiến thức Mạng máy tính qua bài gi
 - **Kiến trúc tách biệt `UI !== Logic`:** Mọi trang tách 3 file `<Page>.logic.js` (thuần logic, chạy được trên Node.js), `<Page>.ui.js` (chỉ render DOM & bắt sự kiện) và `<Page>.entry.js` (nối qua `bootPage`).
 - **3 nhóm component chuẩn hóa:** 6 CSS primitive phẳng `.nw-*` (`src/styles/components.css`), nhóm khung/phản hồi dùng chung (`AcademyShell`, `ToastContainer`, `DataFeedback`, `icons.ui.js`) và 9 widget tương tác theo mẫu factory `create<Widget>(el, props, events)` (`update`/`destroy`).
 - **Đồng thuận 100% khóa học chung:** Chỉnh sửa bài học `published` trên khóa nhiều giảng viên tạo `ChangeProposal`, chỉ công bố khi tất cả giảng viên đồng ý.
-- **Ranh giới Admin & Quyền riêng tư:** Admin chỉ đọc kiến thức, không tự sửa nội dung; ghi chú sinh viên mặc định `private`, ẩn hoàn toàn khỏi Giảng viên/Admin.
-- **Game & Tái đấu Boss:** 1 Hero duy nhất (`Aegis-01`); đánh Boss lại giữ câu sai kèm giải thích và hoán đổi câu đã đúng sang câu mới cùng `knowledgeObjective`.
+- **Ranh giới Admin & Quyền riêng tư:** Admin chỉ đọc kiến thức, không tự sửa nội dung; ghi chú mặc định `private`. Trang giảng viên và quản trị không hiển thị ghi chú riêng tư. Xem [giới hạn khi chia sẻ và đổi tài khoản demo](./docs/requirements/business-requirements.md).
+- **Game & Tái đấu Boss:** 1 Hero duy nhất (`Aegis-01`); đánh Boss lại giữ câu sai kèm giải thích và ưu tiên đổi câu đã đúng sang câu mới cùng `knowledgeObjective`.
 
 Chi tiết quy tắc xem tại [`docs/requirements/business-requirements.md`](./docs/requirements/business-requirements.md).
 
@@ -59,7 +59,7 @@ npm.cmd run mock-api
 npm.cmd run dev
 ```
 
-*(Nếu chỉ chạy `npm.cmd run dev` hoặc `npm.cmd run preview`, ứng dụng tự chuyển sang chế độ `API: Offline (Local)` dùng `localStorage` + `src/data/mockData.js`.)*
+Khi không kết nối được JSON Server, footer hiện `Mock API · offline`. Ứng dụng dùng dữ liệu cục bộ hoặc `src/data/mockData.js`. Phiên đã lưu vẫn được ưu tiên khi kết nối lại. Xem [phạm vi đồng bộ](./docs/technical-knowledge/mock-api.md).
 
 Build production (28 file HTML MPA trong `dist/`) & xem thử tĩnh:
 
@@ -127,7 +127,10 @@ NetWiz/
 
 ---
 
-## 8. Contributors
+## 8. Nhóm thực hiện
 
+Phân công chi tiết và minh chứng theo trang được ghi trong [bảng phân công](./docs/team-assignment.md).
+
+- Nông Tiến Dũng — Guest, Student và các phòng thực hành.
 - [Nguyễn Phương Đông (@DongNP-27)](https://github.com/DongNP-27) — Lecturer, Mock API và Review Pull Request.
 - [Khuất Quang Huy (@khuat-huy)](https://github.com/khuat-huy) — Admin, tích hợp hệ thống và QA.

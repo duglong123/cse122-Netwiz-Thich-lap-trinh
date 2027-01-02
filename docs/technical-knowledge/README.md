@@ -8,8 +8,8 @@ Thư mục này lưu trữ tài liệu kỹ thuật phản ánh đúng kiến tr
 
 | Tài liệu | Mục đích |
 |---|---|
-| [`architecture.md`](./architecture.md) | Kiến trúc Frontend SPA tại thư mục gốc (`src/`), tầng `services/api/`, Mock API (`db.json`) và `localStorage` fallback. |
-| [`component-architecture.md`](./component-architecture.md) | Phân tách Layout Shell, Shared UI (`src/components/ui/`) và Feature Pages/Components (`src/features/`). |
+| [`architecture.md`](./architecture.md) | Vòng đời trang MPA, store, sự kiện và khóa lưu trữ. Xem thêm [quy tắc kiến trúc](../architecture.md). |
+| [`component-architecture.md`](./component-architecture.md) | CSS dùng chung, shell, phản hồi và vòng đời 9 widget. |
 | [`data-model.md`](./data-model.md) | Mô hình dữ liệu hiện có trong `src/types/index.js` & `db.json`, cùng mô hình đề xuất cho Backend tương lai. |
 | [`mock-api.md`](./mock-api.md) | Đặc tả `db.json`, các endpoints JSON Server, `apiClient` và cách chạy 2 terminal (`mock-api` + `dev`). |
 | [`tech-stack.md`](./tech-stack.md) | Công nghệ, phiên bản gói thực tế (`package-lock.json`) và quy ước CLI trên Windows. |
