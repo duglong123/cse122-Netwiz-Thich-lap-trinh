@@ -81,8 +81,12 @@ test('Admin MPA guards, metrics, filters, decisions and reload', () =>
       await page.reload();
       await first.waitFor();
       assert.equal(await first.locator('h2').innerText(), original);
-      const lesson = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).courses[0].chapters[0].lessons[0], key);
-      assert.equal(lesson.moderation.status, status);
+      const log = (await (await fetch(apiUrl + '/moderationLogs')).json()).at(-1);
+      assert.equal(log.moderation.status, status);
+      const expected = { warned: 'Cảnh báo', locked: 'Đã khóa', normal: 'Bình thường' }[status];
+      assert.match(await first.locator('p').innerText(), new RegExp('^' + expected));
+      const course = await (await fetch(apiUrl + '/courses/' + log.courseId)).json();
+      const lesson = course.chapters.find(c => c.id === log.chapterId).lessons.find(l => l.id === log.lessonId);
       assert.equal(lesson.content, state.courses[0].chapters[0].lessons[0].content);
     }
     await page.setViewportSize({ width: 390, height: 844 });
@@ -91,5 +95,5 @@ test('Admin MPA guards, metrics, filters, decisions and reload', () =>
       await page.waitForSelector('#page-root h1');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
-    assert.match(await page.locator('.admin-events li').first().innerText(), /Khôi phục/);
+    await page.locator('.admin-events li').first().filter({ hasText: 'Khôi phục' }).waitFor();
   }));

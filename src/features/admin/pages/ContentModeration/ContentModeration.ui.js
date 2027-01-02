@@ -22,6 +22,7 @@ export function mountUI(root, actions) {
   function confirm(row, action, title) {
     const input = h('textarea', { rows: 3, required: action !== 'unlock' });
     const error = h('p', { role: 'alert' });
+    let busy = false;
     modal = createConfirmDialog(root, {
       isOpen: true, title, confirmLabel: 'Xác nhận',
       content: h('div', { className: 'review-confirm' }, [
@@ -30,9 +31,13 @@ export function mountUI(root, actions) {
         error,
       ]),
     }, {
-      onClose: close,
-      onConfirm() {
-        const message = actions.moderate(row, action, input.value);
+      onClose() { if (!busy) close(); },
+      async onConfirm() {
+        if (busy) return;
+        busy = true;
+        error.textContent = '';
+        const message = await actions.moderate(row, action, input.value);
+        busy = false;
         if (!message) return close();
         error.textContent = message;
         input.focus();
@@ -51,8 +56,10 @@ export function mountUI(root, actions) {
   }
 
   return {
-    update({ filter, rows }) {
+    update({ filter, rows, loading, error }) {
       tabs.update({ items, activeId: filter });
+      if (loading) return list.replaceChildren(h('p', { role: 'status' }, 'Đang tải học liệu…'));
+      if (error) return list.replaceChildren(h('p', { role: 'alert' }, error), button('Thử lại', actions.load));
       list.replaceChildren(...rows.map(row => h('article', {}, [
         h('small', {}, row.context),
         h('h2', {}, row.title),

@@ -1,5 +1,5 @@
 import { userService } from '../../../../services/api/userService.js';
-import { courseService } from '../../../../services/api/courseService.js';
+import { loadAdminLearningData } from '../adminData.js';
 
 export function dashboard(state) {
   const accounts = state.demoAccounts ?? [
@@ -32,23 +32,21 @@ export function createLogic({ store, navigateTo }) {
     },
     subscribe(render) {
       let active = true;
-      let accounts, courses;
+      let accounts, learningData;
       function refresh() {
         const state = store.state;
-        // Preserve local lessons and moderation. Include newly created API courses only here.
-        const known = new Set(state.courses.map(course => course.id));
         render(dashboard({
           ...state,
+          ...learningData,
           demoAccounts: accounts ?? state.demoAccounts,
-          courses: courses ? [...state.courses, ...courses.filter(c => !known.has(c.id))] : state.courses,
         }));
       }
       refresh();
       const stop = store.subscribeEvent('change:state', refresh);
-      Promise.allSettled([userService.getUsers(), courseService.getCourses()]).then(([users, catalog]) => {
+      Promise.allSettled([userService.getUsers(), loadAdminLearningData()]).then(([users, catalog]) => {
         if (!active) return;
         if (Array.isArray(users.value)) accounts = users.value;
-        if (Array.isArray(catalog.value)) courses = catalog.value;
+        if (catalog.status === 'fulfilled') learningData = catalog.value;
         refresh();
       });
       return () => { active = false; stop(); };

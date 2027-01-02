@@ -10,6 +10,7 @@ test('Only Dashboard sees fresh account and course counts. Shared state is uncha
   const before = structuredClone(state);
   const db = {
     users: [{ role: 'student', disabled: true }, { role: 'admin' }],
+    moderationLogs: [],
     courses: [...state.courses, { id: 'qa', chapters: [] }],
   };
   t.mock.method(globalThis, 'fetch', async url => Response.json(db[new URL(url).pathname.slice(1)]));

@@ -1,11 +1,12 @@
+import { loadAdminLearningData } from '../adminData.js';
 import { governanceService } from '../../../../services/api/governanceService.js';
 import { nowFormatted } from '../../../../utils/date.js';
 
 // Keep the moderation snapshot on the log for fetchBootstrapData to replay.
-export function moderate(store, row, action, input) {
+async function moderate(store, { courses }, row, action, input) {
   if (store.state.role !== 'admin') return 'Cần quyền quản trị.';
   const { courseId, chapterId, lessonId } = row;
-  const course = store.state.courses.find(c => c.id === courseId);
+  const course = courses.find(c => c.id === courseId);
   const chapter = course?.chapters.find(c => c.id === chapterId);
   const lesson = chapter?.lessons.find(l => l.id === lessonId);
   const previous = lesson?.moderation ?? {};
@@ -36,20 +37,7 @@ export function moderate(store, row, action, input) {
     id: crypto.randomUUID(), courseId, chapterId, lessonId, actorName, timestamp, action, reason,
     targetLabel: course.title + ' › Chương ' + chapter.order + ' › ' + lesson.title, moderation,
   };
-  store.updateState(state => ({
-    ...state,
-    courses: state.courses.map(c => c !== course ? c : {
-      ...c, chapters: c.chapters.map(ch => ch !== chapter ? ch : {
-        ...ch, lessons: ch.lessons.map(l => l === lesson ? { ...l, moderation } : l),
-      }),
-    }),
-    moderationLogs: [entry, ...state.moderationLogs],
-  }));
-  if (store.apiStatus === 'connected') {
-    void store.persistRemote(() => governanceService.createModerationLog(entry));
-  } else {
-    store.addToast({ type: 'warning', title: 'Đã lưu trên trình duyệt, chưa đồng bộ API.' });
-  }
+  await governanceService.createModerationLog(entry);
   return '';
 }
 
@@ -78,18 +66,47 @@ export function selectLessons({ courses }, filter = 'all', query = '') {
 }
 
 export function createLogic({ store }) {
-  let query = '', filter = 'all', render;
-  const refresh = () => render({ filter, rows: selectLessons(store.state, filter, query) });
+  let query = '', filter = 'all', render, data, loading = false, error = '', busy = false;
+  const refresh = () => render?.({
+    filter, rows: data ? selectLessons(data, filter, query) : [], loading, error,
+  });
+  async function load() {
+    loading = true;
+    error = '';
+    refresh();
+    try {
+      data = await loadAdminLearningData();
+    } catch {
+      error = 'Không thể tải học liệu và nhật ký từ Mock API.';
+    } finally {
+      loading = false;
+      refresh();
+    }
+  }
   return {
     actions: {
-      moderate: (row, action, reason) => moderate(store, row, action, reason),
+      load,
+      async moderate(row, action, reason) {
+        if (busy || loading || error || !data) return 'Vui lòng tải lại học liệu.';
+        busy = true;
+        try {
+          const current = await loadAdminLearningData();
+          const message = await moderate(store, current, row, action, reason);
+          await load();
+          return message;
+        } catch {
+          return 'Không thể xác nhận đã lưu kiểm duyệt. Hãy tải lại trước khi thử lại.';
+        } finally {
+          busy = false;
+        }
+      },
       search(value) { query = value; refresh(); },
       filter(value) { filter = value; refresh(); },
     },
     subscribe(listener) {
       render = listener;
-      refresh();
-      return store.subscribeEvent('change:state', refresh);
+      void load();
+      return () => { render = undefined; };
     },
   };
 }
