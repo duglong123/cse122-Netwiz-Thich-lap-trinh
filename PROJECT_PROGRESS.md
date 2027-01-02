@@ -11,7 +11,7 @@
 | **Tên dự án** | NetWiz – Project: Superhero (CSE122 Frontend Prototype) |
 | **Mục tiêu** | Nền tảng hỗ trợ giảng dạy và học tập môn Mạng máy tính cho 4 vai trò (**Guest, Student, Lecturer, Admin**), kết hợp quản lý học liệu, lớp học, đồng thuận khóa học chung và Gamification. |
 | **Giai đoạn hiện tại** | **Phase 4: Pure HTML5 / CSS3 / Vanilla JavaScript Multi-Page Application (28 MPA pages, Zero React)** |
-| **Trạng thái tổng thể** | Đã hoàn tất chuyển đổi toàn bộ 28 trang MPA (Phần 1–7), gỡ bỏ hoàn toàn React, JSX, CSS Modules và toàn bộ runtime dependencies (`dependencies` trống; `devDependencies` chỉ còn `vite` và `json-server`). Toàn bộ 5 kiểm định kiến trúc đều đạt chuẩn (0 JSX/CSS Module, 0 import React, 0 truy cập DOM trong logic/domain/store/routes, 0 import store/api/domain trong UI, 0 `rgba()`/`color-mix()`, 0 `#hex` ngoài `tokens.css`). |
+| **Trạng thái tổng thể** | Đã hoàn tất chuyển đổi toàn bộ 28 trang MPA (Phần 1–7), gỡ React, JSX, CSS Modules khỏi `src/` và bỏ toàn bộ runtime dependencies (không khai báo `dependencies`; `devDependencies` chỉ còn `vite` và `json-server`). Toàn bộ 5 kiểm định kiến trúc đều đạt chuẩn (0 JSX/CSS Module, 0 import React, 0 truy cập DOM trong logic/domain/store/routes, 0 import store/api/domain trong UI, 0 `rgba()`/`color-mix()`, 0 `#hex` ngoài `tokens.css`). |
 | **Các module chính** | `index.html`, `pages/{shared,guest,student,lecturer,admin}/*.html` (28 trang), `src/mpa/`, `src/components/{layout/AcademyShell/,ui/}`, `src/features/{shared,guest,student,lecturer,admin}/`, `src/domain/`, `src/services/api/`, `src/store/appStore.js`, `src/styles/`, `src/types/` (JSDoc), `db.json`, `tests/`. |
 
 ---
@@ -31,7 +31,7 @@
 | `TASK-007` | Chuẩn hóa Application Root tại gốc & Modular hóa `src/` | `COMPLETED` | `package.json`, `src/app/`, `src/components/`, `src/features/`, `src/utils/` tại root; `npm.cmd run typecheck` & `build` xanh | `2026-12-02` |
 | `TASK-008` | Tập trung Mock Data (`db.json`) & Mock API (JSON Server + `src/services/api/`) | `COMPLETED` | `db.json` + `json-server@1.0.0-beta.15` + `apiClient` & 4 domain services; xác minh live CRUD `GET/POST/PATCH/PUT/DELETE` | `2026-12-02` |
 | `TASK-009` | Chuyển đổi toàn bộ dự án sang Pure JS (`.js`/`.jsx` + JSDoc) & Pure CSS + CSS Modules | `COMPLETED` | Gỡ bỏ `typescript`/`tailwindcss`, `vite.config.js` build sạch (`1645 modules`), browser check pass 4 vai trò & 3 viewport | `2026-12-16` |
-| `TASK-010` | Thiết lập Linter & Automated Tests (Unit / E2E) | `NOT_STARTED` | Chưa cài ESLint, Prettier, Vitest hoặc Playwright (`test-plan.md` đã có) | `2026-12-02` |
+| `TASK-010` | Linter và kiểm thử tự động | `IN_PROGRESS` | Hai tệp test Node đã chạy 21/21 tại mốc MPA. Chưa có ESLint, Prettier hay bộ chạy E2E cố định trong npm. Xem [kế hoạch](./docs/quality/test-plan.md). | `2027-01-03` |
 | `TASK-011` | Backend Server, PostgreSQL & Production Auth *(Ngoài phạm vi CSE122 hiện tại)* | `NOT_STARTED` | Chưa triển khai theo giới hạn phạm vi prototype | `2026-12-02` |
 | `TASK-012` | Bổ sung UI primitives (`TopologyBoard`, `SortableList`, `TextLink`, `FileDropzone`) & chuẩn hóa `ComponentLab` (2 nhóm thu gọn, mới nhất lên đầu) / `PagePreview` | `COMPLETED` | `src/components/ui/` (13 primitives), `Design/component-lab/`, `Design/page-preview/` | `2026-12-20` |
 | `TASK-013` | Xây dựng & tích hợp đủ 28 route vào `PageRouter.jsx` (RBAC `403`/`404`, hash routing, `LoginPage`/`RegisterPage` thay `LoginModal`, nav nhóm trên `AcademyShell`, 4 Student Labs, 5 trang Lecturer mới) | `COMPLETED` | `npm.cmd run build` (`1692 modules`), audit tĩnh/RBAC/link & kiểm thử Chrome headless (`0` lỗi JS, `37/37` viewport pass) | `2026-12-20` |
@@ -53,6 +53,8 @@
 ---
 
 ## 4. Recent Activity
+
+> Các đường dẫn, công nghệ và số liệu trong từng mục phản ánh thời điểm ghi nhận. Xem [kiến trúc hiện hành](./docs/architecture.md) và [danh mục trang](./docs/screen-list.md) khi phát triển.
 
 ## 2026-11-25
 
@@ -133,7 +135,7 @@
 ## 2026-12-28
 
 ### Completed
-- **Thêm UI primitive `ImageFigure` & `ImageTextLayout`:** Tạo [`src/components/ui/ImageFigure/ImageFigure.jsx`](./src/components/ui/ImageFigure/ImageFigure.jsx) và `ImageFigure.module.css` (tổng `14` UI primitives trong `src/components/ui/`), hỗ trợ:
+- **Thêm UI primitive `ImageFigure` & `ImageTextLayout`:** Tạo `src/components/ui/ImageFigure/ImageFigure.jsx` (bản SPA, nay là [ImageFigure.ui.js](./src/components/ui/ImageFigure/ImageFigure.ui.js)) và `ImageFigure.module.css` (tổng `14` UI primitives trong `src/components/ui/`), hỗ trợ:
   - Hiển thị ảnh độc lập (`ImageFigure`): `label`, `caption`, `aspectRatio`, `fit`, `align`, `maxWidth`, `framed`, `zoomable` (Lightbox qua `createPortal` kèm focus trap/`Escape`), skeleton tải ảnh, trạng thái rỗng, fallback lỗi kèm nút **Thử tải lại** và kiểm tra URL an toàn `getSafeImageSrc`.
   - Bố cục chữ & ảnh kiểu sách giáo khoa / Word (`ImageTextLayout`): chế độ `split` (2 cột CSS Grid hoặc xếp chồng `top`/`bottom`) và `wrap` (chảy chữ bao quanh ảnh kiểu MS Word Square Wrap qua `float`), tự co giãn 1 cột bằng `@container` và `@media`.
 - **Nối vào Component Lab để cô lập & review:** Thêm mục `ImageFigure` (`NEW`, mặc định mở) ở đầu `SHARED_SECTIONS` trong `Design/component-lab/ComponentLab/ComponentLab.jsx`, cập nhật `Tất cả UI` thành `14` (chưa nối vào các màn hình `src/features/`).
@@ -173,13 +175,29 @@
 
 ---
 
+## 2027-01-03
+
+### Đồng bộ tài liệu sau chuyển đổi
+
+- Đối chiếu 46 tệp Markdown của `origin/dev` tại `c0e228f` với mã nguồn. Cập nhật hướng dẫn MPA, nghiệp vụ, kiểm thử, thiết kế, dữ liệu, bảng phân công và nhãn lịch sử. [Danh mục trang](./docs/screen-list.md) là bảng tra đường dẫn cho 28 trang.
+- `git diff --check` không báo lỗi. Đã đối chiếu đường dẫn liên kết nội bộ với cây Git. Đợt này chỉ sửa tài liệu. Các kết quả chạy ứng dụng và kiểm thử ngày 01/01 thuộc lần bàn giao trước.
+
+### Next Steps
+
+- Chốt phạm vi Admin so với mục tiêu O2, đối chiếu video từng màn hình được duyệt và hoàn thiện [báo cáo sử dụng AI](./docs/Usage/ai-usage-report.md).
+- Xử lý các giới hạn nghiệp vụ bên dưới và đồng bộ tham số `courseId` của trang học với bảng route.
+
+---
+
 ## 5. Open Issues
 
 ### Bugs chưa xử lý
 - **`BUG-004` (High):** `saveLessonOrPropose` mới kích hoạt quy tắc đồng thuận 100% khi sửa `Lesson` `published` đã có; các thao tác sửa cấu trúc/câu hỏi/Boss khác trên khóa học chung vẫn ghi trực tiếp.
+- **`BUG-006`** Trang chia sẻ vẫn nhận cờ cũ `isShared: true` khi ghi chú có `visibility: private`.
+- **`BUG-007`** Bộ câu hỏi Boss chưa loại câu bị vô hiệu hóa hoặc lưu trữ. Xem [nhật ký lỗi](./docs/project-experience/bug-and-fix-log.md).
 
 ### Technical Debt & Gaps
-- Dữ liệu tạo mới ở các trang mới (`TopicFeedback`, `TopologyEditor`, `PacketSimulation`, `NetworkCalculation`, `ProtocolFlashcards`, `LecturerTopologyBuilder`, `LecturerExerciseBuild`, `LecturerGrading`) hiện lưu tạm trong `localStorage`, chưa đồng bộ lên endpoint tương ứng trong `db.json`.
+- Góp ý, tài khoản đăng ký, bốn Lab, mẫu tô pô và kết quả chấm bài lưu cục bộ. Trang biên soạn ghi câu hỏi qua API khi kết nối, còn cấu hình Boss lưu cục bộ. Xem [phạm vi đồng bộ](./docs/technical-knowledge/mock-api.md).
 - Các nhánh ghi `toggleLessonComplete`, `completeMission`, `recordBossAttemptResult`, `voteProposal` cập nhật `localStorage` ngay lập tức nhưng chưa đẩy đầy đủ lên endpoint `/meta` và `/proposals` của `db.json` (hiện `createNote`, `updateNote`, `deleteNote`, `createClassroom`, `createCourse`, `upsertQuestion`, `deleteQuestion`, `createModerationLog` đã đồng bộ trực tiếp).
 - Chưa có ESLint, Prettier hay E2E runner cố định cấu hình trong `package.json` (đã có `tests/core.test.js` & `tests/guest-student.logic.test.js` chạy `21/21` pass bằng `node --test`).
 - Các nhánh `createClassroom`, `createCourse`, `upsertQuestion` trong `src/store/appStore.js` chưa đồng bộ ngược `id` tự sinh từ `json-server@1.0.0-beta.15` giống `createNote` vừa sửa.

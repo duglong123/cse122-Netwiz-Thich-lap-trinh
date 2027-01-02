@@ -29,6 +29,8 @@
 
 ### 2.2. Vai trò Sinh viên (Student) — 8 trang (`access: 'student'`)
 
+Cột query ghi tham số khai báo tại `routes.js`. [Logic trang học](../src/features/student/pages/LearningInterface/LearningInterface.logic.js) còn đọc `courseId` do trang xem trước truyền vào. Tham số này chưa được liệt kê trong bảng route.
+
 | # | `routeId` | Đường dẫn HTML | Query params | Module (`src/features/student/pages/`) |
 |---|---|---|---|---|
 | 9 | `student-dashboard` | `pages/student/dashboard.html` | — | `StudentDashboard/` |
@@ -83,9 +85,11 @@
 
 ## 4. Định nghĩa hoàn thành mỗi màn hình (Definition of Done)
 
+Các dấu tích kỹ thuật dưới đây ghi nhận [đợt bàn giao MPA ngày 01/01/2027](../PROJECT_PROGRESS.md). Dùng [checklist hồi quy](./quality/testing-checklist.md) cho từng thay đổi sau đó.
+
 - [x] HTML ngữ nghĩa (không JSX), gắn CSS layout riêng
 - [x] Tách rõ `<Page>.logic.js` (0 DOM), `<Page>.ui.js` (0 store/api/domain), `<Page>.entry.js`
 - [x] CSS thuần dùng token 12 màu phẳng (`src/styles/tokens.css`, 0 `rgba()`, 0 `color-mix()`, 0 `#hex` cứng)
 - [x] Tương tác thực, validation và RBAC guard (`src/mpa/guard.logic.js`)
-- [x] Hoạt động cả Online (`json-server`) lẫn Offline tĩnh (`localStorage` fallback)
+- [x] Đã kiểm tra các luồng mẫu khi bật Mock API và khả năng tải 28 trang khi tắt API. [Một số thao tác chỉ lưu cục bộ](./technical-knowledge/mock-api.md)
 - [ ] Video OBS giảng giải từng màn hình khi bảo vệ (theo phân công SV1–SV3)

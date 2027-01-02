@@ -21,7 +21,7 @@
 
 - **Lĩnh vực:** Giáo dục đại học / Khoa học Máy tính – Giảng dạy và học tập môn **Mạng máy tính** (kiến trúc phân tầng OSI/TCP/IP, giao thức, địa chỉ IP/subnet, sơ đồ tô pô, định tuyến, luồng gói tin).
 - **Tóm tắt sản phẩm (`BTL-23`):** NetWiz giúp **giảng viên** dựng học liệu trực quan (bài giảng phân tầng, bộ bài tập cổng/giao thức, sơ đồ tô pô mẫu) và giúp **sinh viên** hiểu sâu qua vẽ sơ đồ tô pô mạng, mô phỏng luồng gói tin khi truyền dữ liệu qua các lớp, và bài tập tính toán (subnet, cổng, địa chỉ IP).
-- **Mở rộng thực tế trong mã nguồn hiện tại (`src/`):** Nguyên mẫu Frontend hiện có ([`src/`](../src/app/App.jsx)) tích hợp thêm hướng **Gamification (Project: Superhero)** với nhân vật `Aegis-01`, `NetworkInspector` (mô phỏng đóng gói 4 tầng và bắt tay 3 bước TCP / CIDR) và `BossBattle` kèm lời giải thích đáp án.
+- **Mở rộng thực tế trong mã nguồn hiện tại (`src/`):** Nguyên mẫu Frontend hiện có ([`src/`](../src/)) tích hợp thêm hướng **Gamification (Project: Superhero)** với nhân vật `Aegis-01`, `NetworkInspector` (xem từng bước và lớp gói tin) và `BossBattle` kèm lời giải thích đáp án.
 
 ---
 
@@ -48,7 +48,9 @@ Mạng máy tính có nhiều khái niệm "ẩn" khiến người học khó h�
 
 ---
 
-## 5. Đối tượng sử dụng & Hành trình tổng quát
+## 5. Đối tượng sử dụng và hành trình đề xuất
+
+> **Chênh lệch với mục tiêu O2.** [Bản MPA hiện hành](./screen-list.md) có 2 trang Admin, dưới mục tiêu tối thiểu 3 trang mỗi vai trò. Admin hiện xem Dashboard và kiểm duyệt bài học. Quản lý tài khoản, cấu hình thiết bị và chương trình bên dưới thuộc đề xuất ban đầu. Nhóm cần xác nhận lại phạm vi khi duyệt đề.
 
 | Vai trò | Trách nhiệm chính |
 |---|---|
@@ -79,14 +81,14 @@ Bảng điều khiển / báo cáo / hoàn tất
 
 ## 6. Kỹ năng truyền đạt kiến thức trực quan (Điểm nhấn sáng tạo)
 
-Theo mục 11 của `NetWiz.md`, sản phẩm tập trung vào tối thiểu 3 cách truyền đạt kiến thức trực quan gắn với môn Mạng máy tính:
+Theo mục 11 của đề xuất gốc BTL-23, sản phẩm tập trung vào tối thiểu 3 cách truyền đạt kiến thức trực quan gắn với môn Mạng máy tính:
 
 | Phương pháp trực quan | Mô tả theo `BTL-23` | Trạng thái hiện tại trong `src/` |
 |---|---|---|
-| **1. Mô phỏng luồng gói tin từng bước** | Diễn hoạt gói dữ liệu qua Application → Transport → Network → Data Link trên máy gửi, qua router và mở gói ở máy nhận, có điều khiển tiến/lùi. | `IMPLEMENTED` qua [`PacketSimulation.jsx`](../src/features/student/pages/PacketSimulation/PacketSimulation.jsx), [`PacketPreview.jsx`](../src/features/guest/pages/PacketPreview/PacketPreview.jsx) và [`NetworkInspector.jsx`](../src/features/student/components/NetworkInspector/NetworkInspector.jsx). |
-| **2. Sơ đồ tô pô kéo–thả tương tác (SVG/Canvas)** | Kéo PC, switch, router lên canvas, nối dây, chọn giao thức và gợi ý lỗi (chưa cấu hình IP, mất liên kết). | `IMPLEMENTED` qua [`TopologyEditor.jsx`](../src/features/student/pages/TopologyEditor/TopologyEditor.jsx), [`LecturerTopologyBuilder.jsx`](../src/features/lecturer/pages/LecturerTopologyBuilder/LecturerTopologyBuilder.jsx) và [`TopologyBoard.jsx`](../src/components/ui/TopologyBoard/TopologyBoard.jsx) *(lưu tạm `localStorage`)*. |
-| **3. Bảng tính subnet tương tác + giải thích bit** | Nhập IP/subnet mask để tính network, broadcast, số host hợp lệ và minh họa nhị phân. | `IMPLEMENTED` qua [`NetworkCalculation.jsx`](../src/features/student/pages/NetworkCalculation/NetworkCalculation.jsx) và [`subnetCalculator.js`](../src/domain/subnetCalculator.js) *(lưu tạm `localStorage`)*. |
-| **4. Thẻ flashcard & trắc nghiệm nhanh cổng/giao thức** | Flashcard số cổng (HTTP 80, HTTPS 443, FTP 21, DNS 53...) kèm đố nhanh. | `IMPLEMENTED` qua [`ProtocolFlashcards.jsx`](../src/features/student/pages/ProtocolFlashcards/ProtocolFlashcards.jsx) và [`protocolDeck.js`](../src/constants/protocolDeck.js) *(lưu tạm `localStorage`)*. |
+| **1. Mô phỏng luồng gói tin từng bước** | Diễn hoạt gói dữ liệu qua Application → Transport → Network → Data Link trên máy gửi, qua router và mở gói ở máy nhận, có điều khiển tiến/lùi. | `IMPLEMENTED` qua [`PacketSimulation.logic.js`](../src/features/student/pages/PacketSimulation/PacketSimulation.logic.js), [`PacketPreview.logic.js`](../src/features/guest/pages/PacketPreview/PacketPreview.logic.js) và [`NetworkInspector.ui.js`](../src/features/student/components/NetworkInspector/NetworkInspector.ui.js). |
+| **2. Sơ đồ tô pô kéo–thả tương tác (SVG/Canvas)** | Kéo PC, switch, router lên canvas, nối dây, chọn giao thức và gợi ý lỗi (chưa cấu hình IP, mất liên kết). | `IMPLEMENTED` qua [`TopologyEditor.logic.js`](../src/features/student/pages/TopologyEditor/TopologyEditor.logic.js), [`LecturerTopologyBuilder.logic.js`](../src/features/lecturer/pages/LecturerTopologyBuilder/LecturerTopologyBuilder.logic.js) và [`TopologyBoard.ui.js`](../src/components/ui/TopologyBoard/TopologyBoard.ui.js) *(lưu tạm `localStorage`)*. |
+| **3. Bảng tính subnet tương tác + giải thích bit** | Nhập IP/subnet mask để tính network, broadcast, số host hợp lệ và minh họa nhị phân. | `IMPLEMENTED` qua [`NetworkCalculation.logic.js`](../src/features/student/pages/NetworkCalculation/NetworkCalculation.logic.js) và [`subnetCalculator.js`](../src/domain/subnetCalculator.js) *(lưu tạm `localStorage`)*. |
+| **4. Thẻ flashcard & trắc nghiệm nhanh cổng/giao thức** | Flashcard số cổng (HTTP 80, HTTPS 443, FTP 21, DNS 53...) kèm đố nhanh. | `IMPLEMENTED` qua [`ProtocolFlashcards.logic.js`](../src/features/student/pages/ProtocolFlashcards/ProtocolFlashcards.logic.js) và [`protocolDeck.js`](../src/constants/protocolDeck.js) *(lưu tạm `localStorage`)*. |
 
 ---
 
@@ -109,7 +111,7 @@ Theo mục 11 của `NetWiz.md`, sản phẩm tập trung vào tối thiểu 3 c
 
 ### 7.2. Đối chiếu với `db.json` hiện đang chạy
 
-Mock API tại [`db.json`](../db.json) và [`src/services/api/`](../src/services/api/index.js) hiện đang phục vụ 12 tài nguyên REST: `users`, `hero`, `courses` (lồng `chapters` và `lessons`), `questions`, `inventoryCatalog`, `notes`, `classrooms`, `proposals`, `moderationLogs`, `wrongAnswers`, `studentHistory`, `meta`. Khi nhóm bổ sung các màn hình Tô pô, Subnet và Chấm bài theo `BTL-23`, sẽ mở rộng thêm `devices`, `protocols`, `topologies`, `exercises`, `submissions` vào `db.json`.
+[Mock API](./technical-knowledge/mock-api.md) đọc 12 tài nguyên khi khởi tạo. [db.json](../db.json) còn có `devices`. Chương và bài nằm trong `courses`. Câu hỏi của giảng viên dùng `questions`. Mẫu tô pô và điểm chấm được lưu trong state của trình duyệt. Các bảng CRUD đề xuất ở mục 7.1 chưa tương ứng một đối một với API. Bài làm Lab của sinh viên chưa tự chuyển sang danh sách chấm bài.
 
 ---
 
@@ -139,7 +141,7 @@ Phần AI **không bắt buộc**, chỉ mở rộng sau khi hoàn thành phần
 
 ## 10. Công nghệ, Quy trình & Tiêu chí duyệt đề
 
-- **Tech Stack thực tế:** `React 18.3.1`, Pure JavaScript (ES Modules + JSDoc), `Vite 6`, Pure CSS + CSS Modules, `lucide-react`, `@dnd-kit/react`, `react-dropzone`, `motion`, `json-server` (xem chi tiết tại [`docs/technical-knowledge/tech-stack.md`](./technical-knowledge/tech-stack.md)).
+- **Công nghệ hiện hành** gồm HTML5, CSS3, JavaScript ES Modules, Vite và JSON Server. Xem [chi tiết](./technical-knowledge/tech-stack.md).
 - **Công cụ phối hợp:** GitHub (`main` / `dev` / `feature/...`), Trello/Jira/Notion, Figma/Canva, OBS Studio.
 - **Chuỗi kiểm tra duyệt đề (Mục 23):**
   `Ngữ cảnh → Vấn đề → Mục tiêu → Vai trò → Màn hình → Bản mô phỏng → Công việc → Nhánh → Commit → PR → Video OBS giảng giải → Làm lại được → Sản phẩm`.
@@ -155,5 +157,5 @@ Phần AI **không bắt buộc**, chỉ mở rộng sau khi hoàn thành phần
 
 - [`docs/screen-list.md`](./screen-list.md) — Bảng kiểm kê màn hình chi tiết, trạng thái bắt buộc và Definition of Done.
 - [`docs/team-assignment.md`](./team-assignment.md) — Phân công nhóm 3 sinh viên (Nông Tiến Dũng, Nguyễn Phương Đông, Khuất Quang Huy), quy trình Git và chuẩn video OBS.
-- [`docs/requirements/project-overview.md`](./requirements/project-overview.md) — Tổng quan kiến trúc nguyên mẫu SPA hiện đang triển khai trong `src/`.
+- [`docs/requirements/project-overview.md`](./requirements/project-overview.md) — Tổng quan sản phẩm MPA hiện hành.
 - [`PROJECT_PROGRESS.md`](../PROJECT_PROGRESS.md) — Nhật ký tiến trình và các mốc đã hoàn thành.

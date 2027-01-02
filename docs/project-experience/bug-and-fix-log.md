@@ -1,5 +1,7 @@
 # Nhật ký Lỗi và Khắc phục (Bug and Fix Log)
 
+> Các lỗi cũ được giữ theo phiên bản đã ghi nhận. Tra [kiến trúc MPA](../architecture.md) để tìm mô-đun hiện tại. Các cập nhật bên dưới dựa trên đọc mã nguồn, chưa chạy lại kịch bản trình duyệt.
+
 Tài liệu này là nhật ký lỗi dài hạn của dự án **NetWiz**.
 
 ## Quy tắc ghi nhật ký lỗi
@@ -147,6 +149,7 @@ Mọi hiệu ứng dựa trên `setTimeout` trong React component phải đăng 
 ## BUG-004: Quy tắc đồng thuận 100% khóa học chung mới chỉ áp dụng khi sửa bài học `published` đã có
 
 - Status: Open
+- **Đối chiếu MPA** — [saveLessonOrPropose](../../src/store/appStore.js) vẫn chỉ tạo đề xuất cho bài đã công bố và tiếp tục công bố. [Trang học liệu](../../src/features/lecturer/pages/LecturerKnowledgeManagement/LecturerKnowledgeManagement.logic.js) chặn đề xuất trùng và lưu trữ khi đang chờ. Sắp xếp, công bố bài mới và sửa câu hỏi hoặc Boss chưa đi qua biểu quyết. Phần tái hiện và phân tích bên dưới thuộc V3.
 - Date: 2026-11-27
 - Severity: High
 - Affected modules: `src/store/AppContext.tsx` (tồn tại từ các bản demo V1–V3)
@@ -209,3 +212,18 @@ Khi di chuyển thư mục dự án, cần rà soát các lệnh `cd` và đư�
 ### Related Files
 - `.gitignore`
 - `Design/demo-v1/README.md`
+
+## BUG-006 — Cờ chia sẻ cũ có thể làm hiện ghi chú riêng tư
+
+- Status: Open
+- Severity: High
+- [SharedNoteView.logic.js](../../src/features/guest/pages/SharedNoteView/SharedNoteView.logic.js) nhận ghi chú khi `visibility === 'public'` hoặc `isShared === true`. [NotesHub](../../src/features/student/pages/NotesHub/NotesHub.logic.js) chỉ đổi `visibility`.
+- Khi cả hai trường tồn tại và mâu thuẫn, bộ lọc vẫn nhận ghi chú đã đặt riêng tư. Đây là trường hợp biên phát hiện khi đọc mã. Năm ghi chú mẫu trong `db.json` không có cờ cũ.
+- Cần thống nhất cách xử lý dữ liệu cũ và kiểm tra lại luồng thu hồi liên kết.
+
+## BUG-007 — Bộ câu hỏi Boss chưa lọc trạng thái
+
+- Status: Open
+- Severity: Medium
+- [Trang biên soạn](../../src/features/lecturer/pages/LecturerExerciseBuild/LecturerExerciseBuild.logic.js) cho phép đặt `disabled` hoặc `archived`. [buildBattleDeck](../../src/features/student/pages/BossBattle/BossBattle.logic.js) lọc theo chương nên các câu này vẫn có thể được chọn.
+- Cần làm rõ cách xử lý câu sai cũ khi câu hỏi bị lưu trữ và kiểm tra cả lượt đầu lẫn tái đấu.

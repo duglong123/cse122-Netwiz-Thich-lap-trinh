@@ -1,6 +1,6 @@
 # Kế Hoạch Tổng Thể Viết Lại Mã Nguồn NetWiz Sang Thuần HTML, CSS & JS (Multi-Page)
 
-> **Trạng thái:** `APPROVED / ACTIVE PLAN`  
+> **Trạng thái:** `COMPLETED` — Kế hoạch chuyển đổi đã hoàn tất trên `dev`. Các phân công và ví dụ bên dưới là bản lưu lịch sử. Tham khảo [tiến trình](../../PROJECT_PROGRESS.md), [quy trình hiện hành](../workflow.md), [API nền tảng](core-api.md) và [API component](components-api.md).
 > **Phạm vi** — Viết lại giao diện và điều hướng của **NetWiz** từ React 18 + JSX sang HTML5, CSS3 và Vanilla JavaScript (ES Modules), theo kiến trúc Multi-Page Application (MPA) gồm 28 trang HTML.
 
 ---

@@ -16,19 +16,19 @@
 | **Khách (Guest)** | Tìm hiểu nền tảng, khám phá các khóa học công khai, xem cấu trúc chương, mô phỏng gói tin mẫu (`PacketPreview`), gửi góp ý chủ đề (`TopicFeedback`), đọc ghi chú công khai và đăng nhập/đăng ký (`LoginPage` / `RegisterPage`). |
 | **Sinh viên (Student)** | Theo dõi tiến độ học tập, học bài theo chương, thực hành 4 phòng Lab (`TopologyEditor`, `PacketSimulation`, `NetworkCalculation`, `ProtocolFlashcards`), làm nhiệm vụ tương tác nhận vật phẩm, chiến đấu với Boss, ôn lại câu hỏi sai và quản lý ghi chú cá nhân. |
 | **Giảng viên (Lecturer)** | Tạo và quản lý lớp học, chấm bài (`LecturerGrading`), biên soạn cấu trúc khóa học/bài học có kéo thả (`LecturerKnowledgeManagement`), dựng tô pô mẫu (`LecturerTopologyBuilder`), xây bài tập (`LecturerExerciseBuild`), biểu quyết đồng thuận kèm đối chiếu (`LecturerSharedProposals`) và theo dõi thống kê học tập. |
-| **Quản trị viên (Admin)** | Giám sát tổng quan nền tảng và kiểm duyệt nội dung (gửi cảnh báo, nhắc nhở, khóa/mở khóa học liệu) mà không can thiệp sửa trực tiếp kiến thức. |
+| **Quản trị viên (Admin)** | Giám sát tổng quan nền tảng và kiểm duyệt nội dung (gửi cảnh báo, khóa/mở khóa học liệu) mà không can thiệp sửa trực tiếp kiến thức. |
 
 ---
 
 ## 3. Các module & Luồng hoạt động chính (`IMPLEMENTED` dưới dạng Frontend Demo)
 
-Dựa trên đặc tả [`docs/Usage/Prompts/Prompt UI.md`](../Usage/Prompts/Prompt%20UI.md) và mã nguồn tại [`src/`](../../src/app/App.jsx), nền tảng gồm 4 khu vực vai trò + 2 trang lỗi hệ thống tương ứng **28 màn hình** (`RoutePage` tại [`PageRouter.jsx`](../../src/app/router/PageRouter.jsx)):
+[Danh mục MPA](../screen-list.md) liệt kê **28 trang** theo [bảng route](../../src/mpa/routes.js). Tám trang Guest và hai trang lỗi cho phép truy cập công khai.
 
 1. **Khu vực Guest (8):**
    - `landing` (Landing Page giới thiệu nền tảng & lối vào nhanh mô phỏng / góp ý)
    - `discovery` (Tìm kiếm & lọc khóa học công khai)
    - `course-preview` (Xem thông tin khóa học, danh sách chương, giảng viên phụ trách)
-   - `shared-note` (Xem ghi chú công khai qua đường dẫn `#/shared-note/:noteId`)
+   - `shared-note` (Xem ghi chú công khai qua đường dẫn `pages/guest/shared-note.html?noteId=note-pub-osi`)
    - `packet-preview` (Xem mô phỏng luồng gói tin mẫu cho Khách)
    - `topic-feedback` (Góp ý & đề xuất chủ đề mạng máy tính, lưu `localStorage`)
    - `login` / `register` (Trang đăng nhập và đăng ký tài khoản riêng thay `LoginModal`)
@@ -39,23 +39,23 @@ Dựa trên đặc tả [`docs/Usage/Prompts/Prompt UI.md`](../Usage/Prompts/Pro
    - `packet-sim` (Mô phỏng luồng gói tin nâng cao, tạo kịch bản tùy chỉnh, lưu `localStorage`)
    - `network-calc` (Bài tập tính toán CIDR & máy tính Subnet trực quan 32-bit, lưu `localStorage`)
    - `protocol-flashcards` (Flashcard 18 giao thức/cổng & đố nhanh, lưu `localStorage`)
-   - `boss-battle` (Đấu trường Boss: dùng vật phẩm, giải thích sau mỗi câu, tái đấu đổi câu đúng cùng `knowledgeObjective` và giữ câu sai)
+   - `boss-battle` (Đấu trường Boss: dùng vật phẩm, giải thích sau mỗi câu, khi tái đấu ưu tiên đổi câu đúng cùng `knowledgeObjective` và giữ câu sai)
    - `notes` (3 tab: Chapter Notes, Global Notes, Wrong Answers kèm luyện tập khắc phục câu sai)
 3. **Khu vực Lecturer (8):**
    - `lecturer-dashboard` (Tổng quan lớp học, cảnh báo Admin & 6 lối vào workspace chính)
-   - `classrooms` (Tạo/sửa lớp học, thêm sinh viên bằng `joinCode`, xem chi tiết tiến độ sinh viên)
-   - `teacher-grading` (Chấm bài sinh viên, điểm `0..30`, nhận xét, lưu `localStorage`)
-   - `knowledge` (`LecturerKnowledgeManagement`: kéo thả sắp xếp bài học, khóa học/chương, ngân hàng câu hỏi & Boss)
+   - `classrooms` (Tạo/sửa lớp học, sao chép mã tham gia, ghi danh bằng tên và mã sinh viên, xem tiến độ)
+   - `teacher-grading` (Chấm bài sinh viên, điểm từ 0 tới `maxScore` (30 với bài mẫu), nhận xét, lưu `localStorage`)
+   - `knowledge` (`LecturerKnowledgeManagement`: chọn chương, biên soạn và sắp xếp bài học, xem câu hỏi)
    - `teacher-topology-builder` (Xây tô pô mẫu & thư viện mẫu lưu `localStorage`)
-   - `teacher-exercise-build` (Xây bài tập, validation, xem trước bằng `Modal`, lưu `localStorage`)
+   - `teacher-exercise-build` (Soạn và xem trước câu hỏi, quản lý trạng thái và cấu hình Boss)
    - `proposals` (`LecturerSharedProposals`: biểu quyết đồng thuận 100% kèm hộp thoại đối chiếu trước/sau)
-   - `analytics` (Tỷ lệ đúng, hoàn thành chương, kết quả Boss, kiến thức sinh viên hay sai — ẩn ghi chú cá nhân SV)
+   - `analytics` (Điểm trung bình, tỷ lệ hoàn thành chương, kết quả Boss, kiến thức sinh viên hay sai — ẩn ghi chú cá nhân SV)
 4. **Khu vực Admin (2):**
-   - `admin-dashboard` (Tổng quan người dùng, khóa học, lớp học, nội dung bị cảnh báo, nhật ký gần đây)
-   - `moderation` (Xem chỉ đọc nội dung & lịch sử phiên bản, gửi cảnh báo/nhắc nhở, khóa/mở khóa bài học, xem lịch sử xử lý)
+   - `admin-dashboard` (Thống kê tài khoản, khóa, chương, bài học, cảnh báo, khóa bài và năm sự kiện gần nhất)
+   - `moderation` (Đọc nội dung, cảnh báo, khóa và khôi phục bài học)
 5. **Trang lỗi hệ thống (2):**
    - `403` (`ForbiddenPage` — chặn khi sai vai trò RBAC)
-   - `404` (`NotFoundPage` — hiển thị khi đường dẫn/route không tồn tại)
+   - `404` (`NotFoundPage` — hiển thị khi bộ điều hướng nhận ID lạ)
 
 ---
 
@@ -63,7 +63,7 @@ Dựa trên đặc tả [`docs/Usage/Prompts/Prompt UI.md`](../Usage/Prompts/Pro
 
 | Hạng mục | Trạng thái hiện tại | Chi tiết xác minh |
 |---|---|---|
-| **Ứng dụng Frontend chính tại Root (`src/`) + `Design/Style/`** | `IMPLEMENTED` (CSE122 Prototype) | Chạy đầy đủ **28 màn hình** cho 4 vai trò + `403`/`404` bằng React + Pure JavaScript + Pure CSS / CSS Modules + Vite; kết nối Mock API (`db.json` + JSON Server) và fallback `localStorage`. |
-| **Mock API (JSON Server + `db.json`)** | `IMPLEMENTED` | Phục vụ dữ liệu tập trung qua REST endpoints (`/courses`, `/questions`, `/notes`, `/classrooms`, `/proposals`, `/moderationLogs`, `/hero`, `/meta`, v.v.) qua `src/services/api/`. *(Dữ liệu tạo mới ở các trang BTL-23 mới hiện lưu tạm ở `localStorage`.)* |
+| **Ứng dụng tại gốc** | `IMPLEMENTED` | 28 trang HTML dùng CSS thuần, JavaScript ES Modules và Vite. [Kiến trúc](../architecture.md) |
+| **Mock API (JSON Server + `db.json`)** | `IMPLEMENTED` | Phục vụ dữ liệu tập trung qua REST endpoints (`/courses`, `/questions`, `/notes`, `/classrooms`, `/proposals`, `/moderationLogs`, `/hero`, `/meta`, v.v.) qua `src/services/api/`. [Phạm vi ghi và dữ liệu cục bộ](../technical-knowledge/mock-api.md). |
 | **Backend Server, PostgreSQL & Production Auth** | `PLANNED` (Ngoài phạm vi CSE122 hiện tại) | Không triển khai trong giai đoạn Frontend Prototype hiện tại. |
-| **Kiểm thử tự động (Unit / E2E Tests)** | `PLANNED` (Not Implemented) | Chưa cấu hình Vitest/Jest/Playwright suite trong `package.json`; hiện kiểm chứng qua `npm.cmd run build`, audit tĩnh, kiểm tra CRUD JSON Server và kiểm thử trình duyệt headless theo phiên. |
+| **Kiểm thử tự động** | Một phần | Đã có test Node và script trình duyệt riêng. Xem [cách chạy và phụ thuộc](../quality/test-plan.md). |

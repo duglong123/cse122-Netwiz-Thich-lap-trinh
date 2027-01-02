@@ -1,5 +1,7 @@
 # TASK: NETWIZ – REPOSITORY RESTRUCTURING & PROJECT FOUNDATION
 
+> **Prompt gốc được lưu để đối chiếu.** Phần bên dưới phản ánh yêu cầu tại thời điểm giao việc. Xem [kiến trúc MPA hiện hành](../../architecture.md) và [quy tắc nghiệp vụ](../../requirements/business-requirements.md) trước khi triển khai.
+
 ## 1. ROLE
 
 Bạn là Senior Frontend Architect, Software Engineer và Project Structure Specialist.

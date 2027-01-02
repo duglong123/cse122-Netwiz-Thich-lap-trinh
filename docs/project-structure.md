@@ -44,16 +44,16 @@ NetWiz/
 │       ├── shared/pages/                  # ForbiddenPage/, NotFoundPage/
 │       ├── guest/pages/                   # 8 trang Guest
 │       ├── student/                       # pages/ (8 trang Student) + components/{MissionPanel,NetworkInspector}/
-│       ├── lecturer/pages/                # 8 trang Lecturer + lecturerWidgets.ui.js
+│       ├── lecturer/pages/                # 8 trang Lecturer trong pages/, lecturerData.logic.js và lecturerWidgets.ui.js ở cấp lecturer/
 │       └── admin/pages/                   # AdminDashboard/, ContentModeration/
 └── tests/
     ├── core.test.js                       # Unit test routes, guard, store, domain thuần
     ├── guest-student.logic.test.js        # Unit test logic 16 trang Guest & Student
-    ├── mpa.chrome.cjs                     # Script QA 403/404 & widget cũ
+    ├── mpa.chrome.cjs                     # Kiểm tra trình duyệt, cần playwright-core
     └── browser/                           # netwiz.mjs, admin-mpa.test.mjs
 ```
 
-> Thư mục `Design/` và `User/` được giữ lại làm tài liệu/sandbox tham chiếu ngoài bundle MPA chính (`vite.config.js` chỉ quét `index.html` và `pages/**/*.html`).
+> `Design/Style/` lưu CSS tham khảo. Component Lab và Page Preview là bản JSX lưu trữ ngoài ứng dụng (`vite.config.js` chỉ quét `index.html` và `pages/**/*.html`).
 
 ---
 
@@ -61,7 +61,7 @@ NetWiz/
 
 - **`pages/` & `index.html`:** Mỗi file HTML chỉ chứa khung ngữ nghĩa (`#shell-header`, `#page-root`, `#shell-footer`, `#toast-root`), gắn CSS layout của trang và 1 `<script type="module">` trỏ về `<Page>.entry.js`.
 - **`src/mpa/`:** Điểm lõi điều phối đa trang — bảng route (`routes.js`), kiểm tra quyền (`guard.logic.js`), tạo đường dẫn tương đối (`links.js`), đồng bộ theme/calm (`themeSync.ui.js`) và khởi chạy trang (`bootPage.js`).
-- **`src/features/<role>/pages/<Page>/`:** Mỗi trang gồm 4 file chuẩn:
+- **`src/features/<role>/pages/<Page>/`:** Mỗi trang có 4 file chính, có thể kèm helper như `LoginPage/authAccounts.logic.js`:
   - `<Page>.logic.js` — logic thuần, không chạm DOM.
   - `<Page>.ui.js` — dựng DOM, gắn widget, chuyển sự kiện thô.
   - `<Page>.entry.js` — file nối mỏng gọi `bootPage`.
@@ -72,8 +72,8 @@ NetWiz/
 
 ## 3. Quy tắc đặt tên & ranh giới phụ thuộc
 
-- File trang dùng `PascalCase` kèm hậu tố vai trò: `<Page>.logic.js`, `<Page>.ui.js`, `<Page>.entry.js`, `<Page>.layout.css`.
+- Tên thư mục và tên cơ sở của trang dùng `PascalCase`: `<Page>.logic.js`, `<Page>.ui.js`, `<Page>.entry.js`, `<Page>.layout.css`.
 - File trong `src/components/ui/` và `src/features/student/components/` chỉ chứa `*.ui.js` và `*.css`; **cấm** import từ `store/`, `services/api/` hoặc `domain/`.
 - File `*.logic.js`, `src/domain/*.js`, `src/store/*.js`, `src/mpa/routes.js` **cấm** truy cập DOM (`document`, `querySelector`, `innerHTML`, `classList`, `createElement`, ...).
 - Các file CSS trong `src/` **cấm** dùng `rgba()`, `color-mix()` hoặc mã `#hex` cứng ngoài `src/styles/tokens.css`.
-- Không còn bất kỳ file `.jsx`, `.module.css`, thư mục `src/app/` hay `src/store/AppContext.jsx` nào trong mã nguồn.
+- Không còn bất kỳ file `.jsx`, `.module.css`, thư mục `src/app/` hay `src/store/AppContext.jsx` nào trong `src/`. Các tệp JSX của công cụ xem thử cũ vẫn nằm trong `Design/`.
